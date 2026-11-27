@@ -2316,3 +2316,5 @@ body:not(.menu-open) .hdr.on-hero.scrolled:not(.dd-open){background:rgba(8,10,16
 /* hero slide 1: looping gaze film in place of the photo */
 .hx-vid{object-position:68% 45%;background:#0d0f14}
 @media (max-width:760px){.hx-vid{height:62%!important;object-position:77% 50%!important;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}}
+/* phones held sideways: keep slide 1 clear of the header (the sub-line moves out, like the briefs) */
+@media (orientation:landscape) and (max-height:560px){.sh[data-sh] .hx .sub{display:none}}
