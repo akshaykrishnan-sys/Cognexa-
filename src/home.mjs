@@ -67,7 +67,7 @@ export function home() {
 <div class="sh" data-sh>
 <div class="sh-stage">
 <section class="hx" aria-labelledby="h1" data-hx>
-  <div class="hx-media"><video class="hx-bg hx-vid" src="/assets/video/hero-gaze-1080.mp4" poster="/assets/img/hero-gaze-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="A person's eye in cobalt light as amber points of attention join into a single gaze path" width="1920" height="1080"></video></div>
+  <div class="hx-media"><video class="hx-bg hx-vid" src="/assets/video/hero-pause-1080.mp4" poster="/assets/img/hero-pause-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Overhead view of a busy city crossing at dusk where one person has stopped, circled by an amber ring" width="1920" height="1080"></video></div>
   <div class="hx-grid" aria-hidden="true">
     ${[4.4, 40, 88].map((x, i) => `<i class="gv" style="left:${x}%;--i:${i}"></i>`).join('')}
     ${[13, 38, 62, 86].map((y, i) => `<i class="gh" style="top:${y}%;--i:${i}"></i>`).join('')}
