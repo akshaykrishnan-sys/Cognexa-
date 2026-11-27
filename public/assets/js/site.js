@@ -671,7 +671,7 @@
         sh.classList.toggle('is-video', cur > 0); sh.dataset.slide = cur;
         slides.forEach((el, k) => el.classList.toggle('on', k === cur - 1));
         dots.forEach((b, k) => { const j = k + off; b.classList.toggle('on', j === cur); b.style.setProperty('--d', dur(j) + 'ms'); b.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
-        play(cur > 0 && inView);
+        play(inView);                                                  // the film keeps running under slide 1, so it is never interrupted
         clearTimeout(timer); sh.classList.toggle('is-auto', !still && !userPaused);
         if (!still && !userPaused && inView) timer = setTimeout(() => { first = false; show(cur + 1); }, dur(cur));
       };
