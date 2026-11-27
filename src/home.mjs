@@ -66,26 +66,6 @@ export function home() {
 <!-- 01 HERO -->
 <div class="sh" data-sh>
 <div class="sh-stage">
-<section class="hx" aria-labelledby="h1" data-hx>
-  <div class="hx-media"><video class="hx-bg hx-vid" src="/assets/video/hero-gaze-1080.mp4" poster="/assets/img/hero-gaze-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="A person's eye in cobalt light as amber points of attention join into a single gaze path" width="1920" height="1080"></video></div>
-  <div class="hx-grid" aria-hidden="true">
-    ${[4.4, 40, 88].map((x, i) => `<i class="gv" style="left:${x}%;--i:${i}"></i>`).join('')}
-    ${[13, 38, 62, 86].map((y, i) => `<i class="gh" style="top:${y}%;--i:${i}"></i>`).join('')}
-    ${[4.4, 40, 88].flatMap(x => [13, 38, 62, 86].map(y => `<b class="gd" style="left:${x}%;top:${y}%"></b>`)).join('')}
-  </div>
-  <div class="hx-in">
-    <div class="hx-briefs" aria-label="Typical briefs">
-      <p style="--i:0">“We need more leads.”</p>
-      <p style="--i:1;margin-left:72px">“We need AI.”</p>
-      <p style="--i:2;margin-left:28px">“We need a new website.”</p>
-      <p style="--i:3;margin-left:112px">“We need automation.”</p>
-    </div>
-    <h1 id="h1"><span class="k">Those sound like solutions.</span><span class="t" data-mask>What’s the <em>problem?</em></span></h1>
-    <p class="sub">Cognexa is a behavioural insights agency for e&#8209;commerce, B2B and SaaS, healthcare, education and fintech teams. We find what is really driving a business outcome, then design, build and market the change.</p>
-    <div class="hx-ctas"><a class="btn-amber" href="/contact/">${CTA} ${arr}</a></div>
-  </div>
-  <p class="hx-scroll mono" aria-hidden="true"><i></i>Scroll</p>
-</section>
   <div class="sh-reel">
     <div class="bf-frame">
       <video class="bf-v" muted playsinline loop preload="none" poster="/assets/img/showreel-poster.webp" data-src="/assets/video/cognexa-showreel-1080.mp4" data-src-sm="/assets/video/cognexa-showreel-sm.mp4" aria-label="Cognexa showreel"></video>
@@ -97,11 +77,11 @@ export function home() {
     </div>
   </div>
   <div class="sh-slides">
-    <article class="sh-s"><p class="k mono">01 &nbsp;/&nbsp; The number</p><h2>Every business has a number <em>it wants to move.</em></h2><p>But numbers don’t make decisions. People do.</p></article>
+    <article class="sh-s"><p class="k mono">01 &nbsp;/&nbsp; The number</p><h1 id="h1">Every business has a number <em>it wants to move.</em></h1><p>But numbers don’t make decisions. People do.</p></article>
     <article class="sh-s"><p class="k mono">02 &nbsp;/&nbsp; The behaviour</p><h2>So we start with behaviour, <em>not the brief.</em></h2><p>We observe how people really decide, and find the moment they hesitate.</p></article>
     <article class="sh-s"><p class="k mono">03 &nbsp;/&nbsp; The change</p><h2>Then we design the change <em>that moves them.</em></h2><p>Strategy, design, technology and film, shaped by behavioural science.</p><a class="btn-amber" href="/contact/">Book a 15-min fit call <span class="arr" aria-hidden="true">→</span></a></article>
   </div>
-  <div class="sh-dots" role="group" aria-label="Hero slides"><button type="button" aria-label="Slide 1: hero image"><i></i></button><button type="button" aria-label="Slide 2"><i></i></button><button type="button" aria-label="Slide 3"><i></i></button><button type="button" aria-label="Slide 4"><i></i></button></div>
+  <div class="sh-dots" role="group" aria-label="Hero slides"><button type="button" aria-label="Slide 2"><i></i></button><button type="button" aria-label="Slide 3"><i></i></button><button type="button" aria-label="Slide 4"><i></i></button></div>
 </div>
 </div>
 

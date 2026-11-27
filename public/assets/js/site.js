@@ -658,6 +658,7 @@
       sh.dataset.b = 1;
       const hdr = d.querySelector('.hdr'), reel = sh.querySelector('.sh-reel'), slides = [...sh.querySelectorAll('.sh-s')], dots = [...sh.querySelectorAll('.sh-dots button')];
       const v = reel.querySelector('video'), snd = reel.querySelector('.bf-sound'), pz = reel.querySelector('.bf-pause'), bar = reel.querySelector('.bf-bar');
+      const off = sh.querySelector('.hx') ? 0 : 1;   // no photo slide: start on the film and never leave it
       const still = false, N = slides.length + 1;   // slides run for everyone; the pause button stops them
       let cur = 0, timer = null, userPaused = false, inView = true, first = true;
       const setH = () => sh.style.setProperty('--hh', (hdr ? hdr.offsetHeight : 0) + 'px'); setH(); w.addEventListener('resize', setH);
@@ -666,15 +667,15 @@
       const play = on => { if (on && !userPaused) { load(); const pr = v.play(); if (pr && pr.catch) pr.catch(() => { const k = () => { if (cur > 0 && !userPaused) v.play().catch(() => {}); }; ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => w.addEventListener(e, k, { once: true, passive: true })); }); } else if (v.src && !v.paused) v.pause(); };
       const dur = i => (i === 0 ? (first ? 7000 : 5000) : 5200);
       const show = (i, user) => {
-        cur = (i + N) % N; if (cur === 0 && !v.muted) cur = 1;          // with sound on, stay on the video slides
+        cur = (i + N) % N; if (cur === 0 && (off || !v.muted)) cur = 1;          // with sound on, stay on the video slides
         sh.classList.toggle('is-video', cur > 0); sh.dataset.slide = cur;
         slides.forEach((el, k) => el.classList.toggle('on', k === cur - 1));
-        dots.forEach((b, k) => { b.classList.toggle('on', k === cur); b.style.setProperty('--d', dur(k) + 'ms'); b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+        dots.forEach((b, k) => { const j = k + off; b.classList.toggle('on', j === cur); b.style.setProperty('--d', dur(j) + 'ms'); b.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
         play(cur > 0 && inView);
         clearTimeout(timer); sh.classList.toggle('is-auto', !still && !userPaused);
         if (!still && !userPaused && inView) timer = setTimeout(() => { first = false; show(cur + 1); }, dur(cur));
       };
-      dots.forEach((b, k) => b.addEventListener('click', () => { first = false; show(k, true); }));
+      dots.forEach((b, k) => b.addEventListener('click', () => { first = false; show(k + off, true); }));
       if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; show(cur); }, { threshold: .25 }).observe(sh);
       setTimeout(load, 1800);                                           // fetch the video early so the hand-over is instant
       (function tick() { if (v.duration) bar.style.setProperty('--vp', (v.currentTime / v.duration * 100).toFixed(2) + '%'); w.requestAnimationFrame(tick); })();
@@ -683,7 +684,7 @@
         v.muted = !on; reel.classList.toggle('is-sound', on); snd.querySelector('span').textContent = on ? 'Mute' : 'Sound on'; show(cur || 1);
       });
       pz.addEventListener('click', () => { userPaused = !userPaused; reel.classList.toggle('is-paused', userPaused); pz.setAttribute('aria-label', userPaused ? 'Play' : 'Pause'); show(cur); });
-      show(0);
+      show(off);
     });
   }
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
