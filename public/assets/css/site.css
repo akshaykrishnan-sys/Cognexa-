@@ -2376,3 +2376,11 @@ h3{letter-spacing:-.015em}
 .dcap-row.is-drag img{pointer-events:none}
 .dcap-track{animation:none!important;transform:none!important}
 .dcap-track img{-webkit-user-drag:none;user-select:none}
+/* ---------- type, closer to the Squarespace reference: one sans for everything (no code-style labels),
+   uppercase nav and buttons, very tight regular-weight headlines ---------- */
+:root{--mono:var(--display)}
+.mono,.mono-s,[class*="mono"]{font-family:var(--display)!important;letter-spacing:.06em}
+h1,.hx h1 .t,.hx h1 .k{font-weight:400!important;letter-spacing:-.06em!important;line-height:1.04}
+h2{font-weight:400;letter-spacing:-.045em!important;line-height:1.08}
+.hdr .nav a,.hdr .nav button,.nav>ul>li>a,.nav>ul>li>button{text-transform:uppercase;font-size:14px;letter-spacing:.02em;font-weight:400}
+.btn,.btn-amber,.btn-blue,.hdr .btn,a[class^="btn"],button[class^="btn"]{text-transform:uppercase;font-size:14px!important;letter-spacing:.03em;font-weight:500}
