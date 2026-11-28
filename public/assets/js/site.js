@@ -764,3 +764,35 @@
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', () => setTimeout(bind, 0)); else setTimeout(bind, 0);
 })();
+
+/* design capabilities rows: slow automatic drift; swipe on touch, drag with a mouse, wheel sideways; drift resumes after a pause */
+(function () {
+  const w = window, d = document;
+  function bind() {
+    d.querySelectorAll('.dcap-row:not([data-b])').forEach(row => {
+      row.dataset.b = 1;
+      const track = row.querySelector('.dcap-track'); if (!track) return;
+      const rev = row.classList.contains('dcap-r'), speed = row.classList.contains('dcap-s') ? .35 : .45;
+      let half = 0, pos = 0, hold = 0, inView = false, drag = null;
+      const measure = () => { half = track.scrollWidth / 2; if (!pos) pos = rev ? half : 0; };
+      const wrap = () => { if (!half) return; if (pos >= half) pos -= half; if (pos < 0) pos += half; };
+      const pause = () => { hold = performance.now() + 2500; };
+      measure(); w.addEventListener('resize', measure); w.addEventListener('load', measure);
+      row.scrollLeft = pos;
+      if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: '200px' }).observe(row); else inView = true;
+      ['touchstart', 'wheel'].forEach(t => row.addEventListener(t, pause, { passive: true }));
+      row.addEventListener('scroll', () => { if (performance.now() < hold) { pos = row.scrollLeft; if (half && (pos >= half || pos <= 0)) { wrap(); row.scrollLeft = pos; } } }, { passive: true });
+      row.addEventListener('mouseenter', () => { hold = Infinity; });
+      row.addEventListener('mouseleave', () => { if (!drag) pause(); });
+      row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, s: row.scrollLeft, moved: false }; row.classList.add('is-drag'); hold = Infinity; });
+      w.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) drag.moved = true; pos = drag.s - dx; wrap(); row.scrollLeft = pos; });
+      w.addEventListener('pointerup', () => { if (!drag) return; drag = null; row.classList.remove('is-drag'); pause(); });
+      (function tick(t) {
+        if (inView && half && t > hold) { pos += rev ? -speed : speed; wrap(); row.scrollLeft = pos; }
+        w.requestAnimationFrame(tick);
+      })(0);
+    });
+  }
+  const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
+})();

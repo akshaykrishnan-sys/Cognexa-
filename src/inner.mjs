@@ -50,7 +50,7 @@ function closingCta(c, btn, href = '/contact/') {
 }
 
 const icons = {
-  doubt: '<svg class="ic" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="24" stroke="#14161a"/><text x="28" y="38" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="38" fill="#f5a624">?</text></svg>',
+  doubt: '<svg class="ic" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="24" stroke="#14161a"/><text x="28" y="38" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="300" font-size="38" fill="#f5a624">?</text></svg>',
   choice: '<svg class="ic" viewBox="0 0 56 56" fill="none"><rect x="4" y="24" width="8" height="8" stroke="#14161a"/><rect x="14" y="24" width="8" height="8" stroke="#14161a"/><rect x="24" y="24" width="8" height="8" fill="#f5a624"/><rect x="34" y="24" width="8" height="8" stroke="#14161a"/><rect x="44" y="24" width="8" height="8" stroke="#14161a"/></svg>',
   loss: '<svg class="ic" viewBox="0 0 56 56" fill="none"><circle cx="10" cy="14" r="4" stroke="#14161a"/><path d="M14 18 Q30 22 44 44" stroke="#14161a" stroke-dasharray="3 3"/><circle cx="46" cy="46" r="5" fill="#f5a624"/></svg>',
   habit: '<svg class="ic" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="22" stroke="#14161a" stroke-dasharray="4 4"/><circle cx="46" cy="16" r="5" fill="#f5a624"/></svg>',

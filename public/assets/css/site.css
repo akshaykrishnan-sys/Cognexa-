@@ -6,8 +6,8 @@
   --muted:#55585f;--muted-2:#545761;--grey:#b3b5be;--grey-2:#9ea3ad;--dim:#8d929e;
   --blue:#2f5bea;--blue-l:#f5a624;--blue-xl:#cbd7fa;--amber:#f4a024;--amber-2:#f5a624;--amber-l:#f7b955;
   --rust:#d2693c;--rust-2:#cc6138;--hl:#f9d18a;--line:#c7bdad;--line-2:#d6ccbd;--dline:#33363d;
-  --sans:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --display:"Outfit",ui-sans-serif,system-ui,sans-serif;--serif:"Instrument Serif",ui-serif,Georgia,serif;
+  --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Inter Tight",ui-sans-serif,system-ui,sans-serif;--serif:"Inter Tight",ui-serif,Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --pad:64px;--max:1440px;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -1536,7 +1536,7 @@ body{font-size:17px;letter-spacing:.003em}
   .hs-cap{bottom:max(96px,calc(100% - 100svh + 107px + 96px))}
   .hs-s .hs-tone{background:linear-gradient(180deg,rgba(14,17,26,0) 30%,rgba(14,17,26,.7) calc(100svh - 107px),rgba(14,17,26,.7) 100%)}
 }
-.vblock video::cue,.film-dlg video::cue{font-family:Outfit,sans-serif;font-size:22px;background:rgba(14,17,26,.72);color:#f3eee6}
+.vblock video::cue,.film-dlg video::cue{font-family:"Inter Tight",sans-serif;font-size:22px;background:rgba(14,17,26,.72);color:#f3eee6}
 
 /* ---------- hero film + colour-block film ---------- */
 .h-top{position:relative;min-height:1000px}
@@ -1914,7 +1914,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .bf.is-paused .bf-pause::before{width:0;height:0;border:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 .bf-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(243,238,230,.18);z-index:2}
 .bf-bar i{display:block;height:100%;width:var(--vp,0%);background:#fecd00}
-.bf-v::cue{font-family:Outfit,sans-serif;font-size:22px;background:rgba(14,17,26,.72);color:#f3eee6}
+.bf-v::cue{font-family:"Inter Tight",sans-serif;font-size:22px;background:rgba(14,17,26,.72);color:#f3eee6}
 @media (max-width:760px){.bf{height:150vh}.bf-frame{transform:scale(calc(.9 + .1 * var(--p,0)));border-radius:calc(14px * (1 - var(--p,0)))}.bf-ui{right:12px;bottom:14px}.bf-sound{height:40px;font-size:13px;padding:0 12px}.bf-pause{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.bf{height:auto}.bf-pin{position:relative;height:auto;padding:80px 0}.bf-frame{transform:none;border-radius:0}}
 @media (max-width:760px){
@@ -2360,3 +2360,19 @@ body:not(.menu-open) .hdr.on-hero.scrolled:not(.dd-open){background:rgba(8,10,16
   .dcap-chips{margin-top:40px}
   .dcap-chips li{font-size:13px;padding:8px 13px}
 }
+/* ---------- type: one clean grotesque everywhere (Squarespace-style reference), no serif, no italic display ---------- */
+:root{--display:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--serif:var(--display);--sans:var(--display)}
+body{font-family:var(--display)}
+h1,h2,h3,h4{font-family:var(--display)}
+h1,.hx h1 .t,.hx h1 .k{letter-spacing:-.045em!important;font-weight:300}
+h2{letter-spacing:-.035em!important}
+h3{letter-spacing:-.015em}
+.it,h1 em,h2 em,h3 em,.sh-s h2 em,.dcap h2 em{font-family:var(--display)!important;font-style:normal!important;font-weight:inherit!important;letter-spacing:inherit!important}
+.hx-briefs p{font-family:var(--display)!important;font-style:normal!important;font-weight:300;letter-spacing:-.02em}
+/* design rows: drift on their own, and visitors can swipe or drag them sideways */
+.dcap-row{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;overscroll-behavior-x:contain}
+.dcap-row::-webkit-scrollbar{display:none}
+.dcap-row.is-drag{cursor:grabbing}
+.dcap-row.is-drag img{pointer-events:none}
+.dcap-track{animation:none!important;transform:none!important}
+.dcap-track img{-webkit-user-drag:none;user-select:none}
