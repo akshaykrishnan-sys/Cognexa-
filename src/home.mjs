@@ -65,7 +65,7 @@ const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-moc
 const DC_KS = ['ks-sleeve-1', 'ks-sleeve-7', 'ks-navratri-0', 'ks-exclusive-1', 'ks-baddie-2', 'ks-carousel-3', 'ks-sleeve-2', 'ks-navratri-2', 'ks-sleeve-3', 'ks-exclusive-3', 'ks-carousel-1', 'ks-baddie-1', 'ks-sleeve-5', 'ks-exclusive-4'];
 const DC_CX = ['cx-chimney-fire', 'cx-collide', 'cx-maison-celia', 'cx-ugly-face', 'cx-lyons-leather', 'cx-noomf', 'cx-bohempia', 'cx-flower-bar', 'cx-mach', 'cx-vgan', 'cx-magnolia-soap', 'cx-base-culture', 'cx-blanc-bloc', 'cx-lanes', 'cx-mycogenius', 'cx-aliange', 'cx-busy-brains', 'cx-better-butchers'];
 const DC_SOC = ['soc-agora', 'soc-turbo', 'soc-smarthop', 'soc-lightphone', 'soc-alphaloops', 'soc-when', 'soc-appendix', 'soc-aven', 'soc-afanotes', 'soc-trixel', 'soc-zana', 'soc-flex', 'soc-sereneaid', 'soc-lupa', 'soc-pug', 'soc-econnex'];
-export function home() {
+function homeBody() {
   const body = `
 <!-- 01 HERO -->
 <div class="sh" data-sh>
@@ -404,5 +404,19 @@ export function home() {
   </div>
 </section>
 `;
+  return body;
+}
+
+/* the homepage keeps a few clean folds; the rest live on other pages */
+const blocks = () => {
+  const out = {};
+  homeBody().split(/\n(?=<!-- )/).forEach(b => { const m = b.match(/^<!--\s*(?:\d+b?\s+)?([A-Z][A-Z \-≠]+?)(?::|\s*-->)/); if (m) out[m[1].trim()] = b + '\n'; });
+  return out;
+};
+const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'PROOF', 'FINAL CTA'];
+export function home() {
+  const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
+  const body = HOME_KEEP.map(k => B[k]).join('');
   return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: true });
 }
+export function homeMoved(keys) { const B = blocks(); return keys.map(k => { if (!B[k]) throw new Error('home block missing: ' + k); return B[k]; }).join(''); }

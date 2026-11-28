@@ -1,5 +1,6 @@
 import { img, esc, arr, withArr, page, SITE , CTA, CTA_SUB, IND, SETTINGS, videoBlock, mark, fpos } from './lib.mjs';
 import { ARTICLES, relatedCards } from './articles.mjs';
+import { homeMoved } from './home.mjs';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const tagCls = ['tag-amber', 'tag-blue', 'tag-blue', 'tag-rust', 'tag-amber'];
@@ -188,6 +189,7 @@ export function about() {
   <p class="rv" style="font-size:18px;line-height:28px;color:var(--muted-2);margin-top:56px">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p>
 </div></section>
 
+${homeMoved(['SIGNAL ≠ DIAGNOSIS', 'THE COGNEXA DIFFERENCE', 'THE COGNEXA AUDIT', 'BEHAVIOURAL ADVANTAGE', 'RECOMMENDATION', 'BRAND FILM', 'COLOUR-BLOCK FILM'])}
 <section class="sec-m bg-ink" id="contact"><div class="wrap">
   <h2 class="rv t-display" style="font-size:clamp(44px,5vw,72px);line-height:1.05"><span class="c-grey">You probably don’t need better strategy.</span><br><span class="c-amber">You need a strategy that drives behaviour.</span></h2>
   <p class="rv" style="font-weight:500;font-size:24px;margin-top:24px">Bring us the problem.</p>

@@ -2,6 +2,7 @@ import { img, esc, arr, withArr, page, SERVICES, CTA, CTA_SUB, IND, videoBlock, 
 import { VERTS } from './data-verticals.mjs';
 import { SVCS } from './data-services.mjs';
 import { collection, readJSON } from './content.mjs';
+import { homeMoved } from './home.mjs';
 const SITE_URL = readJSON('settings/site.json').url;
 
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -284,6 +285,7 @@ ${next.length ? `<section class="bg-paper" style="padding:40px 0 104px"><div cla
   <ul class="cnext">${next.map((c, i) => `<li class="rv" style="--d:${i}"><span class="k">${esc(c.ind)}</span><b>${esc(c.h)}</b><span class="lever lv-${c.lv}">LEVER: ${c.lv.toUpperCase()}</span></li>`).join('')}</ul>
   <p class="note2">Want the case closest to your industry? Ask on your fit call and we will walk you through it.</p>
 </div></section>` : ''}
+${homeMoved(['OUTCOME GRID'])}
 ${caseCta()}`;
   return page({ title: 'Case studies', desc: 'Selected projects, the behaviour behind each one and what moved. Case studies from Cognexa across five industries.', path: '/case-studies/', active: '', body, crumbs: [['Case studies', '/case-studies/']] });
 }

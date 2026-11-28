@@ -2384,3 +2384,16 @@ h1,.hx h1 .t,.hx h1 .k{font-weight:400!important;letter-spacing:-.06em!important
 h2{font-weight:400;letter-spacing:-.045em!important;line-height:1.08}
 .hdr .nav a,.hdr .nav button,.nav>ul>li>a,.nav>ul>li>button{text-transform:uppercase;font-size:14px;letter-spacing:.02em;font-weight:400}
 .btn,.btn-amber,.btn-blue,.hdr .btn,a[class^="btn"],button[class^="btn"]{text-transform:uppercase;font-size:14px!important;letter-spacing:.03em;font-weight:500}
+/* ---------- clean black-and-white look, after the Squarespace reference ---------- */
+:root{--paper:#ffffff;--paper-2:#f7f7f7;--paper-3:#f2f2f2;--ink:#000000;--ink-2:#111111;--ink-3:#0a0a0a;--black:#000000;--slate:#000000}
+body{background:#fff}
+.hdr{background:rgba(255,255,255,.94)!important}
+.dcap,.fcta,.sh-stage,.tcta,.ccta{background:#000}
+/* headlines: one colour, no highlighted words */
+h1 :not(.c-grey):not(.c-muted):not(.c-grey2),h2 :not(.c-grey):not(.c-muted):not(.c-grey2){color:inherit!important}
+/* buttons: square, black on light, white on dark */
+.btn,.btn-amber,.btn-blue,a[class^="btn"],button[class^="btn"]{background:#000!important;color:#fff!important;border:1px solid #000!important;border-radius:0!important;box-shadow:none!important;height:auto;padding:18px 30px!important;font-weight:500!important}
+.btn:hover,.btn-amber:hover,.btn-blue:hover{background:#fff!important;color:#000!important}
+:is(.bg-ink,.bg-black,.hx,.sh,.fcta,.dcap,.tcta,.ccta,.ohero.ink,.sd-hero,.vbs,.cb-film,.bf,.hdr.on-hero) :is(.btn,.btn-amber,.btn-blue){background:#fff!important;color:#000!important;border-color:#fff!important}
+:is(.bg-ink,.bg-black,.hx,.sh,.fcta,.dcap,.tcta,.ccta,.ohero.ink,.sd-hero,.vbs,.cb-film,.bf,.hdr.on-hero) :is(.btn,.btn-amber,.btn-blue):hover{background:transparent!important;color:#fff!important}
+body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important}
