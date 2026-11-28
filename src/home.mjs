@@ -63,6 +63,7 @@ const botAnn = [['Trust?', 56, 'What happens if something goes wrong, and can th
 
 const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-mock-morgan', 'Kate Spade NY', 'Morgan wallets page'], ['ui-mock-pelican', 'Pelican', 'iPhone brand page'], ['ui-mock-pouch', 'Case-Mate', 'Waterproof pouch page']];
 const DC_KS = ['ks-sleeve-1', 'ks-sleeve-7', 'ks-navratri-0', 'ks-exclusive-1', 'ks-baddie-2', 'ks-carousel-3', 'ks-sleeve-2', 'ks-navratri-2', 'ks-sleeve-3', 'ks-exclusive-3', 'ks-carousel-1', 'ks-baddie-1', 'ks-sleeve-5', 'ks-exclusive-4'];
+const DC_CX = ['cx-chimney-fire', 'cx-collide', 'cx-maison-celia', 'cx-ugly-face', 'cx-lyons-leather', 'cx-noomf', 'cx-bohempia', 'cx-flower-bar', 'cx-mach', 'cx-vgan', 'cx-magnolia-soap', 'cx-base-culture', 'cx-blanc-bloc', 'cx-lanes', 'cx-mycogenius', 'cx-aliange', 'cx-busy-brains', 'cx-better-butchers'];
 const DC_SOC = ['soc-agora', 'soc-turbo', 'soc-smarthop', 'soc-lightphone', 'soc-alphaloops', 'soc-when', 'soc-appendix', 'soc-aven', 'soc-afanotes', 'soc-trixel', 'soc-zana', 'soc-flex', 'soc-sereneaid', 'soc-lupa', 'soc-pug', 'soc-econnex'];
 export function home() {
   const body = `
@@ -268,7 +269,7 @@ export function home() {
     </ul>
   </div>
   <div class="dcap-rows" aria-label="Ad and social creatives">
-    ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
+    ${[[DC_KS, 'p'], [DC_CX, 'p dcap-r'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
   </div>
   <div class="wrap"><ul class="dcap-chips">${['Meta static & carousel ads', 'Amazon A+ & brand-story pages', 'Social campaigns', 'AI product films', 'Motion graphics', 'Brand identity'].map(c => `<li>${c}</li>`).join('')}</ul></div>
 </section>

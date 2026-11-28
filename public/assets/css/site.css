@@ -2336,7 +2336,8 @@ body:not(.menu-open) .hdr.on-hero.scrolled:not(.dd-open){background:rgba(8,10,16
 .dcap-rows{display:grid;gap:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .dcap-row{overflow:hidden}
 .dcap-track{display:flex;gap:18px;width:max-content;margin:0;padding:0;list-style:none;animation:dcap-slide calc(var(--n) * 5s) linear infinite!important}
-.dcap-s .dcap-track{animation-direction:reverse!important;animation-duration:calc(var(--n) * 6s)!important}
+.dcap-r .dcap-track{animation-direction:reverse!important;animation-duration:calc(var(--n) * 5.6s)!important}
+.dcap-s .dcap-track{animation-duration:calc(var(--n) * 6s)!important}
 .dcap-row:hover .dcap-track{animation-play-state:paused}
 @keyframes dcap-slide{to{transform:translateX(calc(-50% - 9px))}}
 .dcap-track li{flex:none;border-radius:16px;overflow:hidden;background:#16191f;box-shadow:0 0 0 1px rgba(243,238,230,.07)}
