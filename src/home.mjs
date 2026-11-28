@@ -73,11 +73,11 @@ function homeBody() {
 <div class="sh" data-sh>
 <div class="sh-stage">
 <section class="hx hxc" aria-labelledby="h1">
+  <div class="hxc-bg" aria-hidden="true"><video src="/assets/video/hero-decision.mp4" poster="/assets/img/hero-decision.webp" autoplay muted loop playsinline preload="auto"></video></div>
   <div class="wrap hxc-in">
-    <h1 id="h1">Find where your customers hesitate.</h1>
+    <h1 id="h1">We design for the moment people decide.</h1>
     <a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a>
   </div>
-  <div class="hxc-film"><video src="/assets/video/hero-real-14s.mp4" poster="/assets/img/hero-real-14s.webp" autoplay muted loop playsinline preload="auto" aria-label="People at the moment of choosing: a busy crossing, a shopper pausing over her phone, a man weighing two products"></video></div>
 </section>
   <div class="sh-reel">
     <div class="bf-frame">

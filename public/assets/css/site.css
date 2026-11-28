@@ -2415,3 +2415,10 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 @media (max-width:760px){.hxc-film{width:calc(100% - 32px);max-height:none;border-radius:6px}}
 @media (orientation:landscape) and (max-height:560px){.hxc-film{display:none}}
 @media (min-width:761px){.hxc-film{width:auto;max-height:none;height:min(calc(100svh - var(--hh,88px) - 380px),calc((100vw - 11.2vw) * .5625),700px)}}
+/* hero slide 1: full-screen film behind a centred line and one button */
+.hx.hxc{justify-content:center;padding:var(--hh,88px) 0 6vh}
+.hxc-bg{position:absolute;inset:0;z-index:0;background:#000}
+.hxc-bg video{width:100%;height:100%;object-fit:cover;display:block}
+.hxc-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.35) 70%,rgba(0,0,0,.7) 100%)}
+.hx.hxc h1{max-width:15ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+@media (max-width:760px){.hxc-bg video{object-position:70% 50%}}
