@@ -73,7 +73,7 @@ function homeBody() {
 <div class="sh" data-sh>
 <div class="sh-stage">
 <section class="hx hxc" aria-labelledby="h1">
-  <div class="hxc-bg" aria-hidden="true"><video src="/assets/video/hero-global.mp4" poster="/assets/img/hero-global.webp" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="hxc-bg" aria-hidden="true"><video src="/assets/video/hero-mono.mp4" poster="/assets/img/hero-mono.webp" autoplay muted loop playsinline preload="auto"></video></div>
   <div class="wrap hxc-in">
     <h1 id="h1">We design for the moment people decide.</h1>
     <a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a>

@@ -2434,3 +2434,7 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 /* hero: global montage, subjects centred */
 .hxc-bg video{transform:none;object-position:50% 35%}
 @media (max-width:760px){.hxc-bg video{object-position:50% 30%}}
+/* hero: mono portrait, face centre-right */
+.hxc-bg video{transform:none;object-position:60% 40%}
+.hxc-bg{background:#000}
+@media (max-width:760px){.hxc-bg video{object-position:62% 30%}}
