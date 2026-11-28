@@ -797,55 +797,64 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
 
-/* design capabilities: centre-stage ad carousel (autoplay, swipe, drag, arrows, keys, click a side card) */
+/* design capabilities: centre-stage ad carousel. Tied to page scroll (fast scroll = fast glide, slow = slow,
+   up = back) and anchored so the start card is centred when the carousel sits mid-screen; drifts gently on its own; drag or swipe too. */
 (function () {
   const w = window, d = document;
   function bind() {
     d.querySelectorAll('[data-dcf]:not([data-b])').forEach(el => {
       el.dataset.b = 1;
       const cards = [...el.querySelectorAll('.dcf-card')], n = cards.length; if (!n) return;
-      const cap = el.querySelector('.dcf-cap'), names = cards.map(c => (c.querySelector('img').alt || '').replace(/: Meta ad$/, ''));
-      let cur = +el.dataset.start || 0, timer = 0, hover = false, inView = false, drag = null;
-      const step = () => { const c = cards[0].offsetWidth; return c * (w.innerWidth < 761 ? .62 : .7); };
-      function render(dx) {
-        const s = step(), shift = (dx || 0) / s;
+      const stage = el.querySelector('.dcf-stage');
+      let base = +el.dataset.start || 0, drift = 0, vel = 0, scr = null, inView = false, hover = false, drag = null, target = null, pos = base;
+      const step = () => cards[0].offsetWidth * (w.innerWidth < 761 ? .62 : .7);
+      const PX = () => (w.innerWidth < 761 ? 170 : 240); /* page pixels scrolled per card */
+      const AUTO = 1 / 300;
+      const scrollOff = () => { const r = el.getBoundingClientRect(); return -(r.top + r.height / 2 - w.innerHeight / 2) / PX(); };
+      const wrapO = o => { o = ((o % n) + n) % n; return o > n / 2 ? o - n : o; };
+      function render() {
+        const s = step(); let near = 0, best = 9;
         cards.forEach((c, i) => {
-          let o = i - cur; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
-          const f = o + shift, a = Math.abs(f);
-          c.style.transform = `translateX(${f * s}px) translateZ(${-a * 140}px) rotateY(${Math.max(-1, Math.min(1, f)) * -14}deg) scale(${1 - Math.min(a, 3) * .06})`;
+          const o = wrapO(i - pos), a = Math.abs(o); if (a < best) { best = a; near = i; }
+          c.style.transform = `translateX(${o * s}px) translateZ(${-a * 140}px) rotateY(${Math.max(-1, Math.min(1, o)) * -14}deg) scale(${1 - Math.min(a, 3) * .06})`;
           c.style.opacity = a > 3.2 ? 0 : 1;
           c.style.filter = `brightness(${1 - Math.min(a, 2) * .28}) saturate(${1 - Math.min(a, 2) * .2})`;
           c.style.zIndex = 100 - Math.round(a * 10);
-          c.classList.toggle('is-on', o === 0); c.setAttribute('aria-hidden', o === 0 ? 'false' : 'true');
         });
-        if (cap) cap.innerHTML = `<b>${names[cur]}</b><span>${String(cur + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>`;
+        cards.forEach((c, i) => { c.classList.toggle('is-on', i === near); c.setAttribute('aria-hidden', i === near ? 'false' : 'true'); });
       }
-      const go = k => { cur = ((k % n) + n) % n; render(); };
-      const play = () => { clearInterval(timer); timer = setInterval(() => { if (inView && !hover && !drag && !d.hidden) go(cur + 1); }, 3200); };
-      el.querySelectorAll('.dcf-btn').forEach(b => b.addEventListener('click', () => { go(cur + +b.dataset.dir); play(); }));
       el.addEventListener('mouseenter', () => { hover = true; }); el.addEventListener('mouseleave', () => { hover = false; });
-      el.addEventListener('focusin', () => { hover = true; }); el.addEventListener('focusout', () => { hover = false; });
-      el.tabIndex = 0;
-      el.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(cur + 1); play(); } if (e.key === 'ArrowLeft') { go(cur - 1); play(); } });
-      const stage = el.querySelector('.dcf-stage');
-      stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId, on: false }; });
+      stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, b: base, id: e.pointerId, on: false, t: performance.now(), lx: e.clientX, v: 0 }; target = null; });
       w.addEventListener('pointermove', e => {
-        if (!drag || e.pointerId !== drag.id) return; drag.dx = e.clientX - drag.x;
-        if (!drag.on && Math.abs(drag.dx) > 6 && Math.abs(drag.dx) > Math.abs(e.clientY - drag.y)) { drag.on = true; el.classList.add('is-drag'); }
-        if (drag.on) render(drag.dx);
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        if (!drag.on && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.on = true; el.classList.add('is-drag'); }
+        if (drag.on) { const now = performance.now(); drag.v = -(e.clientX - drag.lx) / step() / Math.max(1, (now - drag.t) / 16.7); drag.t = now; drag.lx = e.clientX; base = drag.b - dx / step(); }
       });
       const end = e => {
         if (!drag || (e && e.pointerId !== drag.id)) return;
         const dd = drag; drag = null; el.classList.remove('is-drag');
-        if (dd.on) { const k = Math.round(-dd.dx / step()) || (Math.abs(dd.dx) > 40 ? -Math.sign(dd.dx) : 0); go(cur + k); play(); return; }
+        if (dd.on) { vel = Math.max(-.25, Math.min(.25, dd.v)); return; }
         const c = e && e.target.closest && e.target.closest('.dcf-card');
-        if (c && !c.classList.contains('is-on')) { go(+c.dataset.i); play(); }
-        render();
+        if (c && !c.classList.contains('is-on')) target = base + wrapO(+c.dataset.i - pos);
       };
       w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
-      if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: .25 }).observe(el); else inView = true;
-      w.addEventListener('resize', () => render());
-      render(); play();
+      el.tabIndex = 0;
+      el.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) target = base + wrapO(Math.round(pos) + k - pos); });
+      if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: '200px 0px' }).observe(el); else inView = true;
+      w.addEventListener('resize', render);
+      (function tick() {
+        if (inView || drag) {
+          const so = scrollOff(); scr = scr === null ? so : scr + (so - scr) * .14; /* eased follow of the scrollbar */
+          if (!drag) {
+            if (target !== null) { const g = target - base; base += g * .12; if (Math.abs(g) < .002) { base = target; target = null; } }
+            else { vel *= .92; base += vel; if (!hover && !d.hidden) drift += AUTO; }
+          }
+          pos = base + drift + scr; render();
+        }
+        w.requestAnimationFrame(tick);
+      })();
+      pos = base + scrollOff(); render();
     });
   }
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };

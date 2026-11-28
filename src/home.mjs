@@ -248,9 +248,9 @@ function homeBody() {
 <!-- DESIGN CAPABILITIES: Dhiren Sharma's work for Cognexa clients (assets only) -->
 <section class="dcap" aria-labelledby="dc-h">
   <div class="wrap dcap-head">
-    <p class="mono dcap-k">Design capabilities</p>
-    <h2 id="dc-h" class="rv">Design that earns <em>the second look.</em></h2>
-    <p class="dcap-sub rv" style="--d:1">Meta ads, Amazon brand pages, social campaigns and product films, each built around where people look first and where they decide. Led by Dhiren Sharma, designer and neuromarketer.</p>
+    <p class="mono dcap-k">Behavioural design</p>
+    <h2 id="dc-h" class="rv">Creative built on <em>how people decide.</em></h2>
+    <p class="dcap-sub rv" style="--d:1">Every ad, page and film starts with behavioural intelligence: where attention lands first, what earns trust in a glance, and what tips someone from browsing to buying. Then we design for that moment.</p>
   </div>
   <div class="wrap">
     <ul class="dcap-mk">
@@ -259,12 +259,11 @@ function homeBody() {
   </div>
   <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
     <ul class="dcf-stage">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="560" height="698" loading="lazy" draggable="false"></li>`).join('')}</ul>
-    <div class="dcf-bar"><button class="dcf-btn" data-dir="-1" aria-label="Previous ad">&larr;</button><p class="dcf-cap" aria-live="polite"><b>${esc(DC_CX[2][1])}</b><span>03 / ${String(DC_CX.length).padStart(2, '0')}</span></p><button class="dcf-btn" data-dir="1" aria-label="Next ad">&rarr;</button></div>
   </div>
   <div class="dcap-rows" aria-label="Ad and social creatives">
     ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
   </div>
-  <div class="wrap"><ul class="dcap-chips">${['Meta static & carousel ads', 'Amazon A+ & brand-story pages', 'Social campaigns', 'AI product films', 'Motion graphics', 'Brand identity'].map(c => `<li>${c}</li>`).join('')}</ul></div>
+  <div class="wrap"><ul class="dcap-chips">${['Attention: the first place the eye lands', 'Pattern interrupt: the scroll stops', 'Cognitive ease: understood in a second', 'Social proof: others already chose it', 'Choice architecture: one clear next step', 'Memory cues: recalled at the shelf'].map(c => `<li>${c}</li>`).join('')}</ul></div>
 </section>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
