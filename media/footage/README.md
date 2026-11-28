@@ -6,3 +6,4 @@ Footage library: films made for the site, kept for other pages (not deployed).
 - hero-seedance-london-decision.mp4  AI, Seedance 2.5 (London plaza at blue hour)
 - ai-gaze-path-eye.mp4               AI, Kling 4.0 (eye with amber gaze path)
 - ai-crossing-amber-ring.mp4         AI, Kling 4.0 (dusk crossing, amber ring)
+- real-golden-hour-laugh.mp4 — current homepage hero (golden-hour laugh, mirrored loop)
