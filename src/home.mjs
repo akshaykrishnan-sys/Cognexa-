@@ -65,7 +65,7 @@ const HX_ROW1 = ['ai-ks-tortoise', 'ui-mock-devin', 'showreel', 'ai-ks-floral', 
 const HX_ROW2 = ['ks-sleeve-7', 'cx-maison-celia', 'cx-collide', 'cx-chimney-fire', 'ks-navratri-0', 'cx-ugly-face', 'cx-noomf', 'cx-lanes', 'cx-bohempia', 'cx-flower-bar'];
 const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-mock-morgan', 'Kate Spade NY', 'Morgan wallets page'], ['ui-mock-pelican', 'Pelican', 'iPhone brand page'], ['ui-mock-pouch', 'Case-Mate', 'Waterproof pouch page']];
 const DC_KS = ['ks-sleeve-1', 'ks-sleeve-7', 'ks-navratri-0', 'ks-exclusive-1', 'ks-baddie-2', 'ks-carousel-3', 'ks-sleeve-2', 'ks-navratri-2', 'ks-sleeve-3', 'ks-exclusive-3', 'ks-carousel-1', 'ks-baddie-1', 'ks-sleeve-5', 'ks-exclusive-4'];
-const DC_CX = ['cx-chimney-fire', 'cx-collide', 'cx-maison-celia', 'cx-ugly-face', 'cx-lyons-leather', 'cx-noomf', 'cx-bohempia', 'cx-flower-bar', 'cx-mach', 'cx-vgan', 'cx-magnolia-soap', 'cx-base-culture', 'cx-blanc-bloc', 'cx-lanes', 'cx-mycogenius', 'cx-aliange', 'cx-busy-brains', 'cx-better-butchers'];
+const DC_CX = [['cx-better-butchers', 'The Better Butchers'], ['cx-chimney-fire', 'Chimney Fire Coffee'], ['cx-base-culture', 'Base Culture'], ['cx-busy-brains', 'Busy Brains'], ['cx-lanes', 'Lanes'], ['cx-ugly-face', 'Ugly Face'], ['cx-collide', 'Collide'], ['cx-bohempia', 'Bohempia'], ['cx-vgan', 'VGAN Chocolate'], ['cx-maison-celia', 'Maison Celia'], ['cx-noomf', 'Noomf'], ['cx-mach', 'Mach'], ['cx-blanc-bloc', 'Blanc Bloc'], ['cx-aliange', 'Aliange'], ['cx-mycogenius', 'Mycogenius'], ['cx-magnolia-soap', 'Magnolia Soap'], ['cx-flower-bar', 'The Flower Bar Co'], ['cx-lyons-leather', 'Lyons Leather Co']];
 const DC_SOC = ['soc-agora', 'soc-turbo', 'soc-smarthop', 'soc-lightphone', 'soc-alphaloops', 'soc-when', 'soc-appendix', 'soc-aven', 'soc-afanotes', 'soc-trixel', 'soc-zana', 'soc-flex', 'soc-sereneaid', 'soc-lupa', 'soc-pug', 'soc-econnex'];
 function homeBody() {
   const body = `
@@ -257,8 +257,12 @@ function homeBody() {
       ${DC_MK.map(([f, b, t]) => `<li class="rv"><figure><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: ${esc(t)}, web and mobile layouts" width="900" height="1125" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(t)}</span></figcaption></figure></li>`).join('')}
     </ul>
   </div>
+  <div class="dcf" data-dcf data-start="1" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
+    <ul class="dcf-stage">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="560" height="698" loading="lazy" draggable="false"></li>`).join('')}</ul>
+    <div class="dcf-bar"><button class="dcf-btn" data-dir="-1" aria-label="Previous ad">&larr;</button><p class="dcf-cap" aria-live="polite"><b>${esc(DC_CX[1][1])}</b><span>02 / ${String(DC_CX.length).padStart(2, '0')}</span></p><button class="dcf-btn" data-dir="1" aria-label="Next ad">&rarr;</button></div>
+  </div>
   <div class="dcap-rows" aria-label="Ad and social creatives">
-    ${[[DC_KS, 'p'], [DC_CX, 'p dcap-r'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
+    ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
   </div>
   <div class="wrap"><ul class="dcap-chips">${['Meta static & carousel ads', 'Amazon A+ & brand-story pages', 'Social campaigns', 'AI product films', 'Motion graphics', 'Brand identity'].map(c => `<li>${c}</li>`).join('')}</ul></div>
 </section>

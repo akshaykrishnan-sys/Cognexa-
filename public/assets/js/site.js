@@ -796,3 +796,58 @@
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
+
+/* design capabilities: centre-stage ad carousel (autoplay, swipe, drag, arrows, keys, click a side card) */
+(function () {
+  const w = window, d = document;
+  function bind() {
+    d.querySelectorAll('[data-dcf]:not([data-b])').forEach(el => {
+      el.dataset.b = 1;
+      const cards = [...el.querySelectorAll('.dcf-card')], n = cards.length; if (!n) return;
+      const cap = el.querySelector('.dcf-cap'), names = cards.map(c => (c.querySelector('img').alt || '').replace(/: Meta ad$/, ''));
+      let cur = +el.dataset.start || 0, timer = 0, hover = false, inView = false, drag = null;
+      const step = () => { const c = cards[0].offsetWidth; return c * (w.innerWidth < 761 ? .62 : .7); };
+      function render(dx) {
+        const s = step(), shift = (dx || 0) / s;
+        cards.forEach((c, i) => {
+          let o = i - cur; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
+          const f = o + shift, a = Math.abs(f);
+          c.style.transform = `translateX(${f * s}px) translateZ(${-a * 140}px) rotateY(${Math.max(-1, Math.min(1, f)) * -14}deg) scale(${1 - Math.min(a, 3) * .06})`;
+          c.style.opacity = a > 3.2 ? 0 : 1;
+          c.style.filter = `brightness(${1 - Math.min(a, 2) * .28}) saturate(${1 - Math.min(a, 2) * .2})`;
+          c.style.zIndex = 100 - Math.round(a * 10);
+          c.classList.toggle('is-on', o === 0); c.setAttribute('aria-hidden', o === 0 ? 'false' : 'true');
+        });
+        if (cap) cap.innerHTML = `<b>${names[cur]}</b><span>${String(cur + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</span>`;
+      }
+      const go = k => { cur = ((k % n) + n) % n; render(); };
+      const play = () => { clearInterval(timer); timer = setInterval(() => { if (inView && !hover && !drag && !d.hidden) go(cur + 1); }, 3200); };
+      el.querySelectorAll('.dcf-btn').forEach(b => b.addEventListener('click', () => { go(cur + +b.dataset.dir); play(); }));
+      el.addEventListener('mouseenter', () => { hover = true; }); el.addEventListener('mouseleave', () => { hover = false; });
+      el.addEventListener('focusin', () => { hover = true; }); el.addEventListener('focusout', () => { hover = false; });
+      el.tabIndex = 0;
+      el.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(cur + 1); play(); } if (e.key === 'ArrowLeft') { go(cur - 1); play(); } });
+      const stage = el.querySelector('.dcf-stage');
+      stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId, on: false }; });
+      w.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return; drag.dx = e.clientX - drag.x;
+        if (!drag.on && Math.abs(drag.dx) > 6 && Math.abs(drag.dx) > Math.abs(e.clientY - drag.y)) { drag.on = true; el.classList.add('is-drag'); }
+        if (drag.on) render(drag.dx);
+      });
+      const end = e => {
+        if (!drag || (e && e.pointerId !== drag.id)) return;
+        const dd = drag; drag = null; el.classList.remove('is-drag');
+        if (dd.on) { const k = Math.round(-dd.dx / step()) || (Math.abs(dd.dx) > 40 ? -Math.sign(dd.dx) : 0); go(cur + k); play(); return; }
+        const c = e && e.target.closest && e.target.closest('.dcf-card');
+        if (c && !c.classList.contains('is-on')) { go(+c.dataset.i); play(); }
+        render();
+      };
+      w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
+      if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: .25 }).observe(el); else inView = true;
+      w.addEventListener('resize', () => render());
+      render(); play();
+    });
+  }
+  const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
+})();
