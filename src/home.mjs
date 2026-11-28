@@ -257,9 +257,9 @@ function homeBody() {
       ${DC_MK.map(([f, b, t]) => `<li class="rv"><figure><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: ${esc(t)}, web and mobile layouts" width="900" height="1125" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(t)}</span></figcaption></figure></li>`).join('')}
     </ul>
   </div>
-  <div class="dcf" data-dcf data-start="1" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
+  <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
     <ul class="dcf-stage">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="560" height="698" loading="lazy" draggable="false"></li>`).join('')}</ul>
-    <div class="dcf-bar"><button class="dcf-btn" data-dir="-1" aria-label="Previous ad">&larr;</button><p class="dcf-cap" aria-live="polite"><b>${esc(DC_CX[1][1])}</b><span>02 / ${String(DC_CX.length).padStart(2, '0')}</span></p><button class="dcf-btn" data-dir="1" aria-label="Next ad">&rarr;</button></div>
+    <div class="dcf-bar"><button class="dcf-btn" data-dir="-1" aria-label="Previous ad">&larr;</button><p class="dcf-cap" aria-live="polite"><b>${esc(DC_CX[2][1])}</b><span>03 / ${String(DC_CX.length).padStart(2, '0')}</span></p><button class="dcf-btn" data-dir="1" aria-label="Next ad">&rarr;</button></div>
   </div>
   <div class="dcap-rows" aria-label="Ad and social creatives">
     ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
