@@ -61,6 +61,9 @@ const topics = ['AI & Transformation', 'Growth & Marketing', 'Consumer Decision-
 const topAnn = [['The offer?', 26, 'Is the offer clear in the first five seconds?'], ['The audience?', 166, 'Are the right people arriving?'], ['Price?', 326, 'Is the price read in context, or on its own?'], ['Competition?', 446, 'What are they comparing you with?'], ['Technology?', 586, 'Does anything break or slow down at the moment of choice?'], ['Experience?', 716, 'Where does the path ask for more effort than it gives back?']];
 const botAnn = [['Trust?', 56, 'What happens if something goes wrong, and can they see it?'], ['Decision effort?', 216, 'How many choices stand between intent and action?'], ['Sales follow-up?', 376, 'What happens after the first yes?'], ['Timing?', 536, 'Are we asking at the moment they are ready?'], ['Context?', 696, 'Where are they, and what else is competing for attention?']];
 
+const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-mock-morgan', 'Kate Spade NY', 'Morgan wallets page'], ['ui-mock-pelican', 'Pelican', 'iPhone brand page'], ['ui-mock-pouch', 'Case-Mate', 'Waterproof pouch page']];
+const DC_KS = ['ks-sleeve-1', 'ks-sleeve-7', 'ks-navratri-0', 'ks-exclusive-1', 'ks-baddie-2', 'ks-carousel-3', 'ks-sleeve-2', 'ks-navratri-2', 'ks-sleeve-3', 'ks-exclusive-3', 'ks-carousel-1', 'ks-baddie-1', 'ks-sleeve-5', 'ks-exclusive-4'];
+const DC_SOC = ['soc-agora', 'soc-turbo', 'soc-smarthop', 'soc-lightphone', 'soc-alphaloops', 'soc-when', 'soc-appendix', 'soc-aven', 'soc-afanotes', 'soc-trixel', 'soc-zana', 'soc-flex', 'soc-sereneaid', 'soc-lupa', 'soc-pug', 'soc-econnex'];
 export function home() {
   const body = `
 <!-- 01 HERO -->
@@ -250,6 +253,24 @@ export function home() {
       ${systems.map(([, t, , list, href], i) => `<div class="rv" style="--d:${i}"><ul>${list.map(l => `<li>${esc(l)}</li>`).join('')}</ul><a class="link" href="${href}">Explore ${t} ${arr}</a></div>`).join('')}
     </div>
   </div>
+</section>
+
+<!-- DESIGN CAPABILITIES: Dhiren Sharma's work for Cognexa clients (assets only) -->
+<section class="dcap" aria-labelledby="dc-h">
+  <div class="wrap dcap-head">
+    <p class="mono dcap-k">Design capabilities</p>
+    <h2 id="dc-h" class="rv">Design that earns <em>the second look.</em></h2>
+    <p class="dcap-sub rv" style="--d:1">Meta ads, Amazon brand pages, social campaigns and product films, each built around where people look first and where they decide. Led by Dhiren Sharma, designer and neuromarketer.</p>
+  </div>
+  <div class="wrap">
+    <ul class="dcap-mk">
+      ${DC_MK.map(([f, b, t]) => `<li class="rv"><figure><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: ${esc(t)}, web and mobile layouts" width="900" height="1125" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(t)}</span></figcaption></figure></li>`).join('')}
+    </ul>
+  </div>
+  <div class="dcap-rows" aria-label="Ad and social creatives">
+    ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
+  </div>
+  <div class="wrap"><ul class="dcap-chips">${['Meta static & carousel ads', 'Amazon A+ & brand-story pages', 'Social campaigns', 'AI product films', 'Motion graphics', 'Brand identity'].map(c => `<li>${c}</li>`).join('')}</ul></div>
 </section>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->

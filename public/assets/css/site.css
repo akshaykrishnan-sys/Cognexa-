@@ -2318,3 +2318,44 @@ body:not(.menu-open) .hdr.on-hero.scrolled:not(.dd-open){background:rgba(8,10,16
 @media (max-width:760px){.hx-vid{height:62%!important;object-position:77% 50%!important;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}}
 /* phones held sideways: keep slide 1 clear of the header (the sub-line moves out, like the briefs) */
 @media (orientation:landscape) and (max-height:560px){.sh[data-sh] .hx .sub{display:none}}
+/* ---------- design capabilities: device pages, two moving rows of ad creatives, capability chips ---------- */
+.dcap{background:#0d0f13;color:#f3eee6;padding:120px 0 110px;overflow:hidden}
+.dcap-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px 64px;align-items:end;margin-bottom:56px}
+.dcap-k{grid-column:1/-1;color:var(--amber,#f4a024);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.dcap h2{font-family:var(--display);font-weight:300;font-size:clamp(40px,4.6vw,72px);line-height:1.02;letter-spacing:-.01em;margin:0}
+.dcap h2 em{font-style:italic;color:var(--amber,#f4a024)}
+.dcap-sub{font-size:17px;line-height:1.6;color:#c9c2b6;margin:0;max-width:520px}
+.dcap-mk{list-style:none;margin:0 0 72px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dcap-mk figure{margin:0;border-radius:20px;overflow:hidden;background:#16191f;box-shadow:0 0 0 1px rgba(243,238,230,.08);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.dcap-mk img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .9s var(--ease)}
+.dcap-mk figcaption{display:flex;flex-direction:column;gap:3px;padding:16px 18px 18px;font-size:14px;line-height:1.35}
+.dcap-mk figcaption b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber,#f4a024)}
+.dcap-mk figcaption span{color:#e8e2d7}
+.dcap-mk figure:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(244,160,36,.45),0 30px 60px -30px rgba(0,0,0,.8)}
+.dcap-mk figure:hover img{transform:scale(1.04)}
+.dcap-rows{display:grid;gap:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.dcap-row{overflow:hidden}
+.dcap-track{display:flex;gap:18px;width:max-content;margin:0;padding:0;list-style:none;animation:dcap-slide calc(var(--n) * 5s) linear infinite!important}
+.dcap-s .dcap-track{animation-direction:reverse!important;animation-duration:calc(var(--n) * 6s)!important}
+.dcap-row:hover .dcap-track{animation-play-state:paused}
+@keyframes dcap-slide{to{transform:translateX(calc(-50% - 9px))}}
+.dcap-track li{flex:none;border-radius:16px;overflow:hidden;background:#16191f;box-shadow:0 0 0 1px rgba(243,238,230,.07)}
+.dcap-track img{display:block;object-fit:cover}
+.dcap-p img{width:248px;height:310px}
+.dcap-s img{width:230px;height:230px}
+.dcap-chips{list-style:none;margin:56px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.dcap-chips li{font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid rgba(243,238,230,.18);color:#e8e2d7}
+@media (max-width:1024px){.dcap-mk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .dcap{padding:80px 0 72px}
+  .dcap-head{grid-template-columns:1fr;margin-bottom:36px}
+  .dcap-sub{font-size:15.5px}
+  .dcap-mk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px 44px;padding:0 16px;scrollbar-width:none}
+  .dcap-mk::-webkit-scrollbar{display:none}
+  .dcap-mk li{flex:0 0 78%;scroll-snap-align:start}
+  .dcap-p img{width:176px;height:220px}
+  .dcap-s img{width:160px;height:160px}
+  .dcap-rows,.dcap-track{gap:12px}
+  .dcap-chips{margin-top:40px}
+  .dcap-chips li{font-size:13px;padding:8px 13px}
+}
