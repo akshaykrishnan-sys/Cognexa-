@@ -2397,3 +2397,15 @@ h1 :not(.c-grey):not(.c-muted):not(.c-grey2),h2 :not(.c-grey):not(.c-muted):not(
 :is(.bg-ink,.bg-black,.hx,.sh,.fcta,.dcap,.tcta,.ccta,.ohero.ink,.sd-hero,.vbs,.cb-film,.bf,.hdr.on-hero) :is(.btn,.btn-amber,.btn-blue){background:#fff!important;color:#000!important;border-color:#fff!important}
 :is(.bg-ink,.bg-black,.hx,.sh,.fcta,.dcap,.tcta,.ccta,.ohero.ink,.sd-hero,.vbs,.cb-film,.bf,.hdr.on-hero) :is(.btn,.btn-amber,.btn-blue):hover{background:transparent!important;color:#fff!important}
 body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important}
+/* ---------- hero slide 1, after the Squarespace reference: centred line, one button, two drifting rows of real work ---------- */
+.hx.hxc{background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px);text-align:center;padding:calc(var(--hh,88px) + 2vh) 0 4vh;overflow:hidden}
+.hx.hxc .hxc-in{display:flex;flex-direction:column;align-items:center;gap:28px;position:relative;z-index:2}
+.hx.hxc h1{font-size:clamp(44px,5.6vw,84px);line-height:1.02;font-weight:400!important;letter-spacing:-.06em!important;max-width:14ch;margin:0;color:#fff}
+.hx.hxc .hxc-cta{margin:0}
+.hxc-rows{display:grid;gap:16px;position:relative;z-index:1}
+.hxc-row .dcap-track{gap:16px}
+.hxc-row li{flex:none;border-radius:6px;overflow:hidden;background:#111}
+.hxc-row img{display:block;height:clamp(120px,19vh,200px);width:auto}
+@media (max-width:760px){.hx.hxc{gap:28px;padding-top:calc(var(--hh,60px) + 24px)}.hx.hxc h1{font-size:clamp(38px,11vw,52px)}.hxc-rows,.hxc-row .dcap-track{gap:10px}.hxc-row img{height:118px}}
+@media (orientation:landscape) and (max-height:560px){.hxc-rows .hxc-row:nth-child(2){display:none}.hxc-row img{height:90px}.hx.hxc .hxc-in{gap:16px}}
+.sh-dots button.on i,.sh-dots button i::after,.sh-dots .on i::before{background:#fff!important}

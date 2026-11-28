@@ -61,6 +61,8 @@ const topics = ['AI & Transformation', 'Growth & Marketing', 'Consumer Decision-
 const topAnn = [['The offer?', 26, 'Is the offer clear in the first five seconds?'], ['The audience?', 166, 'Are the right people arriving?'], ['Price?', 326, 'Is the price read in context, or on its own?'], ['Competition?', 446, 'What are they comparing you with?'], ['Technology?', 586, 'Does anything break or slow down at the moment of choice?'], ['Experience?', 716, 'Where does the path ask for more effort than it gives back?']];
 const botAnn = [['Trust?', 56, 'What happens if something goes wrong, and can they see it?'], ['Decision effort?', 216, 'How many choices stand between intent and action?'], ['Sales follow-up?', 376, 'What happens after the first yes?'], ['Timing?', 536, 'Are we asking at the moment they are ready?'], ['Context?', 696, 'Where are they, and what else is competing for attention?']];
 
+const HX_ROW1 = ['ai-ks-tortoise', 'ui-mock-devin', 'showreel', 'ai-ks-floral', 'ui-mock-pelican', 'film-v10', 'ai-pelican', 'ui-mock-morgan', 'hero-pause', 'ai-ks-sleeves', 'ui-mock-pouch'];
+const HX_ROW2 = ['ks-sleeve-7', 'cx-maison-celia', 'cx-collide', 'cx-chimney-fire', 'ks-navratri-0', 'cx-ugly-face', 'cx-noomf', 'cx-lanes', 'cx-bohempia', 'cx-flower-bar'];
 const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-mock-morgan', 'Kate Spade NY', 'Morgan wallets page'], ['ui-mock-pelican', 'Pelican', 'iPhone brand page'], ['ui-mock-pouch', 'Case-Mate', 'Waterproof pouch page']];
 const DC_KS = ['ks-sleeve-1', 'ks-sleeve-7', 'ks-navratri-0', 'ks-exclusive-1', 'ks-baddie-2', 'ks-carousel-3', 'ks-sleeve-2', 'ks-navratri-2', 'ks-sleeve-3', 'ks-exclusive-3', 'ks-carousel-1', 'ks-baddie-1', 'ks-sleeve-5', 'ks-exclusive-4'];
 const DC_CX = ['cx-chimney-fire', 'cx-collide', 'cx-maison-celia', 'cx-ugly-face', 'cx-lyons-leather', 'cx-noomf', 'cx-bohempia', 'cx-flower-bar', 'cx-mach', 'cx-vgan', 'cx-magnolia-soap', 'cx-base-culture', 'cx-blanc-bloc', 'cx-lanes', 'cx-mycogenius', 'cx-aliange', 'cx-busy-brains', 'cx-better-butchers'];
@@ -70,25 +72,14 @@ function homeBody() {
 <!-- 01 HERO -->
 <div class="sh" data-sh>
 <div class="sh-stage">
-<section class="hx" aria-labelledby="h1" data-hx>
-  <div class="hx-media"><video class="hx-bg hx-vid" src="/assets/video/hero-pause-1080.mp4" poster="/assets/img/hero-pause-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Overhead view of a busy city crossing at dusk where one person has stopped, circled by an amber ring" width="1920" height="1080"></video></div>
-  <div class="hx-grid" aria-hidden="true">
-    ${[4.4, 40, 88].map((x, i) => `<i class="gv" style="left:${x}%;--i:${i}"></i>`).join('')}
-    ${[13, 38, 62, 86].map((y, i) => `<i class="gh" style="top:${y}%;--i:${i}"></i>`).join('')}
-    ${[4.4, 40, 88].flatMap(x => [13, 38, 62, 86].map(y => `<b class="gd" style="left:${x}%;top:${y}%"></b>`)).join('')}
+<section class="hx hxc" aria-labelledby="h1">
+  <div class="wrap hxc-in">
+    <h1 id="h1">Find where your customers hesitate.</h1>
+    <a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a>
   </div>
-  <div class="hx-in">
-    <div class="hx-briefs" aria-label="Typical briefs">
-      <p style="--i:0">“We need more leads.”</p>
-      <p style="--i:1;margin-left:72px">“We need AI.”</p>
-      <p style="--i:2;margin-left:28px">“We need a new website.”</p>
-      <p style="--i:3;margin-left:112px">“We need automation.”</p>
-    </div>
-    <h1 id="h1"><span class="k">Those sound like solutions.</span><span class="t" data-mask>What’s the <em>problem?</em></span></h1>
-    <p class="sub">Cognexa is a behavioural insights agency for e&#8209;commerce, B2B and SaaS, healthcare, education and fintech teams. We find what is really driving a business outcome, then design, build and market the change.</p>
-    <div class="hx-ctas"><a class="btn-amber" href="/contact/">${CTA} ${arr}</a></div>
+  <div class="hxc-rows" aria-hidden="true">
+    ${[HX_ROW1, HX_ROW2].map((row, r) => `<div class="dcap-row hxc-row${r ? ' dcap-r' : ''}"><ul class="dcap-track">${[0, 1].map(() => row.map(f => `<li><img src="/assets/img/hx/${f}.webp" alt="" loading="${r ? 'lazy' : 'eager'}"></li>`).join('')).join('')}</ul></div>`).join('')}
   </div>
-  <p class="hx-scroll mono" aria-hidden="true"><i></i>Scroll</p>
 </section>
   <div class="sh-reel">
     <div class="bf-frame">
