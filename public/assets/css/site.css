@@ -2431,3 +2431,6 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .hxc-bg::after{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 32%,rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 75%,rgba(0,0,0,.45) 100%)}
 @media (min-width:761px){.hx.hxc{text-align:left}.hx.hxc .hxc-in{align-items:flex-start;margin-left:0;max-width:none}.hx.hxc h1{max-width:12ch}}
 @media (max-width:760px){.hxc-bg video{transform:none;object-position:62% 30%}.hxc-bg::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.85) 100%)}}
+/* hero: global montage, subjects centred */
+.hxc-bg video{transform:none;object-position:50% 35%}
+@media (max-width:760px){.hxc-bg video{object-position:50% 30%}}
