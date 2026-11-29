@@ -933,14 +933,15 @@
             const kind = img.closest('.dv-phone') ? 'mob' : 'web';
             img.onload = () => { if (--left === 0) { dv.classList.remove('is-swap'); run(); } };
             img.alt = lbl + (kind === 'mob' ? ': mobile page' : ': desktop page');
-            img.src = `/assets/img/ui/${key}-${kind}.webp`;
+            img.src = img.getAttribute('src').replace(/[^/]*$/, `${key}-${kind}.webp`); /* keep whatever base path the page uses */
             if (img.complete) img.onload();
           });
         }, 250);
       };
       btns.forEach((b, i) => b.addEventListener('click', () => { clearTimeout(timer); pick(i); }));
-      dv.addEventListener('mouseenter', () => { hover = true; anims.forEach(a => a.pause()); });
-      dv.addEventListener('mouseleave', () => { hover = false; if (inView) anims.forEach(a => a.play()); });
+      const stg = dv.querySelector('.dv-stage'); /* only the devices pause on hover, not the project list */
+      stg.addEventListener('mouseenter', () => { hover = true; anims.forEach(a => a.pause()); });
+      stg.addEventListener('mouseleave', () => { hover = false; if (inView) anims.forEach(a => a.play()); });
       new IntersectionObserver(([e]) => { inView = e.isIntersecting; anims.forEach(a => inView && !hover ? a.play() : a.pause()); if (inView && !anims.length) run(); }, { threshold: .3 }).observe(dv);
       dv.addEventListener('dx:show', () => { pages.forEach(p => { p.loading = 'eager'; }); setTimeout(run, 60); });
       pages.forEach(p => p.addEventListener('load', () => { if (!anims.length) run(); }, { once: true }));
