@@ -63,6 +63,10 @@ const botAnn = [['Trust?', 56, 'What happens if something goes wrong, and can th
 
 const HX_ROW1 = ['ai-ks-tortoise', 'ui-mock-devin', 'showreel', 'ai-ks-floral', 'ui-mock-pelican', 'film-v10', 'ai-pelican', 'ui-mock-morgan', 'hero-pause', 'ai-ks-sleeves', 'ui-mock-pouch'];
 const HX_ROW2 = ['ks-sleeve-7', 'cx-maison-celia', 'cx-collide', 'cx-chimney-fire', 'ks-navratri-0', 'cx-ugly-face', 'cx-noomf', 'cx-lanes', 'cx-bohempia', 'cx-flower-bar'];
+const DX_TABS = [['ads', 'Ads'], ['web', 'Websites & UI/UX'], ['film', 'Motion & AI films']];
+const DV = [['pelican', 'Pelican', 'iPhone brand-story page', 'Benefits ordered by the question a buyer asks next, so the page answers before doubt sets in.'], ['morgan', 'Kate Spade NY', 'Morgan wallets page', 'One hero product per screen: fewer choices, faster yes.'], ['devin', 'Kate Spade NY', 'Devin clutch page', 'Close-up texture before price, so value is felt before it is judged.'], ['pouch', 'Case-Mate', 'Waterproof pouch page', 'Proof shown in use, in water, which removes the risk a buyer is weighing.']];
+const DF_AI = [['ai-ks-tortoise', 'AI product film'], ['ai-ks-floral', 'AI product film'], ['ai-ks-sleeves', 'AI product film'], ['ai-pelican', 'AI product launch']];
+const DF_MG = [['mg-podosphere', 'Explainer'], ['mg-vision-ai', 'Product explainer'], ['mg-never-slow', 'Kinetic type'], ['mg-security', '3D motion'], ['mg-it-team', 'Character animation'], ['mg-business', 'Motion graphics'], ['mg-ev', 'Product film'], ['mg-wasted', 'Talking-head edit']];
 const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-mock-morgan', 'Kate Spade NY', 'Morgan wallets page'], ['ui-mock-pelican', 'Pelican', 'iPhone brand page'], ['ui-mock-pouch', 'Case-Mate', 'Waterproof pouch page']];
 const DC_KS = ['ks-sleeve-1', 'ks-sleeve-7', 'ks-navratri-0', 'ks-exclusive-1', 'ks-baddie-2', 'ks-carousel-3', 'ks-sleeve-2', 'ks-navratri-2', 'ks-sleeve-3', 'ks-exclusive-3', 'ks-carousel-1', 'ks-baddie-1', 'ks-sleeve-5', 'ks-exclusive-4'];
 const DC_CX = [['cx-better-butchers', 'The Better Butchers'], ['cx-chimney-fire', 'Chimney Fire Coffee'], ['cx-base-culture', 'Base Culture'], ['cx-busy-brains', 'Busy Brains'], ['cx-plonty', 'Plonty'], ['cx-lanes', 'Lanes'], ['cx-ugly-face', 'Ugly Face'], ['cx-collide', 'Collide'], ['cx-bohempia', 'Bohempia'], ['cx-vgan', 'VGAN Chocolate'], ['cx-maison-celia', 'Maison Celia'], ['cx-noomf', 'Noomf'], ['cx-mach', 'Mach'], ['cx-blanc-bloc', 'Blanc Bloc'], ['cx-aliange', 'Aliange'], ['cx-mycogenius', 'Mycogenius'], ['cx-magnolia-soap', 'Magnolia Soap'], ['cx-flower-bar', 'The Flower Bar Co'], ['cx-lyons-leather', 'Lyons Leather Co']];
@@ -252,16 +256,37 @@ function homeBody() {
     <h2 id="dc-h" class="rv">Creative built on <em>how people decide.</em></h2>
     <p class="dcap-sub rv" style="--d:1">Every ad, page and film starts with behavioural intelligence: where attention lands first, what earns trust in a glance, and what tips someone from browsing to buying. Then we design for that moment.</p>
   </div>
-  <div class="wrap">
-    <ul class="dcap-mk">
-      ${DC_MK.map(([f, b, t]) => `<li class="rv"><figure><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: ${esc(t)}, web and mobile layouts" width="900" height="1125" loading="lazy"><figcaption><b>${esc(b)}</b><span>${esc(t)}</span></figcaption></figure></li>`).join('')}
-    </ul>
-  </div>
-  <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
-    <div class="dcf-stage"><ul class="dcf-ring">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="560" height="698" loading="${i > 6 && i < DC_CX.length - 4 ? 'lazy' : 'eager'}" decoding="async" draggable="false"><i class="dcf-shade"></i></li>`).join('')}</ul></div>
-  </div>
-  <div class="dcap-rows" aria-label="Ad and social creatives">
-    ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
+  <div class="dx" data-dx>
+    <div class="wrap"><div class="dx-tabs" role="tablist" aria-label="Work by format">${DX_TABS.map(([k, l], i) => `<button role="tab" id="dxt-${k}" aria-controls="dxp-${k}" aria-selected="${i ? 'false' : 'true'}" data-k="${k}"${i ? ' tabindex="-1"' : ''}>${l}</button>`).join('')}<i class="dx-ink" aria-hidden="true"></i></div></div>
+
+    <div class="dx-panel is-on" id="dxp-ads" role="tabpanel" aria-labelledby="dxt-ads">
+      <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
+        <div class="dcf-stage"><ul class="dcf-ring">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="900" height="1122" loading="${i > 6 && i < DC_CX.length - 4 ? 'lazy' : 'eager'}" decoding="async" draggable="false"><i class="dcf-shade"></i></li>`).join('')}</ul></div>
+      </div>
+      <div class="dcap-rows" aria-label="More ad and social creatives">
+        ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
+      </div>
+    </div>
+
+    <div class="dx-panel" id="dxp-web" role="tabpanel" aria-labelledby="dxt-web" hidden>
+      <div class="wrap dv" data-dv>
+        <div class="dv-stage">
+          <figure class="dv-laptop"><div class="dv-lid"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-web.webp" alt="${esc(DV[0][1])}: desktop page" loading="lazy" decoding="async"></div></div><div class="dv-base"></div></figure>
+          <figure class="dv-phone"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-mob.webp" alt="${esc(DV[0][1])}: mobile page" loading="lazy" decoding="async"></div></figure>
+        </div>
+        <div class="dv-side">
+          <ul class="dv-pick">${DV.map(([k, b, t, why], i) => `<li><button type="button" data-k="${k}" aria-pressed="${i ? 'false' : 'true'}"><b>${esc(b)}</b><span>${esc(t)}</span><em>${esc(why)}</em></button></li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="dx-panel" id="dxp-film" role="tabpanel" aria-labelledby="dxt-film" hidden>
+      <div class="wrap df" data-df>
+        <figure class="df-reel"><video data-src="/assets/video/dc/intro-reel.mp4" poster="/assets/video/dc/intro-reel.webp" muted loop playsinline preload="none"></video><figcaption>Showreel <button type="button" class="df-snd" aria-label="Sound on">Sound</button></figcaption></figure>
+        <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
+        <ul class="df-mg">${DF_MG.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
+      </div>
+    </div>
   </div>
   <div class="wrap"><ul class="dcap-chips">${['Attention: the first place the eye lands', 'Pattern interrupt: the scroll stops', 'Cognitive ease: understood in a second', 'Social proof: others already chose it', 'Choice architecture: one clear next step', 'Memory cues: recalled at the shelf'].map(c => `<li>${c}</li>`).join('')}</ul></div>
 </section>
