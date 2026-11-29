@@ -2537,3 +2537,10 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .dcf-card{transform-style:flat}
 .dv-stage,.dv-side{min-width:0}
 @media (max-width:760px){.dx-tabs{width:100%;justify-content:space-between;padding:4px}.dx-tabs button{padding:12px 12px;font-size:11px;letter-spacing:.05em}.dx-ink{top:4px;bottom:4px}.df-reel{width:min(62vw,300px)}}
+/* films without the showreel: AI films on top, motion pieces below */
+.df{grid-template-columns:1fr}
+.df-ai{grid-template-columns:repeat(4,1fr)}
+.df-mg{grid-column:auto;grid-template-columns:repeat(8,1fr)}
+.df-mg li:nth-child(n+5){display:block}
+@media (max-width:1100px){.df-mg{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:900px){.df-ai{grid-template-columns:1fr 1fr}.df-mg{grid-template-columns:repeat(2,1fr)}}

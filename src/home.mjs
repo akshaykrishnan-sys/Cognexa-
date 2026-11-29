@@ -282,7 +282,6 @@ function homeBody() {
 
     <div class="dx-panel" id="dxp-film" role="tabpanel" aria-labelledby="dxt-film" hidden>
       <div class="wrap df" data-df>
-        <figure class="df-reel"><video data-src="/assets/video/dc/intro-reel.mp4" poster="/assets/video/dc/intro-reel.webp" muted loop playsinline preload="none"></video><figcaption>Showreel <button type="button" class="df-snd" aria-label="Sound on">Sound</button></figcaption></figure>
         <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
         <ul class="df-mg">${DF_MG.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
       </div>
