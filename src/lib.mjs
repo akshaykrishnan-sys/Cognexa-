@@ -110,7 +110,7 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
   const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : `${title} - Cognexa`);
   if (seo) desc = seo[1];
   const ld = [...schema];
-  if (path === '/') ld.push({ '@type': 'Organization', name: 'Cognexa', url: SITE.url, logo: SITE.url + img('28:32'), telephone: [SITE.telUK, SITE.telIN] },
+  if (path === '/') ld.push({ '@type': 'Organization', name: 'Cognexa', url: SITE.url, logo: SITE.url + '/icon-512.png', image: SITE.url + '/icon-512.png', telephone: [SITE.telUK, SITE.telIN] },
     { '@type': 'WebSite', name: 'Cognexa', url: SITE.url },
     { '@type': 'ProfessionalService', name: 'Cognexa London', telephone: SITE.telUK, address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
     { '@type': 'ProfessionalService', name: 'Cognexa Bangalore', telephone: SITE.telIN, address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' } });
@@ -129,7 +129,11 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE.url}${img('22:17')}">
 ${ldTag}<meta name="theme-color" content="#f3eee6">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
