@@ -42,3 +42,6 @@ The Cognexa website (behavioural insights agency, London + Bangalore). Live at h
 - Search Console: request indexing for https://cognexadigital.com/ and the www version so Google drops the Lovable icon and old title.
 - Contact form inbox to confirm if hosting moves off Netlify.
 - Delete the failed "rococo-alpaca" Netlify site (optional).
+
+## Next job
+The redesign brief is in `docs/REDESIGN-BRIEF.md`. Follow it, keeping the house rules above.
