@@ -47,21 +47,15 @@ function header(active) {
       <div class="ddp-intro"><p class="mono c-muted">Industries</p><p class="ddp-h">Five industries, one method.</p><p class="ddp-s">Each industry decides in its own way. Start with yours.</p><a class="link" href="/industries/">See all industries ${arr}</a><a class="ddp-chk" href="/check/">Not sure which fits? Take the 2-minute hesitation check ${arr}</a></div>
       <div class="ddp-ind">${IND.map(([s, n, im, d, , pause]) => `<a class="ddi" href="/industries/${s}/"><span class="th"><img src="${img(im)}" alt="" loading="lazy"></span><b>${n}</b><span class="d">${d}</span><span class="pz"><em>Typical pause</em>${pause}</span></a>`).join('')}</div>
     </div></div>`;
-  const svcPanel = `<div class="ddp" id="dd-svc" role="region" aria-label="Services"><div class="wrap ddp-in">
-      <div class="ddp-intro"><p class="mono c-muted">Services</p><p class="ddp-h">Eight disciplines, three systems.</p><p class="ddp-s">Strategy, design, technology and film, each shaped by how people actually decide.</p><a class="link" href="/services/">See all services ${arr}</a><a class="ddp-chk" href="/check/">Not sure what you need? Take the 2-minute hesitation check ${arr}</a></div>
-      <div class="ddp-svc">${SVC_DD.map(([g, items], gi) => `<div class="ddg"><p class="ddg-h mono-s">0${gi + 1}&nbsp;&nbsp;/&nbsp;&nbsp;${g}</p>${items.map(([s, n, d]) => `<a class="dds" href="/services/${s}/"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`).join('')}</div>
-    </div></div>`;
   const mrow = (label, href, k, sub) => sub
     ? `<div class="mrow" data-acc><button class="mrow-h" aria-expanded="false"><span>${label}</span>${chev}</button><div class="mrow-sub"><a class="all" href="${href}">See all ${label.toLowerCase()} ${arr}</a>${sub}</div></div>`
     : `<div class="mrow"><a class="mrow-h" href="${href}"${cur(k)}><span>${label}</span></a></div>`;
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="/" aria-label="Cognexa — home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62"></a>
     <nav class="nav" aria-label="Primary">
       <div class="ddw" data-dd><a href="/industries/" class="ddt"${cur('industries')} aria-haspopup="true" aria-expanded="false" aria-controls="dd-ind">Industries ${chev}</a>${indPanel}</div>
-      <div class="ddw" data-dd><a href="/services/" class="ddt"${cur('services')} aria-haspopup="true" aria-expanded="false" aria-controls="dd-svc">Services ${chev}</a>${svcPanel}</div>
       <a href="/about/"${cur('about')}>About us</a>
       
       <a href="/contact/"${cur('contact')}>Contact</a>
@@ -74,7 +68,6 @@ function header(active) {
 </header>
 <div class="mmenu" id="mmenu">
   ${mrow('Industries', '/industries/', 'industries', IND_DD.map(([s, n], i) => `<a href="/industries/${s}/"><small>${String(i + 1).padStart(2, '0')}</small>${n}</a>`).join(''))}
-  ${mrow('Services', '/services/', 'services', SVC_DD.flatMap(([, items]) => items).map(([s, n], i) => `<a href="/services/${s}/"><small>${String(i + 1).padStart(2, '0')}</small>${n}</a>`).join(''))}
   ${mrow('About us', '/about/', 'about')}
   ${mrow('Contact', '/contact/', 'contact')}
   ${mrow('Thinking', '/thinking/', 'thinking')}

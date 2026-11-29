@@ -177,6 +177,7 @@ function homeBody() {
             <h3>${esc(b.q)}</h3>
             <div class="vb-opts">${b.opts.map(o => `<button class="copt" aria-pressed="false"><span class="box"></span>${esc(o)}</button>`).join('')}</div>
             <div class="vb-find">${b.a ? `<p>${esc(b.a)}</p>` : ''}<p class="strong">${esc(b.b)}</p></div>
+            <a class="btn vb-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Discuss this in a 15-min call ${arr}</a>
           </div>
         </div>`).join('')}
       </div>
@@ -261,7 +262,7 @@ function homeBody() {
 
     <div class="dx-panel is-on" id="dxp-ads" role="tabpanel" aria-labelledby="dxt-ads">
       <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
-        <div class="dcf-stage"><ul class="dcf-ring">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="900" height="1122" loading="${i > 6 && i < DC_CX.length - 4 ? 'lazy' : 'eager'}" decoding="async" draggable="false"><i class="dcf-shade"></i></li>`).join('')}</ul></div>
+        <div class="dcf-stage"><ul class="dcf-ring">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="900" height="1122" loading="lazy" decoding="async" draggable="false"><i class="dcf-shade"></i></li>`).join('')}</ul></div>
       </div>
       <div class="dcap-rows" aria-label="More ad and social creatives">
         ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}

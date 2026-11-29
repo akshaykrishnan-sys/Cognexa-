@@ -664,7 +664,7 @@
       const setH = () => sh.style.setProperty('--hh', (hdr ? hdr.offsetHeight : 0) + 'px'); setH(); w.addEventListener('resize', setH);
       v.muted = true; v.defaultMuted = true; v.playsInline = true;
       const load = () => { if (!v.src) { v.src = (w.innerWidth < 761) ? v.dataset.srcSm : v.dataset.src; v.load(); } };
-      const play = on => { if (on && !userPaused) { load(); const pr = v.play(); if (pr && pr.catch) pr.catch(() => { const k = () => { if (cur > 0 && !userPaused) v.play().catch(() => {}); }; ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => w.addEventListener(e, k, { once: true, passive: true })); }); } else if (v.src && !v.paused) v.pause(); };
+      const play = on => { if (on && !userPaused && (cur > 0 || v.src)) { load(); const pr = v.play(); if (pr && pr.catch) pr.catch(() => { const k = () => { if (cur > 0 && !userPaused) v.play().catch(() => {}); }; ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => w.addEventListener(e, k, { once: true, passive: true })); }); } else if (v.src && !v.paused) v.pause(); };
       const dur = i => (i === 0 ? (first ? 7000 : 5000) : 5200);
       const show = (i, user) => {
         cur = (i + N) % N; if (cur === 0 && (off || !v.muted)) cur = 1;          // with sound on, stay on the video slides
@@ -677,7 +677,8 @@
       };
       dots.forEach((b, k) => b.addEventListener('click', () => { first = false; show(k + off, true); }));
       if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; show(cur); }, { threshold: .25 }).observe(sh);
-      setTimeout(load, 1800);                                           // fetch the video early so the hand-over is instant
+      const early = () => setTimeout(() => { load(); play(inView); }, 4200); /* fetch the film just before slide 1 ends, not on page open */
+      if (d.readyState === 'complete') early(); else w.addEventListener('load', early, { once: true });
       (function tick() { if (v.duration) bar.style.setProperty('--vp', (v.currentTime / v.duration * 100).toFixed(2) + '%'); w.requestAnimationFrame(tick); })();
       snd.addEventListener('click', () => {
         const on = v.muted; userPaused = false; reel.classList.remove('is-paused');
@@ -854,7 +855,7 @@
       w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
       el.tabIndex = 0;
       el.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) target = base + wrapO(Math.round(pos) + k - pos); });
-      if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: '200px 0px' }).observe(el); else inView = true;
+      if ('IntersectionObserver' in w) { new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: '200px 0px' }).observe(el); const pre = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cards.forEach(c => { c.querySelector('img').loading = 'eager'; }); pre.disconnect(); } }, { rootMargin: '900px 0px' }); pre.observe(el); } else inView = true; /* ads load as the section approaches, not on page open */
       w.addEventListener('resize', () => { layout(); render(); });
       el.addEventListener('dx:show', () => { layout(); scr = null; render(); });
       function tick(now) {
@@ -943,7 +944,10 @@
       stg.addEventListener('mouseenter', () => { hover = true; anims.forEach(a => a.pause()); });
       stg.addEventListener('mouseleave', () => { hover = false; if (inView) anims.forEach(a => a.play()); });
       new IntersectionObserver(([e]) => { inView = e.isIntersecting; anims.forEach(a => inView && !hover ? a.play() : a.pause()); if (inView && !anims.length) run(); }, { threshold: .3 }).observe(dv);
-      dv.addEventListener('dx:show', () => { pages.forEach(p => { p.loading = 'eager'; }); setTimeout(run, 60); });
+      const warm = () => { if (dv._w) return; dv._w = 1; const b0 = pages[0].getAttribute('src').replace(/[^/]*$/, ''); btns.forEach(b => ['web', 'mob'].forEach(k => { const im = new Image(); im.decoding = 'async'; im.src = `${b0}${b.dataset.k}-${k}.webp`; })); pages.forEach(p => { p.loading = 'eager'; }); };
+      const tabW = d.getElementById('dxt-web'); if (tabW) ['pointerenter', 'focus', 'touchstart'].forEach(ev => tabW.addEventListener(ev, warm, { once: true, passive: true }));
+      if ('IntersectionObserver' in w) { const wio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { warm(); wio.disconnect(); } }, { rootMargin: '600px 0px' }); wio.observe(dv.closest('[data-dx]') || dv); }
+      dv.addEventListener('dx:show', () => { warm(); pages.forEach(p => { p.loading = 'eager'; }); setTimeout(run, 60); });
       pages.forEach(p => p.addEventListener('load', () => { if (!anims.length) run(); }, { once: true }));
     });
 

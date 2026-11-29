@@ -2551,3 +2551,24 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .df-mg{grid-column:1/-1;grid-template-columns:repeat(6,1fr)}
 @media (max-width:1100px){.df-mg{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.df{grid-template-columns:1fr}.df-reel{width:min(62vw,300px);justify-self:center}.df-ai{grid-template-columns:1fr 1fr}.df-mg{grid-template-columns:repeat(2,1fr)}}
+/* header: compact logo on the left, menu grouped beside the call button on the right */
+.progress{display:none!important}
+.hdr .logo{width:180px!important;max-width:none}
+.hdr .logo img,.hdr.is-scrolled .logo img{width:100%}
+.hdr.is-scrolled .logo{width:156px!important}
+.hdr .logo,.hdr .logo img{transition:width .3s var(--ease)}
+.hdr .nav{margin-left:auto;margin-right:12px;gap:clamp(18px,2.2vw,34px)}
+@media (max-width:1100px){.hdr .logo{width:150px!important}}
+@media (max-width:760px){.hdr .logo,.hdr.is-scrolled .logo{width:124px!important}.hdr-in{padding-top:10px!important;padding-bottom:10px!important;min-height:58px}}
+/* brief chooser: a clear next step under the answers */
+.vb-cta{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;border:0}
+.vb-cta:hover{background:#000;color:#fff;box-shadow:0 0 0 1px #fff}
+.vb-p .vb-body:has(.copt[aria-pressed="true"]) .vb-cta{animation:vb-cta-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vb-cta-in{0%{transform:translateY(6px);opacity:.4}100%{transform:none;opacity:1}}
+@media (max-width:760px){.vb-cta{width:100%;justify-content:center;padding:16px 18px;font-size:13px}}
+.vb-cta{grid-column:1/-1;justify-self:start;white-space:nowrap;margin-top:6px}
+.hdr .logo{display:flex;align-items:center;height:44px;min-height:0}
+.hdr .logo img{display:block}
+.hdr-in{align-items:center}
+@media (max-width:760px){.vb-cta{white-space:normal;justify-self:stretch}}
+@media (max-width:760px){.vb-pause{top:14px!important;bottom:auto!important;right:14px!important}}
