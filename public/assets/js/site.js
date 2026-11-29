@@ -773,7 +773,7 @@
     d.querySelectorAll('.dcap-row:not([data-b])').forEach(row => {
       row.dataset.b = 1;
       const track = row.querySelector('.dcap-track'); if (!track) return;
-      const rev = row.classList.contains('dcap-r'), speed = row.classList.contains('dcap-s') ? .35 : .45;
+      const rev = row.classList.contains('dcap-r'), speed = row.classList.contains('dcap-s') ? 1.0 : 1.2;   /* px per frame: brisk enough to show the range of work */
       let half = 0, pos = 0, hold = 0, inView = false, drag = null;
       const measure = () => { half = track.scrollWidth / 2; if (!pos) pos = rev ? half : 0; };
       const wrap = () => { if (!half) return; if (pos >= half) pos -= half; if (pos < 0) pos += half; };
