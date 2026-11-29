@@ -2572,3 +2572,7 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .hdr-in{align-items:center}
 @media (max-width:760px){.vb-cta{white-space:normal;justify-self:stretch}}
 @media (max-width:760px){.vb-pause{top:14px!important;bottom:auto!important;right:14px!important}}
+/* footer: the real Cognexa logo instead of the typed wordmark */
+.ftr-logo{display:inline-block;margin:64px 0 36px;line-height:0}
+.ftr-logo img{width:clamp(200px,24vw,340px);height:auto;display:block}
+@media (max-width:760px){.ftr-logo{margin:40px 0 24px}.ftr-logo img{width:200px}}

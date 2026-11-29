@@ -63,7 +63,7 @@ const botAnn = [['Trust?', 56, 'What happens if something goes wrong, and can th
 
 const HX_ROW1 = ['ai-ks-tortoise', 'ui-mock-devin', 'showreel', 'ai-ks-floral', 'ui-mock-pelican', 'film-v10', 'ai-pelican', 'ui-mock-morgan', 'hero-pause', 'ai-ks-sleeves', 'ui-mock-pouch'];
 const HX_ROW2 = ['ks-sleeve-7', 'cx-maison-celia', 'cx-collide', 'cx-chimney-fire', 'ks-navratri-0', 'cx-ugly-face', 'cx-noomf', 'cx-lanes', 'cx-bohempia', 'cx-flower-bar'];
-const DX_TABS = [['ads', 'Ads'], ['web', 'Websites & UI/UX'], ['film', 'Motion & AI films']];
+const DX_TABS = [['ads', 'Ads'], ['film', 'Motion & AI films'], ['web', 'Websites & UI/UX']];
 const DV = [['pelican', 'Pelican', 'iPhone brand-story page', 'Benefits ordered by the question a buyer asks next, so the page answers before doubt sets in.'], ['morgan', 'Kate Spade NY', 'Morgan wallets page', 'One hero product per screen: fewer choices, faster yes.'], ['devin', 'Kate Spade NY', 'Devin clutch page', 'Close-up texture before price, so value is felt before it is judged.'], ['pouch', 'Case-Mate', 'Waterproof pouch page', 'Proof shown in use, in water, which removes the risk a buyer is weighing.']];
 const DF_AI = [['ai-ks-tortoise', 'AI product film'], ['ai-ks-floral', 'AI product film'], ['ai-ks-sleeves', 'AI product film'], ['ai-pelican', 'AI product launch']];
 const DF_MG = [['mg-podosphere', 'Explainer'], ['mg-vision-ai', 'Product explainer'], ['mg-never-slow', 'Kinetic type'], ['mg-security', '3D motion'], ['mg-it-team', 'Character animation'], ['mg-business', 'Motion graphics']];
@@ -269,6 +269,14 @@ function homeBody() {
       </div>
     </div>
 
+    <div class="dx-panel" id="dxp-film" role="tabpanel" aria-labelledby="dxt-film" hidden>
+      <div class="wrap df" data-df>
+        <figure class="df-reel"><video data-src="/assets/video/dc/showreel.mp4" poster="/assets/video/dc/showreel.webp" muted loop playsinline preload="none" aria-label="Design showreel: ad creatives, UI/UX, motion and AI work"></video><figcaption>Showreel</figcaption></figure>
+        <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
+        <ul class="df-mg">${DF_MG.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
+      </div>
+    </div>
+
     <div class="dx-panel" id="dxp-web" role="tabpanel" aria-labelledby="dxt-web" hidden>
       <div class="wrap dv" data-dv>
         <div class="dv-stage">
@@ -278,14 +286,6 @@ function homeBody() {
         <div class="dv-side">
           <ul class="dv-pick">${DV.map(([k, b, t, why], i) => `<li><button type="button" data-k="${k}" aria-pressed="${i ? 'false' : 'true'}"><b>${esc(b)}</b><span>${esc(t)}</span><em>${esc(why)}</em></button></li>`).join('')}</ul>
         </div>
-      </div>
-    </div>
-
-    <div class="dx-panel" id="dxp-film" role="tabpanel" aria-labelledby="dxt-film" hidden>
-      <div class="wrap df" data-df>
-        <figure class="df-reel"><video data-src="/assets/video/dc/showreel.mp4" poster="/assets/video/dc/showreel.webp" muted loop playsinline preload="none" aria-label="Design showreel: ad creatives, UI/UX, motion and AI work"></video><figcaption>Showreel</figcaption></figure>
-        <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
-        <ul class="df-mg">${DF_MG.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
       </div>
     </div>
   </div>
