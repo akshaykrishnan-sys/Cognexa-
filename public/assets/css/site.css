@@ -2458,3 +2458,11 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .dcf{margin-bottom:72px}
 @media (max-width:760px){.dcf{margin-bottom:48px}}
 .dcap-chips li{text-transform:none}
+/* cover-flow v2: fluid size, real 3D, GPU-only motion */
+.dcf{--cw:clamp(230px,30vw,420px)}
+.dcf-stage{height:calc(var(--cw) * 1.247 + 48px);perspective:1100px;perspective-origin:50% 45%;transform-style:preserve-3d;overflow:visible}
+.dcf-card{width:var(--cw);margin-left:calc(var(--cw) / -2);top:24px;aspect-ratio:560/698;max-height:none;height:auto;transition:none;will-change:transform,opacity;backface-visibility:hidden;transform-style:preserve-3d;border-radius:16px}
+.dcf-card img{height:100%}
+.dcf-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;will-change:opacity}
+.dcf-card.is-on{box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,238,230,.18)}
+@media (max-width:760px){.dcf{--cw:min(62vw,300px)}.dcf-card{width:var(--cw);margin-left:calc(var(--cw) / -2)}.dcf-stage{height:calc(var(--cw) * 1.247 + 40px)}}

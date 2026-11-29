@@ -797,31 +797,43 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
 
-/* design capabilities: centre-stage ad carousel. Tied to page scroll (fast scroll = fast glide, slow = slow,
-   up = back) and anchored so the start card is centred when the carousel sits mid-screen; drifts gently on its own; drag or swipe too. */
+/* design capabilities: 3D cover-flow of ads. Follows page scroll (one full loop per scroll past; fast scroll = fast,
+   slow = slow, up = back), drifts on its own when the page is still, drag/swipe with momentum. Only transform and
+   opacity change per frame, so it stays on the GPU. */
 (function () {
   const w = window, d = document;
   function bind() {
     d.querySelectorAll('[data-dcf]:not([data-b])').forEach(el => {
       el.dataset.b = 1;
       const cards = [...el.querySelectorAll('.dcf-card')], n = cards.length; if (!n) return;
+      const shades = cards.map(c => c.querySelector('.dcf-shade'));
       const stage = el.querySelector('.dcf-stage');
-      let base = +el.dataset.start || 0, drift = 0, vel = 0, scr = null, inView = false, hover = false, drag = null, target = null, pos = base;
-      const step = () => cards[0].offsetWidth * (w.innerWidth < 761 ? .62 : .7);
-      const PX = () => Math.max(45, (w.innerHeight + el.offsetHeight) / (n + 2)); /* scrolling the carousel through the screen runs the full loop once */
-      const AUTO = 1 / 160;
+      let base = +el.dataset.start || 0, drift = 0, vel = 0, scr = null, inView = false, hover = false, drag = null, target = null, pos = base, cw = 0, lastT = 0, still = 0;
+      const measure = () => { cw = cards[0].offsetWidth; };
+      const PX = () => Math.max(40, (w.innerHeight + el.offsetHeight) / (n + 2));
+      const AUTO = .75; /* cards per second when the page is still */
       const scrollOff = () => { const r = el.getBoundingClientRect(); return -(r.top + r.height / 2 - w.innerHeight / 2) / PX(); };
       const wrapO = o => { o = ((o % n) + n) % n; return o > n / 2 ? o - n : o; };
+      const ease = x => x < 1 ? x * (2 - x) : 1;
+      let near = -1;
       function render() {
-        const s = step(); let near = 0, best = 9;
-        cards.forEach((c, i) => {
-          const o = wrapO(i - pos), a = Math.abs(o); if (a < best) { best = a; near = i; }
-          c.style.transform = `translateX(${o * s}px) translateZ(${-a * 140}px) rotateY(${Math.max(-1, Math.min(1, o)) * -14}deg) scale(${1 - Math.min(a, 3) * .06})`;
-          c.style.opacity = a > 3.2 ? 0 : 1;
-          c.style.filter = `brightness(${1 - Math.min(a, 2) * .28}) saturate(${1 - Math.min(a, 2) * .2})`;
+        const gap = cw * .78, side = cw * .42, mob = w.innerWidth < 761;
+        let nn = 0, best = 9;
+        for (let i = 0; i < n; i++) {
+          const c = cards[i], o = wrapO(i - pos), a = Math.abs(o), sg = o < 0 ? -1 : 1;
+          if (a < best) { best = a; nn = i; }
+          if (a > 3.6) { if (c._v !== 0) { c.style.opacity = 0; c.style.visibility = 'hidden'; c._v = 0; } continue; }
+          if (c._v !== 1) { c.style.visibility = ''; c._v = 1; }
+          const t = ease(Math.min(a, 1));
+          const x = sg * (t * gap + Math.max(0, a - 1) * side * (mob ? .9 : 1));
+          const rot = -sg * t * (mob ? 38 : 48);
+          const z = -t * cw * .55 - Math.max(0, a - 1) * cw * .22;
+          c.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg)`;
+          c.style.opacity = a > 2.8 ? Math.max(0, (3.6 - a) / .8).toFixed(3) : 1;
           c.style.zIndex = 100 - Math.round(a * 10);
-        });
-        cards.forEach((c, i) => { c.classList.toggle('is-on', i === near); c.setAttribute('aria-hidden', i === near ? 'false' : 'true'); });
+          shades[i].style.opacity = (Math.min(a, 2.2) * .3).toFixed(3);
+        }
+        if (nn !== near) { if (near > -1) { cards[near].classList.remove('is-on'); cards[near].setAttribute('aria-hidden', 'true'); } cards[nn].classList.add('is-on'); cards[nn].setAttribute('aria-hidden', 'false'); near = nn; }
       }
       el.addEventListener('mouseenter', () => { hover = true; }); el.addEventListener('mouseleave', () => { hover = false; });
       stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, b: base, id: e.pointerId, on: false, t: performance.now(), lx: e.clientX, v: 0 }; target = null; });
@@ -829,12 +841,12 @@
         if (!drag || e.pointerId !== drag.id) return;
         const dx = e.clientX - drag.x;
         if (!drag.on && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.on = true; el.classList.add('is-drag'); }
-        if (drag.on) { const now = performance.now(); drag.v = -(e.clientX - drag.lx) / step() / Math.max(1, (now - drag.t) / 16.7); drag.t = now; drag.lx = e.clientX; base = drag.b - dx / step(); }
+        if (drag.on) { const now = performance.now(), dt = Math.max(8, now - drag.t); drag.v = drag.v * .6 + (-(e.clientX - drag.lx) / (cw * .78) / dt * 1000) * .4; drag.t = now; drag.lx = e.clientX; base = drag.b - dx / (cw * .78); }
       });
       const end = e => {
         if (!drag || (e && e.pointerId !== drag.id)) return;
         const dd = drag; drag = null; el.classList.remove('is-drag');
-        if (dd.on) { vel = Math.max(-.25, Math.min(.25, dd.v)); return; }
+        if (dd.on) { vel = Math.max(-14, Math.min(14, dd.v)); return; }
         const c = e && e.target.closest && e.target.closest('.dcf-card');
         if (c && !c.classList.contains('is-on')) target = base + wrapO(+c.dataset.i - pos);
       };
@@ -842,19 +854,28 @@
       el.tabIndex = 0;
       el.addEventListener('keydown', e => { const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) target = base + wrapO(Math.round(pos) + k - pos); });
       if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: '200px 0px' }).observe(el); else inView = true;
-      w.addEventListener('resize', render);
-      (function tick() {
+      w.addEventListener('resize', () => { measure(); render(); });
+      function tick(now) {
+        const dt = lastT ? Math.min(.05, (now - lastT) / 1000) : .016; lastT = now;
         if (inView || drag) {
-          const so = scrollOff(); scr = scr === null ? so : scr + (so - scr) * .14; /* eased follow of the scrollbar */
+          if (!cw) measure();
+          const so = scrollOff();
+          if (scr === null) scr = so;
+          const gapS = so - scr; scr += gapS * (1 - Math.exp(-dt * 11)); /* frame-rate independent follow */
+          still = Math.abs(gapS) < .01 ? still + dt : 0;
           if (!drag) {
-            if (target !== null) { const g = target - base; base += g * .12; if (Math.abs(g) < .002) { base = target; target = null; } }
-            else { vel *= .92; base += vel; if (!hover && !d.hidden && Math.abs(so - scr) < .02) drift += AUTO; } /* drift only while the page is still */
+            if (target !== null) { const g = target - base; base += g * (1 - Math.exp(-dt * 9)); if (Math.abs(g) < .002) { base = target; target = null; } }
+            else {
+              vel *= Math.exp(-dt * 3.2); base += vel * dt;
+              const want = !hover && !d.hidden && still > .25 ? AUTO : 0; /* drift eases in once the page is still */
+              drift += want * Math.min(1, (still - .25) * 2) * dt;
+            }
           }
           pos = base + drift + scr; render();
         }
         w.requestAnimationFrame(tick);
-      })();
-      pos = base + scrollOff(); render();
+      }
+      measure(); pos = base + scrollOff(); render(); w.requestAnimationFrame(tick);
     });
   }
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
