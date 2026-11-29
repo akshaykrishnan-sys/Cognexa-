@@ -271,7 +271,7 @@ function homeBody() {
 
     <div class="dx-panel" id="dxp-film" role="tabpanel" aria-labelledby="dxt-film" hidden>
       <div class="wrap df" data-df>
-        <figure class="df-reel"><video data-src="/assets/video/dc/showreel-v2.mp4" poster="/assets/video/dc/showreel.webp" muted loop playsinline preload="none" aria-label="Design showreel: ad creatives, UI/UX, motion and AI work"></video><figcaption>Showreel</figcaption></figure>
+        <figure class="df-reel"><video data-src="/assets/video/dc/showreel-v3.mp4" poster="/assets/video/dc/showreel.webp" muted loop playsinline preload="none" aria-label="Design showreel: ad creatives, UI/UX, motion and AI work"></video><figcaption>Showreel</figcaption></figure>
         <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
         <ul class="df-mg">${DF_MG.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
       </div>
