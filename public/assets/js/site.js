@@ -808,8 +808,8 @@
       const stage = el.querySelector('.dcf-stage');
       let base = +el.dataset.start || 0, drift = 0, vel = 0, scr = null, inView = false, hover = false, drag = null, target = null, pos = base;
       const step = () => cards[0].offsetWidth * (w.innerWidth < 761 ? .62 : .7);
-      const PX = () => (w.innerWidth < 761 ? 170 : 240); /* page pixels scrolled per card */
-      const AUTO = 1 / 300;
+      const PX = () => Math.max(45, (w.innerHeight + el.offsetHeight) / (n + 2)); /* scrolling the carousel through the screen runs the full loop once */
+      const AUTO = 1 / 160;
       const scrollOff = () => { const r = el.getBoundingClientRect(); return -(r.top + r.height / 2 - w.innerHeight / 2) / PX(); };
       const wrapO = o => { o = ((o % n) + n) % n; return o > n / 2 ? o - n : o; };
       function render() {
@@ -848,7 +848,7 @@
           const so = scrollOff(); scr = scr === null ? so : scr + (so - scr) * .14; /* eased follow of the scrollbar */
           if (!drag) {
             if (target !== null) { const g = target - base; base += g * .12; if (Math.abs(g) < .002) { base = target; target = null; } }
-            else { vel *= .92; base += vel; if (!hover && !d.hidden) drift += AUTO; }
+            else { vel *= .92; base += vel; if (!hover && !d.hidden && Math.abs(so - scr) < .02) drift += AUTO; } /* drift only while the page is still */
           }
           pos = base + drift + scr; render();
         }
