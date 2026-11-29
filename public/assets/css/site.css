@@ -2466,3 +2466,10 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .dcf-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;will-change:opacity}
 .dcf-card.is-on{box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,238,230,.18)}
 @media (max-width:760px){.dcf{--cw:min(62vw,300px)}.dcf-card{width:var(--cw);margin-left:calc(var(--cw) / -2)}.dcf-stage{height:calc(var(--cw) * 1.247 + 40px)}}
+/* drum carousel: one cylinder, one transform per frame */
+.dcf{--cw:clamp(230px,26vw,380px);overflow:hidden;padding:30px 0}
+.dcf-stage{position:relative;height:calc(var(--cw) * 1.247 + 60px);perspective:2400px;perspective-origin:50% 50%;overflow:visible;cursor:grab;touch-action:pan-y}
+.dcf-ring{position:absolute;left:50%;top:30px;width:0;height:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d;will-change:transform}
+.dcf-card{position:absolute;left:0;top:0;width:var(--cw);height:auto;aspect-ratio:560/698;margin-left:calc(var(--cw) / -2);border-radius:14px;overflow:hidden;background:#16191f;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:none;will-change:auto;opacity:1!important;visibility:visible!important;z-index:auto!important;box-shadow:0 0 0 1px rgba(243,238,230,.08)}
+.dcf-card.is-on{box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(243,238,230,.2)}
+@media (max-width:760px){.dcf{--cw:min(56vw,270px);padding:20px 0}.dcf-card{width:var(--cw);margin-left:calc(var(--cw) / -2)}.dcf-stage{height:calc(var(--cw) * 1.247 + 40px)}.dcf-ring{top:20px}}
