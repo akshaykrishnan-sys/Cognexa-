@@ -431,10 +431,122 @@ const blocks = () => {
   homeBody().split(/\n(?=<!-- )/).forEach(b => { const m = b.match(/^<!--\s*(?:\d+b?\s+)?([A-Z][A-Z \-≠]+?)(?::|\s*-->)/); if (m) out[m[1].trim()] = b + '\n'; });
   return out;
 };
+
+/* ===== Homepage v2: editorial redesign (docs/REDESIGN-BRIEF.md). Real work and real people only. ===== */
+const HP_SYS = [
+  ['growth', '01', 'Growth', 'Customer acquisition, performance marketing, consumer insight and brand growth, planned around how your buyers actually choose.', [['Digital marketing', '/services/digital-marketing/'], ['Paid media', '/services/paid-media/'], ['Video and content', '/services/video-creation/']]],
+  ['experience', '02', 'Experience', 'UX, websites, product experiences and conversion, designed around the moment people hesitate.', [['UX and web design', '/services/ux-design/'], ['Web development', '/services/web-development/'], ['Brand films', '/services/corporate-films/']]],
+  ['transformation', '03', 'Transformation', 'AI consulting, automation, technology strategy and software that people trust enough to use.', [['AI and automation', '/services/software-development/ai-ml-and-automation/'], ['Software development', '/services/software-development/'], ['Strategy consulting', '/services/consulting/']]]
+];
+const HP_FEAT = { img: '/assets/img/dc/ui-mock-pelican.webp', client: 'Pelican', ind: 'Consumer electronics · Amazon brand store', title: 'Making rugged protection felt through a screen.', ch: 'Rugged protection is hard to feel through a screen.', ap: 'A dark, cinematic page: a three-word promise up top, proof in context, feature tiles with one idea each, then a comparison to close.', out: 'Designed web-first and mobile-first, with the same story order on both.' };
+const HP_WORK = [
+  ['/assets/img/work/adorn-3-1.webp', 'Adorn512', 'D2C jewellery · Amazon', '+32%', 'Amazon click-through rate', 'Real faces, a parent-friendly care guide and a simple comparison table: reassurance for the person who pays.'],
+  ['/assets/img/work/soc-60ctr.webp', 'B2B SaaS portfolio', 'Technology · Paid social', '60%', 'higher click-through rate', 'Visual metaphors instead of screenshots: one idea, one focal point, a short headline.'],
+  ['/assets/img/work/longeny-grid.webp', 'Longeny', 'Longevity and wellness', '0 → 11.2K', 'followers built from zero', 'From clinical information to emotional clarity: human-centred visuals and a consistent content system.'],
+  ['/assets/img/work/bravelabs-web.webp', 'BraveLabs', 'US healthcare app', 'Shipped', 'with the development team', 'Calm visual hierarchy and trust-first messaging for patients and providers, built pixel-perfect with developers.']
+];
+const HP_STEPS = [['Discover', 'Understand the business, its customers and the real problem underneath the brief.'], ['Define', 'Turn evidence into insight, find the opportunity and agree the strategy.'], ['Deliver', 'Translate strategy into work that ships: campaigns, experiences, technology.'], ['Evolve', 'Measure what moved, learn from it and keep improving.']];
+const HP_IND = [['Consumer brands and e-commerce', 'Acquisition, conversion and loyalty for D2C and retail brands.', '/industries/e-commerce/'], ['Technology and SaaS', 'Growth, onboarding and adoption for software businesses.', '/industries/b2b-saas/'], ['Healthcare and health-tech', 'Patient acquisition, experience and trust for practices and health-tech companies.', '/industries/healthcare/'], ['AI-enabled businesses', 'Practical AI: opportunity assessment, automation, agents and team coaching.', '/services/software-development/ai-ml-and-automation/']];
+const HP_PEOPLE = [['238:41', 'Hari Bala Krishnan P', 'Behavioural strategy and experience', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.'], ['238:54', 'Akshay Krishnan', 'Narrative, content and growth', 'Leads brand strategy, narrative systems, content ecosystems and growth campaigns.'], ['238:67', 'Hari Krishnan', 'Technology and digital systems', 'Leads web platforms, product engineering, AI automation and systems integration.']];
+
+function hpBody(B) {
+  const hero = `<!-- HP HERO -->
+<section class="hp-hero" data-hdr-hero aria-labelledby="h1">
+  <div class="hp-hero-bg" aria-hidden="true"><video src="/assets/video/hero-mono.mp4" poster="/assets/img/hero-mono.webp" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="wrap hp-hero-in">
+    <p class="hp-k">Behavioural science · Strategy · Technology</p>
+    <h1 id="h1">Better business begins with a deeper understanding of <em>people.</em></h1>
+    <p class="hp-lede">Cognexa combines behavioural science, strategy, creativity and technology to help businesses understand their customers, solve complex problems and grow.</p>
+    <div class="hp-ctas"><a class="hp-btn" href="/contact/">Start a conversation ${arr}</a><a class="hp-link" href="#work">Explore our work</a></div>
+  </div>
+  <p class="wrap hp-hero-foot">Registered in the UK · Working internationally</p>
+</section>
+`;
+  const persp = `<!-- HP PERSPECTIVE -->
+<section class="hp-sec hp-persp" aria-labelledby="pp-h">
+  <div class="wrap hp-grid">
+    <p class="hp-label rv">Our perspective</p>
+    <div>
+      <h2 id="pp-h" class="hp-statement rv">Technology changes what businesses can do. <em>Understanding people</em> changes what they achieve.</h2>
+      <ul class="hp-three">
+        <li class="rv"><b>Better decisions</b><span>Strategy grounded in how customers actually choose, not how we assume they do.</span></li>
+        <li class="rv" style="--d:1"><b>Better experiences</b><span>Journeys designed around the moment people hesitate.</span></li>
+        <li class="rv" style="--d:2"><b>Better adoption</b><span>Technology and AI that people trust enough to use.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+`;
+  const sys = `<!-- HP SYSTEMS -->
+<section class="hp-sys" aria-labelledby="sy-h">
+  <div class="wrap hp-sys-head"><p class="hp-label rv">What we do</p><h2 id="sy-h" class="hp-h2 rv">Three ways we help businesses <em>grow.</em></h2></div>
+  ${HP_SYS.map(([k, n, t, d, links]) => `<article class="hp-row hp-row-${k}">
+    <div class="wrap hp-row-in">
+      <p class="hp-num">${n}</p>
+      <h3 class="rv">${t}</h3>
+      <p class="hp-row-d rv">${esc(d)}</p>
+      <ul class="hp-row-l rv">${links.map(([l, h]) => `<li><a href="${h}">${esc(l)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul>
+    </div>
+  </article>`).join('')}
+</section>
+`;
+  const work = `<!-- HP WORK -->
+<section class="hp-sec hp-work" id="work" aria-labelledby="wk-h">
+  <div class="wrap">
+    <div class="hp-work-head"><p class="hp-label rv">Selected work</p><h2 id="wk-h" class="hp-h2 rv">Design that earns attention, <em>and moves a number.</em></h2><p class="hp-note rv">Delivered by Cognexa’s design practice, led by Dhiren Sharma. Results are as reported for each project.</p></div>
+    <article class="hp-feat rv">
+      <figure><img src="${HP_FEAT.img}" alt="${esc(HP_FEAT.client)} brand-story page shown on laptop and phone" width="900" height="1125" loading="lazy"></figure>
+      <div class="hp-feat-t">
+        <p class="hp-meta"><b>${esc(HP_FEAT.client)}</b>${esc(HP_FEAT.ind)}</p>
+        <h3>${esc(HP_FEAT.title)}</h3>
+        <dl><div><dt>Challenge</dt><dd>${esc(HP_FEAT.ch)}</dd></div><div><dt>Approach</dt><dd>${esc(HP_FEAT.ap)}</dd></div><div><dt>Outcome</dt><dd>${esc(HP_FEAT.out)}</dd></div></dl>
+      </div>
+    </article>
+    <div class="hp-cases">${HP_WORK.map(([im, c, ind, big, unit, d], i) => `<article class="hp-case rv" style="--d:${i % 2}"><figure><img src="${im}" alt="${esc(c)} project" loading="lazy"></figure><p class="hp-meta"><b>${esc(c)}</b>${esc(ind)}</p><p class="hp-big">${esc(big)}<span>${esc(unit)}</span></p><p class="hp-case-d">${esc(d)}</p></article>`).join('')}</div>
+  </div>
+</section>
+`;
+  const method = `<!-- HP METHOD -->
+<section class="hp-sec hp-method" aria-labelledby="mt-h">
+  <div class="wrap">
+    <div class="hp-grid"><p class="hp-label rv">How we work</p><h2 id="mt-h" class="hp-h2 rv">Evidence first. <em>Then the work.</em></h2></div>
+    <ol class="hp-steps">${HP_STEPS.map(([t, d], i) => `<li class="rv" style="--d:${i}"><span class="hp-step-n">0${i + 1}</span><h3>${t}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+  </div>
+</section>
+`;
+  const ind = `<!-- HP INDUSTRIES -->
+<section class="hp-sec hp-ind" aria-labelledby="in-h">
+  <div class="wrap">
+    <div class="hp-grid"><p class="hp-label rv">Industries</p><h2 id="in-h" class="hp-h2 rv">Where we do <em>our best work.</em></h2></div>
+    <ul class="hp-ind-list">${HP_IND.map(([t, d, h]) => `<li class="rv"><a href="${h}"><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span><span class="a" aria-hidden="true">→</span></a></li>`).join('')}</ul>
+  </div>
+</section>
+`;
+  const people = `<!-- HP PEOPLE -->
+<section class="hp-sec hp-people" aria-labelledby="pe-h">
+  <div class="wrap">
+    <div class="hp-grid"><p class="hp-label rv">The people behind Cognexa</p><h2 id="pe-h" class="hp-h2 rv">Three disciplines. <em>One shared question:</em> why do people decide the way they do?</h2></div>
+    <div class="hp-people-row">${HP_PEOPLE.map(([im, n, r, b], i) => `<article class="rv" style="--d:${i}"><figure><img src="${img(im)}" alt="Portrait of ${esc(n)}" width="632" height="840" loading="lazy"></figure><h3>${esc(n)}</h3><p class="r">${esc(r)}</p><p class="b">${esc(b)}</p></article>`).join('')}</div>
+    <p class="hp-note rv">Design practice led by Dhiren Sharma, designer and neuromarketer. <a href="/about/#founders">More about the team ${arr}</a></p>
+  </div>
+</section>
+`;
+  const cta = `<!-- HP CTA -->
+<section class="hp-cta" aria-labelledby="ct-h">
+  <div class="wrap">
+    <h2 id="ct-h" class="rv">Have a business challenge <em>worth solving?</em></h2>
+    <p class="rv" style="--d:1">Tell us what you are seeing. In fifteen minutes we will tell you, honestly, whether we can help. ${esc(CTA_SUB)}</p>
+    <div class="hp-ctas rv" style="--d:2"><a class="hp-btn" href="/contact/">Start a conversation ${arr}</a><a class="hp-link" href="/contact/">${CTA}</a></div>
+  </div>
+</section>
+`;
+  const archive = B['DESIGN CAPABILITIES'].replace('<p class="mono dcap-k">Behavioural design</p>', '<p class="mono dcap-k">The design archive</p>');
+  return `<div class="hp">${hero}${B['CLIENTS']}${persp}${B['BRIEF CHOOSER']}${sys}${work}${archive}${method}${ind}${people}${cta}</div>`;
+}
 const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'PROOF', 'FINAL CTA'];
 export function home() {
   const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
-  const body = HOME_KEEP.map(k => B[k]).join('');
-  return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: true });
+  const body = hpBody(B);
+  return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: false });
 }
 export function homeMoved(keys) { const B = blocks(); return keys.map(k => { if (!B[k]) throw new Error('home block missing: ' + k); return B[k]; }).join(''); }

@@ -698,7 +698,7 @@
   let bound = false;
   function upd() {
     const hdr = d.querySelector('.hdr'); if (!hdr) return;
-    const sh = d.querySelector('[data-sh]');
+    const sh = d.querySelector('[data-sh],[data-hdr-hero]');
     if (!sh) { hdr.classList.remove('on-hero', 'is-float'); return; }
     hdr.classList.add('is-float');
     const logo = hdr.querySelector('.logo'), img = logo && logo.querySelector('img:not(.logo-l)');
@@ -706,7 +706,7 @@
     if (!sh.classList.contains('is-under')) { sh.style.setProperty('--hh', hdr.offsetHeight + 'px'); sh.classList.add('is-under'); w.dispatchEvent(new Event('resize')); }
     hdr.classList.toggle('on-hero', sh.getBoundingClientRect().bottom > hdr.offsetHeight + 4);
   }
-  function bind() { upd(); if (bound) return; bound = true; w.addEventListener('scroll', upd, { passive: true }); w.addEventListener('resize', () => { const hdr = d.querySelector('.hdr'), sh = d.querySelector('[data-sh]'); if (hdr && sh && !hdr.classList.contains('on-hero')) return; upd(); }); }
+  function bind() { upd(); if (bound) return; bound = true; w.addEventListener('scroll', upd, { passive: true }); w.addEventListener('resize', () => { const hdr = d.querySelector('.hdr'), sh = d.querySelector('[data-sh],[data-hdr-hero]'); if (hdr && sh && !hdr.classList.contains('on-hero')) return; upd(); }); }
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
