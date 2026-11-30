@@ -2915,3 +2915,6 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
   .lw .lw-row:nth-child(1) .lw-track{animation-delay:calc(var(--n) * -1.5s)!important}
   .lw .lw-row:nth-child(2) .lw-track{animation-delay:calc(var(--n) * -2.4s)!important}
 }
+
+/* phone call bar: black, like every other button */
+@media (max-width:760px){.mcta{background:#141414!important;color:#fff!important;border-radius:0!important;font-size:14px!important;font-weight:500!important;letter-spacing:.1em;text-transform:uppercase}}
