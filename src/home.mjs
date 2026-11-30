@@ -152,10 +152,6 @@ function homeBody() {
       <div class="gx-stage">
         <span class="gx-mark"><span class="gx-flow"><img src="${img(PT.logo)}" alt="${esc(PT.name)} logo" loading="lazy"><i></i><i></i></span></span>
       </div>
-      <div class="gx-body">
-        <p class="mono">${esc(PT.role)}</p>
-        <p class="gx-p">${esc(PT.brief)}</p>
-      </div>
     </div>` : ''}
   </div>
 </section>

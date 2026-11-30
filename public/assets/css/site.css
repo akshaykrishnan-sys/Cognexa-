@@ -2871,3 +2871,10 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
   .vc-body h3{font-size:16px}
   .vc-cta{width:100%;justify-content:center}
 }
+
+/* hero: the section below starts at the fold, so slide 1 footage is never cropped */
+.sh[data-sh]+.clients{margin-top:0}
+/* GoodUX partner: animated logo only, centred */
+.gx{display:flex!important;justify-content:center;align-items:center;grid-template-columns:none}
+.gx-stage{padding:clamp(28px,3.5vw,48px) 24px!important;display:flex;justify-content:center}
+.gx-mark{max-width:clamp(220px,24vw,340px)!important}
