@@ -2906,3 +2906,12 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 
 /* client logos: always moving, through hover and before the section is reached */
 .lw .lw-row .lw-track{animation-play-state:running!important}
+
+/* client logos: the strip opens mid-loop, already moving and filling the full width (no empty start) */
+.lw .lw-track,.lw .lw-row:nth-child(2) .lw-track{margin-left:0!important}
+.lw .lw-row:nth-child(1) .lw-track{animation-delay:calc(var(--n) * -1.9s)!important}
+.lw .lw-row:nth-child(2) .lw-track{animation-delay:calc(var(--n) * -3.1s)!important}
+@media (max-width:760px){
+  .lw .lw-row:nth-child(1) .lw-track{animation-delay:calc(var(--n) * -1.5s)!important}
+  .lw .lw-row:nth-child(2) .lw-track{animation-delay:calc(var(--n) * -2.4s)!important}
+}
