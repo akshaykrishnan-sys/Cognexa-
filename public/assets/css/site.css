@@ -2846,3 +2846,28 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .lw:not(.is-live) .lw-track{animation-play-state:paused!important}
 
 .dcf-card{cursor:pointer}.dcf-card.is-on{cursor:zoom-in}
+/* Brief carousel polish: one left column, quieter question, legible insight, slim peek, bar aligned to the slide */
+.vc{--side:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));--w:min(calc(100vw - var(--side) * 2),calc(100vw - var(--side) - 64px));--gap:16px}
+.vc-view{padding-left:var(--side)}
+.vc-s{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,3.4vw,52px);box-sizing:border-box;opacity:.55;filter:saturate(.5) brightness(.8)}
+.vc-s.is-on{opacity:1;filter:none}
+.vc-shade{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.08) 68%,rgba(0,0,0,0) 100%),linear-gradient(0deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 55%)}
+.vc-q,.vc-body{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-width:min(640px,100%)}
+.vc-q{font-size:clamp(40px,4.4vw,72px);line-height:.98;margin:0 0 clamp(18px,2vw,28px)}
+.vc-body{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.vc-body h3{font-family:var(--sans)!important;font-size:clamp(17px,1.35vw,21px);line-height:1.35;letter-spacing:-.005em!important;font-weight:500!important;color:rgba(255,255,255,.92)}
+.vc-find{font-size:clamp(15px,1.15vw,18px);line-height:1.5;color:#fff;max-width:52ch}
+.vc-find span{color:#fff;font-weight:500}
+.vc-cta{margin-top:6px}
+.vc-o{background:rgba(0,0,0,.35)}
+.vc-bar{align-items:center;margin-top:24px}
+.vc-prog{max-width:none}
+.vc-prog button{padding-top:0}
+@media (max-width:760px){
+  .vc{--w:calc(100vw - var(--side) - 28px);--gap:10px}
+  .vc-s{aspect-ratio:auto!important;height:auto!important;min-height:620px;padding:22px 20px 22px}
+  .vc-shade{background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.1) 78%,rgba(0,0,0,0) 100%)}
+  .vc-q{font-size:clamp(32px,9vw,42px)}
+  .vc-body h3{font-size:16px}
+  .vc-cta{width:100%;justify-content:center}
+}
