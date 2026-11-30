@@ -152,6 +152,7 @@ function homeBody() {
       <div class="gx-stage">
         <span class="gx-mark"><span class="gx-flow"><img src="${img(PT.logo)}" alt="${esc(PT.name)} logo" loading="lazy"><i></i><i></i></span></span>
       </div>
+      <p class="gx-line">Our UI/UX partner <b>GoodUX</b> has designed for 2,000+ brands since 2012.</p>
     </div>` : ''}
   </div>
 </section>

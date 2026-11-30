@@ -2878,3 +2878,9 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .gx{display:flex!important;justify-content:center;align-items:center;grid-template-columns:none}
 .gx-stage{padding:clamp(28px,3.5vw,48px) 24px!important;display:flex;justify-content:center}
 .gx-mark{max-width:clamp(220px,24vw,340px)!important}
+
+/* GoodUX partner: animated logo with one line naming it */
+.gx{flex-direction:column;gap:0;padding-bottom:clamp(28px,3.2vw,44px)}
+.gx-stage{padding-bottom:18px!important}
+.gx-line{margin:0;padding:0 24px;text-align:center;font-size:clamp(16px,1.3vw,20px);line-height:1.45;color:#e3ddd2}
+.gx-line b{color:#fff;font-weight:500}
