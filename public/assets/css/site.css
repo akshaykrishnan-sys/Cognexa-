@@ -2903,3 +2903,6 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .stages-x.pf-hot>div{opacity:.35!important}
 .stages-x.pf-hot>div.is-hot{opacity:1!important}
 @media (max-width:760px){.pf-tag{font-size:34px}.pf-rider{r:11}}
+
+/* client logos: always moving, through hover and before the section is reached */
+.lw .lw-row .lw-track{animation-play-state:running!important}

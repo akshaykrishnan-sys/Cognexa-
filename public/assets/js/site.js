@@ -777,14 +777,12 @@
       let half = 0, pos = 0, hold = 0, inView = false, drag = null;
       const measure = () => { half = track.scrollWidth / 2; if (!pos) pos = rev ? half : 0; };
       const wrap = () => { if (!half) return; if (pos >= half) pos -= half; if (pos < 0) pos += half; };
-      const pause = () => { hold = performance.now() + 2500; };
-      measure(); w.addEventListener('resize', measure); w.addEventListener('load', measure);
+      const pause = () => { hold = performance.now() + 400; };   /* rows keep drifting through hover; a swipe only takes over for a moment */
+      measure(); w.addEventListener('resize', measure); w.addEventListener('load', measure); track.querySelectorAll('img').forEach(i => i.addEventListener('load', measure));
       row.scrollLeft = pos;
       if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { rootMargin: '200px' }).observe(row); else inView = true;
       ['touchstart', 'wheel'].forEach(t => row.addEventListener(t, pause, { passive: true }));
       row.addEventListener('scroll', () => { if (performance.now() < hold) { pos = row.scrollLeft; if (half && (pos >= half || pos <= 0)) { wrap(); row.scrollLeft = pos; } } }, { passive: true });
-      row.addEventListener('mouseenter', () => { hold = Infinity; });
-      row.addEventListener('mouseleave', () => { if (!drag) pause(); });
       row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, s: row.scrollLeft, moved: false }; row.classList.add('is-drag'); hold = Infinity; });
       w.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) drag.moved = true; pos = drag.s - dx; wrap(); row.scrollLeft = pos; });
       w.addEventListener('pointerup', () => { if (!drag) return; drag = null; row.classList.remove('is-drag'); pause(); });
