@@ -986,3 +986,45 @@
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
+
+/* brief chooser: cinematic video carousel (autoplay with progress, arrows, swipe, click a peeking slide) */
+(function () {
+  const w = window, d = document;
+  function bind() {
+    d.querySelectorAll('[data-vc]:not([data-b])').forEach(vc => {
+      vc.dataset.b = 1;
+      const track = vc.querySelector('.vc-track'), slides = [...vc.querySelectorAll('.vc-s')], tabs = [...vc.querySelectorAll('.vc-prog button')];
+      const DUR = 9000, small = w.innerWidth < 761; let cur = 0, t0 = performance.now(), held = false, inView = false, drag = null, done = 0;
+      const vid = s => s.querySelector('video');
+      const load = v => { if (!v.src) { v.src = small ? v.dataset.srcSm : v.dataset.src; v.muted = true; v.playsInline = true; } };
+      const offset = i => slides[i].offsetLeft - slides[0].offsetLeft;
+      function go(i, user) {
+        cur = (i + slides.length) % slides.length;
+        slides.forEach((s, k) => { const on = k === cur; s.classList.toggle('is-on', on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); const v = vid(s); if (on && inView) { load(v); v.play().catch(() => {}); } else if (v.src) v.pause(); if (k === cur + 1 || (cur === slides.length - 1 && k === 0)) load(v); });
+        tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === cur); t.style.setProperty('--p', k < cur ? 1 : 0); });
+        track.style.transform = `translateX(${-offset(cur)}px)`;
+        t0 = performance.now(); if (user) held = true;
+      }
+      vc.querySelector('.vc-prev').addEventListener('click', () => go(cur - 1, true));
+      vc.querySelector('.vc-next').addEventListener('click', () => go(cur + 1, true));
+      tabs.forEach((t, k) => t.addEventListener('click', () => go(k, true)));
+      slides.forEach((s, k) => s.addEventListener('click', e => { if (!s.classList.contains('is-on') && !done) { e.preventDefault(); go(k, true); } }));
+      vc.querySelectorAll('.vc-o').forEach(o => o.addEventListener('click', () => { o.setAttribute('aria-pressed', o.getAttribute('aria-pressed') !== 'true'); held = true; }));
+      vc.addEventListener('mouseenter', () => { held = true; }); vc.addEventListener('mouseleave', () => { held = false; t0 = performance.now() - DUR * (parseFloat(tabs[cur].style.getPropertyValue('--p')) || 0); });
+      track.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; drag = { x: e.clientX, y: e.clientY, on: false }; done = 0; });
+      w.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (!drag.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.on = true; vc.classList.add('is-drag'); } if (drag.on) track.style.transform = `translateX(${-offset(cur) + dx}px)`; });
+      w.addEventListener('pointerup', e => { if (!drag) return; const dd = drag, dx = e.clientX - dd.x; drag = null; vc.classList.remove('is-drag'); if (dd.on) { done = 1; setTimeout(() => { done = 0; }, 50); go(Math.abs(dx) > 60 ? cur + (dx < 0 ? 1 : -1) : cur, true); } });
+      vc.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1, true); if (e.key === 'ArrowLeft') go(cur - 1, true); });
+      if ('IntersectionObserver' in w) new IntersectionObserver(([e]) => { inView = e.isIntersecting; const v = vid(slides[cur]); if (inView) { load(v); v.play().catch(() => {}); } else if (v.src) v.pause(); }, { threshold: .25 }).observe(vc); else inView = true;
+      w.addEventListener('resize', () => { track.style.transition = 'none'; track.style.transform = `translateX(${-offset(cur)}px)`; requestAnimationFrame(() => { track.style.transition = ''; }); });
+      (function tick(now) {
+        if (inView && !held && !d.hidden && !drag) { const p = Math.min(1, (now - t0) / DUR); tabs[cur].style.setProperty('--p', p.toFixed(4)); if (p >= 1) go(cur + 1); }
+        else t0 = now - DUR * (parseFloat(tabs[cur].style.getPropertyValue('--p')) || 0);
+        w.requestAnimationFrame(tick);
+      })(performance.now());
+      go(0);
+    });
+  }
+  const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
+})();

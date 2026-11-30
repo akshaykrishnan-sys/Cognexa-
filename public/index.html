@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=76a230f1">
+<link rel="stylesheet" href="/assets/css/site.css?v=6896558e">
 <script defer src="/assets/js/vendor/lenis.min.js"></script>
-<script defer src="/assets/js/site.js?v=bfc70a11"></script>
+<script defer src="/assets/js/site.js?v=4186fee2"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5N6B069BM1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-5N6B069BM1',{anonymize_ip:true});</script>
 </head>
 <body>
@@ -107,51 +107,60 @@
 </section>
 
 <!-- 01b BRIEF CHOOSER -->
-<section class="vbs" aria-labelledby="cx-h">
-  <div class="wrap">
-    <div class="vb-head">
-      <h2 id="cx-h" class="vb-title" data-words>Every brief is a guess about the problem.</h2>
-      <p class="vb-sub">Pick the one that sounds like yours. We’ll show you the questions we ask before anything gets built.</p>
-    </div>
-    <div class="vb" data-vb>
-      <div class="vb-tabs" role="tablist" aria-label="Choose a brief">
-        <button class="vb-tab" role="tab" id="vt0" aria-controls="vp0" aria-selected="true" tabindex="0"><span>“We need more leads.”</span></button><button class="vb-tab" role="tab" id="vt1" aria-controls="vp1" aria-selected="false" tabindex="-1"><span>“We need AI.”</span></button><button class="vb-tab" role="tab" id="vt2" aria-controls="vp2" aria-selected="false" tabindex="-1"><span>“We need a new website.”</span></button><button class="vb-tab" role="tab" id="vt3" aria-controls="vp3" aria-selected="false" tabindex="-1"><span>“We need automation.”</span></button>
-      </div>
-      <div class="vb-row">
-        <div class="vb-p is-on" data-i="0">
-          <video class="vb-v" muted autoplay loop playsinline preload="none" poster="/assets/img/brief-1.webp" data-src="/assets/video/brief-1.mp4" data-src-sm="/assets/video/brief-1-sm.mp4" aria-hidden="true"></video>
-          <div class="vb-body" role="tabpanel" id="vp0" aria-labelledby="vt0">
+<section class="vcs" aria-labelledby="cx-h">
+  <div class="wrap vc-head">
+    <h2 id="cx-h">Every brief is a guess about the problem.</h2>
+    <p>Pick the one that sounds like yours. We’ll show you the questions we ask before anything gets built.</p>
+  </div>
+  <div class="vc" data-vc role="region" aria-roledescription="carousel" aria-label="Briefs we hear">
+    <div class="vc-view">
+      <ul class="vc-track">
+        <li class="vc-s is-on" data-i="0" aria-roledescription="slide" aria-label="1 of 4">
+          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-1.webp" data-src="/assets/video/brief-1.mp4" data-src-sm="/assets/video/brief-1-sm.mp4" aria-hidden="true"></video>
+          <div class="vc-shade" aria-hidden="true"></div>
+          <p class="vc-q">“We need more leads.”</p>
+          <div class="vc-body">
             <h3><span class="it">What makes acquisition the constraint?</span></h3>
-            <div class="vb-opts"><button class="copt" aria-pressed="false"><span class="box"></span>Not enough people arriving?</button><button class="copt" aria-pressed="false"><span class="box"></span>The wrong people arriving?</button><button class="copt" aria-pressed="false"><span class="box"></span>Enough people arriving, but too few deciding?</button></div>
-            <div class="vb-find"><p>More leads may be the answer.</p><p class="strong">Or they may simply make the existing problem bigger.</p></div>
-            <a class="btn vb-cta" href="/contact/?brief=%E2%80%9CWe%20need%20more%20leads.%E2%80%9D">Discuss this in a 15-min call <span class="arr" aria-hidden="true">→</span></a>
+            <div class="vc-opts"><button type="button" class="vc-o" aria-pressed="false">Not enough people arriving?</button><button type="button" class="vc-o" aria-pressed="false">The wrong people arriving?</button><button type="button" class="vc-o" aria-pressed="false">Enough people arriving, but too few deciding?</button></div>
+            <p class="vc-find"><span>More leads may be the answer.</span> Or they may simply make the existing problem bigger.</p>
+            <a class="vc-cta" href="/contact/?brief=%E2%80%9CWe%20need%20more%20leads.%E2%80%9D">Discuss this in a 15-min call <span class="arr" aria-hidden="true">→</span></a>
           </div>
-        </div><div class="vb-p" data-i="1">
-          <video class="vb-v" muted autoplay loop playsinline preload="none" poster="/assets/img/brief-2.webp" data-src="/assets/video/brief-2.mp4" data-src-sm="/assets/video/brief-2-sm.mp4" aria-hidden="true"></video>
-          <div class="vb-body" role="tabpanel" id="vp1" aria-labelledby="vt1" hidden>
+        </li><li class="vc-s" data-i="1" aria-roledescription="slide" aria-label="2 of 4">
+          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-2.webp" data-src="/assets/video/brief-2.mp4" data-src-sm="/assets/video/brief-2-sm.mp4" aria-hidden="true"></video>
+          <div class="vc-shade" aria-hidden="true"></div>
+          <p class="vc-q">“We need AI.”</p>
+          <div class="vc-body">
             <h3><span class="it">What needs to become better?</span></h3>
-            <div class="vb-opts"><button class="copt" aria-pressed="false"><span class="box"></span>Speed?</button><button class="copt" aria-pressed="false"><span class="box"></span>Cost?</button><button class="copt" aria-pressed="false"><span class="box"></span>Decision quality?</button><button class="copt" aria-pressed="false"><span class="box"></span>Customer experience?</button><button class="copt" aria-pressed="false"><span class="box"></span>Capability?</button></div>
-            <div class="vb-find"><p>AI is a capability.</p><p class="strong">The business outcome is the brief.</p></div>
-            <a class="btn vb-cta" href="/contact/?brief=%E2%80%9CWe%20need%20AI.%E2%80%9D">Discuss this in a 15-min call <span class="arr" aria-hidden="true">→</span></a>
+            <div class="vc-opts"><button type="button" class="vc-o" aria-pressed="false">Speed?</button><button type="button" class="vc-o" aria-pressed="false">Cost?</button><button type="button" class="vc-o" aria-pressed="false">Decision quality?</button><button type="button" class="vc-o" aria-pressed="false">Customer experience?</button><button type="button" class="vc-o" aria-pressed="false">Capability?</button></div>
+            <p class="vc-find"><span>AI is a capability.</span> The business outcome is the brief.</p>
+            <a class="vc-cta" href="/contact/?brief=%E2%80%9CWe%20need%20AI.%E2%80%9D">Discuss this in a 15-min call <span class="arr" aria-hidden="true">→</span></a>
           </div>
-        </div><div class="vb-p" data-i="2">
-          <video class="vb-v" muted autoplay loop playsinline preload="none" poster="/assets/img/brief-3.webp" data-src="/assets/video/brief-3.mp4" data-src-sm="/assets/video/brief-3-sm.mp4" aria-hidden="true"></video>
-          <div class="vb-body" role="tabpanel" id="vp2" aria-labelledby="vt2" hidden>
+        </li><li class="vc-s" data-i="2" aria-roledescription="slide" aria-label="3 of 4">
+          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-3.webp" data-src="/assets/video/brief-3.mp4" data-src-sm="/assets/video/brief-3-sm.mp4" aria-hidden="true"></video>
+          <div class="vc-shade" aria-hidden="true"></div>
+          <p class="vc-q">“We need a new website.”</p>
+          <div class="vc-body">
             <h3><span class="it">What needs to change because of it?</span></h3>
-            <div class="vb-opts"><button class="copt" aria-pressed="false"><span class="box"></span>Perception?</button><button class="copt" aria-pressed="false"><span class="box"></span>Understanding?</button><button class="copt" aria-pressed="false"><span class="box"></span>Trust?</button><button class="copt" aria-pressed="false"><span class="box"></span>Navigation?</button><button class="copt" aria-pressed="false"><span class="box"></span>Conversion?</button></div>
-            <div class="vb-find"><p class="strong">A new interface matters when it changes the right outcome.</p></div>
-            <a class="btn vb-cta" href="/contact/?brief=%E2%80%9CWe%20need%20a%20new%20website.%E2%80%9D">Discuss this in a 15-min call <span class="arr" aria-hidden="true">→</span></a>
+            <div class="vc-opts"><button type="button" class="vc-o" aria-pressed="false">Perception?</button><button type="button" class="vc-o" aria-pressed="false">Understanding?</button><button type="button" class="vc-o" aria-pressed="false">Trust?</button><button type="button" class="vc-o" aria-pressed="false">Navigation?</button><button type="button" class="vc-o" aria-pressed="false">Conversion?</button></div>
+            <p class="vc-find">A new interface matters when it changes the right outcome.</p>
+            <a class="vc-cta" href="/contact/?brief=%E2%80%9CWe%20need%20a%20new%20website.%E2%80%9D">Discuss this in a 15-min call <span class="arr" aria-hidden="true">→</span></a>
           </div>
-        </div><div class="vb-p" data-i="3">
-          <video class="vb-v" muted autoplay loop playsinline preload="none" poster="/assets/img/brief-4.webp" data-src="/assets/video/brief-4.mp4" data-src-sm="/assets/video/brief-4-sm.mp4" aria-hidden="true"></video>
-          <div class="vb-body" role="tabpanel" id="vp3" aria-labelledby="vt3" hidden>
+        </li><li class="vc-s" data-i="3" aria-roledescription="slide" aria-label="4 of 4">
+          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-4.webp" data-src="/assets/video/brief-4.mp4" data-src-sm="/assets/video/brief-4-sm.mp4" aria-hidden="true"></video>
+          <div class="vc-shade" aria-hidden="true"></div>
+          <p class="vc-q">“We need automation.”</p>
+          <div class="vc-body">
             <h3><span class="it">What should become automatic?</span></h3>
-            <div class="vb-opts"><button class="copt" aria-pressed="false"><span class="box"></span><span class="it">And what should not?</span></button></div>
-            <div class="vb-find"><p>Faster isn’t always better.</p><p class="strong">Better is better.</p></div>
-            <a class="btn vb-cta" href="/contact/?brief=%E2%80%9CWe%20need%20automation.%E2%80%9D">Discuss this in a 15-min call <span class="arr" aria-hidden="true">→</span></a>
+            <div class="vc-opts"><button type="button" class="vc-o" aria-pressed="false"><span class="it">And what should not?</span></button></div>
+            <p class="vc-find"><span>Faster isn’t always better.</span> Better is better.</p>
+            <a class="vc-cta" href="/contact/?brief=%E2%80%9CWe%20need%20automation.%E2%80%9D">Discuss this in a 15-min call <span class="arr" aria-hidden="true">→</span></a>
           </div>
-        </div>
-      </div>
+        </li>
+      </ul>
+    </div>
+    <div class="wrap vc-bar">
+      <div class="vc-prog" role="tablist" aria-label="Choose a brief"><button type="button" role="tab" aria-selected="true" aria-label="“We need more leads.”"><i></i><span>“We need more leads.”</span></button><button type="button" role="tab" aria-selected="false" aria-label="“We need AI.”"><i></i><span>“We need AI.”</span></button><button type="button" role="tab" aria-selected="false" aria-label="“We need a new website.”"><i></i><span>“We need a new website.”</span></button><button type="button" role="tab" aria-selected="false" aria-label="“We need automation.”"><i></i><span>“We need automation.”</span></button></div>
+      <div class="vc-nav"><button type="button" class="vc-prev" aria-label="Previous brief">&larr;</button><button type="button" class="vc-next" aria-label="Next brief">&rarr;</button></div>
     </div>
   </div>
 </section>

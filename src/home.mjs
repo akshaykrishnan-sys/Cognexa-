@@ -160,27 +160,30 @@ function homeBody() {
 </section>
 
 <!-- 01b BRIEF CHOOSER -->
-<section class="vbs" aria-labelledby="cx-h">
-  <div class="wrap">
-    <div class="vb-head">
-      <h2 id="cx-h" class="vb-title" data-words>Every brief is a guess about the problem.</h2>
-      <p class="vb-sub">Pick the one that sounds like yours. We’ll show you the questions we ask before anything gets built.</p>
-    </div>
-    <div class="vb" data-vb>
-      <div class="vb-tabs" role="tablist" aria-label="Choose a brief">
-        ${briefs.map((b, i) => `<button class="vb-tab" role="tab" id="vt${i}" aria-controls="vp${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span>${b.tab}</span></button>`).join('')}
-      </div>
-      <div class="vb-row">
-        ${briefs.map((b, i) => `<div class="vb-p${i === 0 ? ' is-on' : ''}" data-i="${i}">
-          <video class="vb-v" muted autoplay loop playsinline preload="none" poster="/assets/img/brief-${i + 1}.webp" data-src="/assets/video/brief-${i + 1}.mp4" data-src-sm="/assets/video/brief-${i + 1}-sm.mp4" aria-hidden="true"></video>
-          <div class="vb-body" role="tabpanel" id="vp${i}" aria-labelledby="vt${i}"${i ? ' hidden' : ''}>
+<section class="vcs" aria-labelledby="cx-h">
+  <div class="wrap vc-head">
+    <h2 id="cx-h">Every brief is a guess about the problem.</h2>
+    <p>Pick the one that sounds like yours. We’ll show you the questions we ask before anything gets built.</p>
+  </div>
+  <div class="vc" data-vc role="region" aria-roledescription="carousel" aria-label="Briefs we hear">
+    <div class="vc-view">
+      <ul class="vc-track">
+        ${briefs.map((b, i) => `<li class="vc-s${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${briefs.length}">
+          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-${i + 1}.webp" data-src="/assets/video/brief-${i + 1}.mp4" data-src-sm="/assets/video/brief-${i + 1}-sm.mp4" aria-hidden="true"></video>
+          <div class="vc-shade" aria-hidden="true"></div>
+          <p class="vc-q">${esc(b.tab)}</p>
+          <div class="vc-body">
             <h3>${esc(b.q)}</h3>
-            <div class="vb-opts">${b.opts.map(o => `<button class="copt" aria-pressed="false"><span class="box"></span>${esc(o)}</button>`).join('')}</div>
-            <div class="vb-find">${b.a ? `<p>${esc(b.a)}</p>` : ''}<p class="strong">${esc(b.b)}</p></div>
-            <a class="btn vb-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Discuss this in a 15-min call ${arr}</a>
+            <div class="vc-opts">${b.opts.map(o => `<button type="button" class="vc-o" aria-pressed="false">${esc(o)}</button>`).join('')}</div>
+            <p class="vc-find">${b.a ? `<span>${esc(b.a)}</span> ` : ''}${esc(b.b)}</p>
+            <a class="vc-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Discuss this in a 15-min call ${arr}</a>
           </div>
-        </div>`).join('')}
-      </div>
+        </li>`).join('')}
+      </ul>
+    </div>
+    <div class="wrap vc-bar">
+      <div class="vc-prog" role="tablist" aria-label="Choose a brief">${briefs.map((b, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${esc(b.tab)}"><i></i><span>${esc(b.tab)}</span></button>`).join('')}</div>
+      <div class="vc-nav"><button type="button" class="vc-prev" aria-label="Previous brief">&larr;</button><button type="button" class="vc-next" aria-label="Next brief">&rarr;</button></div>
     </div>
   </div>
 </section>
