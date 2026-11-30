@@ -2758,3 +2758,6 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 /* websites fold */
 .hp-sites .dv{margin-bottom:0}
 @media (max-width:760px){.hp-work-row li{width:78vw}}
+
+/* websites: ten projects, so a tighter list that scrolls on desktop */
+@media (min-width:901px){.dv-side{max-height:640px;overflow-y:auto;scrollbar-width:thin;padding-right:6px}.dv-pick{gap:6px}.dv-pick button{padding:13px 18px}.dv-pick span{font-size:16px}}
