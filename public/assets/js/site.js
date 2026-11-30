@@ -809,7 +809,7 @@
       const stage = el.querySelector('.dcf-stage');
       const cards = [...el.querySelectorAll('.dcf-card')], n = cards.length; if (!n) return;
       const shades = cards.map(c => c.querySelector('.dcf-shade'));
-      const AUTO = 1.3; /* ads per second when the page is still */
+      const AUTO = 1.1; /* ads per second, always turning */
       let base = +el.dataset.start || 0, drift = 0, vel = 0, scr = null, inView = false, hover = false, drag = null, target = null;
       let pos = base, prevPos = pos, lean = 0, cw = 0, R = 0, ARC = 0, P = 1000, lastT = 0, still = 0, near = -1;
       const wrapO = o => { o = ((o % n) + n) % n; return o > n / 2 ? o - n : o; };
@@ -830,13 +830,16 @@
           if (!c._v) { c.style.visibility = ''; c._v = 1; }
           const th = o * ARC * Math.PI / 180, lift = Math.max(0, 1 - a) * cw * .12;
           const x = R * Math.sin(th), z = -R * (1 - Math.cos(th)) + lift, xs = x * P / (P - z); /* project x ourselves */
-          c.style.transform = `translateX(${xs.toFixed(1)}px) perspective(${P}px) translateZ(${z.toFixed(1)}px) rotateY(${(o * ARC).toFixed(2)}deg) rotateX(${lean.toFixed(2)}deg)`;
-          c.style.zIndex = 100 - Math.round(a * 10);
+          const ht = c._t || 0, hx = ht ? (c._mx || 0) : 0, hy = ht ? (c._my || 0) : 0; /* hover: lift forward and tilt toward the cursor */
+          c.style.transform = `translateX(${xs.toFixed(1)}px) perspective(${P}px) translateZ(${(z + ht * cw * .16).toFixed(1)}px) rotateY(${(o * ARC * (1 - ht) + hx * 22 * ht).toFixed(2)}deg) rotateX(${(lean * (1 - ht) - hy * 16 * ht).toFixed(2)}deg) scale(${(1 + ht * .06).toFixed(3)})`;
+          c.style.zIndex = 100 - Math.round(a * 10) + Math.round(ht * 60);
           shades[i].style.opacity = Math.min(.82, a * .2 + a * a * .04).toFixed(3);
         }
         if (nn !== near) { if (near > -1) { cards[near].classList.remove('is-on'); cards[near].setAttribute('aria-hidden', 'true'); } cards[nn].classList.add('is-on'); cards[nn].setAttribute('aria-hidden', 'false'); near = nn; }
       }
-      el.addEventListener('mouseenter', () => { hover = true; }); el.addEventListener('mouseleave', () => { hover = false; });
+      let hc = -1, spd = 1;
+      stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const c = e.target.closest && e.target.closest('.dcf-card'); hc = c ? cards.indexOf(c) : -1; if (c) { const b = c.getBoundingClientRect(); c._mx = (e.clientX - b.left) / b.width - .5; c._my = (e.clientY - b.top) / b.height - .5; } });
+      stage.addEventListener('pointerleave', () => { hc = -1; });
       const unit = () => cw * 1.04;
       stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, b: base, id: e.pointerId, on: false, t: performance.now(), lx: e.clientX, v: 0 }; target = null; });
       w.addEventListener('pointermove', e => {
@@ -869,10 +872,11 @@
             if (target !== null) { const t = target - base; base += t * (1 - Math.exp(-dt * 8)); if (Math.abs(t) < .002) { base = target; target = null; } }
             else {
               vel *= Math.exp(-dt * 2.6); base += vel * dt;
-              const want = !hover && !d.hidden && still > .9 ? AUTO : 0; /* hold the front ad a moment, then spin */
-              drift += want * Math.min(1, (still - .9) * 2) * dt;
+              spd += ((hc > -1 ? .06 : 1) - spd) * (1 - Math.exp(-dt * 5)); /* always turning; nearly still while a creative is hovered */
+              if (!d.hidden) drift += AUTO * spd * dt;
             }
           }
+          cards.forEach((c, i) => { c._t = (c._t || 0) + ((i === hc ? 1 : 0) - (c._t || 0)) * (1 - Math.exp(-dt * 9)); if (c._t < .001) c._t = 0; });
           pos = base + drift + scr;
           const speed = (pos - prevPos) / Math.max(dt, .001); prevPos = pos;
           const want = Math.max(-8, Math.min(8, speed * 1.1));

@@ -2844,3 +2844,5 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 /* logo strip: top brands sit fully in view at first glance; the drift starts once the section is on screen */
 .lw .lw-track,.lw .lw-row:nth-child(2) .lw-track{margin-left:max(10vw,calc((100vw - var(--max)) / 2 + var(--pad) + 4vw))}
 .lw:not(.is-live) .lw-track{animation-play-state:paused!important}
+
+.dcf-card{cursor:pointer}.dcf-card.is-on{cursor:zoom-in}
