@@ -2830,3 +2830,8 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .vc-head{margin-bottom:clamp(28px,3.5vw,48px)}
 .vc-head h2{font-size:clamp(40px,4.6vw,72px)}
 @media (max-width:760px){.vc-s{height:auto;min-height:0;aspect-ratio:3/4.6}.vc-cta{letter-spacing:.06em;font-size:12px;padding:15px 18px}.vc-o{padding:8px 13px;font-size:13px}}
+/* design work as three back-to-back folds (no tabs) */
+.dx-lbl{display:flex;align-items:baseline;gap:14px;margin:0 0 28px;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(243,238,230,.75)}
+.dx-lbl b{font-weight:500;color:#e7b494}
+.dx-film{padding-top:clamp(56px,7vw,110px);border-top:1px solid rgba(243,238,230,.1);margin-top:clamp(40px,5vw,72px)}
+.hp-sites .dcap-head{margin-bottom:40px}

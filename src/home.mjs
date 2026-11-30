@@ -261,9 +261,9 @@ function homeBody() {
     <p class="dcap-sub rv" style="--d:1">Every ad, page and film starts with behavioural intelligence: where attention lands first, what earns trust in a glance, and what tips someone from browsing to buying. Then we design for that moment.</p>
   </div>
   <div class="dx" data-dx>
-    <div class="wrap"><div class="dx-tabs" role="tablist" aria-label="Work by format">${DX_TABS.map(([k, l], i) => `<button role="tab" id="dxt-${k}" aria-controls="dxp-${k}" aria-selected="${i ? 'false' : 'true'}" data-k="${k}"${i ? ' tabindex="-1"' : ''}>${l}</button>`).join('')}<i class="dx-ink" aria-hidden="true"></i></div></div>
+    <div class="wrap"><p class="dx-lbl"><b>01</b> Ads</p></div>
 
-    <div class="dx-panel is-on" id="dxp-ads" role="tabpanel" aria-labelledby="dxt-ads">
+    <div class="dx-panel" id="dxp-ads">
       <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
         <div class="dcf-stage"><ul class="dcf-ring">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="900" height="1122" loading="lazy" decoding="async" draggable="false"><i class="dcf-shade"></i></li>`).join('')}</ul></div>
       </div>
@@ -272,7 +272,8 @@ function homeBody() {
       </div>
     </div>
 
-    <div class="dx-panel" id="dxp-film" role="tabpanel" aria-labelledby="dxt-film" hidden>
+    <div class="dx-panel dx-film" id="dxp-film">
+      <div class="wrap"><p class="dx-lbl"><b>02</b> Motion and AI films</p></div>
       <div class="wrap df" data-df>
         <figure class="df-reel"><video data-src="/assets/video/dc/showreel-v3.mp4" poster="/assets/video/dc/showreel.webp" muted loop playsinline preload="none" aria-label="Design showreel: ad creatives, UI/UX, motion and AI work"></video><figcaption>Showreel</figcaption></figure>
         <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
@@ -549,7 +550,7 @@ export function home() {
   const sites = `<!-- WEBSITES: Dhiren's store pages on laptop and phone -->
 <section class="dcap hp-sites" aria-labelledby="ws-h">
   <div class="wrap dcap-head">
-    <p class="mono dcap-k">Websites and UI/UX</p>
+    <p class="dx-lbl"><b>03</b> Websites and UI/UX</p>
     <h2 id="ws-h" class="rv">Pages built around the next question a buyer asks.</h2>
     <p class="dcap-sub rv" style="--d:1">Real websites and brand-store pages, from consumer brands to healthcare and government technology, shown scrolling on desktop and mobile. Pick one to see why it works.</p>
   </div>
@@ -572,7 +573,7 @@ export function home() {
   </div>
 </section></div>
 `;
-  const body = HOME_KEEP.map(k => B[k] + (k === 'DESIGN CAPABILITIES' ? work + sites + about : '')).join('');
+  const body = HOME_KEEP.map(k => B[k] + (k === 'DESIGN CAPABILITIES' ? sites + work + about : '')).join('');
   return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: true });
 }
 export function homeMoved(keys) { const B = blocks(); return keys.map(k => { if (!B[k]) throw new Error('home block missing: ' + k); return B[k]; }).join(''); }

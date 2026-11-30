@@ -888,6 +888,7 @@
     d.querySelectorAll('[data-dx]:not([data-b])').forEach(dx => {
       dx.dataset.b = 1;
       const tabs = [...dx.querySelectorAll('[role="tab"]')], ink = dx.querySelector('.dx-ink');
+      if (!tabs.length || !ink) return; /* no tab bar: panels are shown as stacked folds */
       const moveInk = t => { ink.style.width = t.offsetWidth + 'px'; ink.style.transform = `translateX(${t.offsetLeft}px)`; };
       const show = t => {
         tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; const p = d.getElementById(x.getAttribute('aria-controls')); p.hidden = !on; p.classList.toggle('is-in', on); });
