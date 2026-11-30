@@ -140,7 +140,7 @@ function homeBody() {
 <!-- CLIENTS -->
 <section class="clients" aria-labelledby="cl-h">
   <div class="wrap">
-    <p class="mono c-muted rv">Worked with · ${clients.length} organisations</p>
+    <p class="mono c-muted rv">Worked with</p>
     <h2 id="cl-h" class="rv" style="--d:1">Brands that got curious<br><span style="color:var(--muted-2)">about how their customers behave.</span></h2>
   </div>
   <div class="lw rv" style="--d:2">
