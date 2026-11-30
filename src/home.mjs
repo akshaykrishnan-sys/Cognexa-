@@ -546,7 +546,15 @@ function hpBody(B) {
 const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'PROOF', 'FINAL CTA'];
 export function home() {
   const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
-  const body = hpBody(B);
-  return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: false });
+  const work = `<!-- SELECTED WORK: real results from the design practice -->
+<div class="hp"><section class="hp-sec hp-work" id="work" aria-labelledby="wk-h">
+  <div class="wrap">
+    <div class="hp-work-head"><p class="hp-label rv">Selected work</p><h2 id="wk-h" class="hp-h2 rv">Design that earns attention, <em>and moves a number.</em></h2><p class="hp-note rv">Delivered by Cognexa’s design practice, led by Dhiren Sharma. Results are as reported for each project.</p></div>
+    <div class="hp-cases">${HP_WORK.map(([im, c, ind, big, unit, d], i) => `<article class="hp-case rv" style="--d:${i % 2}"><figure><img src="${im}" alt="${esc(c)} project" loading="lazy"></figure><p class="hp-meta"><b>${esc(c)}</b>${esc(ind)}</p><p class="hp-big">${esc(big)}<span>${esc(unit)}</span></p><p class="hp-case-d">${esc(d)}</p></article>`).join('')}</div>
+  </div>
+</section></div>
+`;
+  const body = HOME_KEEP.map(k => B[k] + (k === 'DESIGN CAPABILITIES' ? work : '')).join('');
+  return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: true });
 }
 export function homeMoved(keys) { const B = blocks(); return keys.map(k => { if (!B[k]) throw new Error('home block missing: ' + k); return B[k]; }).join(''); }
