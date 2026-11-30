@@ -63,7 +63,7 @@ const botAnn = [['Trust?', 56, 'What happens if something goes wrong, and can th
 
 const HX_ROW1 = ['ai-ks-tortoise', 'ui-mock-devin', 'showreel', 'ai-ks-floral', 'ui-mock-pelican', 'film-v10', 'ai-pelican', 'ui-mock-morgan', 'hero-pause', 'ai-ks-sleeves', 'ui-mock-pouch'];
 const HX_ROW2 = ['ks-sleeve-7', 'cx-maison-celia', 'cx-collide', 'cx-chimney-fire', 'ks-navratri-0', 'cx-ugly-face', 'cx-noomf', 'cx-lanes', 'cx-bohempia', 'cx-flower-bar'];
-const DX_TABS = [['ads', 'Ads'], ['film', 'Motion & AI films'], ['web', 'Websites & UI/UX']];
+const DX_TABS = [['ads', 'Ads'], ['film', 'Motion and AI films']];
 const DV = [['pelican', 'Pelican', 'iPhone brand-story page', 'Benefits ordered by the question a buyer asks next, so the page answers before doubt sets in.'], ['morgan', 'Kate Spade NY', 'Morgan wallets page', 'One hero product per screen: fewer choices, faster yes.'], ['devin', 'Kate Spade NY', 'Devin clutch page', 'Close-up texture before price, so value is felt before it is judged.'], ['pouch', 'Case-Mate', 'Waterproof pouch page', 'Proof shown in use, in water, which removes the risk a buyer is weighing.']];
 const DF_AI = [['ai-ks-tortoise', 'AI product film'], ['ai-ks-floral', 'AI product film'], ['ai-ks-sleeves', 'AI product film'], ['ai-pelican', 'AI product launch']];
 const DF_MG = [['mg-podosphere', 'Explainer'], ['mg-vision-ai', 'Product explainer'], ['mg-never-slow', 'Kinetic type'], ['mg-security', '3D motion'], ['mg-it-team', 'Character animation'], ['mg-business', 'Motion graphics']];
@@ -277,16 +277,6 @@ function homeBody() {
       </div>
     </div>
 
-    <div class="dx-panel" id="dxp-web" role="tabpanel" aria-labelledby="dxt-web" hidden>
-      <div class="wrap dv" data-dv>
-        <div class="dv-stage">
-          <figure class="dv-laptop"><div class="dv-lid"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-web.webp" alt="${esc(DV[0][1])}: desktop page" loading="lazy" decoding="async"></div></div><div class="dv-base"></div></figure>
-          <figure class="dv-phone"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-mob.webp" alt="${esc(DV[0][1])}: mobile page" loading="lazy" decoding="async"></div></figure>
-        </div>
-        <div class="dv-side">
-          <ul class="dv-pick">${DV.map(([k, b, t, why], i) => `<li><button type="button" data-k="${k}" aria-pressed="${i ? 'false' : 'true'}"><b>${esc(b)}</b><span>${esc(t)}</span><em>${esc(why)}</em></button></li>`).join('')}</ul>
-        </div>
-      </div>
     </div>
   </div>
   <div class="wrap"><ul class="dcap-chips">${['Attention: the first place the eye lands', 'Pattern interrupt: the scroll stops', 'Cognitive ease: understood in a second', 'Social proof: others already chose it', 'Choice architecture: one clear next step', 'Memory cues: recalled at the shelf'].map(c => `<li>${c}</li>`).join('')}</ul></div>
@@ -546,15 +536,40 @@ function hpBody(B) {
 const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'PROOF', 'FINAL CTA'];
 export function home() {
   const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
-  const work = `<!-- SELECTED WORK: real results from the design practice -->
+  const card = ([im, c, ind, big, unit, d], dup) => `<li${dup ? ' aria-hidden="true"' : ''}><article class="hp-case"><figure><img src="${im}" alt="${dup ? '' : esc(c) + ' project'}" loading="lazy" draggable="false"></figure><p class="hp-meta"><b>${esc(c)}</b>${esc(ind)}</p><p class="hp-big">${esc(big)}<span>${esc(unit)}</span></p><p class="hp-case-d">${esc(d)}</p></article></li>`;
+  const work = `<!-- SELECTED WORK: real results from the design practice, as a drifting carousel -->
 <div class="hp"><section class="hp-sec hp-work" id="work" aria-labelledby="wk-h">
+  <div class="wrap hp-work-head"><p class="hp-label rv">Selected work</p><h2 id="wk-h" class="hp-h2 rv">Design that earns attention, and moves a number.</h2><p class="hp-note rv">Delivered by Cognexa’s design practice, led by Dhiren Sharma. Results are as reported for each project.</p></div>
+  <div class="dcap-row hp-work-row" style="--n:${HP_WORK.length}" aria-label="Project results"><ul class="dcap-track">${[0, 1, 2].map(k => HP_WORK.map(w => card(w, k)).join('')).join('')}</ul></div>
+</section></div>
+`;
+  const sites = `<!-- WEBSITES: Dhiren's store pages on laptop and phone -->
+<section class="dcap hp-sites" aria-labelledby="ws-h">
+  <div class="wrap dcap-head">
+    <p class="mono dcap-k">Websites and UI/UX</p>
+    <h2 id="ws-h" class="rv">Pages built around the next question a buyer asks.</h2>
+    <p class="dcap-sub rv" style="--d:1">Real brand-store pages for Pelican, Kate Spade NY and Case-Mate, shown scrolling on desktop and mobile. Pick one to see why it works.</p>
+  </div>
+      <div class="wrap dv" data-dv>
+        <div class="dv-stage">
+          <figure class="dv-laptop"><div class="dv-lid"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-web.webp" alt="${esc(DV[0][1])}: desktop page" loading="lazy" decoding="async"></div></div><div class="dv-base"></div></figure>
+          <figure class="dv-phone"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-mob.webp" alt="${esc(DV[0][1])}: mobile page" loading="lazy" decoding="async"></div></figure>
+        </div>
+        <div class="dv-side">
+          <ul class="dv-pick">${DV.map(([k, b, t, why], i) => `<li><button type="button" data-k="${k}" aria-pressed="${i ? 'false' : 'true'}"><b>${esc(b)}</b><span>${esc(t)}</span><em>${esc(why)}</em></button></li>`).join('')}</ul>
+        </div>
+    </section>
+`;
+  const about = `<!-- ABOUT: the people behind Cognexa -->
+<div class="hp"><section class="hp-sec hp-people" id="about" aria-labelledby="ab-h">
   <div class="wrap">
-    <div class="hp-work-head"><p class="hp-label rv">Selected work</p><h2 id="wk-h" class="hp-h2 rv">Design that earns attention, <em>and moves a number.</em></h2><p class="hp-note rv">Delivered by Cognexa’s design practice, led by Dhiren Sharma. Results are as reported for each project.</p></div>
-    <div class="hp-cases">${HP_WORK.map(([im, c, ind, big, unit, d], i) => `<article class="hp-case rv" style="--d:${i % 2}"><figure><img src="${im}" alt="${esc(c)} project" loading="lazy"></figure><p class="hp-meta"><b>${esc(c)}</b>${esc(ind)}</p><p class="hp-big">${esc(big)}<span>${esc(unit)}</span></p><p class="hp-case-d">${esc(d)}</p></article>`).join('')}</div>
+    <div class="hp-grid"><p class="hp-label rv">About Cognexa</p><div><h2 id="ab-h" class="hp-h2 rv">Three disciplines, one shared question: why do people decide the way they do?</h2><p class="hp-note rv">A UK-registered consultancy with offices in London and Bangalore, combining behavioural science, strategy, design and technology. Design practice led by Dhiren Sharma, designer and neuromarketer.</p></div></div>
+    <div class="hp-people-row">${HP_PEOPLE.map(([im, n, r, b], i) => `<article class="rv" style="--d:${i}"><figure><img src="${img(im)}" alt="Portrait of ${esc(n)}" width="632" height="840" loading="lazy"></figure><h3>${esc(n)}</h3><p class="r">${esc(r)}</p><p class="b">${esc(b)}</p></article>`).join('')}</div>
+    <div class="hp-ctas rv"><a class="hp-btn" href="/about/">More about us ${arr}</a></div>
   </div>
 </section></div>
 `;
-  const body = HOME_KEEP.map(k => B[k] + (k === 'DESIGN CAPABILITIES' ? work : '')).join('');
+  const body = HOME_KEEP.map(k => B[k] + (k === 'DESIGN CAPABILITIES' ? work + sites + about : '')).join('');
   return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: true });
 }
 export function homeMoved(keys) { const B = blocks(); return keys.map(k => { if (!B[k]) throw new Error('home block missing: ' + k); return B[k]; }).join(''); }

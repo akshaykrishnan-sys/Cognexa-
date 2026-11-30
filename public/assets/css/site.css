@@ -2744,3 +2744,17 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
   .mcta{background:#141414!important;border-radius:0!important;font-size:14px!important;letter-spacing:.1em;text-transform:uppercase}
 }
 .hp-work .hp-cases{padding-top:0}
+/* Squarespace-style type everywhere on these folds: one sans family, no italic serif */
+.hp{--ser:var(--display)}
+.hp em,.hp h1 em,.hp h2 em,.hp h3 em{font-family:inherit!important;font-style:normal!important;color:inherit!important}
+.hp-big{font-family:var(--display)!important;font-weight:400;letter-spacing:-.04em}
+/* selected work carousel */
+.hp-work{padding-bottom:clamp(72px,8vw,120px)}
+.hp-work-row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.hp-work-row .dcap-track{gap:clamp(24px,2.6vw,40px);padding:0 var(--pad)}
+.hp-work-row li{flex:none;width:clamp(280px,30vw,440px);background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.hp-work-row .hp-case figure{aspect-ratio:4/3}
+.hp-work-row img{width:100%!important;height:100%!important}
+/* websites fold */
+.hp-sites .dv{margin-bottom:0}
+@media (max-width:760px){.hp-work-row li{width:78vw}}
