@@ -1048,3 +1048,46 @@
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
+
+/* proof chart: pick an outcome and the line redraws to it; move across the chart to ride the line; stages light up their stretch */
+(() => {
+  const ch = document.querySelector('.proof .chart'); if (!ch) return;
+  const svg = ch.querySelector('svg'), lis = [...ch.querySelectorAll('ul li')], st = document.querySelector('.proof .stages-x');
+  const stages = st ? [...st.children] : [];
+  const p0 = svg.querySelector('.draw0'), draws = [...svg.querySelectorAll('.draw')], end = svg.querySelector('.endpt');
+  if (!p0 || !draws.length || !lis.length) return;
+  const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const band = mk('rect', { class: 'pf-band', x: 0, y: 0, width: 260.5, height: 300 });
+  const guide = mk('line', { class: 'pf-guide', x1: 0, x2: 0, y1: 0, y2: 300 });
+  const rider = mk('circle', { class: 'pf-rider', r: 7, cx: 0, cy: 0 });
+  const tag = mk('text', { class: 'pf-tag', x: 1012, y: 12, 'text-anchor': 'end' });
+  svg.insertBefore(band, svg.firstChild); svg.appendChild(guide); svg.appendChild(rider); svg.appendChild(tag);
+  const yAt = x => { const p = x < 521 ? p0 : draws[0], L = p.getTotalLength(); let lo = 0, hi = L;
+    for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (p.getPointAtLength(m).x < x) lo = m; else hi = m; } return p.getPointAtLength(lo).y; };
+  const hot = i => { stages.forEach((d, k) => d.classList.toggle('is-hot', k === i)); st && st.classList.toggle('pf-hot', i >= 0);
+    band.classList.toggle('on', i >= 0); if (i >= 0) band.style.transform = `translateX(${i * 260.5}px)`; };
+  const ride = x => { const y = yAt(x); guide.setAttribute('x1', x); guide.setAttribute('x2', x); rider.setAttribute('cx', x); rider.setAttribute('cy', y);
+    guide.classList.add('on'); rider.classList.add('on'); hot(Math.min(3, Math.floor(x / 260.5))); };
+  const calm = () => { guide.classList.remove('on'); rider.classList.remove('on'); hot(-1); };
+  let k = 0, auto = 0, idle = 0;
+  const pick = (i, user) => { k = i; ch.classList.add('pf-on'); lis.forEach((l, j) => { l.classList.toggle('is-on', j === i); l.setAttribute('aria-pressed', j === i); });
+    tag.textContent = lis[i].textContent.replace(/\.$/, '') + ' moved.';
+    draws.forEach(p => { const L = p.getTotalLength(); p.animate([{ strokeDasharray: L, strokeDashoffset: L }, { strokeDasharray: L, strokeDashoffset: 0 }], { duration: 1100, easing: 'cubic-bezier(.6,0,.2,1)' }); });
+    tag.animate([{ opacity: 0 }, { opacity: 0, offset: .75 }, { opacity: 1 }], { duration: 1300 });
+    end.animate([{ transform: 'scale(0)' }, { transform: 'scale(0)', offset: .8 }, { transform: 'scale(1.5)', offset: .9 }, { transform: 'scale(1)' }], { duration: 1300 });
+    if (user) { idle = Date.now(); } };
+  lis.forEach((l, i) => { l.tabIndex = 0; l.setAttribute('role', 'button');
+    l.addEventListener('mouseenter', () => { if (k !== i) pick(i, 1); else idle = Date.now(); });
+    l.addEventListener('click', () => pick(i, 1));
+    l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, 1); } }); });
+  const toX = e => { const m = svg.getScreenCTM(); if (!m) return null; const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(m.inverse()).x; };
+  svg.addEventListener('pointermove', e => { const x = toX(e); if (x == null) return; idle = Date.now(); ride(Math.max(0, Math.min(1032, x))); });
+  svg.addEventListener('pointerleave', calm);
+  stages.forEach((d, i) => { d.addEventListener('mouseenter', () => { idle = Date.now(); ride(i * 260.5 + 130); });
+    d.addEventListener('mouseleave', calm); d.addEventListener('click', () => ride(i * 260.5 + 130)); });
+  new IntersectionObserver(([en]) => {
+    clearInterval(auto);
+    if (en.isIntersecting) { if (!ch.classList.contains('pf-on')) setTimeout(() => pick(0), 1600);
+      auto = setInterval(() => { if (document.hidden || Date.now() - idle < 6000) return; pick((k + 1) % lis.length); }, 3200); }
+  }, { threshold: .4 }).observe(ch);
+})();
