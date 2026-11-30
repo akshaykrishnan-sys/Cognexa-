@@ -1,0 +1,51 @@
+# Cognexa
+
+> Cognexa (Cognexa Digital) is a behavioural consumer insights agency with offices in London, UK and Bangalore, India. We find the moment people hesitate, then design the strategy, experience, content and technology that changes the behaviour and moves a business number.
+
+How we work: Find, Frame, Make, Move. We diagnose the behaviour behind a brief before anything is built, and we measure outcomes such as conversion, adoption and customer value.
+
+Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Bangalore). Book a 15-minute fit call: https://cognexadigital.com/contact/
+
+## Main
+
+- [Cognexa: Behavioural Consumer Insights Agency](https://cognexadigital.com/): Behavioural science and consumer insights for brands that want to understand why people decide. Offices in London and Bangalore.
+- [Behavioural Services Across 8 Disciplines](https://cognexadigital.com/services/): Eight disciplines and 64 services, one behavioural method: marketing, consulting, web, software, UX, video, ads and film.
+- [Behavioural Insights by Industry](https://cognexadigital.com/industries/): Behavioural insights for e-commerce, B2B and SaaS, healthcare, education and fintech. See how people decide in your industry.
+- [Case studies](https://cognexadigital.com/case-studies/): Selected projects, the behaviour behind each one and what moved. Case studies from Cognexa across five industries.
+- [About Cognexa: Behavioural Intelligence Agency](https://cognexadigital.com/about/): Meet the team behind Cognexa, a behavioural consumer insights agency with offices in London and Bangalore.
+- [Book a Call, London and Bangalore](https://cognexadigital.com/contact/): Pick a time and tell us the brief. Offices in London, UK and Bangalore, India.
+- [Thinking: Behavioural Insight Articles](https://cognexadigital.com/thinking/): Research and articles on how people decide, from checkout hesitation to technology adoption.
+- [Hesitation check](https://cognexadigital.com/check/): A 2-minute hesitation check from Cognexa. Five questions show the behaviour most likely holding your results back, with three first moves.
+
+## Services
+
+- [Behavioural Digital Marketing Agency](https://cognexadigital.com/services/digital-marketing/): Eight digital marketing services on one behavioural backbone: SEO, GEO and AEO, content, social, email, CRO, analytics and reputation.
+- [Paid Advertising Agency](https://cognexadigital.com/services/paid-media/): Paid advertising across every channel, backed by message-match and proof. Early signals in 2 to 4 weeks.
+- [Behavioural Video Production](https://cognexadigital.com/services/video-creation/): Story-led video built around emotional arc. Script, shoot, edit and delivery with one point of contact.
+- [UX Research and Design Agency](https://cognexadigital.com/services/ux-design/): Research-led UX design built around attention, memory and choice architecture. Audits take 2 to 3 weeks.
+- [Web Development Built for Behaviour](https://cognexadigital.com/services/web-development/): Fast, reliable websites that remove friction between intent and action. Platforms include Shopify, WooCommerce, WordPress and Webflow.
+- [Corporate Film Production](https://cognexadigital.com/services/corporate-films/): Long-form brand narrative that builds authority and trust. Crews and schedules planned around your sites.
+- [Behavioural Consulting and Growth Strategy](https://cognexadigital.com/services/consulting/): Behavioural consulting that turns insight into a prioritised growth plan, with decisions owned by your leadership team.
+- [Custom Software Development](https://cognexadigital.com/services/software-development/): Custom products and internal tools engineered around how people really make decisions. Discovery takes 2 to 4 weeks.
+
+## Industries
+
+- [Behavioural Insights for E-commerce](https://cognexadigital.com/industries/e-commerce/): How e-commerce shoppers decide, where they stall and what to change. Behavioural research and design from Cognexa.
+- [Behavioural Insights for B2B and SaaS](https://cognexadigital.com/industries/b2b-saas/): How B2B buying committees decide, where deals stall and what to change. Research and design from Cognexa.
+- [Behavioural Insights for Healthcare](https://cognexadigital.com/industries/healthcare/): How patients decide to seek care, where they hesitate and what to change. Research and design from Cognexa.
+- [Behavioural Insights for Education](https://cognexadigital.com/industries/education/): How learners and parents decide, where they stall and what to change. Research and design from Cognexa.
+- [Behavioural Insights for Fintech](https://cognexadigital.com/industries/fintech/): How people decide with money, where trust breaks and what to change. Research and design from Cognexa.
+
+## Case studies
+
+- [Checkout trust gap closed - Case study](https://cognexadigital.com/case-studies/checkout-trust-gap-closed/): A fashion and D2C brand saw shoppers reach checkout and stop. We found the doubt and made the last step feel safe.
+
+## Thinking
+
+- [Trust signals that cost nothing](https://cognexadigital.com/thinking/trust-signals-that-cost-nothing/): Small reassurances at the right moment often do more than a discount. The cheap, honest trust signals that answer a shopper’s silent doubts.
+- [What should AI be allowed to speed up?](https://cognexadigital.com/thinking/what-should-ai-speed-up/): Speed needs direction. How to decide which decisions AI can safely speed up, which need a human check, and which should stay with a person.
+- [The five-second rule, applied to a homepage](https://cognexadigital.com/thinking/five-second-rule-homepage/): What a first-time visitor understands in five seconds: what this is, why to trust it and what happens next. A homepage test you can run today.
+- [Loss aversion on a pricing page](https://cognexadigital.com/thinking/loss-aversion-pricing-page/): Why the same price reads differently depending on what sits beside it.
+- [Adoption is a behaviour problem](https://cognexadigital.com/thinking/adoption-is-a-behaviour-problem/): Teams adopt a system when the effort of changing feels worth it. Why good tools go unused, and how to design adoption as a behaviour.
+- [When channels tell different stories](https://cognexadigital.com/thinking/when-channels-tell-different-stories/): Search, social and email each make a promise. People notice when they disagree.
+- [Why Shoppers Hesitate at the Last Click](https://cognexadigital.com/thinking/why-shoppers-hesitate/): The brief says conversion. The behaviour says doubt. How a smaller, safer last step can reduce hesitation.

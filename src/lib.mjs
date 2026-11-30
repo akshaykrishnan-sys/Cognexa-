@@ -110,11 +110,20 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
   const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : `${title} - Cognexa`);
   if (seo) desc = seo[1];
   const ld = [...schema];
-  if (path === '/') ld.push({ '@type': 'Organization', name: 'Cognexa', url: SITE.url, logo: SITE.url + '/icon-512.png', image: SITE.url + '/icon-512.png', telephone: [SITE.telUK, SITE.telIN] },
-    { '@type': 'WebSite', name: 'Cognexa', url: SITE.url },
+  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', alternateName: 'Cognexa Digital', url: SITE.url,
+      logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png', width: 512, height: 512 }, image: SITE.url + '/icon-512.png',
+      description: 'Cognexa is a behavioural consumer insights agency in London and Bangalore. We find the moment people hesitate and design the strategy, experience, content and technology that moves them.',
+      email: 'hello@cognexadigital.com', telephone: [SITE.telUK, SITE.telIN], areaServed: ['United Kingdom', 'India', 'Worldwide'],
+      founder: [{ '@type': 'Person', name: 'Hari Bala Krishnan P' }, { '@type': 'Person', name: 'Akshay Krishnan' }, { '@type': 'Person', name: 'Hari Krishnan' }],
+      knowsAbout: ['Behavioural science', 'Consumer behaviour', 'Conversion rate optimisation', 'UX design', 'Digital marketing', 'Paid media', 'Web development', 'Software development', 'Video production', 'AI automation'],
+      contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telUK, areaServed: 'GB', availableLanguage: 'en' }, { '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telIN, areaServed: 'IN', availableLanguage: 'en' }] },
+    { '@type': 'WebSite', '@id': SITE.url + '/#website', name: 'Cognexa', alternateName: 'Cognexa Digital', url: SITE.url, inLanguage: 'en-GB', publisher: { '@id': SITE.url + '/#org' } },
     { '@type': 'ProfessionalService', name: 'Cognexa London', telephone: SITE.telUK, address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
     { '@type': 'ProfessionalService', name: 'Cognexa Bangalore', telephone: SITE.telIN, address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' } });
   if (crumbs) ld.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE.url + u })) });
+  if (path === '/thinking/why-shoppers-hesitate/') ld.push({ '@type': 'Article', headline: 'Why shoppers hesitate at the last click', description: desc, author: { '@type': 'Organization', name: 'Cognexa team' }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + img('22:17'), mainEntityOfPage: SITE.url + path });
+  if (!ld.some(n => /Page$|^Article$/.test(String(n['@type'])))) ld.push({ '@type': path === '/about/' ? 'AboutPage' : path === '/contact/' ? 'ContactPage' : ['/services/', '/thinking/', '/industries/', '/case-studies/'].includes(path) ? 'CollectionPage' : 'WebPage',
+    '@id': SITE.url + path + '#webpage', url: SITE.url + path, name: full, description: desc, inLanguage: 'en-GB', isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#org' } });
   const ldTag = ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>\n` : '';
   return `<!doctype html>
 <html lang="en">
@@ -128,6 +137,14 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE.url}${img('22:17')}">
+<meta property="og:url" content="${SITE.url}${path}">
+<meta property="og:site_name" content="Cognexa">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(full)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE.url}${img('22:17')}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 ${ldTag}<meta name="theme-color" content="#f3eee6">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="/favicon-96x96.png?v=4" type="image/png" sizes="96x96">
