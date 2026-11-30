@@ -2,18 +2,58 @@
   "note": "Our team has worked with these organisations. Logos are trademarks of their respective owners and do not imply endorsement.",
   "logos": [
     {
+      "name": "Kate Spade New York",
+      "logo": "/assets/img/client-katespade.webp",
+      "context": ""
+    },
+    {
+      "name": "Saint-Gobain",
+      "logo": "/assets/img/client-saint-gobain.webp",
+      "context": ""
+    },
+    {
+      "name": "Pelican",
+      "logo": "/assets/img/client-pelican.webp",
+      "context": ""
+    },
+    {
       "name": "TVS",
       "logo": "/assets/img/n250-43.webp",
       "context": ""
     },
     {
-      "name": "Trust Capital",
-      "logo": "/assets/img/n250-48.webp",
+      "name": "Case-Mate",
+      "logo": "/assets/img/client-casemate.webp",
+      "context": ""
+    },
+    {
+      "name": "Murugappa",
+      "logo": "/assets/img/n250-74.webp",
       "context": ""
     },
     {
       "name": "GMR",
       "logo": "/assets/img/n250-53.webp",
+      "context": ""
+    },
+    {
+      "name": "Synthite",
+      "logo": "/assets/img/client-synthite.webp",
+      "context": ""
+    },
+    {
+      "name": "Eurogrip",
+      "logo": "/assets/img/n250-85.webp",
+      "context": ""
+    },
+    {
+      "name": "BD",
+      "logo": "/assets/img/n250-69.webp",
+      "context": ""
+    },
+    {
+      "name": "Trust Capital",
+      "logo": "/assets/img/n250-48.webp",
       "context": ""
     },
     {
@@ -27,23 +67,8 @@
       "context": ""
     },
     {
-      "name": "BD",
-      "logo": "/assets/img/n250-69.webp",
-      "context": ""
-    },
-    {
-      "name": "Murugappa",
-      "logo": "/assets/img/n250-74.webp",
-      "context": ""
-    },
-    {
       "name": "Switch",
       "logo": "/assets/img/n250-79.webp",
-      "context": ""
-    },
-    {
-      "name": "Eurogrip",
-      "logo": "/assets/img/n250-85.webp",
       "context": ""
     },
     {
@@ -97,18 +122,8 @@
       "context": ""
     },
     {
-      "name": "Saint-Gobain",
-      "logo": "/assets/img/client-saint-gobain.webp",
-      "context": ""
-    },
-    {
       "name": "Sumeru Global",
       "logo": "/assets/img/client-sumeru-global.webp",
-      "context": ""
-    },
-    {
-      "name": "Synthite",
-      "logo": "/assets/img/client-synthite.webp",
       "context": ""
     }
   ],

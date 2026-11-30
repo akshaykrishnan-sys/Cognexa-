@@ -2840,3 +2840,7 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .df-saas{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .df-saas figure{aspect-ratio:16/9}
 @media (max-width:900px){.df-saas{grid-template-columns:1fr}}
+
+/* logo strip: top brands sit fully in view at first glance; the drift starts once the section is on screen */
+.lw .lw-track,.lw .lw-row:nth-child(2) .lw-track{margin-left:max(10vw,calc((100vw - var(--max)) / 2 + var(--pad) + 4vw))}
+.lw:not(.is-live) .lw-track{animation-play-state:paused!important}

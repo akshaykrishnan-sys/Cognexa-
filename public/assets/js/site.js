@@ -1029,3 +1029,18 @@
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
+
+/* logo strip: hold the first frame (top brands) until the strip is on screen */
+(function () {
+  const w = window, d = document;
+  function bind() {
+    d.querySelectorAll('.lw:not([data-lb])').forEach(lw => {
+      lw.dataset.lb = 1;
+      if (!('IntersectionObserver' in w)) { lw.classList.add('is-live'); return; }
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setTimeout(() => lw.classList.add('is-live'), 1200); io.disconnect(); } }, { threshold: .5 });
+      io.observe(lw);
+    });
+  }
+  const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
+})();
