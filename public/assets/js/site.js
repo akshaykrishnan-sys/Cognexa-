@@ -968,3 +968,21 @@
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
+
+/* hero slide 1: the last word of the headline cycles through decision moments */
+(function () {
+  const w = window, d = document;
+  function bind() {
+    d.querySelectorAll('.hxw[data-cycle]:not([data-b])').forEach(el => {
+      el.dataset.b = 1;
+      const words = el.dataset.cycle.split('|'), b = el.querySelector('b'); let i = 0;
+      setInterval(() => {
+        if (d.hidden) return;
+        b.classList.add('out');
+        setTimeout(() => { i = (i + 1) % words.length; b.textContent = words[i]; b.classList.remove('out'); b.classList.add('in'); void b.offsetWidth; b.classList.remove('in'); }, 450);
+      }, 2600);
+    });
+  }
+  const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
+})();

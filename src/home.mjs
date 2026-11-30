@@ -79,7 +79,7 @@ function homeBody() {
 <section class="hx hxc" aria-labelledby="h1">
   <div class="hxc-bg" aria-hidden="true"><video src="/assets/video/hero-mono.mp4" poster="/assets/img/hero-mono.webp" autoplay muted loop playsinline preload="auto"></video></div>
   <div class="wrap hxc-in">
-    <h1 id="h1">We design for the moment people decide.</h1>
+    <h1 id="h1" aria-label="We design for the moment people decide.">We design for the moment <span class="hxl">people <span class="hxw" aria-hidden="true" data-cycle="decide.|trust.|choose.|buy."><b>decide.</b></span></span></h1>
     <a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a>
   </div>
 </section>

@@ -2761,3 +2761,16 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 
 /* websites: ten projects, so a tighter list that scrolls on desktop */
 @media (min-width:901px){.dv-side{max-height:640px;overflow-y:auto;scrollbar-width:thin;padding-right:6px}.dv-pick{gap:6px}.dv-pick button{padding:13px 18px}.dv-pick span{font-size:16px}}
+/* hero slide 1: slow cinematic push-in on the film, and the last word cycles through decision moments */
+.hxc-bg video{animation:hx-push 16s ease-in-out infinite alternate!important}
+@keyframes hx-push{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.2%,-.6%)}}
+.hxw{display:inline-block;position:relative;height:1em;line-height:1;vertical-align:baseline;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hxw b{display:block;font-weight:inherit;color:#e7b494;animation:hx-word 10s cubic-bezier(.7,0,.25,1) infinite}
+@keyframes hx-word{0%,18%{transform:translateY(0)}22%,40%{transform:translateY(-100%)}44%,62%{transform:translateY(-200%)}66%,84%{transform:translateY(-300%)}88%,100%{transform:translateY(-400%)}}
+.hxw{height:1.04em}
+/* word swap v2: inline, sized to each word */
+.hxw{display:inline;height:auto;overflow:visible;padding:0;margin:0}
+.hxw b{display:inline-block;animation:none!important;transform:none;color:inherit;transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+.hxw b.out{opacity:0;transform:translateY(-.35em);filter:blur(4px)}
+.hxw b.in{opacity:0;transform:translateY(.35em);filter:blur(4px);transition:none}
+.hxl{display:block;white-space:nowrap}
