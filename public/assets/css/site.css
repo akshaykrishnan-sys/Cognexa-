@@ -2835,3 +2835,8 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .dx-lbl b{font-weight:500;color:#e7b494}
 .dx-film{padding-top:clamp(56px,7vw,110px);border-top:1px solid rgba(243,238,230,.1);margin-top:clamp(40px,5vw,72px)}
 .hp-sites .dcap-head{margin-bottom:40px}
+
+/* films: SaaS product films row */
+.df-saas{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.df-saas figure{aspect-ratio:16/9}
+@media (max-width:900px){.df-saas{grid-template-columns:1fr}}
