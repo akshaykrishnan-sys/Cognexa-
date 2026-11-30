@@ -148,12 +148,6 @@ function homeBody() {
   </div>
   <div class="wrap">
     <p class="fine">${esc(CL.note)}</p>
-    ${PT ? `<div class="gx io">
-      <div class="gx-stage">
-        <span class="gx-mark"><span class="gx-flow"><img src="${img(PT.logo)}" alt="${esc(PT.name)} logo" loading="lazy"><i></i><i></i></span></span>
-      </div>
-      <p class="gx-line">Our UI/UX partner <b>GoodUX</b> has designed for 2,000+ brands since 2012.</p>
-    </div>` : ''}
   </div>
 </section>
 
@@ -575,4 +569,10 @@ export function home() {
   const body = HOME_KEEP.map(k => B[k] + (k === 'DESIGN CAPABILITIES' ? sites + work + about : '')).join('');
   return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: true });
 }
+export const partnerStrip = () => PT ? `<div class="gx io">
+      <div class="gx-stage">
+        <span class="gx-mark"><span class="gx-flow"><img src="${img(PT.logo)}" alt="${esc(PT.name)} logo" loading="lazy"><i></i><i></i></span></span>
+      </div>
+      <p class="gx-line">We design and build with our UI/UX partner <b>GoodUX</b>, who have designed for 2,000+ brands since 2012.</p>
+    </div>` : '';
 export function homeMoved(keys) { const B = blocks(); return keys.map(k => { if (!B[k]) throw new Error('home block missing: ' + k); return B[k]; }).join(''); }

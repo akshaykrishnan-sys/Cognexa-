@@ -1,6 +1,6 @@
 import { img, esc, arr, withArr, page, SITE , CTA, CTA_SUB, IND, SETTINGS, videoBlock, mark, fpos } from './lib.mjs';
 import { ARTICLES, relatedCards } from './articles.mjs';
-import { homeMoved } from './home.mjs';
+import { homeMoved, partnerStrip } from './home.mjs';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 const tagCls = ['tag-amber', 'tag-blue', 'tag-blue', 'tag-rust', 'tag-amber'];
@@ -181,6 +181,7 @@ export function about() {
 <section class="sec-m bg-black"><div class="wrap">
   <p class="secl c-grey rv">06&nbsp;&nbsp;/&nbsp;&nbsp;WHAT WE DO</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">Four capabilities, one backbone</h2>
   <div class="capsx" style="margin-top:56px">${[['Strategy & Transformation', 'Clarify the change before building the machinery.', 'Digital strategy, transformation roadmaps, behavioural diagnosis, operating models'], ['Brand, Content & Growth', 'Make the meaning clear enough to convince people.', 'Brand strategy, narrative systems, content ecosystems, growth campaigns'], ['Experience & Product', 'Design around decisions as well as destinations.', 'Experience strategy, product design, service design, research and testing'], ['Technology & Automation', 'Build systems people can trust, use and sustain.', 'Web platforms, product engineering, AI automation, systems integration']].map(([h, l, d], i) => `<article class="capx rv" style="--d:${i % 2}"><p class="mono c-amber" style="font-size:12px">${pad2(i + 1)}</p><h3>${esc(h)}</h3><p class="l">${l}</p><p class="d">${d}</p></article>`).join('')}</div>
+  <div class="rv" style="margin-top:72px">${partnerStrip()}</div>
 </div></section>
 
 <section class="sec-m bg-paper"><div class="wrap">
