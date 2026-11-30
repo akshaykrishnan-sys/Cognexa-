@@ -32,8 +32,8 @@ export function hub() {
       <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="link" href="#questions">How we investigate</a></div>
     </div>
     <div class="ophoto io">
-      <img class="par" data-par="0.05" src="${img('177:44')}" style="${fpos('177:44')}" alt="A shopper with a trolley studying a supermarket shelf" fetchpriority="high">
-      ${mark('177:44', 'Price? shelf-edge label', 'tag-amber')}
+      <img class="par" data-par="0.05" src="/assets/img/svc-hero.webp" style="${fpos('/assets/img/svc-hero.webp')}" alt="A man in a café weighing up the menu before ordering" fetchpriority="high">
+      ${mark('/assets/img/svc-hero.webp', 'Which one? the menu', 'tag-amber')}
     </div>
     <div class="opath io" style="--n:5;--pw:640px">
       <div class="track">${[['01  /  TRIGGER', 'what prompts the moment'], ['02  /  CONTEXT', 'where & who with'], ['03  /  BIAS', 'what tips the weight'], ['04  /  FRICTION', 'what slows it'], ['05  /  CHOICE', 'what they do']].map(([b, s], i) => `<div class="node${i === 4 ? ' end' : ''}" style="--i:${i}"><b>${b}</b><small>${s}</small></div>`).join('')}</div>
