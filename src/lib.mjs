@@ -99,7 +99,7 @@ export function footer({ fit = false } = {}) {
     <a class="ftr-logo" href="/" aria-label="Cognexa home"><img src="/assets/img/logo-light.webp" alt="Cognexa" width="552" height="125" loading="lazy"></a>
     <div class="ftr-base">
       <p class="tl">${SITE.tagline}</p>
-      <p class="of"><span>London, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a></span><span><a href="/privacy/">Privacy policy</a></span></p>
+      <p class="of"><span>London, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a></span><span><a href="https://www.linkedin.com/company/cognexa-digital/" target="_blank" rel="noopener me">LinkedIn</a></span><span><a href="/privacy/">Privacy policy</a></span></p>
     </div>
   </div>
 </footer>`;
@@ -110,7 +110,7 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
   const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : `${title} - Cognexa`);
   if (seo) desc = seo[1];
   const ld = [...schema];
-  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', alternateName: 'Cognexa Digital', url: SITE.url,
+  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', alternateName: 'Cognexa Digital', url: SITE.url, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'],
       logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png', width: 512, height: 512 }, image: SITE.url + '/icon-512.png',
       description: 'Cognexa is one of the world\u2019s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients, offices in London and Bangalore. We find the moment people hesitate and design the strategy, experience, content and technology that moves them.',
       email: 'hello@cognexadigital.com', telephone: [SITE.telUK, SITE.telIN], areaServed: ['United Kingdom', 'India', 'Worldwide'],
