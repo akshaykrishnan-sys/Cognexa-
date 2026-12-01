@@ -30,6 +30,7 @@ export function hub() {
       <h1 id="hh"><span class="k rv" style="display:block">The service comes second.</span><span class="t rv" style="--d:1"><span>We start with the</span><span class="c-amber">behaviour.</span></span></h1>
       <p class="s rv" style="--d:2">Strategy, design, technology and film, each shaped by how people actually decide.</p>
       <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="link" href="#questions">How we investigate</a></div>
+      <nav class="svc-jump rv" style="--d:4" aria-label="Our services"><p>Our services</p><div>${DISC.flatMap(d => d.items).map(([sl, , n]) => `<a href="/services/${sl}/">${n}</a>`).join('')}</div></nav>
     </div>
     <div class="ophoto io">
       <img class="par" data-par="0.05" src="/assets/img/svc-hero.webp" style="${fpos('/assets/img/svc-hero.webp')}" alt="A man in a café weighing up the menu before ordering" fetchpriority="high">
@@ -294,7 +295,7 @@ export function thinking() {
   <p class="rv" style="--d:2;font-size:22px;line-height:32px;color:#595957;margin-top:28px">Ideas, research and perspectives from the intersection of business, behaviour and technology.</p>
 </div></section>
 <section class="bg-paper" style="padding:24px 0 72px"><div class="wrap">
-  <a class="tfeat rv" href="${ART_HREF}"><div class="im"><img src="/assets/img/ig-checkout.webp" alt="Illustrative chart: where shoppers pause in a checkout: the payment step" fetchpriority="high"></div>
+  <a class="tfeat rv" href="${ART_HREF}"><div class="im"><img src="/assets/img/ig-checkout.webp" alt="Illustrative chart: where shoppers pause in a checkout — the payment step" fetchpriority="high"></div>
   <div><p class="mono" style="font-size:12px;color:#595957">Featured&nbsp;&nbsp;/&nbsp;&nbsp;Consumer decision-making</p><h2>Why shoppers hesitate at the last click</h2><p>A conversion problem is often a trust problem wearing a different label. Here is how to tell which one you have.</p><p class="mono" style="font-size:12px;color:#595957;margin-top:20px">Cognexa team&nbsp;&nbsp;/&nbsp;&nbsp;6 min read</p><span class="link" style="display:inline-block;margin-top:20px">Read the article ${arr}</span></div></a>
 </div></section>
 <section class="bg-paper" style="padding:24px 0 40px"><div class="wrap">

@@ -57,9 +57,9 @@ function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="/" aria-label="Cognexa home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62"></a>
+    <a class="logo" href="/" aria-label="Cognexa — home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62"></a>
     <nav class="nav" aria-label="Primary">
-      <div class="ddw" data-dd><a href="/services/" class="ddt"${cur('services')} aria-haspopup="true" aria-expanded="false" aria-controls="dd-svc">Services ${chev}</a>${svcPanel}</div>
+      <a href="/services/"${cur('services')}>Services</a>
       <a href="/about/"${cur('about')}>About us</a>
       
       <a href="/contact/"${cur('contact')}>Contact</a>
@@ -71,7 +71,7 @@ function header(active) {
   <div class="dd-dim" aria-hidden="true"></div>
 </header>
 <div class="mmenu" id="mmenu">
-  ${mrow('Services', '/services/', 'services', SVC_DD.flatMap(([, items]) => items).map(([s, n], i) => `<a href="/services/${s}/"><small>${String(i + 1).padStart(2, '0')}</small>${n}</a>`).join(''))}
+  ${mrow('Services', '/services/', 'services')}
   ${mrow('About us', '/about/', 'about')}
   ${mrow('Contact', '/contact/', 'contact')}
   ${mrow('Thinking', '/thinking/', 'thinking')}

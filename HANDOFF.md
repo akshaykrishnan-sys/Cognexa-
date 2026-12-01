@@ -11,6 +11,12 @@ The Cognexa website (behavioural insights agency, London + Bangalore). Live at h
 - Local check: `python3 -m http.server 8101` inside `public/`, then test with Playwright at desktop and phone sizes.
 - Homepage blocks live in `src/home.mjs`: `HOME_KEEP = ['HERO','CLIENTS','BRIEF CHOOSER','DESIGN CAPABILITIES','PROOF','FINAL CTA']`. Other folds were moved to About and Case studies.
 
+## Update, 1 Dec 2026: hosting moved to Hostinger
+- The live site is now served by Hostinger (Premium plan, account `u714443252`), not Netlify. DNS for cognexadigital.com is managed in Hostinger; email stays on Google Workspace (leave MX, SPF, DKIM, DMARC and the google-site-verification TXT records alone).
+- This branch (`live-hostinger`) holds exactly what is live. Build with `npm run build`, then upload the contents of `public/` as a zip (skip `assets/video/cognexa-showreel.mp4` and `hero-pause-1080.mp4`) and extract it in `public_html`.
+- Before uploading, set the enquiry inbox in `public/form.php` (`$TO`); it is blank in the repo.
+- Search Console: the domain property `sc-domain:cognexadigital.com` is verified by DNS.
+
 ## Deploying
 - Netlify builds from the uploaded source with `node src/build.mjs`, publish dir `public` (see `netlify.toml`).
 - Upload a clean copy only: `git archive HEAD` into a temp folder, then delete `media/`, `tools/film/`, `cognexa-brand-film-1080p.mp4`, `public/assets/video/cognexa-showreel.mp4`, `public/assets/video/hero-pause-1080.mp4` (unused, large). About 88 MB.

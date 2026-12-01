@@ -657,6 +657,7 @@
     d.querySelectorAll('[data-sh]:not([data-b])').forEach(sh => {
       sh.dataset.b = 1;
       const hdr = d.querySelector('.hdr'), reel = sh.querySelector('.sh-reel'), slides = [...sh.querySelectorAll('.sh-s')], dots = [...sh.querySelectorAll('.sh-dots button')];
+      if (!reel) { const s0 = () => sh.style.setProperty('--hh', (hdr ? hdr.offsetHeight : 0) + 'px'); s0(); w.addEventListener('resize', s0); return; }   /* hero with no film slides */
       const v = reel.querySelector('video'), snd = reel.querySelector('.bf-sound'), pz = reel.querySelector('.bf-pause'), bar = reel.querySelector('.bf-bar');
       const off = sh.querySelector('.hx') ? 0 : 1;   // no photo slide: start on the film and never leave it
       const still = false, N = slides.length + 1;   // slides run for everyone; the pause button stops them
@@ -698,7 +699,7 @@
   let bound = false;
   function upd() {
     const hdr = d.querySelector('.hdr'); if (!hdr) return;
-    const sh = d.querySelector('[data-sh],[data-hdr-hero]');
+    const sh = d.querySelector('[data-sh]');
     if (!sh) { hdr.classList.remove('on-hero', 'is-float'); return; }
     hdr.classList.add('is-float');
     const logo = hdr.querySelector('.logo'), img = logo && logo.querySelector('img:not(.logo-l)');
@@ -706,7 +707,7 @@
     if (!sh.classList.contains('is-under')) { sh.style.setProperty('--hh', hdr.offsetHeight + 'px'); sh.classList.add('is-under'); w.dispatchEvent(new Event('resize')); }
     hdr.classList.toggle('on-hero', sh.getBoundingClientRect().bottom > hdr.offsetHeight + 4);
   }
-  function bind() { upd(); if (bound) return; bound = true; w.addEventListener('scroll', upd, { passive: true }); w.addEventListener('resize', () => { const hdr = d.querySelector('.hdr'), sh = d.querySelector('[data-sh],[data-hdr-hero]'); if (hdr && sh && !hdr.classList.contains('on-hero')) return; upd(); }); }
+  function bind() { upd(); if (bound) return; bound = true; w.addEventListener('scroll', upd, { passive: true }); w.addEventListener('resize', () => { const hdr = d.querySelector('.hdr'), sh = d.querySelector('[data-sh]'); if (hdr && sh && !hdr.classList.contains('on-hero')) return; upd(); }); }
   const orig = w.CX && w.CX.init; if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
@@ -972,17 +973,26 @@
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
 })();
 
-/* hero slide 1: the last word of the headline cycles through decision moments */
+/* hero: the last word of the headline changes, each in its own colour */
 (function () {
   const w = window, d = document;
   function bind() {
-    d.querySelectorAll('.hxw[data-cycle]:not([data-b])').forEach(el => {
+    d.querySelectorAll('.cw[data-cw]:not([data-b])').forEach(el => {
       el.dataset.b = 1;
-      const words = el.dataset.cycle.split('|'), b = el.querySelector('b'); let i = 0;
+      const words = el.dataset.cw.split('|'), cols = el.dataset.cc.split('|'), inner = el.querySelector('.cw-in');
+      const meas = d.createElement('span'); meas.className = 'cw-in'; meas.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0';
+      el.appendChild(meas);
+      const width = t => { meas.textContent = t; return meas.getBoundingClientRect().width; };
+      const letters = (t, c) => [...t].map((ch, i) => `<span class="cw-c ${c}" style="--i:${i}">${ch}</span>`).join('');
+      let k = 0;
+      const setW = () => { el.style.width = width(words[k]) + 'px'; };
+      el.style.setProperty('--cwc', cols[0]); setW();
+      w.addEventListener('resize', setW); if (d.fonts) d.fonts.ready.then(setW);
       setInterval(() => {
-        if (d.hidden) return;
-        b.classList.add('out');
-        setTimeout(() => { i = (i + 1) % words.length; b.textContent = words[i]; b.classList.remove('out'); b.classList.add('in'); void b.offsetWidth; b.classList.remove('in'); }, 450);
+        if (d.hidden || !el.isConnected) return;
+        const prev = words[k]; k = (k + 1) % words.length;
+        inner.innerHTML = letters(prev, 'cw-o');
+        setTimeout(() => { el.style.setProperty('--cwc', cols[k]); el.style.width = width(words[k]) + 'px'; inner.innerHTML = letters(words[k], 'cw-n'); }, 420);
       }, 2600);
     });
   }
@@ -1088,4 +1098,80 @@
     if (en.isIntersecting) { if (!ch.classList.contains('pf-on')) setTimeout(() => pick(0), 1600);
       auto = setInterval(() => { if (document.hidden || Date.now() - idle < 6000) return; pick((k + 1) % lis.length); }, 3200); }
   }, { threshold: .4 }).observe(ch);
+})();
+
+/* selected work: each fold rises in as it reaches the screen */
+(() => {
+  const sec = document.querySelector('.dcap'); if (!sec || !('IntersectionObserver' in window)) return;
+  const panels = [...sec.querySelectorAll('.dx-panel')]; if (!panels.length) return;
+  sec.classList.add('dx-io');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+  panels.forEach(p => io.observe(p));
+})();
+
+/* film ring: turns one film at a time; the front film plays muted, a tap plays it with sound and controls */
+(() => {
+  const fr = document.querySelector('[data-fr]'); if (!fr) return;
+  const ring = fr.querySelector('.fr-ring'), cards = [...fr.querySelectorAll('.fr-c')], n = cards.length; if (!n) return;
+  const cap = fr.querySelector('.fr-cap'), step = 360 / n;
+  let k = 0, rot = 0, timer = 0, inView = false, hover = false, sound = false, R = 0;
+  const lay = () => { const w = ring.offsetWidth; R = Math.round(w / 2 / Math.tan(Math.PI / n) + w * .06);
+    cards.forEach((c, i) => { c.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`; }); ring.style.transform = `translateZ(${-R}px) rotateY(${rot}deg)`; };
+  const vid = c => c.querySelector('video');
+  const load = v => { if (!v.src && v.dataset.src) v.src = v.dataset.src; };
+  const stopSound = () => { cards.forEach(c => { const v = vid(c); if (c.classList.contains('is-sound')) { v.muted = true; v.controls = false; v.loop = true; c.classList.remove('is-sound'); } }); sound = false; };
+  const show = (i, dir) => {
+    stopSound();
+    const prev = k; k = ((i % n) + n) % n;
+    let d = k - prev; if (dir) d = dir * ((dir > 0 ? (k - prev + n) % n : (prev - k + n) % n) || n); else if (Math.abs(d) > n / 2) d -= Math.sign(d) * n;
+    rot -= d * step; ring.style.transform = `translateZ(${-R}px) rotateY(${rot}deg)`;
+    cards.forEach((c, j) => { const off = Math.min((j - k + n) % n, (k - j + n) % n); c.classList.toggle('is-on', j === k); c.classList.toggle('is-far', off > 1);
+      const v = vid(c); if (j === k && inView) { load(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); } else if (off <= 1) { load(v); v.pause(); } else v.pause(); });
+    cap.textContent = cards[k].querySelector('figcaption').textContent + '  ' + (k + 1) + ' / ' + n;
+    arm();
+  };
+  const arm = () => { clearTimeout(timer); if (!inView || hover || sound) return; timer = setTimeout(() => show(k + 1, 1), 6500); };
+  cards.forEach((c, i) => {
+    c.addEventListener('click', e => { if (i !== k) { show(i); return; } if (e.target.closest('.fr-play')) { const v = vid(c); load(v); v.muted = false; v.loop = false; v.controls = true; v.currentTime = 0; v.play().catch(() => {}); c.classList.add('is-sound'); sound = true; clearTimeout(timer); } });
+    vid(c).addEventListener('ended', () => { if (c.classList.contains('is-sound')) { stopSound(); show(k + 1, 1); } });
+  });
+  fr.querySelector('.fr-prev').addEventListener('click', () => show(k - 1, -1));
+  fr.querySelector('.fr-next').addEventListener('click', () => show(k + 1, 1));
+  const stage = fr.querySelector('.fr-stage'); let sx = null;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+  addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) show(k + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+  fr.addEventListener('mouseenter', () => { hover = true; clearTimeout(timer); });
+  fr.addEventListener('mouseleave', () => { hover = false; arm(); });
+  fr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(k + 1, 1); if (e.key === 'ArrowLeft') show(k - 1, -1); });
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) show(k); else { clearTimeout(timer); stopSound(); cards.forEach(c => vid(c).pause()); } }, { threshold: .3 }).observe(fr);
+  addEventListener('resize', lay); lay(); show(0);
+})();
+
+/* product films player: cross-fades between seven films; the active one plays muted, the button plays it with sound */
+(() => {
+  const fp = document.querySelector('[data-fp]'); if (!fp) return;
+  const vids = [...fp.querySelectorAll('.fp-v')], thumbs = [...fp.querySelectorAll('.fp-t')], n = vids.length; if (!n) return;
+  const title = fp.querySelector('.fp-title'), play = fp.querySelector('.fp-play'), DUR = 8000;
+  let k = 0, t0 = 0, inView = false, hold = false, sound = false, raf = 0;
+  const load = v => { if (!v.src && v.dataset.src) v.src = v.dataset.src; };
+  const quiet = () => { const v = vids[k]; v.muted = true; v.controls = false; v.loop = true; sound = false; fp.classList.remove('is-sound'); };
+  const show = i => {
+    quiet(); const prev = k; k = ((i % n) + n) % n;
+    vids.forEach((v, j) => { v.classList.toggle('is-on', j === k); if (j !== k) v.pause(); });
+    thumbs.forEach((b, j) => { b.classList.toggle('is-on', j === k); b.querySelector('i').style.setProperty('--p', 0); });
+    const v = vids[k]; load(v); if (inView) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    load(vids[(k + 1) % n]);
+    title.textContent = thumbs[k].getAttribute('aria-label');
+    if (prev !== k && thumbs[k].scrollIntoView && innerWidth < 760) thumbs[k].parentElement.parentElement.scrollTo({ left: thumbs[k].parentElement.offsetLeft - 16, behavior: 'smooth' });
+    t0 = performance.now();
+  };
+  const tick = t => { raf = requestAnimationFrame(tick); if (!inView || hold || sound) { t0 = t - (parseFloat(thumbs[k].querySelector('i').style.getPropertyValue('--p')) || 0) * DUR; return; }
+    const p = Math.min(1, (t - t0) / DUR); thumbs[k].querySelector('i').style.setProperty('--p', p.toFixed(3)); if (p >= 1) show(k + 1); };
+  thumbs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  play.addEventListener('click', () => { const v = vids[k]; load(v); v.muted = false; v.loop = false; v.controls = true; v.currentTime = 0; v.play().catch(() => {}); sound = true; fp.classList.add('is-sound'); });
+  vids.forEach(v => v.addEventListener('ended', () => { if (sound) show(k + 1); }));
+  fp.querySelector('.fp-main').addEventListener('mouseenter', () => { hold = true; });
+  fp.querySelector('.fp-main').addEventListener('mouseleave', () => { hold = false; });
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) { const v = vids[k]; load(v); v.play().catch(() => {}); } else { quiet(); vids.forEach(v => v.pause()); } }, { threshold: .3 }).observe(fp);
+  show(0); raf = requestAnimationFrame(tick);
 })();
