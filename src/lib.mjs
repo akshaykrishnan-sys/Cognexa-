@@ -99,7 +99,8 @@ export function footer({ fit = false } = {}) {
     <a class="ftr-logo" href="/" aria-label="Cognexa home"><img src="/assets/img/logo-light.webp" alt="Cognexa" width="552" height="125" loading="lazy"></a>
     <div class="ftr-base">
       <p class="tl">${SITE.tagline}</p>
-      <p class="of"><span>London, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a></span><span><a href="https://www.linkedin.com/company/cognexa-digital/" target="_blank" rel="noopener me">LinkedIn</a></span><span><a href="/privacy/">Privacy policy</a></span></p>
+      <p class="of"><span>128 City Road, London EC1V 2NX, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a></span><span><a href="https://www.linkedin.com/company/cognexa-digital/" target="_blank" rel="noopener me">LinkedIn</a></span><span><a href="/privacy/">Privacy policy</a></span></p>
+      <p class="of ftr-legal">Cognexa Digital is a unit of QuantyX Technologies Pvt. Ltd</p>
     </div>
   </div>
 </footer>`;
@@ -110,7 +111,7 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
   const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : `${title} - Cognexa`);
   if (seo) desc = seo[1];
   const ld = [...schema];
-  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', alternateName: 'Cognexa Digital', url: SITE.url, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'],
+  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', alternateName: 'Cognexa Digital', url: SITE.url, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' }, parentOrganization: { '@type': 'Organization', name: 'QuantyX Technologies Pvt. Ltd' }, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'],
       logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png', width: 512, height: 512 }, image: SITE.url + '/icon-512.png',
       description: 'Cognexa is one of the world\u2019s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients, offices in London and Bangalore. We find the moment people hesitate and design the strategy, experience, content and technology that moves them.',
       email: 'hello@cognexadigital.com', telephone: [SITE.telUK, SITE.telIN], areaServed: ['United Kingdom', 'India', 'Worldwide'],
@@ -118,7 +119,7 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
       knowsAbout: ['Psychology', 'Consumer psychology', 'Behavioural economics', 'Consumer insights', 'Behavioural science', 'Consumer behaviour', 'Conversion rate optimisation', 'UX design', 'Digital marketing', 'Paid media', 'Web development', 'Software development', 'Video production', 'AI automation'],
       contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telUK, areaServed: 'GB', availableLanguage: 'en' }, { '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telIN, areaServed: 'IN', availableLanguage: 'en' }] },
     { '@type': 'WebSite', '@id': SITE.url + '/#website', name: 'Cognexa', alternateName: 'Cognexa Digital', url: SITE.url, inLanguage: 'en-GB', publisher: { '@id': SITE.url + '/#org' } },
-    { '@type': 'ProfessionalService', name: 'Cognexa London', telephone: SITE.telUK, address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' } },
+    { '@type': 'ProfessionalService', name: 'Cognexa London', telephone: SITE.telUK, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' } },
     { '@type': 'ProfessionalService', name: 'Cognexa Bangalore', telephone: SITE.telIN, address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' } });
   if (crumbs) ld.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE.url + u })) });
   if (path === '/thinking/why-shoppers-hesitate/') ld.push({ '@type': 'Article', headline: 'Why shoppers hesitate at the last click', description: desc, author: { '@type': 'Organization', name: 'Cognexa team' }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + img('22:17'), mainEntityOfPage: SITE.url + path });

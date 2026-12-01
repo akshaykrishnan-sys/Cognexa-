@@ -2842,3 +2842,7 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 .founder{position:relative}
 .founder-li{display:inline-block;margin-top:14px;font:600 12px/1 var(--sans);letter-spacing:.02em;color:currentColor;opacity:.35;text-decoration:none;border:1px solid currentColor;border-radius:4px;padding:3px 5px;transition:opacity .3s}
 .founder-li:hover,.founder-li:focus-visible{opacity:1}
+
+/* office address lines */
+.offices .addr,.ocard .addr{display:block;margin:4px 0 6px;font-size:14px;line-height:1.4;opacity:.75}
+.ftr-legal{margin-top:10px;font-size:12px;opacity:.6}

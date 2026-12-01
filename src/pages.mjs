@@ -211,7 +211,7 @@ ${homeMoved(['SIGNAL ≠ DIAGNOSIS', 'THE COGNEXA DIFFERENCE', 'THE COGNEXA AUDI
   </form>
   <div class="form-ok" role="status">Thank you. We have your note and will be in touch within one working day.</div>
   <p class="mono-s c-grey rv" style="margin-top:24px">Where strategy meets behavioural intelligence.</p>
-  <div class="offices rv" style="margin-top:24px"><div><small>LONDON, UK</small><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>ONLINE</small><a href="/contact/">cognexadigital.com</a></div></div>
+  <div class="offices rv" style="margin-top:24px"><div><small>LONDON, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>ONLINE</small><a href="/contact/">cognexadigital.com</a></div></div>
 </div></section>`;
   return page({ title: 'About', desc: 'Cognexa Digital: strategy, design, growth and technology shaped by applied behavioural science. Meet the founders.', path: '/about/', active: 'about', body, schema: [
     { '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', url: SITE.url, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'], foundingDate: '2020', description: 'One of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients.', founder: [{ '@id': SITE.url + '/about/#hari-bala-krishnan' }, { '@id': SITE.url + '/about/#akshay-krishnan' }, { '@id': SITE.url + '/about/#hari-krishnan' }] },
@@ -272,7 +272,7 @@ export function contact() {
 <section class="sec-m bg-ink"><div class="wrap">
   <p class="secl rv" style="color:#9ea1ad">02&nbsp;&nbsp;/&nbsp;&nbsp;OFFICES</p><h2 class="h-sec rv" style="--d:1;margin-top:12px;font-size:clamp(48px,5.5vw,80px)">Two cities. One conversation.</h2>
   <div class="ocards" style="margin-top:48px">
-    <div class="ocard rv"><small>LONDON, UK</small><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a><small>UK time (GMT)</small></div>
+    <div class="ocard rv"><small>LONDON, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a><small>UK time (GMT)</small></div>
     <div class="ocard rv" style="--d:1"><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a><small>India time (IST)</small></div>
     <div class="ocard rv" style="--d:2"><small>ONLINE</small><a href="#book">cognexadigital.com</a><small>Send the brief through the form above</small></div>
   </div>
