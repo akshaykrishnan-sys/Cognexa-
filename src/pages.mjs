@@ -112,6 +112,7 @@ export function hub() {
 }
 
 /* ======================= ABOUT ======================= */
+const ABOUT_FAQ = [['What is Cognexa?', 'Cognexa (Cognexa Digital) is one of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Since 2020 it has worked with 600+ clients from offices in London and Bangalore.'], ['What does behaviour-led mean?', 'We start from psychology and behavioural science: how people notice, trust and decide. We find the moment a customer hesitates, then design the strategy, experience, content and technology that removes the doubt.'], ['Who founded Cognexa?', 'Hari Bala Krishnan P, a psychologist and behavioural strategist; Akshay Krishnan, who leads narrative, content and growth; and Hari Krishnan, who leads technology and digital systems.'], ['What services does Cognexa offer?', 'Behavioural consulting, digital marketing, paid media, web design and UX, web and software development, video creation and corporate films. Every service is shaped by behavioural research first.'], ['Where is Cognexa based?', 'London, United Kingdom and Bangalore, India, working with clients worldwide.'], ['How do we start working with Cognexa?', 'Book a 15-minute fit call at cognexadigital.com/contact. Bring the brief as you see it, and we will tell you what may sit behind it.']];
 export function about() {
   const body = `
 <section class="ohero ink" aria-labelledby="hh"><div class="wrap">
@@ -119,6 +120,7 @@ export function about() {
   <div class="copy">
     <h1 id="hh"><span class="k rv" style="display:block">Strategy meets</span><span class="t rv" style="--d:1"><span>behavioural</span><span class="c-amber">intelligence.</span></span></h1>
     <p class="s rv" style="--d:2">Strategy, design, growth and technology shaped by applied behavioural science.</p>
+    <p class="ab-claim rv" style="--d:2">One of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients.</p>
     <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="link" href="#founders" style="font-weight:400">Meet the founders</a></div>
     <p class="mono-s c-dim rv" style="--d:4;margin-top:28px">Full-stack human behaviour-centric digital transformation</p>
   </div>
@@ -148,9 +150,9 @@ export function about() {
   <p class="secl c-grey rv">02&nbsp;&nbsp;/&nbsp;&nbsp;THE FOUNDERS</p>
   <h2 class="h-sec rv" style="--d:1;margin-top:20px;font-size:clamp(52px,6.1vw,88px)">Three different worlds.<br><span class="c-amber">One shared question.</span></h2>
   <div class="founders" style="margin-top:72px">
-    ${[['238:41', 'Hari Bala Krishnan P', '01  /  BEHAVIOUR', 'BEHAVIOURAL STRATEGY & EXPERIENCE', 'tag-amber', 'c-amber', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.'],
-       ['238:54', 'Akshay Krishnan', '02  /  NARRATIVE', 'NARRATIVE, CONTENT & GROWTH', 'tag-paper', 'c-paper', 'Leads narrative, content and growth: brand strategy, narrative systems, content ecosystems and growth campaigns.'],
-       ['238:67', 'Hari Krishnan', '03  /  TECHNOLOGY', 'TECHNOLOGY & DIGITAL SYSTEMS', 'tag-grey', 'c-grey', 'Leads technology and digital systems: web platforms, product engineering, AI automation and systems integration.']].map(([im, n, t, r, tc, rc, p], i) => `<article class="founder rv" style="--d:${i}"><div class="pt"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ov"><span class="tag ${tc}" style="font-size:11px">${t}</span><h3>${esc(n)}</h3><p class="r ${rc}">${esc(r)}</p></div></div><p>${esc(p)}</p></article>`).join('')}
+    ${[['238:41', 'Hari Bala Krishnan P', '01  /  BEHAVIOUR', 'BEHAVIOURAL STRATEGY & EXPERIENCE', 'tag-amber', 'c-amber', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', 'https://www.linkedin.com/in/haricv/'],
+       ['238:54', 'Akshay Krishnan', '02  /  NARRATIVE', 'NARRATIVE, CONTENT & GROWTH', 'tag-paper', 'c-paper', 'Leads narrative, content and growth: brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
+       ['238:67', 'Hari Krishnan', '03  /  TECHNOLOGY', 'TECHNOLOGY & DIGITAL SYSTEMS', 'tag-grey', 'c-grey', 'Leads technology and digital systems: web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, t, r, tc, rc, p, li], i) => `<article class="founder rv" style="--d:${i}"><div class="pt"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ov"><span class="tag ${tc}" style="font-size:11px">${t}</span><h3>${esc(n)}</h3><p class="r ${rc}">${esc(r)}</p></div></div><p>${esc(p)}</p>${li ? `<a class="founder-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">in</a>` : ''}</article>`).join('')}
   </div>
   ${videoBlock(SETTINGS.foundersVideo, { label: 'Meet the founders' })}
   <div class="band rv"><div><h3>Behaviour. Narrative.<br><span class="c-amber">Technology.</span></h3><p>Cognexa lives where they meet.</p></div>
@@ -192,6 +194,10 @@ export function about() {
 </div></section>
 
 ${homeMoved(['SIGNAL ≠ DIAGNOSIS', 'THE COGNEXA DIFFERENCE', 'THE COGNEXA AUDIT', 'BEHAVIOURAL ADVANTAGE', 'RECOMMENDATION', 'BRAND FILM', 'COLOUR-BLOCK FILM'])}
+<section class="sec-m bg-paper" aria-labelledby="abfaq-h"><div class="wrap">
+  <p class="secl c-muted rv">Questions</p><h2 id="abfaq-h" class="h-sec-s rv" style="--d:1;margin-top:18px">Cognexa, in plain answers</h2>
+  <div class="faq" style="margin-top:48px">${ABOUT_FAQ.map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
+</div></section>
 <section class="sec-m bg-ink" id="contact"><div class="wrap">
   <h2 class="rv t-display" style="font-size:clamp(44px,5vw,72px);line-height:1.05"><span class="c-grey">You probably don’t need better strategy.</span><br><span class="c-amber">You need a strategy that drives behaviour.</span></h2>
   <p class="rv" style="font-weight:500;font-size:24px;margin-top:24px">Bring us the problem.</p>
@@ -207,7 +213,12 @@ ${homeMoved(['SIGNAL ≠ DIAGNOSIS', 'THE COGNEXA DIFFERENCE', 'THE COGNEXA AUDI
   <p class="mono-s c-grey rv" style="margin-top:24px">Where strategy meets behavioural intelligence.</p>
   <div class="offices rv" style="margin-top:24px"><div><small>LONDON, UK</small><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>ONLINE</small><a href="/contact/">cognexadigital.com</a></div></div>
 </div></section>`;
-  return page({ title: 'About', desc: 'Cognexa Digital: strategy, design, growth and technology shaped by applied behavioural science. Meet the founders.', path: '/about/', active: 'about', body });
+  return page({ title: 'About', desc: 'Cognexa Digital: strategy, design, growth and technology shaped by applied behavioural science. Meet the founders.', path: '/about/', active: 'about', body, schema: [
+    { '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', url: SITE.url, foundingDate: '2020', description: 'One of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients.', founder: [{ '@id': SITE.url + '/about/#hari-bala-krishnan' }, { '@id': SITE.url + '/about/#akshay-krishnan' }, { '@id': SITE.url + '/about/#hari-krishnan' }] },
+    { '@type': 'Person', '@id': SITE.url + '/about/#hari-bala-krishnan', name: 'Hari Bala Krishnan P', jobTitle: 'Co-founder, Behavioural Strategy and Experience', description: 'Psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', worksFor: { '@id': SITE.url + '/#org' }, sameAs: ['https://www.linkedin.com/in/haricv/'] },
+    { '@type': 'Person', '@id': SITE.url + '/about/#akshay-krishnan', name: 'Akshay Krishnan', alternateName: 'Akshay G Krishnan', jobTitle: 'Co-founder, Narrative, Content and Growth', description: 'Leads brand strategy, narrative systems, content ecosystems and growth campaigns.', worksFor: { '@id': SITE.url + '/#org' }, sameAs: ['https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'] },
+    { '@type': 'Person', '@id': SITE.url + '/about/#hari-krishnan', name: 'Hari Krishnan', jobTitle: 'Co-founder, Technology and Digital Systems', description: 'Leads web platforms, product engineering, AI automation and systems integration.', worksFor: { '@id': SITE.url + '/#org' } },
+    { '@type': 'FAQPage', mainEntity: ABOUT_FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] });
 }
 
 

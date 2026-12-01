@@ -2836,3 +2836,9 @@ body:not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important
 
 /* hero showreel: no sound or pause controls, it simply plays muted */
 .sh-reel .bf-ui{display:none!important}
+
+/* about: positioning line, and quiet LinkedIn links on the founder cards */
+.ab-claim{margin:18px 0 0;max-width:46ch;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:rgba(255,255,255,.72)}
+.founder{position:relative}
+.founder-li{display:inline-block;margin-top:14px;font:600 12px/1 var(--sans);letter-spacing:.02em;color:currentColor;opacity:.35;text-decoration:none;border:1px solid currentColor;border-radius:4px;padding:3px 5px;transition:opacity .3s}
+.founder-li:hover,.founder-li:focus-visible{opacity:1}
