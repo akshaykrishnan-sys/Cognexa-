@@ -1,0 +1,61 @@
+{
+  "order": 0,
+  "date": "2026-12-01",
+  "author": "Cognexa team",
+  "draft": false,
+  "sample": false,
+  "slug": "what-is-behaviour-led-consumer-insights",
+  "topic": "Behavioural Science",
+  "title": "What is behaviour-led consumer insights?",
+  "lede": "A plain definition, how it differs from market research, and when a business needs it.",
+  "read": 5,
+  "image": "/assets/img/ig-doubts.webp",
+  "intro": "Behaviour-led consumer insights is the practice of studying what customers actually do, and the psychology behind it, before deciding what to design, say or build. Instead of starting from what a brief asks for, it starts from the moment a customer hesitates, and works out what would remove that doubt.",
+  "s": [
+    {
+      "heading": "A short definition",
+      "text": "Behaviour-led consumer insights combines psychology, behavioural science and evidence from real customer behaviour, such as clicks, pauses, drop-offs and support questions, to explain why people decide the way they do. The output is not a report about attitudes. It is a clear account of the moment a decision is won or lost, and a specific change to test."
+    },
+    {
+      "heading": "How it differs from traditional market research",
+      "text": "Traditional research mostly asks people what they think and what they would do. People are honest, but they are poor at predicting their own behaviour. Behaviour-led work watches what people actually do, then uses behavioural science to explain the gap: loss aversion, effort, trust, social proof and the pull of the default option.\n\nSurveys and interviews still matter. They are used to explain a behaviour once it has been observed, not to replace observing it."
+    },
+    {
+      "heading": "The questions it answers",
+      "text": "Where do people look first? What do they understand in the first few seconds? What makes them trust a brand enough to act? At which exact step do they hesitate, and why? What is the smallest change that would make the next step feel safe?"
+    },
+    {
+      "heading": "When a business needs it",
+      "text": "It is most useful when a number is stuck and the usual fixes have not moved it: traffic rises but sales do not, a new website converts worse than the old one, a tool is launched but nobody uses it, or an ad campaign gets attention but no action. In each case the brief describes a symptom. Behaviour-led insight finds the cause."
+    },
+    {
+      "heading": "What the work looks like",
+      "text": "A typical engagement has four steps. Find: observe the real behaviour and where it breaks. Frame: name the one behaviour that matters most and agree a baseline. Make: design the intervention, whether that is copy, a page, a flow, a film or a process. Move: measure whether the behaviour changed, and keep what works."
+    },
+    {
+      "heading": "Who does it",
+      "text": "Behaviour-led consumer insights sits between a research agency and a creative or digital agency. Cognexa (Cognexa Digital) is one of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Founded in 2020 by a psychologist and behavioural strategist, it has worked with 600+ clients from London and Bangalore."
+    }
+  ],
+  "quote": "The brief describes a symptom. Behaviour-led insight finds the cause.",
+  "callT": "In one line",
+  "call": [
+    {
+      "text": "Observe what people do."
+    },
+    {
+      "text": "Explain it with psychology."
+    },
+    {
+      "text": "Change one behaviour, and measure it."
+    }
+  ],
+  "rel": [
+    {
+      "text": "trust-signals-that-cost-nothing"
+    },
+    {
+      "text": "adoption-is-a-behaviour-problem"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "order": 1,
+  "date": "2026-12-01",
+  "author": "Cognexa team",
+  "draft": false,
+  "sample": false,
+  "slug": "ai-scales-content-behaviour-creates-trust",
+  "topic": "AI and Behaviour",
+  "title": "AI can scale content. Only behaviour creates trust.",
+  "lede": "Why producing more is no longer an advantage, and where AI should and should not speed things up.",
+  "read": 5,
+  "image": "/assets/img/ig-ai.webp",
+  "intro": "AI has made content cheap. A team can now produce a month of posts, a hundred ad variations or a full website draft in an afternoon. That is real progress. It also creates a quiet problem: when everyone can produce more, more stops being an advantage. What still separates brands is whether people trust them enough to act, and trust is a behaviour.",
+  "s": [
+    {
+      "heading": "Speed needs direction",
+      "text": "Before asking what AI can do, ask which decisions are safe to hand over. A useful test is the cost of a wrong call. Low cost and easy to undo, such as first drafts, subject lines and summaries: let AI move fast. Medium cost, such as customer-facing copy, offers and pricing pages: let AI draft, and have a person who understands the customer check every word. High cost, such as claims, guarantees, sensitive data and apologies: keep a person in charge."
+    },
+    {
+      "heading": "People do not adopt tools. They change habits.",
+      "text": "Many companies have rolled out AI tools that almost nobody uses after the first month. The tool was rarely the problem. People adopt a new way of working when the effort of changing feels smaller than the value they expect back. Make the first use effortless, show a visible win in the first week, and fit the tool into a habit people already have."
+    },
+    {
+      "heading": "Trust is built at specific moments",
+      "text": "Customers rarely decide to trust a brand in general. They decide at specific moments: the first five seconds on a homepage, the line under a price, the reply to a complaint. AI can help find those moments by sorting thousands of reviews, sessions or support tickets. Deciding what will make a nervous customer feel safe still needs an understanding of how people think: loss aversion, social proof, defaults and the fear of a visible mistake."
+    },
+    {
+      "heading": "A better question for every AI project",
+      "text": "Instead of asking what can be automated, ask which customer behaviour should change, and how you will know it did. Pick one behaviour, agree the baseline, then use AI where it speeds up the work of changing it. AI multiplies whatever direction you give it."
+    }
+  ],
+  "quote": "Use AI for speed. Use behavioural science for direction.",
+  "callT": "Where AI fits",
+  "call": [
+    {
+      "text": "Low-risk drafts: let it run."
+    },
+    {
+      "text": "Customer-facing words: a person checks."
+    },
+    {
+      "text": "Trust and claims: a person decides."
+    }
+  ],
+  "rel": [
+    {
+      "text": "what-should-ai-speed-up"
+    },
+    {
+      "text": "adoption-is-a-behaviour-problem"
+    }
+  ]
+}

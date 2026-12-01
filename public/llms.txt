@@ -48,6 +48,8 @@ Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Ba
 
 ## Thinking
 
+- [What is behaviour-led consumer insights?](https://cognexadigital.com/thinking/what-is-behaviour-led-consumer-insights/): Behaviour-led consumer insights, defined: how it differs from market research, the questions it answers and when a business needs it.
+- [AI can scale content. Only behaviour creates trust.](https://cognexadigital.com/thinking/ai-scales-content-behaviour-creates-trust/): Why producing more content is no longer an advantage, where AI should speed things up, and why trust and adoption are behaviours.
 - [Trust signals that cost nothing](https://cognexadigital.com/thinking/trust-signals-that-cost-nothing/): Small reassurances at the right moment often do more than a discount. The cheap, honest trust signals that answer a shopper’s silent doubts.
 - [What should AI be allowed to speed up?](https://cognexadigital.com/thinking/what-should-ai-speed-up/): Speed needs direction. How to decide which decisions AI can safely speed up, which need a human check, and which should stay with a person.
 - [The five-second rule, applied to a homepage](https://cognexadigital.com/thinking/five-second-rule-homepage/): What a first-time visitor understands in five seconds: what this is, why to trust it and what happens next. A homepage test you can run today.
