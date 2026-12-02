@@ -144,7 +144,7 @@ export function about() {
   </div>
 </section>
 <script defer src="/assets/js/vendor/three.min.js?v=r128"></script>
-<script defer src="/assets/js/hero3d.js?v=7"></script>
+<script defer src="/assets/js/hero3d.js?v=8"></script>
 
 <section class="sec bg-black" id="founders"><div class="wrap">
   <p class="secl c-grey rv">THE FOUNDERS</p>

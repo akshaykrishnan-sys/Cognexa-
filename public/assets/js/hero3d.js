@@ -289,6 +289,7 @@
   }
 
   var worlds = [buildBehaviour(), buildNarrative(), buildTechnology()];
+  var WORLD_R = [1.95, 1.8, 1.5]; // outer reach of each shape, incl. the cloud's wobble and the knot's scatter
   root.add(worlds[0], worlds[1], worlds[2]);
   var worldNames = ['Behaviour', 'Narrative', 'Technology'];
   var worldCols  = [C.behaviour, C.narrative, C.technology];
@@ -487,18 +488,20 @@
     root.updateMatrixWorld(true); camera.updateMatrixWorld();
     var bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9;
     function bound(x, y, z, m) { var q = v3.set(x, y, z).applyMatrix4(m || root.matrixWorld); q.project(camera); var sx = (q.x * 0.5 + 0.5) * W, sy = (-q.y * 0.5 + 0.5) * H; bx0 = Math.min(bx0, sx); bx1 = Math.max(bx1, sx); by0 = Math.min(by0, sy); by1 = Math.max(by1, sy); }
-    if (conv < 0.98) for (var bi = 0; bi < 3; bi++) { var bw = worlds[bi], br = 1.55 * bw.scale.x; bound(bw.position.x, bw.position.y + br, bw.position.z); bound(bw.position.x, bw.position.y - br, bw.position.z); bound(bw.position.x - br, bw.position.y, bw.position.z); bound(bw.position.x + br, bw.position.y, bw.position.z); }
+    if (conv < 0.98) for (var bi = 0; bi < 3; bi++) { var bw = worlds[bi], br = WORLD_R[bi] * bw.scale.x; bound(bw.position.x, bw.position.y + br, bw.position.z); bound(bw.position.x, bw.position.y - br, bw.position.z); bound(bw.position.x - br, bw.position.y, bw.position.z); bound(bw.position.x + br, bw.position.y, bw.position.z); }
     if (ignite > 0.05) { var crr = 0.9 * cs; bound(0, crr, 0); bound(0, -crr, 0); }
     if (ro > 0.05) { ring.updateMatrixWorld(true); for (var bn = 0; bn < STEPS.length; bn++) bound(nodeArr[bn * 3], nodeArr[bn * 3 + 1], nodeArr[bn * 3 + 2], ring.matrixWorld); }
     var fsr = stage.getBoundingClientRect(), fp = panels[shown >= 0 ? shown : 0].el, fh = fp.querySelector('h1, h2');
     var availB = (fh ? fh.getBoundingClientRect().top : fp.getBoundingClientRect().top) - fsr.top - (narrow ? 36 : 56);
-    var fhd = document.querySelector('.hdr'), availT = Math.max(16, fhd ? fhd.getBoundingClientRect().bottom - fsr.top + 12 : 16);
+    /* reserve the header's full height even while it is slid away, so it never comes back down over the shapes */
+    var fhd = document.querySelector('.hdr'), availT = Math.max(16, fhd ? Math.max(fhd.offsetHeight, fhd.getBoundingClientRect().bottom) - fsr.top + 20 : 16);
     if (by1 > by0) {
       var needS = Math.min((availB - availT) * 0.96 / (by1 - by0), (W - 48) / Math.max(1, bx1 - bx0));
-      var tS = clamp(fitS * needS, 0.45, 1);
+      var tS = clamp(fitS * needS, 0.3, 1);
       var dpx = (by0 + by1) / 2 - (availT + availB) / 2;
       var dist = camera.position.distanceTo(v3.set(0, fitY, 0)), wpp = 2 * dist * Math.tan(camera.fov * Math.PI / 360) / H;
-      var ease = fitInit ? 1 - Math.exp(-dt * 5) : 1; fitInit = true;
+      /* ease in smoothly, but snap at once when the shapes would cross the header */
+      var ease = (fitInit && by0 >= availT - 2) ? 1 - Math.exp(-dt * 5) : 1; fitInit = true;
       fitS += (tS - fitS) * ease; fitY += dpx * wpp * ease;
       root.position.y = fitY; root.scale.setScalar(fitS);
     }
@@ -528,7 +531,7 @@
     /* keep the captions clear of the headline: under the shapes when there is room, above them when not, never under the header */
     var pnl = panels[shown >= 0 ? shown : 0].el, hd = pnl.querySelector('h1, h2'), sr = stage.getBoundingClientRect();
     var copyTop = (hd ? hd.getBoundingClientRect().top : pnl.getBoundingClientRect().top) - sr.top - 28;
-    var hdr = document.querySelector('.hdr'), hdrB = hdr ? hdr.getBoundingClientRect().bottom - sr.top + 18 : 18;
+    var hdr = document.querySelector('.hdr'), hdrB = hdr ? Math.max(hdr.offsetHeight, hdr.getBoundingClientRect().bottom) - sr.top + 18 : 18;
     var capFit = 1;
     if (base > copyTop) { base = Math.max(top, hdrB); if (base > copyTop) capFit = 0; }
     tagO *= capFit;
