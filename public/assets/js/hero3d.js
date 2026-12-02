@@ -70,7 +70,7 @@
         '  float w = 0.13 + 0.2 * bulge;',
         '  float bandF = exp(-lat * lat / (w * w));',
         '  vec2 g = vec2(lon * 3.2, lat * 10.0);',
-        '  float t = uT * 0.004;',
+        '  float t = uT * 0.012;',
         '  float n1 = fbm(g + vec2(t, 0.0));',
         '  float n2 = fbm(g * 2.3 + vec2(7.0, -t));',
         '  float lane = smoothstep(0.42, 0.72, fbm(vec2(lon * 5.0, lat * 26.0) + vec2(3.0, t))) * exp(-pow((lat + 0.02 * sin(lon * 6.0)) / 0.06, 2.0));',
@@ -128,8 +128,10 @@
       size: function (w, h, pr) { rt.setSize(Math.max(8, Math.round(w / 3)), Math.max(8, Math.round(h / 3))); cam.aspect = w / h; cam.updateProjectionMatrix(); stu.uPx.value = pr; },
       draw: function (t, p, px, py) {
         su.uT.value = t; stu.uT.value = t;
-        cam.rotation.y = t * 0.006 + p * 0.55 + px * 0.09;
-        cam.rotation.x = 0.04 - py * 0.06 - p * 0.08;
+        /* timelapse: the sky turns continuously around the view (roll) and drifts sideways, whatever the scroll; pointer and scroll lean it */
+        cam.rotation.z = t * 0.035;
+        cam.rotation.y = t * 0.012 + p * 0.45 + px * 0.16;
+        cam.rotation.x = 0.04 - py * 0.1 - p * 0.08;
         if ((frame++ & 1) === 0) { renderer.setRenderTarget(rt); renderer.clear(); renderer.render(bandScene, cam); renderer.setRenderTarget(null); }
         renderer.render(compScene, oc);
         renderer.render(starScene, cam);
@@ -246,7 +248,7 @@
     for (i = 0; i < 420; i++) { p = knotPoint(i / 420 * Math.PI * 2, k); line.push(new THREE.Vector3(p[0], p[1], p[2])); }
     var lg = new THREE.BufferGeometry().setFromPoints(line);
     var loop = new THREE.LineLoop(lg, lineMaterial(C.narrative));
-    loop.material.opacity = 0.55;
+    loop.material.opacity = 0.72;
     g.add(loop);
     g.add(glowSprite(C.narrative, 5.2, 0.26));
     g.userData.lines = [loop];
@@ -269,7 +271,7 @@
     var outer = new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.4, 1));
     var inner = new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.72, 0));
 
-    var l1 = new THREE.LineSegments(outer, lineMaterial(C.technology)); l1.material.opacity = 0.42;
+    var l1 = new THREE.LineSegments(outer, lineMaterial(C.technology)); l1.material.opacity = 0.62;
     var l2 = new THREE.LineSegments(inner, lineMaterial(C.technology)); l2.material.opacity = 0.7;
     g.add(l1, l2);
 
@@ -435,12 +437,12 @@
       var w = worlds[i];
       var k = 1 - conv;
       w.position.set(xs[i] * spread * k, ys[i] * k, zs[i] * k);
-      w.scale.setScalar(baseScale * (1 - 0.5 * conv - 0.22 * fin));
+      w.scale.setScalar(baseScale * (1 - 0.45 * conv));
       w.rotation.y = time * rot[i] * (1 + 2 * conv) + p * (i % 2 ? -5.5 : 5.5);
       w.rotation.x = time * rot[i] * 0.5 + p * 2.4 * (i === 1 ? -1 : 1);
       w.rotation.z = p * 1.2 * (i - 1);
     }
-    var worldFade = 1 - 0.45 * fin;
+    var worldFade = 1;
     worlds.forEach(function (w) {
       w.children.forEach(function (c) {
         if (c.material && c.material.uniforms) c.material.uniforms.uOpacity.value = worldFade;
@@ -452,8 +454,9 @@
     core.scale.setScalar(cs);
     core.rotation.y = time * 0.5 + p * 4; core.rotation.x = time * 0.3;
     coreWire.material.opacity = ignite * 0.9;
-    coreGlow.scale.setScalar(6.5 * ignite + 1); coreGlow.material.opacity = ignite * 0.7;
-    coreGlow2.scale.setScalar(11 * ignite + 1); coreGlow2.material.opacity = ignite * 0.16;
+    /* a softer core glow, so the three worlds inside it stay visible */
+    coreGlow.scale.setScalar(4.2 * ignite + 1); coreGlow.material.opacity = ignite * 0.3;
+    coreGlow2.scale.setScalar(9 * ignite + 1); coreGlow2.material.opacity = ignite * 0.12;
 
     var wk = smooth(0.50, 0.76, p);
     wave.scale.setScalar(0.4 + wk * 8.5);
@@ -462,7 +465,7 @@
     // ring
     var ro = smooth(0.70, 0.88, p);
     ring.scale.setScalar(Math.max(0.001, 0.15 + 0.85 * ro) * (narrow ? 0.62 : 1));
-    ring.rotation.z = time * 0.09 + p * 2.0;
+    ring.rotation.z = time * 0.22 + p * 1.2;   /* the nine steps orbit continuously */
     ring.rotation.x = 1.12 + Math.sin(time * 0.3) * 0.04;
     ringLine.material.opacity = ro * 0.6;
     spokes.material.opacity = ro * 0.22;
@@ -481,7 +484,7 @@
     // camera: pull in while converging, ease back to reveal the ring
     var baseZ = narrow ? 14.5 : 10.5;
     var lookDown = lerp(narrow ? 1.5 : 1.15, narrow ? 0.9 : 0.55, fin);
-    camera.position.set(pointer.x * 0.5, 0.35 * fin - pointer.y * 0.25, baseZ - 1.9 * conv + 2.6 * fin);
+    camera.position.set(pointer.x * 0.5, 0.35 * fin - pointer.y * 0.25, baseZ - 1.9 * conv + 0.4 * fin);
     camera.lookAt(0, -lookDown, 0);
 
     root.position.y = fitY; root.scale.setScalar(fitS);
@@ -491,13 +494,13 @@
     if (conv < 0.98) for (var bi = 0; bi < 3; bi++) { var bw = worlds[bi], br = WORLD_R[bi] * bw.scale.x; bound(bw.position.x, bw.position.y + br, bw.position.z); bound(bw.position.x, bw.position.y - br, bw.position.z); bound(bw.position.x - br, bw.position.y, bw.position.z); bound(bw.position.x + br, bw.position.y, bw.position.z); }
     if (ignite > 0.05) { var crr = 0.9 * cs; bound(0, crr, 0); bound(0, -crr, 0); }
     if (ro > 0.05) { ring.updateMatrixWorld(true); for (var bn = 0; bn < STEPS.length; bn++) bound(nodeArr[bn * 3], nodeArr[bn * 3 + 1], nodeArr[bn * 3 + 2], ring.matrixWorld); }
-    var fsr = stage.getBoundingClientRect(), fp = panels[shown >= 0 ? shown : 0].el, fh = fp.querySelector('h1, h2');
+    var fsr = stage.getBoundingClientRect(), fp = (ro > 0.05 ? panels[3] : panels[shown >= 0 ? shown : 0]).el, fh = fp.querySelector('h1, h2');
     var availB = (fh ? fh.getBoundingClientRect().top : fp.getBoundingClientRect().top) - fsr.top - (narrow ? 36 : 56);
     /* reserve the header's full height even while it is slid away, so it never comes back down over the shapes */
     var fhd = document.querySelector('.hdr'), availT = Math.max(16, fhd ? Math.max(fhd.offsetHeight, fhd.getBoundingClientRect().bottom) - fsr.top + 20 : 16);
     if (by1 > by0) {
       var needS = Math.min((availB - availT) * 0.96 / (by1 - by0), (W - 48) / Math.max(1, bx1 - bx0));
-      var tS = clamp(fitS * needS, 0.3, 1);
+      var tS = clamp(fitS * needS, 0.3, ro > 0.05 ? 1.6 : 1);   /* the open ring may grow to fill the space above the final headline */
       var dpx = (by0 + by1) / 2 - (availT + availB) / 2;
       var dist = camera.position.distanceTo(v3.set(0, fitY, 0)), wpp = 2 * dist * Math.tan(camera.fov * Math.PI / 360) / H;
       /* ease in smoothly, but snap at once when the shapes would cross the header */
@@ -548,7 +551,7 @@
       var lp = new THREE.Vector3(nodeArr[n * 3], nodeArr[n * 3 + 1], nodeArr[n * 3 + 2]).applyMatrix4(ring.matrixWorld);
       var front = smooth(-RING_R * 0.5, RING_R * 0.5, lp.z);
       var sp = project(lp);
-      var lo = smooth(0.80, 0.92, p) * (0.3 + 0.7 * front) * (n === active ? 1 : 0.72);
+      var lo = smooth(0.76, 0.86, p) * (0.7 + 0.3 * front) * (n === active ? 1 : 0.88);
       nodeTags[n].style.opacity = lo.toFixed(3);
       var nw = nodeTags[n].offsetWidth, nx = sp.x + 14 + nw > W - 10 ? sp.x - 14 - nw : sp.x + 14;
       nodeTags[n].style.transform = 'translate(' + Math.max(10, nx).toFixed(1) + 'px,' + (sp.y).toFixed(1) + 'px) translate(0,-50%)';
