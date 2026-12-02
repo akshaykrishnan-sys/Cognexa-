@@ -116,7 +116,7 @@ export function hub() {
 const ABOUT_FAQ = [['What is Cognexa?', 'Cognexa (Cognexa Digital) is one of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Since 2020 it has worked with 600+ clients from offices in London and Bangalore.'], ['What does behaviour-led mean?', 'We start from psychology and behavioural science: how people notice, trust and decide. We find the moment a customer hesitates, then design the strategy, experience, content and technology that removes the doubt.'], ['Who founded Cognexa?', 'Hari Bala Krishnan P, a psychologist and behavioural strategist; Akshay Krishnan, who leads narrative, content and growth; and Hari Krishnan, who leads technology and digital systems.'], ['What services does Cognexa offer?', 'Behavioural consulting, digital marketing, paid media, web design and UX, web and software development, video creation and corporate films. Every service is shaped by behavioural research first.'], ['Where is Cognexa based?', 'London, United Kingdom and Bangalore, India, working with clients worldwide.'], ['How do we start working with Cognexa?', 'Book a 15-minute fit call at cognexadigital.com/contact. Bring the brief as you see it, and we will tell you what may sit behind it.']];
 export function about() {
   const body = `
-<link rel="stylesheet" href="/assets/css/hero3d.css?v=7">
+<link rel="stylesheet" href="/assets/css/hero3d.css?v=8">
 <section class="g3 ab-page" id="g3" data-under aria-label="About Cognexa">
   <div class="g3-stage">
     <canvas id="g3-canvas" aria-hidden="true"></canvas>
@@ -144,7 +144,7 @@ export function about() {
   </div>
 </section>
 <script defer src="/assets/js/vendor/three.min.js?v=r128"></script>
-<script defer src="/assets/js/hero3d.js?v=9"></script>
+<script defer src="/assets/js/hero3d.js?v=10"></script>
 
 <section class="sec bg-black" id="founders"><div class="wrap">
   <p class="secl c-grey rv">THE FOUNDERS</p>

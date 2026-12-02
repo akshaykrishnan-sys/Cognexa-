@@ -342,6 +342,20 @@
   dust.material.uniforms.uOpacity.value = 0.55;
   scene.add(dust);
 
+  /* ---------- warp streaks: a tunnel of lines around the camera, used only on the way out ---------- */
+  var WARP_N = 900, warpArr = new Float32Array(WARP_N * 6), warpZ = new Float32Array(WARP_N);
+  for (var wj = 0; wj < WARP_N; wj++) {
+    var wr = 1.6 + Math.pow(Math.random(), 0.7) * 16, wt = Math.random() * Math.PI * 2, wz = -Math.random() * 90;
+    warpArr[wj * 6] = warpArr[wj * 6 + 3] = Math.cos(wt) * wr; warpArr[wj * 6 + 1] = warpArr[wj * 6 + 4] = Math.sin(wt) * wr;
+    warpArr[wj * 6 + 2] = warpArr[wj * 6 + 5] = wz; warpZ[wj] = wz;
+  }
+  var warpGeo = new THREE.BufferGeometry(); var warpPos = new THREE.BufferAttribute(warpArr, 3); warpGeo.setAttribute('position', warpPos);
+  var warpLines = new THREE.LineSegments(warpGeo, new THREE.LineBasicMaterial({ color: new THREE.Color('#dbe6ff'), transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+  warpLines.frustumCulled = false; warpLines.visible = false; scene.add(warpLines);
+  var copyEl = stage.querySelector('.g3-copy');
+  var fadeEl = document.createElement('div'); fadeEl.className = 'g3-fade'; fadeEl.setAttribute('aria-hidden', 'true');
+  stage.insertBefore(fadeEl, labelsEl.nextSibling);
+
   /* ---------- DOM labels that follow 3D positions ---------- */
   function makeTag(text, color, extra) {
     var el = document.createElement('div');
@@ -377,7 +391,9 @@
     pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
 
-  var STAGE_AT = [0.02, 0.36, 0.65, 0.97];
+  /* the story runs over the first P_END of the hero's scroll; the warp into the next section runs over the rest */
+  var P_END = 0.84;
+  var STAGE_AT = [0.02, 0.36, 0.65, 0.97].map(function (x) { return x * P_END; });
   railBtns.forEach(function (b, i) {
     b.addEventListener('click', function () {
       var total = hero.offsetHeight - stage.offsetHeight;
@@ -421,7 +437,10 @@
     var total = Math.max(1, hero.offsetHeight - stage.offsetHeight);
     var target = clamp(-rect.top / total, 0, 1);
     prog += (target - prog) * (1 - Math.exp(-dt * 6));
-    var p = prog;
+    var p = Math.min(1, prog / P_END);
+    var warp = smooth(P_END + 0.01, 0.995, prog);          // 0 to 1 across the exit
+    var warpE = warp * warp * (3 - 2 * warp);
+    var wm = reduceMotion ? 0 : warpE;                     // motion part of the warp (none for reduced motion)
 
     var conv   = smooth(0.20, 0.55, p);   // the three worlds converge
     var ignite = smooth(0.46, 0.60, p);   // the core lights up
@@ -455,7 +474,7 @@
     core.rotation.y = time * 0.5 + p * 4; core.rotation.x = time * 0.3;
     coreWire.material.opacity = ignite * 0.9;
     /* a softer core glow, so the three worlds inside it stay visible */
-    coreGlow.scale.setScalar(4.2 * ignite + 1); coreGlow.material.opacity = ignite * 0.3;
+    coreGlow.scale.setScalar(4.2 * ignite + 1 + 10 * wm); coreGlow.material.opacity = ignite * 0.3 + 0.45 * Math.sin(Math.PI * wm);
     coreGlow2.scale.setScalar(9 * ignite + 1); coreGlow2.material.opacity = ignite * 0.12;
 
     var wk = smooth(0.50, 0.76, p);
@@ -484,8 +503,11 @@
     // camera: pull in while converging, ease back to reveal the ring
     var baseZ = narrow ? 14.5 : 10.5;
     var lookDown = lerp(narrow ? 1.5 : 1.15, narrow ? 0.9 : 0.55, fin);
-    camera.position.set(pointer.x * 0.5, 0.35 * fin - pointer.y * 0.25, baseZ - 1.9 * conv + 0.4 * fin);
-    camera.lookAt(0, -lookDown, 0);
+    camera.position.set(pointer.x * 0.5 * (1 - wm), (0.35 * fin - pointer.y * 0.25) * (1 - wm), baseZ - 1.9 * conv + 0.4 * fin - wm * (baseZ + 3));
+    /* warp: fly forward through the ring and the core, looking ahead rather than back at the centre */
+    camera.lookAt(0, -lookDown * (1 - wm), -40 * wm);
+    var fov = 45 + 38 * wm;
+    if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
 
     root.position.y = fitY; root.scale.setScalar(fitS);
     root.updateMatrixWorld(true); camera.updateMatrixWorld();
@@ -498,7 +520,7 @@
     var availB = (fh ? fh.getBoundingClientRect().top : fp.getBoundingClientRect().top) - fsr.top - (narrow ? 36 : 56);
     /* reserve the header's full height even while it is slid away, so it never comes back down over the shapes */
     var fhd = document.querySelector('.hdr'), availT = Math.max(16, fhd ? Math.max(fhd.offsetHeight, fhd.getBoundingClientRect().bottom) - fsr.top + 20 : 16);
-    if (by1 > by0) {
+    if (by1 > by0 && warp <= 0 && fsr.top > -2) {   /* hold the fit once the exit starts, so the ring never shrinks on the way out */
       var needS = Math.min((availB - availT) * 0.96 / (by1 - by0), (W - 48) / Math.max(1, bx1 - bx0));
       var tS = clamp(fitS * needS, 0.3, ro > 0.05 ? 1.6 : 1);   /* the open ring may grow to fill the space above the final headline */
       var dpx = (by0 + by1) / 2 - (availT + availB) / 2;
@@ -514,6 +536,22 @@
     renderer.clear();
     sky.draw(time, p, pointer.x, pointer.y);
     renderer.clearDepth();
+    /* ---- warp: light streaks rush past, the copy fades, and the scene dims into the next section's background ---- */
+    if (wm > 0.001) {
+      warpLines.visible = true;
+      var wa = warpPos.array, len = 0.4 + 16 * wm, spd = 70 * wm;
+      for (var wi = 0; wi < WARP_N; wi++) {
+        var z = warpZ[wi] + dt * spd; if (z > 2) z -= 90; warpZ[wi] = z;
+        var b6 = wi * 6; wa[b6 + 2] = z; wa[b6 + 5] = z - len;
+      }
+      warpPos.needsUpdate = true;
+      warpLines.position.copy(camera.position); warpLines.quaternion.copy(camera.quaternion);
+      warpLines.material.opacity = 0.85 * Math.min(1, wm * 2.2) * (1 - smooth(0.9, 1, warp));
+    } else warpLines.visible = false;
+    copyEl.style.opacity = (1 - smooth(0, 0.35, warp)).toFixed(3);
+    labelsEl.style.opacity = (1 - smooth(0, 0.3, warp)).toFixed(3);
+    fadeEl.style.opacity = smooth(reduceMotion ? 0.2 : 0.86, 1, warp).toFixed(3);
+
     renderer.render(scene, camera);
 
     // ---- copy panels ----

@@ -44,3 +44,7 @@
 .g3-tag{color:var(--ink);font-size:15px;font-weight:500;text-shadow:0 1px 10px rgba(11,11,12,.85),0 0 2px rgba(11,11,12,.9)}
 .g3-tag.g3-node{font-size:16px;font-weight:500;letter-spacing:.005em}
 @media (max-width:720px){.g3-tag{font-size:13px}.g3-tag.g3-node{font-size:13px}}
+/* exit warp: a little more scroll for the jump into the next section, and a layer that dims the scene into its background */
+.g3{height:600vh}
+.g3-fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+.g3.g3-off .g3-fade{display:none}
