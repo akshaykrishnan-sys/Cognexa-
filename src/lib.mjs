@@ -41,7 +41,7 @@ const SYS = [['growth', 'GROWTH'], ['experience', 'EXPERIENCE'], ['transformatio
 const SVC_DD = SYS.map(([k, g]) => [g, collection('services').filter(x => x.sys === k).map(x => [x.slug, x.nav?.label || x.name, x.nav?.tagline || ''])]);
 const chev = '<svg class="chev" width="9" height="5" viewBox="0 0 9 5" fill="none" aria-hidden="true"><path d="M.5.5l4 4 4-4" stroke="currentColor"/></svg>';
 
-function header(active) {
+function header(active, home = false) {
   const cur = (k) => (k === active ? ' aria-current="page"' : '');
   const indPanel = `<div class="ddp" id="dd-ind" role="region" aria-label="Industries"><div class="wrap ddp-in">
       <div class="ddp-intro"><p class="mono c-muted">Industries</p><p class="ddp-h">Five industries, one method.</p><p class="ddp-s">Each industry decides in its own way. Start with yours.</p><a class="link" href="/industries/">See all industries ${arr}</a><a class="ddp-chk" href="/check/">Not sure which fits? Take the 2-minute hesitation check ${arr}</a></div>
@@ -55,9 +55,9 @@ function header(active) {
     ? `<div class="mrow" data-acc><button class="mrow-h" aria-expanded="false"><span>${label}</span>${chev}</button><div class="mrow-sub"><a class="all" href="${href}">See all ${label.toLowerCase()} ${arr}</a>${sub}</div></div>`
     : `<div class="mrow"><a class="mrow-h" href="${href}"${cur(k)}><span>${label}</span></a></div>`;
   return `<a class="skip" href="#main">Skip to content</a>
-<header class="hdr">
+<header class="hdr${home ? ' is-float on-hero' : ''}">
   <div class="wrap hdr-in">
-    <a class="logo" href="/" aria-label="Cognexa — home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62"></a>
+    <a class="logo" href="/" aria-label="Cognexa — home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62">${home ? '<img class="logo-l" src="/assets/img/logo-light.webp" alt="" aria-hidden="true" width="276" height="62">' : ''}</a>
     <nav class="nav" aria-label="Primary">
       <a href="/services/"${cur('services')}>Services</a>
       <a href="/about/"${cur('about')}>About us</a>
@@ -154,16 +154,14 @@ ${ldTag}<meta name="theme-color" content="#f3eee6">
 <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=${V_CSS}">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-tight-latin.woff2" crossorigin>
+${path === '/' ? '<link rel="preload" as="image" href="/assets/img/hero-premium.webp" fetchpriority="high">\n' : ''}<link rel="stylesheet" href="/assets/css/site.css?v=${V_CSS}">
 <script defer src="/assets/js/vendor/lenis.min.js"></script>
 <script defer src="/assets/js/site.js?v=${V_JS}"></script>
 ${S.analytics?.plausibleDomain ? `<script defer data-domain="${esc(S.analytics.plausibleDomain)}" src="https://plausible.io/js/script.outbound-links.js"></script>` : ''}${S.analytics?.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(S.analytics.ga4Id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(S.analytics.ga4Id)}',{anonymize_ip:true});</script>` : ''}
 </head>
 <body>
-${header(active)}
+${header(active, path === '/')}
 <main id="main">
 ${body}
 </main>

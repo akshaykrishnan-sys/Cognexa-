@@ -1,0 +1,8 @@
+Fonts in this folder are self-hosted copies of Google Fonts files:
+
+- Inter Tight, by Rasmus Andersson and contributors
+- JetBrains Mono, by JetBrains
+
+Both are licensed under the SIL Open Font License, Version 1.1.
+Full licence text: https://openfontlicense.org/open-font-license-official-text/
+Sources: https://fonts.google.com/specimen/Inter+Tight and https://fonts.google.com/specimen/JetBrains+Mono
