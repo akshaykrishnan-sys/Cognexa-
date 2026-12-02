@@ -658,6 +658,7 @@
   function bind() {
     d.querySelectorAll('[data-sh]:not([data-b])').forEach(sh => {
       sh.dataset.b = 1;
+      if (w.innerWidth < 761) sh.querySelectorAll('.sh-reel, .sh-slides, .sh-dots').forEach(e => e.remove());   /* phones: the hero film only, no showreel slides */
       const hdr = d.querySelector('.hdr'), reel = sh.querySelector('.sh-reel'), slides = [...sh.querySelectorAll('.sh-s')], dots = [...sh.querySelectorAll('.sh-dots button')];
       if (!reel) { const s0 = () => sh.style.setProperty('--hh', (hdr ? hdr.offsetHeight : 0) + 'px'); s0(); w.addEventListener('resize', s0); return; }   /* hero with no film slides */
       const v = reel.querySelector('video'), snd = reel.querySelector('.bf-sound'), pz = reel.querySelector('.bf-pause'), bar = reel.querySelector('.bf-bar');
@@ -1022,7 +1023,7 @@
       const track = vc.querySelector('.vc-track'), slides = [...vc.querySelectorAll('.vc-s')], tabs = [...vc.querySelectorAll('.vc-prog button')];
       const DUR = 9000, small = w.innerWidth < 761; let cur = 0, t0 = performance.now(), held = false, inView = false, drag = null, done = 0;
       const vid = s => s.querySelector('video');
-      const load = v => { if (!v.src) { v.src = small ? v.dataset.srcSm : v.dataset.src; v.muted = true; v.playsInline = true; } };
+      const load = v => { if (small) return; /* phones: still images only */ if (!v.src) { v.src = v.dataset.src; v.muted = true; v.playsInline = true; } };
       const offset = i => slides[i].offsetLeft - slides[0].offsetLeft;
       function go(i, user) {
         cur = (i + slides.length) % slides.length;

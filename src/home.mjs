@@ -78,7 +78,7 @@ function homeBody() {
 <div class="sh" data-sh>
 <div class="sh-stage">
 <section class="hx hxc" aria-labelledby="h1">
-  <div class="hxc-bg" aria-hidden="true"><video src="/assets/video/hero-premium.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="hxc-bg" aria-hidden="true"><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
   <div class="wrap hxc-in">
     <h1 id="h1" aria-label="We design for the moment people decide.">We design for the moment <span class="cw-l">people <span class="cw" aria-hidden="true" data-cw="decide.|notice.|trust.|choose.|commit.|buy.|return." data-cc="#ffffff|#9ec9e6|#e7b494|#b9d8a8|#c9b8ea|#f2c6a0|#a9dcd0"><span class="cw-in">decide.</span></span></span></h1>
     <a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a>

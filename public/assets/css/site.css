@@ -3016,3 +3016,6 @@ main:has(.ab-page) .briefs3 .cn b{color:#0b0b0c}
 /* contact card: the email address must fit its card on phones */
 .ocard a[href^="mailto:"]{overflow-wrap:anywhere}
 @media (max-width:720px){.ocard a[href^="mailto:"]{font-size:clamp(18px,5.6vw,24px)}}
+
+/* phones: hero is the single film, no showreel slides */
+@media (max-width:760px){.sh .sh-reel,.sh .sh-slides,.sh .sh-dots{display:none}}
