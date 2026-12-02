@@ -1,0 +1,100 @@
+{
+ "order": 3,
+ "date": "2026-12-02",
+ "updated": "2026-12-02",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "consumer-research-methods",
+ "topic": "Consumer Insights",
+ "title": "Consumer research methods: how to choose the right one",
+ "lede": "Interviews, surveys, behavioural data, usability tests and experiments each answer a different question. Here is how to match the method to the decision.",
+ "desc": "A practical guide to consumer research methods: when to use interviews, surveys, behavioural data, usability testing, diary studies and experiments, and how to combine them.",
+ "keywords": "consumer research methods, customer research methods, qualitative vs quantitative research, user research methods, consumer insights research, say do gap",
+ "image": "/assets/img/ig-research.webp",
+ "imageAlt": "Diagram: research methods placed on two axes, what people say versus what people do, and why versus how many",
+ "intro": "Consumer research is only useful if it changes a decision. The most common mistake is to choose a method first, usually a survey, and work out the question later. A better approach starts with the decision the business has to make, then picks the method that can answer it with the least distortion.",
+ "s": [
+  {
+   "heading": "Start with the decision, not the method",
+   "text": "Before choosing a method, write down three things: the decision you need to make, what you would do differently depending on the answer, and how confident you need to be. A pricing change that affects every customer deserves more certainty than a headline test.\n\nThis also tells you whether you need to understand why something happens, or how often it happens. Why questions call for qualitative methods such as interviews and observation. How many questions call for quantitative methods such as surveys, analytics and experiments. Most real decisions need both, in that order."
+  },
+  {
+   "heading": "What people say versus what people do",
+   "text": "A useful way to sort methods, set out in a well known framework from Nielsen Norman Group, is along two lines: attitudinal versus behavioural, and qualitative versus quantitative. Attitudinal methods capture what people say they think, want or would do. Behavioural methods capture what they actually do.\n\nThe gap between the two is where many consumer insights live. People are poor at predicting their own future behaviour and at explaining the real reasons for past choices. They will tell you price matters most, then choose the option with the clearest delivery promise. That is not dishonesty. It is how memory and self-explanation work.\n\nThe practical rule: use what people say to understand their language, goals and worries. Use what people do to judge what will actually happen."
+  },
+  {
+   "heading": "The main methods and when to use each",
+   "text": "### In-depth interviews\n\nBest for understanding motivations, context and the words customers use. Ask about specific past events rather than opinions or future intentions: tell me about the last time you bought one of these, rather than would you buy this. A small number of well chosen interviews often reveals the main themes.\n\n### Surveys\n\nBest for measuring how common something is once you know what to ask. Surveys are weak at discovering new ideas and easily distorted by leading questions, long grids and answer options that do not match how customers think. Write them after interviews, not before.\n\n### Behavioural and analytics data\n\nBest for seeing where people drop out, what they use and how behaviour changes over time. It shows what happened, but rarely why. Pair it with qualitative work to explain the patterns.\n\n### Usability testing\n\nBest for finding where a page, product or journey confuses people. Watching a handful of people attempt a real task usually surfaces the biggest problems quickly. Ask participants to think aloud and resist the urge to help them.\n\n### Diary studies\n\nBest for behaviour that unfolds over days or weeks, such as onboarding, habit formation or a long purchase decision. Participants record what they do and feel in the moment, which reduces reliance on memory.\n\n### Experiments\n\nBest for proving whether a change causes a difference in behaviour. A controlled experiment, such as an A/B test, compares randomly assigned groups and is the strongest way to measure impact, provided you have enough traffic and a clear metric agreed in advance."
+  },
+  {
+   "heading": "Combining methods into a research plan",
+   "text": "Strong research plans move from open to closed questions:\n\n- Use behavioural data to find where the problem is.\n- Use interviews, observation or usability tests to understand why it happens.\n- Use a survey, if needed, to check how widespread each reason is.\n- Design a change and use an experiment to measure whether it works.\n\nThis sequence protects you from two expensive errors: measuring the wrong thing precisely, and acting on a vivid story from a handful of people without checking how common it is."
+  },
+  {
+   "heading": "Common mistakes, and research across markets",
+   "text": "A few mistakes recur across projects of every size:\n\n- Asking people to predict their own behaviour, such as would you use this feature.\n- Recruiting whoever is easiest to reach rather than the people who make the decision.\n- Testing with existing fans only, then being surprised by new customers.\n- Treating a statistically significant result as a large or important one.\n- Running research after the decision has effectively been made.\n\nFor brands working across markets such as the UK, the US and India, recruit locally rather than assuming one market speaks for another. Norms around price, trust, payment and how directly people give feedback can differ, so the same question may need different wording, and the same answer may mean something different."
+  }
+ ],
+ "quote": "Use what people say to understand their words. Use what people do to judge what will happen.",
+ "callT": "Before you commission research",
+ "call": [
+  {
+   "text": "What decision will this research change?"
+  },
+  {
+   "text": "Do we need to know why, or how many?"
+  },
+  {
+   "text": "Are we measuring what people say, or what they do?"
+  },
+  {
+   "text": "Who actually makes this decision, and are we recruiting them?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What are the main consumer research methods?",
+   "answer": "The main methods are in-depth interviews, surveys, behavioural and analytics data, usability testing, diary studies and experiments such as A/B tests. They differ in whether they capture what people say or what they do, and whether they explain why something happens or measure how often."
+  },
+  {
+   "question": "What is the difference between qualitative and quantitative research?",
+   "answer": "Qualitative research, such as interviews and observation, explains why people behave as they do using a smaller number of participants. Quantitative research, such as surveys and analytics, measures how common a behaviour or attitude is across a larger group."
+  },
+  {
+   "question": "What is the say do gap in consumer research?",
+   "answer": "The say do gap is the difference between what people say they think or will do and what they actually do. It exists because people are poor at predicting their future behaviour and explaining past choices, so behavioural evidence should be used to judge likely outcomes."
+  },
+  {
+   "question": "When should I use a survey instead of interviews?",
+   "answer": "Use interviews first to discover the reasons, language and options that matter to customers. Use a survey afterwards to measure how common each of those reasons is. A survey written without that groundwork tends to measure the wrong things."
+  },
+  {
+   "question": "How do I know if a change actually worked?",
+   "answer": "Agree one behavioural metric in advance, record a baseline, and where traffic allows run a controlled experiment that compares randomly assigned groups. Check for side effects such as refunds or cancellations as well as the main metric."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Rohrer, C. When to Use Which User-Experience Research Methods. Nielsen Norman Group.",
+   "url": "https://www.nngroup.com/articles/which-ux-research-methods/"
+  },
+  {
+   "text": "Fitzpatrick, R. (2013). The Mom Test: How to talk to customers and learn if your business is a good idea when everyone is lying to you.",
+   "url": ""
+  },
+  {
+   "text": "Kohavi, R., Tang, D. and Xu, Y. (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing. Cambridge University Press.",
+   "url": ""
+  }
+ ],
+ "rel": [
+  {
+   "text": "what-is-behaviour-led-consumer-insights"
+  },
+  {
+   "text": "behavioural-science-in-marketing"
+  }
+ ],
+ "read": 4
+}

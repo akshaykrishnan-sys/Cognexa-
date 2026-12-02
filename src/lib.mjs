@@ -106,25 +106,26 @@ export function footer({ fit = false } = {}) {
 </footer>`;
 }
 
-export function page({ title, desc, path, active = '', body, fitFooter = false, schema = [], crumbs = null }) {
+export function page({ title, desc, path, active = '', body, fitFooter = false, schema = [], crumbs = null, noindex = false, ogImage = null, ogType = 'website', published = null, modified = null }) {
   const seo = SEO[path];
   const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : `${title} - Cognexa`);
   if (seo) desc = seo[1];
   const ld = [...schema];
-  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', alternateName: 'Cognexa Digital', url: SITE.url, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' }, parentOrganization: { '@type': 'Organization', name: 'QuantyX Technologies Pvt. Ltd' }, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'],
+  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa Digital', alternateName: 'Cognexa', url: SITE.url, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' }, parentOrganization: { '@type': 'Organization', name: 'QuantyX Technologies Pvt. Ltd' }, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'],
       logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png', width: 512, height: 512 }, image: SITE.url + '/icon-512.png',
       description: 'Cognexa is one of the world\u2019s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients, offices in London and Bangalore. We find the moment people hesitate and design the strategy, experience, content and technology that moves them.',
       email: 'hello@cognexadigital.com', telephone: [SITE.telUK, SITE.telIN], areaServed: ['United States', 'United Kingdom', 'India', 'Worldwide'],
       foundingDate: '2020', slogan: 'We design for the moment people decide.', founder: [{ '@type': 'Person', '@id': SITE.url + '/about/#hari-bala-krishnan', name: 'Hari Bala Krishnan P', sameAs: ['https://www.linkedin.com/in/haricv/'] }, { '@type': 'Person', '@id': SITE.url + '/about/#akshay-krishnan', name: 'Akshay Krishnan', sameAs: ['https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'] }, { '@type': 'Person', '@id': SITE.url + '/about/#hari-krishnan', name: 'Hari Krishnan' }],
       knowsAbout: ['AI adoption', 'Customer insight', 'Choice architecture', 'Marketing psychology', 'Psychology', 'Consumer psychology', 'Behavioural economics', 'Consumer insights', 'Behavioural science', 'Consumer behaviour', 'Conversion rate optimisation', 'UX design', 'Digital marketing', 'Paid media', 'Web development', 'Software development', 'Video production', 'AI automation'],
       contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telUK, areaServed: ['US', 'GB'], availableLanguage: 'en' }, { '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telIN, areaServed: 'IN', availableLanguage: 'en' }] },
-    { '@type': 'WebSite', '@id': SITE.url + '/#website', name: 'Cognexa', alternateName: 'Cognexa Digital', url: SITE.url, inLanguage: 'en-GB', publisher: { '@id': SITE.url + '/#org' } },
-    { '@type': 'ProfessionalService', name: 'Cognexa London', telephone: SITE.telUK, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' } },
-    { '@type': 'ProfessionalService', name: 'Cognexa Bangalore', telephone: SITE.telIN, address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' } });
+    { '@type': 'WebSite', '@id': SITE.url + '/#website', name: 'Cognexa Digital', alternateName: 'Cognexa', url: SITE.url, inLanguage: 'en-GB', publisher: { '@id': SITE.url + '/#org' } },
+    { '@type': 'ProfessionalService', '@id': SITE.url + '/#london', name: 'Cognexa Digital, London', url: SITE.url + '/contact/', parentOrganization: { '@id': SITE.url + '/#org' }, telephone: SITE.telUK, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' } },
+    { '@type': 'ProfessionalService', '@id': SITE.url + '/#bangalore', name: 'Cognexa Digital, Bangalore', url: SITE.url + '/contact/', parentOrganization: { '@id': SITE.url + '/#org' }, telephone: SITE.telIN, address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' } });
   if (crumbs) ld.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE.url + u })) });
-  if (path === '/thinking/why-shoppers-hesitate/') ld.push({ '@type': 'Article', headline: 'Why shoppers hesitate at the last click', description: desc, author: { '@type': 'Organization', name: 'Cognexa team' }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + img('22:17'), mainEntityOfPage: SITE.url + path });
+  if (path === '/thinking/why-shoppers-hesitate/') ld.push({ '@type': 'Article', headline: 'Why shoppers hesitate at the last click', description: desc, inLanguage: 'en-GB', author: { '@id': SITE.url + '/#org' }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + img('22:17'), mainEntityOfPage: SITE.url + path });
   if (!ld.some(n => /^(WebPage|AboutPage|ContactPage|CollectionPage|Article)$/.test(String(n['@type'])))) ld.push({ '@type': path === '/about/' ? 'AboutPage' : path === '/contact/' ? 'ContactPage' : ['/services/', '/thinking/', '/industries/', '/case-studies/'].includes(path) ? 'CollectionPage' : 'WebPage',
     '@id': SITE.url + path + '#webpage', url: SITE.url + path, name: full, description: desc, inLanguage: 'en-GB', isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#org' } });
+  const OGI = ogImage ? (ogImage.startsWith('http') ? ogImage : SITE.url + ogImage) : SITE.url + img('22:17');
   const ldTag = ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>\n` : '';
   return `<!doctype html>
 <html lang="en">
@@ -133,20 +134,20 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE.url}${path}">
-<meta property="og:type" content="website">
+${noindex ? '' : `<link rel="canonical" href="${SITE.url}${path}">`}
+<meta property="og:type" content="${ogType}">${published ? `\n<meta property="article:published_time" content="${published}">` : ''}${modified ? `\n<meta property="article:modified_time" content="${modified}">` : ''}
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE.url}${img('22:17')}">
+<meta property="og:image" content="${OGI}">
 <meta property="og:url" content="${SITE.url}${path}">
-<meta property="og:site_name" content="Cognexa">
+<meta property="og:site_name" content="Cognexa Digital">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(full)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE.url}${img('22:17')}">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="twitter:image" content="${OGI}">
+<meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
 ${ldTag}<meta name="theme-color" content="#f3eee6">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" href="/favicon-96x96.png?v=4" type="image/png" sizes="96x96">

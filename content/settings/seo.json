@@ -2,7 +2,7 @@
   "pages": [
     {
       "path": "/industries/",
-      "title": "Behavioural Insights by Industry: E-commerce to Fintech | Cognexa",
+      "title": "Behavioural Insights by Industry | Cognexa",
       "description": "Consumer insights and conversion work for e-commerce, B2B SaaS, healthcare, education and fintech. See how people decide in your industry and where they pause."
     },
     {
@@ -13,7 +13,7 @@
     {
       "path": "/services/",
       "title": "CRO, UX, Marketing & Software Services | Cognexa",
-      "description": "Behavioral science applied to conversion rate optimization (CRO), UX design, performance marketing, paid media, web and software development, and video production."
+      "description": "Behavioral science applied to CRO, UX design, performance marketing, paid media, web and software development, and video production for UK and US brands."
     },
     {
       "path": "/industries/e-commerce/",
@@ -28,7 +28,7 @@
     {
       "path": "/industries/healthcare/",
       "title": "Healthcare Marketing Agency, Behaviour-Led | Cognexa",
-      "description": "Healthcare marketing agency using behavioural science: how patients decide to seek care, where they hesitate, and the messages and journeys that build certainty."
+      "description": "Healthcare marketing agency using behavioural science: how patients decide to seek care, where they hesitate, and the journeys that build certainty."
     },
     {
       "path": "/industries/education/",
@@ -48,12 +48,12 @@
     {
       "path": "/services/consulting/",
       "title": "Behavioral Science Consulting & Consumer Insights | Cognexa",
-      "description": "Behavioral science consulting and consumer insights consulting (a behavioural science consultancy in UK terms) that turns insight into a prioritized growth plan."
+      "description": "Behavioral science consulting and consumer insights consulting (a behavioural science consultancy in UK terms) that turns insight into a clear growth plan."
     },
     {
       "path": "/services/web-development/",
       "title": "Web Development Agency: Shopify, Webflow | Cognexa",
-      "description": "Web development agency for fast websites that remove friction between intent and action. Shopify, WooCommerce, WordPress and Webflow, plus landing page optimisation."
+      "description": "Web development agency for fast websites that remove friction between intent and action: Shopify, WooCommerce, WordPress and Webflow, plus landing pages."
     },
     {
       "path": "/services/software-development/",
@@ -63,7 +63,7 @@
     {
       "path": "/services/ux-design/",
       "title": "UX Design & CRO Agency | Cognexa",
-      "description": "UX design agency and conversion rate optimization (CRO) partner for US and UK brands. UX audits, research and redesigns built around attention, trust and choice."
+      "description": "UX design and CRO agency for US and UK brands: UX audits, user research and redesigns built around attention, trust and choice."
     },
     {
       "path": "/services/video-creation/",
@@ -123,7 +123,7 @@
     {
       "path": "/thinking/what-is-behaviour-led-consumer-insights/",
       "title": "What Are Consumer Insights? A Behaviour-Led Guide | Cognexa",
-      "description": "What consumer insights are, with examples: how behaviour-led consumer insights differ from market research, the questions they answer and when a business needs them."
+      "description": "What consumer insights are, with examples: how behaviour-led insights differ from market research, the questions they answer and when a business needs them."
     },
     {
       "path": "/thinking/ai-scales-content-behaviour-creates-trust/",
@@ -132,7 +132,7 @@
     },
     {
       "path": "/ai-adoption-race/",
-      "title": "AI Adoption Strategy & Consulting: The AI Adoption Race | Cognexa",
+      "title": "AI Adoption Strategy & Consulting: The AI Race | Cognexa",
       "description": "AI adoption consulting and AI change management for teams that bought the tools but not the habit. An AI adoption strategy built on behavioral science."
     },
     {
@@ -144,6 +144,36 @@
       "path": "/thinking/loss-aversion-pricing-page/",
       "title": "Loss Aversion in Marketing: Your Pricing Page | Cognexa",
       "description": "Loss aversion in marketing, applied to a pricing page: why the same price reads differently depending on what sits beside it, and how to frame it."
+    },
+    {
+      "path": "/thinking/when-channels-tell-different-stories/",
+      "title": "When Marketing Channels Tell Different Stories | Cognexa",
+      "description": "Why search, social and email data disagree about the same customers, and how to read channel attribution as evidence of behaviour rather than a scoreboard."
+    },
+    {
+      "path": "/privacy/",
+      "title": "Privacy Policy | Cognexa Digital",
+      "description": "How Cognexa Digital handles information about the people who visit this website, the forms they send and the teams we work with."
+    },
+    {
+      "path": "/check/",
+      "title": "Hesitation Check: 2-Minute Conversion Quiz | Cognexa",
+      "description": "A free 2-minute hesitation check. Five questions show the behaviour most likely holding back your conversion, with three practical first moves to try."
+    },
+    {
+      "path": "/thinking/behavioural-science-in-marketing/",
+      "title": "Behavioural Science in Marketing: A Practical Guide | Cognexa",
+      "description": "Behavioural science in marketing explained: the principles that shape decisions (loss aversion, defaults, social proof, choice overload) and how to apply them."
+    },
+    {
+      "path": "/thinking/choice-overload-product-pages/",
+      "title": "Choice Overload: Research, Examples and Fixes | Cognexa",
+      "description": "Choice overload explained: the research behind it, when it really happens, and practical fixes for product, category and pricing pages. With examples and FAQs."
+    },
+    {
+      "path": "/thinking/consumer-research-methods/",
+      "title": "Consumer Research Methods: How to Choose | Cognexa",
+      "description": "When to use interviews, surveys, behavioural data, usability tests, diary studies and experiments, and how to combine consumer research methods well."
     }
   ]
 }

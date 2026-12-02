@@ -3002,3 +3002,14 @@ main:has(.ab-page) .briefs3 .cn b{color:#0b0b0c}
 .ab-ba{margin:0;font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.15;letter-spacing:-.02em;color:#f3eee6}
 .ab-bm{display:inline-flex;gap:10px;margin-top:clamp(40px,4vw,56px);font-size:16px;color:#f3eee6;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 @media (max-width:720px){.ab-br{grid-template-columns:1fr;gap:8px}}
+/* article body: subheadings, lists and references (long-form Thinking articles) */
+.prose h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:34px;letter-spacing:-.01em;color:#141518}
+.prose .plist{list-style:none;padding:0;display:grid;gap:12px}
+.prose .plist li{position:relative;padding-left:22px;font-size:20px;line-height:32px;color:#292b30}
+.prose .plist li::before{content:'';position:absolute;left:0;top:15px;width:8px;height:1px;background:#141518}
+.prose .faq{margin-top:12px}
+.arefs{border-top:1px solid var(--line);padding-top:24px}
+.arefs ol{margin:14px 0 0;padding-left:20px;display:grid;gap:10px}
+.arefs li{font-size:15px;line-height:24px;color:#4a4c52}
+.arefs a{color:#141518;text-underline-offset:3px}
+@media (max-width:720px){.prose h3{font-size:22px;line-height:30px}.prose .plist li{font-size:18px;line-height:29px}}

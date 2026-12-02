@@ -3,6 +3,7 @@ import { VERTS } from './data-verticals.mjs';
 import { SVCS } from './data-services.mjs';
 import { collection, readJSON } from './content.mjs';
 import { homeMoved } from './home.mjs';
+import { relatedCards, readingFor } from './articles.mjs';
 const SITE_URL = readJSON('settings/site.json').url;
 
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -91,6 +92,7 @@ ${oHero({ crumb: `INDUSTRIES&nbsp;&nbsp;/&nbsp;&nbsp;${v.crumb}`, h: v.hero, pat
   ${secHead('06&nbsp;&nbsp;/&nbsp;&nbsp;QUESTIONS', 'What teams ask first')}
   ${faq(v.faq)}
 </div></section>
+${readingFor(`/industries/${v.slug}/`).length ? relatedCards(readingFor(`/industries/${v.slug}/`)) : ''}
 ${closingCta(v.cta, v.cta.btn)}
 `;
   return page({ title: `${v.name} behavioural insights`, desc: v.hero.s, path: `/industries/${v.slug}/`, active: 'industries', body, crumbs: [['Industries', '/industries/'], [v.name, `/industries/${v.slug}/`]], schema: [faqLd(v.faq)] });
@@ -138,6 +140,7 @@ ${s.video?.url ? `<section class="sec-m bg-ink vreel"><div class="wrap"><p class
   <div class="prices">${['SPRINT', 'PROJECT', 'RETAINER'].map((k, i) => `<div class="price rv${i === 1 ? ' feat' : ''}" style="--d:${i}"><p class="k">${k}</p><b>${esc(s.prices[i])}</b><p>${['Audit and roadmap in 2 to 3 weeks.', 'Build and launch in 2 to 4 months.', 'Ongoing work with monthly reviews.'][i]}</p></div>`).join('')}</div>
   ${faq(s.faq)}
 </div></section>
+${readingFor(`/services/${s.slug}/`).length ? relatedCards(readingFor(`/services/${s.slug}/`)) : ''}
 ${closingCta(s.cta, ctaTxt, `/contact/?service=${encodeURIComponent(s.name)}`)}
 `;
   return page({ title: s.name, desc: s.hero.s, path: `/services/${s.slug}/`, active: 'services', body, crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`]], schema: [faqLd(s.faq), { '@type': 'Service', name: s.name, description: s.hero.s, provider: { '@type': 'Organization', name: 'Cognexa' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.svcs.map(([h, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h, description: d } })) } }] });

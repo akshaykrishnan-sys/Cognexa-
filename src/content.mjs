@@ -23,7 +23,7 @@ export const TUPLES = {
     cases: ['kicker', 'title', 'number', 'measure', 'lever'],
     faq: ['question', 'answer'],
   },
-  article: { s: ['heading', 'text'] },
+  article: { s: ['heading', 'text'], faq: ['question', 'answer'], refs: ['text', 'url'] },
 };
 // plain string lists are stored as [{ text }] so the CMS can edit them as lists
 export const STRINGS = {
