@@ -34,7 +34,7 @@ export function articlePage(a) {
 </div></div>
 </article>
 ${relatedCards(a.rel)}
-<section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Bring us the brief. We will tell you what may sit behind it.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a 15-min fit call ${arr}</a></div></section>`;
+<section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Bring us the brief. We will tell you what may sit behind it.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a call ${arr}</a></div></section>`;
   return page({ title: a.title, desc: a.lede, path: artHref(a.slug), active: 'thinking', body, crumbs: [['Thinking', '/thinking/'], [a.title, artHref(a.slug)]],
     schema: [{ '@type': 'Article', headline: a.title, description: a.lede, author: { '@type': 'Organization', name: a.author || 'Cognexa team' }, datePublished: a.date, image: a.image }] });
 }

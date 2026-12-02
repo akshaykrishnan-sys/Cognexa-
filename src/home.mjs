@@ -64,7 +64,7 @@ const botAnn = [['Trust?', 56, 'What happens if something goes wrong, and can th
 const HX_ROW1 = ['ai-ks-tortoise', 'ui-mock-devin', 'showreel', 'ai-ks-floral', 'ui-mock-pelican', 'film-v10', 'ai-pelican', 'ui-mock-morgan', 'hero-pause', 'ai-ks-sleeves', 'ui-mock-pouch'];
 const HX_ROW2 = ['ks-sleeve-7', 'cx-maison-celia', 'cx-collide', 'cx-chimney-fire', 'ks-navratri-0', 'cx-ugly-face', 'cx-noomf', 'cx-lanes', 'cx-bohempia', 'cx-flower-bar'];
 const DX_TABS = [['ads', 'Ads'], ['film', 'Motion & AI films'], ['web', 'Websites & UI/UX']];
-const DV = [['pelican', 'Pelican', 'iPhone brand-story page', 'Benefits ordered by the question a buyer asks next, so the page answers before doubt sets in.'], ['morgan', 'Kate Spade NY', 'Morgan wallets page', 'One hero product per screen: fewer choices, faster yes.'], ['devin', 'Kate Spade NY', 'Devin clutch page', 'Close-up texture before price, so value is felt before it is judged.'], ['pouch', 'Case-Mate', 'Waterproof pouch page', 'Proof shown in use, in water, which removes the risk a buyer is weighing.'], ['studio52', 'Studio 52', 'Creative production studio', 'The work leads the page, so visitors judge the quality before they read a word.'], ['sharpeagle', 'SharpEagle', 'Industrial safety products', 'Certifications and standards up front: proof first for buyers in high-risk industries.'], ['saudifilm', 'Saudi Film Permit', 'Film permit service, Saudi Arabia', 'One clear Apply now path, repeated as the page builds confidence.'], ['uaefilm', 'UAE Film Permit', 'Film permit service, UAE', 'Locations sell the destination first, so the permit feels like the easy next step.'], ['optiorx', 'OptioRx', 'US specialty pharmacy', 'Warm, human imagery and plain language for patients looking for care.'], ['epath', 'ePathUSA', 'US public-sector technology partner', 'Credentials such as CMMI Level 3 shown early for government buyers.']];
+const DV = [['pelican', 'Pelican', 'iPhone brand-story page', 'Benefits ordered by the question a buyer asks next, so the page answers before doubt sets in.'], ['morgan', 'Kate Spade NY', 'Morgan wallets page', 'One hero product per screen: fewer choices, faster yes.'], ['devin', 'Kate Spade NY', 'Devin clutch page', 'Close-up texture before price, so value is felt before it is judged.'], ['pouch', 'Case-Mate', 'Waterproof pouch page', 'Proof shown in use, in water, which removes the risk a buyer is weighing.'], ['studio52', 'Studio 52', 'Creative production studio', 'The work leads the page, so visitors judge the quality before they read a word.'], ['sharpeagle', 'SharpEagle', 'Industrial safety products', 'Certifications and standards up front: proof first for buyers in high-risk industries.'], ['saudifilm', 'Saudi Film Permit', 'Film permit service, Saudi Arabia', 'One clear Apply now path, repeated as the page builds confidence.'], ['uaefilm', 'UAE Film Permit', 'Film permit service, UAE', 'Locations sell the destination first, so the permit feels like the easy next step.'], ['optiorx', 'OptioRx', 'US specialty pharmacy', 'Warm, human imagery and plain language for patients looking for care.']];
 const DF_SAAS = [['saas-1', 'SaaS launch film: the story'], ['saas-2', 'SaaS launch film: the AI assistant'], ['saas-3', 'SaaS launch film: at scale']];
 const DF_AI = [['ai-ks-tortoise', 'Kate Spade New York: tortoiseshell case'], ['ai-ks-floral', 'Kate Spade New York: floral case'], ['ai-ks-sleeves', 'Kate Spade New York: laptop sleeve'], ['ai-pelican', 'Pelican: iPhone case launch']];
 const DF_MG = [['mg-podosphere', 'Explainer'], ['mg-vision-ai', 'Product explainer'], ['mg-never-slow', 'Kinetic type'], ['mg-security', '3D motion'], ['mg-it-team', 'Character animation'], ['mg-business', 'Motion graphics']];
@@ -97,7 +97,7 @@ function homeBody() {
   <div class="sh-slides">
     <article class="sh-s"><p class="k mono">01 &nbsp;/&nbsp; The number</p><h2>Every business has a number <em>it wants to move.</em></h2><p>But numbers don’t make decisions. People do.</p></article>
     <article class="sh-s"><p class="k mono">02 &nbsp;/&nbsp; The behaviour</p><h2>So we start with behaviour, <em>not the brief.</em></h2><p>We observe how people really decide, and find the moment they hesitate.</p></article>
-    <article class="sh-s"><p class="k mono">03 &nbsp;/&nbsp; The change</p><h2>Then we design the change <em>that moves them.</em></h2><p>Strategy, design, technology and film, shaped by behavioural science.</p><a class="btn-amber" href="/contact/">Book a 15-min fit call <span class="arr" aria-hidden="true">→</span></a></article>
+    <article class="sh-s"><p class="k mono">03 &nbsp;/&nbsp; The change</p><h2>Then we design the change <em>that moves them.</em></h2><p>Strategy, design, technology and film, shaped by behavioural science.</p><a class="btn-amber" href="/contact/">Book a call <span class="arr" aria-hidden="true">→</span></a></article>
   </div>
   <div class="sh-dots" role="group" aria-label="Hero slides"><button type="button" aria-label="Slide 1: hero image"><i></i></button><button type="button" aria-label="Slide 2"><i></i></button><button type="button" aria-label="Slide 3"><i></i></button><button type="button" aria-label="Slide 4"><i></i></button></div>
 </div>
@@ -408,6 +408,10 @@ function homeBody() {
   </div>
 </section>
 
+<!-- AI RACE -->
+<section class="arx" aria-labelledby="arx-h">
+${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The winners change behaviour.", { full: true, href: '/ai-adoption-race/', cta: 'Read the race', h: 'arx-h' })}
+</section>
 <!-- 12 FINAL CTA -->
 <section class="fcta io" aria-labelledby="fc-h">
   <img class="par" data-par="0.06" src="${img('140:172')}" alt="" loading="lazy">
@@ -429,7 +433,7 @@ const blocks = () => {
   homeBody().split(/\n(?=<!-- )/).forEach(b => { const m = b.match(/^<!--\s*(?:\d+b?\s+)?([A-Z][A-Z \-≠]+?)(?::|\s*-->)/); if (m) out[m[1].trim()] = b + '\n'; });
   return out;
 };
-const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'PROOF', 'FINAL CTA'];
+const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'PROOF', 'AI RACE', 'FINAL CTA'];
 export function home() {
   const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
   const body = HOME_KEEP.map(k => B[k]).join('');
@@ -442,3 +446,16 @@ export const partnerStrip = () => PT ? `<div class="gx io">
       <p class="gx-line">We design and build with our UI/UX partner <b>GoodUX</b>, who have designed for 2,000+ brands since 2012.</p>
     </div>` : '';
 export function homeMoved(keys) { const B = blocks(); return keys.map(k => { if (!B[k]) throw new Error('home block missing: ' + k); return B[k]; }).join(''); }
+
+
+export function raceLap(n, k, name, line, o = {}) {
+  const num = String(n).padStart(2, '0');
+  const lap = o.lap === false ? '' : `<span class="rc-lap">${o.lapLabel || `Lap ${num} / 03`}</span><span class="rc-num">${num}</span>`;
+  const head = o.h ? `<h2 id="${o.h}" class="rc-line">${line}</h2>` : `<span class="rc-line">${line}</span>`;
+  const cta = o.href ? `<a class="btn rc-cta" href="${o.href}">${o.cta} <span aria-hidden="true">→</span></a>` : '';
+  return `<div class="rc rc-${k}${o.full ? ' rc-full' : ''}" data-rc="${k}"${o.h ? '' : ' aria-hidden="true"'}><div class="rc-pin">
+<img class="rc-img" src="/assets/img/race/rc-${k}-1280.webp" srcset="/assets/img/race/rc-${k}-1280.webp 1280w, /assets/img/race/rc-${k}-2560.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async">
+<div class="rc-shade"></div>
+<div class="rc-txt">${lap}<span class="rc-name">${name}</span>${head}${cta}</div>
+<div class="rc-bar"><i></i></div><div class="rc-out"></div></div></div>`;
+}

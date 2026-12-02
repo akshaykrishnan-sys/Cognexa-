@@ -84,9 +84,9 @@ export function footer({ fit = false } = {}) {
   <div class="wrap">
     ${fit ? `<div class="fit">
       <p class="mono c-grey2 rv">Fit call</p>
-      <h2 class="rv" style="--d:1">Not sure where to start?<br><span class="c-grey2">Book a 15-min fit call.</span></h2>
+      <h2 class="rv" style="--d:1">Not sure where to start?<br><span class="c-grey2">Book a call.</span></h2>
       <p class="rv" style="--d:2">Bring us the brief as you see it. In 15 minutes we will tell you whether behavioural work is the right next step.</p>
-      <a class="btn btn-pill rv" style="--d:3" href="/contact/">Book a 15-min fit call ${arr}</a>
+      <a class="btn btn-pill rv" style="--d:3" href="/contact/">Book a call ${arr}</a>
     </div>
     <div class="ftr-rule"></div>` : ''}
     <nav class="ftr-map" aria-label="Site map">
@@ -99,7 +99,7 @@ export function footer({ fit = false } = {}) {
     <a class="ftr-logo" href="/" aria-label="Cognexa home"><img src="/assets/img/logo-light.webp" alt="Cognexa" width="552" height="125" loading="lazy"></a>
     <div class="ftr-base">
       <p class="tl">${SITE.tagline}</p>
-      <p class="of"><span>128 City Road, London EC1V 2NX, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a></span><span><a href="https://www.linkedin.com/company/cognexa-digital/" target="_blank" rel="noopener me">LinkedIn</a></span><span><a href="/privacy/">Privacy policy</a></span></p>
+      <p class="of"><span>128 City Road, London EC1V 2NX, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a></span><span><a href="https://www.linkedin.com/company/cognexa-digital/" target="_blank" rel="noopener me">LinkedIn</a></span><span><a href="/ai-adoption-race/">The AI adoption race</a>&nbsp;&nbsp; <a href="/privacy/">Privacy policy</a></span></p>
       <p class="of ftr-legal">Cognexa Digital is a unit of QuantyX Technologies Pvt. Ltd</p>
     </div>
   </div>
@@ -114,10 +114,10 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
   if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', alternateName: 'Cognexa Digital', url: SITE.url, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' }, parentOrganization: { '@type': 'Organization', name: 'QuantyX Technologies Pvt. Ltd' }, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'],
       logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png', width: 512, height: 512 }, image: SITE.url + '/icon-512.png',
       description: 'Cognexa is one of the world\u2019s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients, offices in London and Bangalore. We find the moment people hesitate and design the strategy, experience, content and technology that moves them.',
-      email: 'hello@cognexadigital.com', telephone: [SITE.telUK, SITE.telIN], areaServed: ['United Kingdom', 'India', 'Worldwide'],
+      email: 'hello@cognexadigital.com', telephone: [SITE.telUK, SITE.telIN], areaServed: ['United States', 'United Kingdom', 'India', 'Worldwide'],
       foundingDate: '2020', slogan: 'We design for the moment people decide.', founder: [{ '@type': 'Person', '@id': SITE.url + '/about/#hari-bala-krishnan', name: 'Hari Bala Krishnan P', sameAs: ['https://www.linkedin.com/in/haricv/'] }, { '@type': 'Person', '@id': SITE.url + '/about/#akshay-krishnan', name: 'Akshay Krishnan', sameAs: ['https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'] }, { '@type': 'Person', '@id': SITE.url + '/about/#hari-krishnan', name: 'Hari Krishnan' }],
-      knowsAbout: ['Psychology', 'Consumer psychology', 'Behavioural economics', 'Consumer insights', 'Behavioural science', 'Consumer behaviour', 'Conversion rate optimisation', 'UX design', 'Digital marketing', 'Paid media', 'Web development', 'Software development', 'Video production', 'AI automation'],
-      contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telUK, areaServed: 'GB', availableLanguage: 'en' }, { '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telIN, areaServed: 'IN', availableLanguage: 'en' }] },
+      knowsAbout: ['AI adoption', 'Customer insight', 'Choice architecture', 'Marketing psychology', 'Psychology', 'Consumer psychology', 'Behavioural economics', 'Consumer insights', 'Behavioural science', 'Consumer behaviour', 'Conversion rate optimisation', 'UX design', 'Digital marketing', 'Paid media', 'Web development', 'Software development', 'Video production', 'AI automation'],
+      contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telUK, areaServed: ['US', 'GB'], availableLanguage: 'en' }, { '@type': 'ContactPoint', contactType: 'sales', email: 'hello@cognexadigital.com', telephone: SITE.telIN, areaServed: 'IN', availableLanguage: 'en' }] },
     { '@type': 'WebSite', '@id': SITE.url + '/#website', name: 'Cognexa', alternateName: 'Cognexa Digital', url: SITE.url, inLanguage: 'en-GB', publisher: { '@id': SITE.url + '/#org' } },
     { '@type': 'ProfessionalService', name: 'Cognexa London', telephone: SITE.telUK, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' } },
     { '@type': 'ProfessionalService', name: 'Cognexa Bangalore', telephone: SITE.telIN, address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' } });
@@ -140,7 +140,8 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
 <meta property="og:image" content="${SITE.url}${img('22:17')}">
 <meta property="og:url" content="${SITE.url}${path}">
 <meta property="og:site_name" content="Cognexa">
-<meta property="og:locale" content="en_GB">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(full)}">
 <meta name="twitter:description" content="${esc(desc)}">

@@ -188,6 +188,10 @@
   ],
   "faq": [
     {
+      "question": "Which platforms does your web development agency build on?",
+      "answer": "Shopify, WooCommerce, WordPress and Webflow, plus custom builds when a platform gets in the way. Every build includes landing page optimisation and speed work, because speed is part of how trustworthy a site feels."
+    },
+    {
       "question": "How long does a website build take?",
       "answer": "First builds ship in 6 to 10 weeks, depending on scope. We design for speed and clarity from the first sprint."
     },

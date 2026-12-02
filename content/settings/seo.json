@@ -2,133 +2,148 @@
   "pages": [
     {
       "path": "/industries/",
-      "title": "Behavioural Insights by Industry - Cognexa",
-      "description": "Behavioural insights for e-commerce, B2B and SaaS, healthcare, education and fintech. See how people decide in your industry."
+      "title": "Behavioural Insights by Industry: E-commerce to Fintech | Cognexa",
+      "description": "Consumer insights and conversion work for e-commerce, B2B SaaS, healthcare, education and fintech. See how people decide in your industry and where they pause."
     },
     {
       "path": "/",
-      "title": "Cognexa: Behavioural Consumer Insights Agency",
-      "description": "Behavioural science and consumer insights for brands that want to understand why people decide. Offices in London and Bangalore."
+      "title": "Consumer Insights Agency & Behavioural Science | Cognexa",
+      "description": "Consumer insights agency and behavioral science consultancy for US, UK and global brands. We find why customers hesitate, then fix it with CRO, UX and AI."
     },
     {
       "path": "/services/",
-      "title": "Behavioural Services Across 8 Disciplines - Cognexa",
-      "description": "Eight disciplines and 64 services, one behavioural method: marketing, consulting, web, software, UX, video, ads and film."
+      "title": "CRO, UX, Marketing & Software Services | Cognexa",
+      "description": "Behavioral science applied to conversion rate optimization (CRO), UX design, performance marketing, paid media, web and software development, and video production."
     },
     {
       "path": "/industries/e-commerce/",
-      "title": "Behavioural Insights for E-commerce - Cognexa",
-      "description": "How e-commerce shoppers decide, where they stall and what to change. Behavioural research and design from Cognexa."
+      "title": "E-commerce CRO: Reduce Cart Abandonment | Cognexa",
+      "description": "Why shoppers abandon carts and what to change: behavioral research, checkout optimization and conversion rate optimization for e-commerce and D2C brands."
     },
     {
       "path": "/industries/b2b-saas/",
-      "title": "Behavioural Insights for B2B and SaaS - Cognexa",
-      "description": "How B2B buying committees decide, where deals stall and what to change. Research and design from Cognexa."
+      "title": "B2B SaaS Marketing Agency, Behaviour-Led | Cognexa",
+      "description": "B2B SaaS marketing agency that studies how buying committees decide. Demand, conversion and product adoption work that makes you the safe pick."
     },
     {
       "path": "/industries/healthcare/",
-      "title": "Behavioural Insights for Healthcare - Cognexa",
-      "description": "How patients decide to seek care, where they hesitate and what to change. Research and design from Cognexa."
+      "title": "Healthcare Marketing Agency, Behaviour-Led | Cognexa",
+      "description": "Healthcare marketing agency using behavioural science: how patients decide to seek care, where they hesitate, and the messages and journeys that build certainty."
     },
     {
       "path": "/industries/education/",
-      "title": "Behavioural Insights for Education - Cognexa",
-      "description": "How learners and parents decide, where they stall and what to change. Research and design from Cognexa."
+      "title": "EdTech & Education Marketing Agency | Cognexa",
+      "description": "Education and edtech marketing agency: how learners and parents decide, where enquiries stall, and the journeys that turn interest into applications."
     },
     {
       "path": "/industries/fintech/",
-      "title": "Behavioural Insights for Fintech - Cognexa",
-      "description": "How people decide with money, where trust breaks and what to change. Research and design from Cognexa."
+      "title": "Fintech Marketing Agency, Behaviour-Led | Cognexa",
+      "description": "Fintech marketing agency built on behavioural science: how people decide with money, where trust breaks in sign-up and onboarding, and what to change."
     },
     {
       "path": "/services/digital-marketing/",
-      "title": "Behavioural Digital Marketing Agency - Cognexa",
-      "description": "Eight digital marketing services on one behavioural backbone: SEO, GEO and AEO, content, social, email, CRO, analytics and reputation."
+      "title": "Performance & Digital Marketing Agency | Cognexa",
+      "description": "Performance marketing agency built on behavioral science: SEO, GEO and AEO, content, social, email, conversion rate optimization, analytics and reputation."
     },
     {
       "path": "/services/consulting/",
-      "title": "Behavioural Consulting and Growth Strategy - Cognexa",
-      "description": "Behavioural consulting that turns insight into a prioritised growth plan, with decisions owned by your leadership team."
+      "title": "Behavioral Science Consulting & Consumer Insights | Cognexa",
+      "description": "Behavioral science consulting and consumer insights consulting (a behavioural science consultancy in UK terms) that turns insight into a prioritized growth plan."
     },
     {
       "path": "/services/web-development/",
-      "title": "Web Development Built for Behaviour - Cognexa",
-      "description": "Fast, reliable websites that remove friction between intent and action. Platforms include Shopify, WooCommerce, WordPress and Webflow."
+      "title": "Web Development Agency: Shopify, Webflow | Cognexa",
+      "description": "Web development agency for fast websites that remove friction between intent and action. Shopify, WooCommerce, WordPress and Webflow, plus landing page optimisation."
     },
     {
       "path": "/services/software-development/",
-      "title": "Custom Software Development - Cognexa",
-      "description": "Custom products and internal tools engineered around how people really make decisions. Discovery takes 2 to 4 weeks."
+      "title": "Custom & Bespoke Software Development | Cognexa",
+      "description": "Custom software development for products and internal tools people actually adopt, including AI assistants and automations. Discovery takes 2 to 4 weeks."
     },
     {
       "path": "/services/ux-design/",
-      "title": "UX Research and Design Agency - Cognexa",
-      "description": "Research-led UX design built around attention, memory and choice architecture. Audits take 2 to 3 weeks."
+      "title": "UX Design & CRO Agency | Cognexa",
+      "description": "UX design agency and conversion rate optimization (CRO) partner for US and UK brands. UX audits, research and redesigns built around attention, trust and choice."
     },
     {
       "path": "/services/video-creation/",
-      "title": "Behavioural Video Production - Cognexa",
-      "description": "Story-led video built around emotional arc. Script, shoot, edit and delivery with one point of contact."
+      "title": "Explainer Video Production & Motion Graphics | Cognexa",
+      "description": "Explainer video production, motion graphics and AI video built around how people remember stories. Script, shoot, edit and delivery with one point of contact."
     },
     {
       "path": "/services/paid-media/",
-      "title": "Paid Advertising Agency - Cognexa",
-      "description": "Paid advertising across every channel, backed by message-match and proof. Early signals in 2 to 4 weeks."
+      "title": "Paid Media & Paid Social Agency: Meta Ads, PPC | Cognexa",
+      "description": "Paid media agency for Meta ads, paid social and PPC. Message match and proof that turn clicks into customers, with early signals in 2 to 4 weeks."
     },
     {
       "path": "/services/corporate-films/",
-      "title": "Corporate Film Production - Cognexa",
-      "description": "Long-form brand narrative that builds authority and trust. Crews and schedules planned around your sites."
+      "title": "Corporate Video Production, London & Worldwide | Cognexa",
+      "description": "Corporate video production for US, UK and global brands: brand films and long-form stories that build authority and trust, with crews planned around your sites."
     },
     {
       "path": "/about/",
-      "title": "About Cognexa: Behavioural Intelligence Agency",
-      "description": "One of the world’s first behaviour-led consumer insights consultancies and agencies: six years, 600+ clients, London and Bangalore. Meet the founders."
+      "title": "About Cognexa: Behavioural Science & Consumer Insights",
+      "description": "One of the world’s first behavior-led consumer insights consultancies and agencies. Six years, 600+ clients, offices in London and Bangalore. Meet the founders."
     },
     {
       "path": "/contact/",
-      "title": "Book a Call - Cognexa, London and Bangalore",
-      "description": "Pick a time and tell us the brief. Offices in London, UK and Bangalore, India."
+      "title": "Contact Cognexa: Book a 15-Minute Fit Call | London",
+      "description": "Book a 15-minute fit call with a founder. Tell us the brief and we will start with the questions it may have missed. Offices in London, UK and Bangalore, India."
     },
     {
       "path": "/thinking/",
-      "title": "Thinking: Behavioural Insight Articles - Cognexa",
-      "description": "Research and articles on how people decide, from checkout hesitation to technology adoption."
+      "title": "Thinking: Consumer Psychology & Behavioural Insights | Cognexa",
+      "description": "Articles on consumer psychology, marketing psychology and behavioural insights: checkout hesitation, trust signals, pricing and AI adoption."
     },
     {
       "path": "/thinking/why-shoppers-hesitate/",
-      "title": "Why Shoppers Hesitate at the Last Click - Cognexa",
-      "description": "The brief says conversion. The behaviour says doubt. How a smaller, safer last step can reduce hesitation."
+      "title": "Cart Abandonment: Why Shoppers Hesitate at Checkout | Cognexa",
+      "description": "Why customers abandon carts at the last click, and how a smaller, safer final step reduces cart abandonment without a discount."
     },
     {
       "path": "/thinking/trust-signals-that-cost-nothing/",
-      "title": "Trust signals that cost nothing - Cognexa",
-      "description": "Small reassurances at the right moment often do more than a discount. The cheap, honest trust signals that answer a shopper’s silent doubts."
+      "title": "Trust Signals and Social Proof That Cost Nothing | Cognexa",
+      "description": "Cheap, honest trust signals and social proof that answer a shopper’s silent doubts at the right moment, often doing more than a discount."
     },
     {
       "path": "/thinking/what-should-ai-speed-up/",
-      "title": "What should AI be allowed to speed up? - Cognexa",
-      "description": "Speed needs direction. How to decide which decisions AI can safely speed up, which need a human check, and which should stay with a person."
+      "title": "What Should AI Speed Up? An AI Adoption Guide | Cognexa",
+      "description": "An AI adoption guide: which decisions AI can safely speed up, which need a human check and which should stay with a person."
     },
     {
       "path": "/thinking/five-second-rule-homepage/",
-      "title": "The five-second rule, applied to a homepage - Cognexa",
-      "description": "What a first-time visitor understands in five seconds: what this is, why to trust it and what happens next. A homepage test you can run today."
+      "title": "The Five-Second Rule: A Homepage UX Test | Cognexa",
+      "description": "A homepage UX test you can run today: what a first-time visitor understands in five seconds, why to trust it and what happens next."
     },
     {
       "path": "/thinking/adoption-is-a-behaviour-problem/",
-      "title": "Adoption is a behaviour problem - Cognexa",
-      "description": "Teams adopt a system when the effort of changing feels worth it. Why good tools go unused, and how to design adoption as a behaviour."
+      "title": "Technology Adoption Is a Behaviour Problem | Cognexa",
+      "description": "Why good tools and AI go unused, and how to design user adoption as a behaviour: lower the effort, show an early win and fit into existing habits."
     },
     {
       "path": "/thinking/what-is-behaviour-led-consumer-insights/",
-      "title": "What is behaviour-led consumer insights? - Cognexa",
-      "description": "Behaviour-led consumer insights, defined: how it differs from market research, the questions it answers and when a business needs it."
+      "title": "What Are Consumer Insights? A Behaviour-Led Guide | Cognexa",
+      "description": "What consumer insights are, with examples: how behaviour-led consumer insights differ from market research, the questions they answer and when a business needs them."
     },
     {
       "path": "/thinking/ai-scales-content-behaviour-creates-trust/",
-      "title": "AI can scale content. Only behaviour creates trust. - Cognexa",
-      "description": "Why producing more content is no longer an advantage, where AI should speed things up, and why trust and adoption are behaviours."
+      "title": "AI Can Scale Content. Only Behaviour Creates Trust. | Cognexa",
+      "description": "Why producing more AI content is no longer an advantage, where AI should speed things up, and why trust and AI adoption are behaviours."
+    },
+    {
+      "path": "/ai-adoption-race/",
+      "title": "AI Adoption Strategy & Consulting: The AI Adoption Race | Cognexa",
+      "description": "AI adoption consulting and AI change management for teams that bought the tools but not the habit. An AI adoption strategy built on behavioral science."
+    },
+    {
+      "path": "/case-studies/",
+      "title": "Case Studies: Conversion & Behaviour Change Results | Cognexa",
+      "description": "Case studies across e-commerce, SaaS, healthcare, education and fintech: the behaviour behind each brief, what we changed and what moved."
+    },
+    {
+      "path": "/thinking/loss-aversion-pricing-page/",
+      "title": "Loss Aversion in Marketing: Your Pricing Page | Cognexa",
+      "description": "Loss aversion in marketing, applied to a pricing page: why the same price reads differently depending on what sits beside it, and how to frame it."
     }
   ]
 }

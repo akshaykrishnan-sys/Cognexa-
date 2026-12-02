@@ -188,6 +188,10 @@
   ],
   "faq": [
     {
+      "question": "Do you build bespoke software and AI tools?",
+      "answer": "Yes. We build bespoke software, internal tools, AI assistants and automations, designed around how people will actually adopt them, so the tool is used after launch, not just shipped."
+    },
+    {
       "question": "How long does custom software development take?",
       "answer": "Discovery takes 2 to 4 weeks. Builds ship in phases after that, each built around one real workflow."
     },

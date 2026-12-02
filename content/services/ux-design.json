@@ -188,6 +188,10 @@
   ],
   "faq": [
     {
+      "question": "What does a CRO agency do?",
+      "answer": "A conversion rate optimization (CRO) agency, or conversion rate optimisation agency in the UK, finds why visitors do not act and changes the page, flow or message until they do. We start with a UX audit and behavioral research, then test the changes most likely to remove doubt at the point of decision."
+    },
+    {
       "question": "How long does a UX audit and redesign take?",
       "answer": "Audits take 2 to 3 weeks. Redesigns follow in sprints, each focused on one decision."
     },

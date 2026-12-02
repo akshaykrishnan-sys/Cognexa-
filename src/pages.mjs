@@ -1,3 +1,4 @@
+import { raceLap } from './home.mjs';
 import { img, esc, arr, withArr, page, SITE , CTA, CTA_SUB, IND, SETTINGS, videoBlock, mark, fpos } from './lib.mjs';
 import { ARTICLES, relatedCards } from './articles.mjs';
 import { homeMoved, partnerStrip } from './home.mjs';
@@ -115,92 +116,69 @@ export function hub() {
 const ABOUT_FAQ = [['What is Cognexa?', 'Cognexa (Cognexa Digital) is one of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Since 2020 it has worked with 600+ clients from offices in London and Bangalore.'], ['What does behaviour-led mean?', 'We start from psychology and behavioural science: how people notice, trust and decide. We find the moment a customer hesitates, then design the strategy, experience, content and technology that removes the doubt.'], ['Who founded Cognexa?', 'Hari Bala Krishnan P, a psychologist and behavioural strategist; Akshay Krishnan, who leads narrative, content and growth; and Hari Krishnan, who leads technology and digital systems.'], ['What services does Cognexa offer?', 'Behavioural consulting, digital marketing, paid media, web design and UX, web and software development, video creation and corporate films. Every service is shaped by behavioural research first.'], ['Where is Cognexa based?', 'London, United Kingdom and Bangalore, India, working with clients worldwide.'], ['How do we start working with Cognexa?', 'Book a 15-minute fit call at cognexadigital.com/contact. Bring the brief as you see it, and we will tell you what may sit behind it.']];
 export function about() {
   const body = `
-<section class="ohero ink" aria-labelledby="hh"><div class="wrap">
-  <p class="crumb mono">ABOUT&nbsp;&nbsp;/&nbsp;&nbsp;COGNEXA DIGITAL</p>
-  <div class="copy">
-    <h1 id="hh"><span class="k rv" style="display:block">Strategy meets</span><span class="t rv" style="--d:1"><span>behavioural</span><span class="c-amber">intelligence.</span></span></h1>
-    <p class="s rv" style="--d:2">Strategy, design, growth and technology shaped by applied behavioural science.</p>
-    <p class="ab-claim rv" style="--d:2">One of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients.</p>
-    <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="link" href="#founders" style="font-weight:400">Meet the founders</a></div>
-    <p class="mono-s c-dim rv" style="--d:4;margin-top:28px">Full-stack human behaviour-centric digital transformation</p>
+<link rel="stylesheet" href="/assets/css/hero3d.css?v=6">
+<section class="g3 ab-page" id="g3" data-under aria-label="About Cognexa">
+  <div class="g3-stage">
+    <canvas id="g3-canvas" aria-hidden="true"></canvas>
+    <div class="g3-shade"></div>
+    <div class="g3-labels" id="g3-labels" aria-hidden="true"></div>
+    <div class="g3-copy">
+      <div class="g3-panel is-on" id="g3-p1">
+        <h1 id="hh">Every decision has a reason. We find it.</h1>
+        <div class="g3-book"><a class="g3-cta" href="/contact/">Book a call <span aria-hidden="true">→</span></a><span class="g3-with">with the Head of Behavioural Science, Cognexa</span></div>
+      </div>
+      <div class="g3-panel" id="g3-p2">
+        <h2>Most brands fix what they can see.</h2>
+        <p>Research, story and technology are bought as separate projects. The friction customers feel sits in the gaps between them.</p>
+      </div>
+      <div class="g3-panel" id="g3-p3">
+        <h2>We work in the gaps.</h2>
+        <p>One team does the research, the message and the build, so nothing is lost between them.</p>
+      </div>
+      <div class="g3-panel" id="g3-p4">
+        <h2>Technology does half the work. People decide the rest.</h2>
+        <p>600+ clients around the world since 2020.</p>
+        <div class="g3-book"><a class="g3-cta" href="/contact/">Book a call <span aria-hidden="true">→</span></a><span class="g3-with">with the Head of Behavioural Science, Cognexa</span></div>
+      </div>
+    </div>
   </div>
-  <div class="venn io" role="img" aria-label="Three overlapping circles: Behaviour, Narrative and Technology. Cognexa lives where they meet.">
-    <svg viewBox="0 0 600 620" fill="none">
-      <circle class="c c1" cx="220" cy="230" r="170" fill="rgba(245,166,36,.06)" stroke="rgba(245,166,36,.8)"/>
-      <circle class="c c2" cx="380" cy="230" r="170" fill="rgba(243,238,230,.06)" stroke="rgba(243,238,230,.8)"/>
-      <circle class="c c3" cx="300" cy="370" r="170" fill="rgba(179,181,190,.06)" stroke="rgba(179,181,190,.8)"/>
-      <circle cx="300" cy="280" r="44" stroke="#f5a624"/><circle cx="300" cy="280" r="26" stroke="#f5a624"/><circle cx="300" cy="280" r="4" fill="#f5a624"/>
-      <line x1="210" y1="280" x2="390" y2="280" stroke="#f5a624" stroke-opacity=".8"/>
-      <text x="90" y="150" font-family="JetBrains Mono" font-weight="500" font-size="12" fill="#f5a624" letter-spacing="1">BEHAVIOUR</text>
-      <text x="90" y="170" font-family="Geist" font-size="13" fill="#b3b5be">Behavioural Strategy</text><text x="90" y="187" font-family="Geist" font-size="13" fill="#b3b5be">&amp; Experience</text>
-      <text x="420" y="150" font-family="JetBrains Mono" font-weight="500" font-size="12" fill="#f3eee6" letter-spacing="1">NARRATIVE</text>
-      <text x="420" y="170" font-family="Geist" font-size="13" fill="#b3b5be">Narrative, Content &amp; Growth</text>
-      <text x="250" y="500" font-family="JetBrains Mono" font-weight="500" font-size="12" fill="#b3b5be" letter-spacing="1">TECHNOLOGY</text>
-      <text x="215" y="520" font-family="Geist" font-size="13" fill="#b3b5be">Technology &amp; Digital Systems</text>
-    </svg>
-    <span class="tag tag-amber" style="position:absolute;left:52%;top:52%">Cognexa lives here</span>
-  </div>
-  <div class="opath io" style="--n:4;--pw:870px">
-    <div class="track">${[['01 - FIND', 'Understand the reality.'], ['02 - FRAME', 'Identify what matters.'], ['03 - MAKE', 'Build the intervention.'], ['04 - MOVE', 'Change behaviour and outcomes.']].map(([b, s], i) => `<div class="node${i === 3 ? ' end' : ''}" style="--i:${i}"><b>${b}</b><small>${s}</small></div>`).join('')}</div>
-    <p class="foot">THINK DEEPLY. BUILD PRACTICALLY. MEASURE BEHAVIOUR.</p>
-  </div>
-</div></section>
+</section>
+<script defer src="/assets/js/vendor/three.min.js?v=r128"></script>
+<script defer src="/assets/js/hero3d.js?v=7"></script>
 
 <section class="sec bg-black" id="founders"><div class="wrap">
-  <p class="secl c-grey rv">02&nbsp;&nbsp;/&nbsp;&nbsp;THE FOUNDERS</p>
-  <h2 class="h-sec rv" style="--d:1;margin-top:20px;font-size:clamp(52px,6.1vw,88px)">Three different worlds.<br><span class="c-amber">One shared question.</span></h2>
+  <p class="secl c-grey rv">THE FOUNDERS</p>
+  <h2 class="h-sec rv" style="--d:1;margin-top:20px;font-size:clamp(52px,6.1vw,88px)">A psychologist, a storyteller<br>and an engineer.</h2>
   <div class="founders" style="margin-top:72px">
     ${[['238:41', 'Hari Bala Krishnan P', '01  /  BEHAVIOUR', 'BEHAVIOURAL STRATEGY & EXPERIENCE', 'tag-amber', 'c-amber', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', 'https://www.linkedin.com/in/haricv/'],
        ['238:54', 'Akshay Krishnan', '02  /  NARRATIVE', 'NARRATIVE, CONTENT & GROWTH', 'tag-paper', 'c-paper', 'Leads narrative, content and growth: brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
        ['238:67', 'Hari Krishnan', '03  /  TECHNOLOGY', 'TECHNOLOGY & DIGITAL SYSTEMS', 'tag-grey', 'c-grey', 'Leads technology and digital systems: web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, t, r, tc, rc, p, li], i) => `<article class="founder rv" style="--d:${i}"><div class="pt"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ov"><span class="tag ${tc}" style="font-size:11px">${t}</span><h3>${esc(n)}</h3><p class="r ${rc}">${esc(r)}</p></div></div><p>${esc(p)}</p>${li ? `<a class="founder-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">in</a>` : ''}</article>`).join('')}
   </div>
   ${videoBlock(SETTINGS.foundersVideo, { label: 'Meet the founders' })}
-  <div class="band rv"><div><h3>Behaviour. Narrative.<br><span class="c-amber">Technology.</span></h3><p>Cognexa lives where they meet.</p></div>
-    <svg width="320" height="262" viewBox="0 0 320 262" fill="none" aria-hidden="true" style="max-width:100%"><circle cx="110" cy="90" r="80" fill="rgba(245,166,36,.07)" stroke="rgba(245,166,36,.8)"/><circle cx="210" cy="90" r="80" fill="rgba(243,238,230,.07)" stroke="rgba(243,238,230,.8)"/><circle cx="160" cy="172" r="80" fill="rgba(179,181,190,.07)" stroke="rgba(179,181,190,.8)"/><circle cx="160" cy="118" r="20" stroke="#f5a624"/><circle cx="160" cy="118" r="3" fill="#f5a624"/></svg>
-  </div>
+  
 </div></section>
 
-<section class="sec-m bg-black"><div class="wrap">
-  <p class="secl c-grey rv">03&nbsp;&nbsp;/&nbsp;&nbsp;WHY NOW</p>
-  <h2 class="h-sec-s rv" style="--d:1;margin-top:18px;max-width:1200px">AI is changing what digital systems can do. Human behaviour still determines the outcome.</h2>
-  <div class="cando" style="margin-top:56px">
-    <div class="rv"><p class="mono" style="font-size:12px;color:var(--grey)">AI can</p><ul>${['Scale intelligence', 'Multiply content', 'Automate processes', 'Personalise experiences'].map(t => `<li>${t}</li>`).join('')}</ul></div>
-    <div class="hot rv" style="--d:1"><p class="mono c-amber" style="font-size:12px">Only behaviour creates</p><ul>${['Trust', 'Adoption', 'Preference', 'Change'].map(t => `<li>${t}</li>`).join('')}</ul></div>
-  </div>
-  <p class="rv" style="font-size:20px;line-height:30px;color:var(--grey);margin-top:56px">Trust, adoption, preference and change need more than capability.</p>
-</div></section>
-
-<section class="sec-m bg-ink"><div class="wrap">
-  <p class="secl c-grey rv">04&nbsp;&nbsp;/&nbsp;&nbsp;HOW WE WORK</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">Find. Frame. Make. Move.</h2>
-  <div class="steps5 io" style="grid-template-columns:repeat(4,1fr);margin-top:56px">${[['FIND', 'Understand the reality.'], ['FRAME', 'Identify what matters.'], ['MAKE', 'Build the intervention.'], ['MOVE', 'Change behaviour and outcomes.']].map(([k, p], i) => `<div class="step5${i === 3 ? ' last' : ''}" style="--i:${i}${i === 3 ? ';border-top-color:var(--amber-2)' : ''}"><p class="n">${pad2(i + 1)}</p><p class="k">${k}</p><p style="font-size:20px;line-height:28px">${p}</p></div>`).join('')}</div>
-  <p class="serif c-amber rv" style="font-size:36px;line-height:40px;margin-top:56px">Think deeply. Build practically. Measure behaviour.</p>
+<section class="sec-m bg-black ab-brief" aria-labelledby="ab-bh"><div class="wrap">
+  <h2 id="ab-bh" class="ab-bh rv">The request is rarely the real problem.</h2>
+  <div class="ab-bl">${[['“We need more leads.”', 'Often a trust problem.'], ['“We need a better digital experience.”', 'Often a clarity problem.'], ['“We need AI automation.”', 'Often an adoption problem.']].map(([q, r], i) => `<div class="ab-br rv" style="--d:${i}"><p class="ab-bq">${q}</p><p class="ab-ba">${r}</p></div>`).join('')}</div>
+  <a class="ab-bm rv" href="/services/">See what we do ${arr}</a>
 </div></section>
 
 <section class="sec-m bg-paper"><div class="wrap">
-  <p class="secl c-muted rv">05&nbsp;&nbsp;/&nbsp;&nbsp;LOOK PAST THE BRIEF</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">The request is rarely the real problem</h2>
-  <div class="grid-3 briefs3" style="margin-top:56px">${[['“We need more leads.”', 'Often a trust problem.'], ['“We need a better digital experience.”', 'Often a clarity problem.'], ['“We need AI automation.”', 'Often an adoption problem.']].map(([b, c], i) => `<div class="card rv" style="--d:${i}"><p class="mono-s c-muted">The brief</p><h3>${b}</h3><div class="cn"><p class="mono-s c-amber">The constraint</p><b>${c}</b></div></div>`).join('')}</div>
-</div></section>
-
-<section class="sec-m bg-black"><div class="wrap">
-  <p class="secl c-grey rv">06&nbsp;&nbsp;/&nbsp;&nbsp;WHAT WE DO</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">Four capabilities, one backbone</h2>
-  <div class="capsx" style="margin-top:56px">${[['Strategy & Transformation', 'Clarify the change before building the machinery.', 'Digital strategy, transformation roadmaps, behavioural diagnosis, operating models'], ['Brand, Content & Growth', 'Make the meaning clear enough to convince people.', 'Brand strategy, narrative systems, content ecosystems, growth campaigns'], ['Experience & Product', 'Design around decisions as well as destinations.', 'Experience strategy, product design, service design, research and testing'], ['Technology & Automation', 'Build systems people can trust, use and sustain.', 'Web platforms, product engineering, AI automation, systems integration']].map(([h, l, d], i) => `<article class="capx rv" style="--d:${i % 2}"><p class="mono c-amber" style="font-size:12px">${pad2(i + 1)}</p><h3>${esc(h)}</h3><p class="l">${l}</p><p class="d">${d}</p></article>`).join('')}</div>
-  <div class="rv" style="margin-top:72px">${partnerStrip()}</div>
-</div></section>
-
-<section class="sec-m bg-paper"><div class="wrap">
-  <p class="secl c-muted rv">07&nbsp;&nbsp;/&nbsp;&nbsp;FOUNDER PERSPECTIVE</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">On AI and human behaviour</h2>
+  <p class="secl c-muted rv">FOUNDER PERSPECTIVE</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">On AI and human behaviour</h2>
   <blockquote class="quote rv" style="margin-top:56px"><p>“If anything, those questions become more important when technology moves faster than behaviour.”</p><cite>HARI BALA KRISHNAN P&nbsp;&nbsp;/&nbsp;&nbsp;CO-FOUNDER</cite></blockquote>
   <p class="rv" style="font-size:18px;line-height:28px;color:var(--muted-2);margin-top:56px">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p>
 </div></section>
 
-${homeMoved(['SIGNAL ≠ DIAGNOSIS', 'THE COGNEXA DIFFERENCE', 'THE COGNEXA AUDIT', 'BEHAVIOURAL ADVANTAGE', 'RECOMMENDATION', 'BRAND FILM', 'COLOUR-BLOCK FILM'])}
+${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="cl-h" class="rv" style="--d:1">Teams we have worked with</h2>')}
+${homeMoved(['COLOUR-BLOCK FILM'])}
 <section class="sec-m bg-paper" aria-labelledby="abfaq-h"><div class="wrap">
   <p class="secl c-muted rv">Questions</p><h2 id="abfaq-h" class="h-sec-s rv" style="--d:1;margin-top:18px">Cognexa, in plain answers</h2>
   <div class="faq" style="margin-top:48px">${ABOUT_FAQ.map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
 </div></section>
 <section class="sec-m bg-ink" id="contact"><div class="wrap">
-  <h2 class="rv t-display" style="font-size:clamp(44px,5vw,72px);line-height:1.05"><span class="c-grey">You probably don’t need better strategy.</span><br><span class="c-amber">You need a strategy that drives behaviour.</span></h2>
-  <p class="rv" style="font-weight:500;font-size:24px;margin-top:24px">Bring us the problem.</p>
+  <h2 class="rv t-display" style="font-size:clamp(44px,5vw,72px);line-height:1.05">Tell us what you are trying to change.</h2>
+  <p class="rv" style="font-size:20px;margin-top:20px;color:var(--grey)">A founder reads every message and replies within one working day.</p>
   <form class="aform rv" style="margin-top:24px" name="about-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
     <input type="hidden" name="form-name" value="about-contact"><input type="hidden" name="referrer" value=""><p hidden><label>Don’t fill this out: <input name="bot-field"></label></p>
     <label class="sr-only" for="a-n">Name</label><input id="a-n" name="name" placeholder="Name" required autocomplete="name">
@@ -210,7 +188,6 @@ ${homeMoved(['SIGNAL ≠ DIAGNOSIS', 'THE COGNEXA DIFFERENCE', 'THE COGNEXA AUDI
     <button class="btn" type="submit" style="grid-column:1/-1;justify-self:start;margin-top:12px">Send my brief ${arr}</button>
   </form>
   <div class="form-ok" role="status">Thank you. We have your note and will be in touch within one working day.</div>
-  <p class="mono-s c-grey rv" style="margin-top:24px">Where strategy meets behavioural intelligence.</p>
   <div class="offices rv" style="margin-top:24px"><div><small>LONDON, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>ONLINE</small><a href="/contact/">cognexadigital.com</a></div></div>
 </div></section>`;
   return page({ title: 'About', desc: 'Cognexa Digital: strategy, design, growth and technology shaped by applied behavioural science. Meet the founders.', path: '/about/', active: 'about', body, schema: [
@@ -316,7 +293,7 @@ export function thinking() {
 <section class="bg-paper" style="padding:24px 0 96px"><div class="wrap">
   <div class="arts">${ARTICLES.map(({ image: ig, topic: k, title: h, lede: p, read: m, slug }, i) => `<a class="art rv" style="--d:${i % 3}" href="/thinking/${slug}/" data-tags="${k}"><div class="im"><img src="${ig}" alt="" loading="lazy"></div><p class="k">${k.toUpperCase()}</p><h3>${esc(h)}</h3><p>${esc(p)}</p><p class="m">Cognexa team&nbsp;&nbsp;/&nbsp;&nbsp;${m} min read</p></a>`).join('')}</div>
 </div></section>
-<section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Reading is a start. The brief is the conversation.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a 15-min fit call ${arr}</a></div></section>
+<section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Reading is a start. The brief is the conversation.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a call ${arr}</a></div></section>
 <script>
 (function(){var q=new URLSearchParams(location.search).get('topic');if(!q)return;q=q.replace(/&/g,'and').toLowerCase();var b=[].slice.call(document.querySelectorAll('#tfil button')).find(function(x){return x.textContent.toLowerCase().replace('-',' ')===q.replace('-',' ')||x.textContent.toLowerCase()===q});if(b)setTimeout(function(){b.click()},50);})();
 </script>`;
@@ -352,7 +329,7 @@ export function article() {
 </div></div>
 </article>
 ${relatedCards(['what-should-ai-speed-up', 'five-second-rule-homepage'])}
-<section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Bring us the brief. We will tell you what may sit behind it.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a 15-min fit call ${arr}</a></div></section>`;
+<section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Bring us the brief. We will tell you what may sit behind it.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a call ${arr}</a></div></section>`;
   return page({ title: 'Why shoppers hesitate at the last click', desc: 'A conversion problem is often a trust problem wearing a different label. Here is how to tell which one you have.', path: ART_HREF, active: 'thinking', body });
 }
 
@@ -365,4 +342,60 @@ export function thanks() {
 export function notFound() {
   const body = `<section class="sec bg-paper" style="min-height:70vh"><div class="wrap"><p class="mono c-muted rv">404</p><h1 class="t-display rv" style="--d:1;font-size:clamp(60px,9vw,140px);margin-top:24px">That page sounds<br>like a <span class="hl">solution.</span></h1><p class="rv io" style="--d:2;font-size:20px;color:var(--muted);margin-top:28px;max-width:560px">We couldn’t find it. Let’s start with the problem instead.</p><div class="ctas rv" style="--d:3;margin-top:36px"><a class="btn" href="/">Back to home ${arr}</a><a class="link" href="/contact/">Bring us the brief</a></div></div></section>`;
   return page({ title: 'Page not found', desc: 'Page not found.', path: '/404', body });
+}
+
+
+/* The AI adoption race: a story page told in three laps */
+export function aiRace() {
+  const step = (n, t, d) => `<li class="ar-step rv"><span class="ar-n">${n}</span><h3>${t}</h3><p>${d}</p></li>`;
+  const body = `<section class="hx hxc ar-hx" data-under aria-labelledby="ar-h1">
+  <div class="hxc-bg" aria-hidden="true"><video poster="/assets/img/race/ai-race-hero.webp" autoplay muted loop playsinline preload="auto"><source src="/assets/video/race/ai-race-hero-960.mp4" type="video/mp4" media="(max-width: 760px)"><source src="/assets/video/race/ai-race-hero.mp4" type="video/mp4"></video></div>
+  <div class="wrap hxc-in">
+    <h1 id="ar-h1" aria-label="Everyone has the same AI. The winners change habits.">Everyone has the same AI. The winners change <span class="cw-l"><span class="cw" aria-hidden="true" data-cw="habits.|workflows.|decisions.|culture." data-cc="#9ec9e6|#b9d8a8|#c9b8ea|#a9dcd0"><span class="cw-in">habits.</span></span></span></h1>
+    <p class="ar-hx-sub">The tools are the same for everyone. Adoption is a behaviour, and we design it.</p>
+    <a class="btn hxc-cta" href="/contact/">Book a call <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+${raceLap(1, 'start', 'The grid', 'Lights out. Everyone starts together.', { full: true })}
+<section class="ar-ch bg-ink"><div class="wrap ar-cols">
+  <h2 class="rv">The tools are the same for everyone.</h2>
+  <div class="rv" style="--d:1"><p>Your competitors have access to the same AI you do, often from the same vendor and on the same day. Buying it puts you on the grid. It does not move you forward.</p><p>What separates teams is adoption: how many people use it, for which tasks, and whether it changes a number the business cares about.</p></div>
+</div></section>
+
+${raceLap(2, 'smoke', 'Wheelspin', 'Lots of noise. Very little traction.', { full: true })}
+<section class="ar-ch bg-ink"><div class="wrap ar-cols">
+  <h2 class="rv">Most AI programmes spin their wheels.</h2>
+  <div class="rv" style="--d:1"><p>Licences go unused after the first month. Pilots never leave the pilot. People try a tool once, feel slower, and go back to the old way.</p><p>This is rarely a technology problem. It is a behaviour problem: the first use takes too much effort, nobody trusts the output, the win is invisible, and nobody wants to be the person whose AI mistake gets noticed.</p></div>
+</div></section>
+
+${raceLap(3, 'front', 'The finish', 'Brake late. Land the decision.', { full: true })}
+<section class="ar-ch bg-ink"><div class="wrap">
+  <h2 class="rv">How we help you win the race</h2>
+  <p class="ar-sub rv" style="--d:1">We use behavioural science to decide where AI should speed things up, then build the tools, workflows and content that make the new way the easy way.</p>
+  <ol class="ar-steps">
+    ${step('01', 'Find', 'We map where time, effort and decisions go today, and separate the work AI should speed up from the work where a person must stay in charge.')}
+    ${step('02', 'Frame', 'We pick one behaviour to change first, such as weekly active use in one team or time saved on one task, and agree the baseline.')}
+    ${step('03', 'Make', 'We design the first use to be effortless: the workflow, the tool, the prompts, the training film. We build the software when it needs building.')}
+    ${step('04', 'Move', 'We measure adoption every week, remove the friction we find, and scale what works to the next team.')}
+  </ol>
+</div></section>
+
+<section class="ar-ch bg-ink"><div class="wrap">
+  <h2 class="rv">What we do for you</h2>
+  <ol class="ar-steps ar-crew2">
+    ${step('A', 'AI adoption audit', 'Where AI fits, where it does not, and what stops your people using it. <a href="/services/consulting/">Consulting</a>')}
+    ${step('B', 'Workflow and tool build', 'Internal tools, assistants and automations built around how your teams already work. <a href="/services/software-development/">Software development</a>')}
+    ${step('C', 'Enablement content', 'Short films, guides and launch campaigns that make the first use feel safe and worth it. <a href="/services/video-creation/">Video creation</a>')}
+    ${step('D', 'Adoption measurement', 'A weekly view of who uses what, and which numbers moved because of it. <a href="/contact/">Talk to us</a>')}
+  </ol>
+  <ul class="ar-read rv"><li><a href="/thinking/adoption-is-a-behaviour-problem/">Adoption is a behaviour problem</a></li><li><a href="/thinking/what-should-ai-speed-up/">What should AI speed up?</a></li><li><a href="/thinking/ai-scales-content-behaviour-creates-trust/">AI can scale content. Only behaviour creates trust.</a></li></ul>
+</div></section>
+
+<section class="ar-end bg-ink"><div class="wrap">
+  <h2 class="rv">Where are you on the grid?</h2>
+  <p class="rv" style="--d:1">Tell us which tools you have, who is meant to use them and what should have changed by now. We will tell you where the race is being lost.</p>
+  <div class="ar-btns rv" style="--d:2"><a class="btn" href="/contact/">Book a call <span aria-hidden="true">→</span></a><a class="ar-link" href="/check/">Take the 2-minute hesitation check <span aria-hidden="true">→</span></a></div>
+</div></section>`;
+  return page({ title: 'The AI adoption race', desc: 'Every company can buy the same AI. The winners change behaviour. How Cognexa helps teams adopt AI: find, frame, make and move.', path: '/ai-adoption-race/', body, crumbs: [['The AI adoption race', '/ai-adoption-race/']] });
 }
