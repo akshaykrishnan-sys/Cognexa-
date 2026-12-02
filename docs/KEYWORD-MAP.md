@@ -30,3 +30,55 @@ Volumes are monthly searches. KD is keyword difficulty, from 0 to 100; below 30 
 digital marketing agency (KD 61 to 63), web design agency London (KD 78), video production agency (KD 62), ai consulting services (KD 47 to 68), customer journey mapping (KD 49 to 66).
 
 Semrush units used: 2,550 of the 5,000 approved. 17,450 remain on the account.
+
+## Keyword to URL map with search intent (2 Dec 2026)
+
+Intent: **T** transactional (ready to hire or book), **C** commercial investigation (comparing providers), **I** informational (learning), **N** navigational (looking for Cognexa). One primary keyword per URL; no two URLs share a primary keyword. Volumes above are from Semrush on 1 Dec 2026; rows marked "not checked" have no volume data yet.
+
+| URL | Intent | Primary keyword | Owns (do not target elsewhere) | Volume |
+|---|---|---|---|---|
+| / | N, C | consumer insights agency | brand terms: cognexa, cognexa digital | see above |
+| /about/ | N | cognexa digital founders | who we are, behaviour-led consultancy | not checked |
+| /contact/ | T | book a consultation (brand) | fit call | not checked |
+| /services/ | C | behavioural science agency services | service overview only | not checked |
+| /services/consulting/ | C, T | behavioural science consultancy / consulting | consumer insights consulting, behavioural insights consulting | see above |
+| /services/ux-design/ | C, T | CRO agency, UX design agency | conversion rate optimisation agency, UX audit | see above |
+| /services/digital-marketing/ | C, T | performance marketing agency | SEO, GEO and AEO services | see above |
+| /services/paid-media/ | C, T | paid media agency | paid social agency, Meta ads agency, PPC agency | see above |
+| /services/web-development/ | C, T | web development agency | Shopify, Webflow development, landing pages | see above |
+| /services/software-development/ | C, T | bespoke software development | custom software development | see above |
+| /services/video-creation/ | C, T | explainer video production | motion graphics agency | see above |
+| /services/corporate-films/ | C, T | corporate video production London | brand film production | see above |
+| /ai-adoption-race/ | C, T | AI adoption consulting | AI adoption strategy, AI change management | see above |
+| /industries/e-commerce/ | C | reduce cart abandonment | e-commerce CRO, checkout optimisation | see above |
+| /industries/b2b-saas/ | C | B2B SaaS marketing agency | product adoption (commercial) | see above |
+| /industries/healthcare/ | C | healthcare marketing agency | patient journey | see above |
+| /industries/education/ | C | edtech marketing agency | education marketing | see above |
+| /industries/fintech/ | C | fintech marketing agency | onboarding trust | see above |
+| /case-studies/ | C | behavioural science case studies | | not checked |
+| /check/ | T, I | conversion hesitation check | free CRO quiz | not checked |
+| /thinking/ | I | consumer psychology, marketing psychology | articles hub | see above |
+| /thinking/behavioural-science-in-marketing/ | I | behavioural science in marketing | behavioral science marketing, marketing psychology principles | not checked |
+| /thinking/choice-overload-product-pages/ | I | choice overload | choice overload examples, paradox of choice, pricing tiers | not checked |
+| /thinking/consumer-research-methods/ | I | consumer research methods | say do gap, qualitative vs quantitative | not checked |
+| /thinking/what-is-behaviour-led-consumer-insights/ | I | what are consumer insights | consumer insights examples | UK 70 + 50 |
+| /thinking/loss-aversion-pricing-page/ | I | loss aversion pricing | loss aversion in marketing | not checked |
+| /thinking/trust-signals-that-cost-nothing/ | I | trust signals ecommerce | social proof examples | not checked |
+| /thinking/five-second-rule-homepage/ | I | five second test | homepage UX test | not checked |
+| /thinking/why-shoppers-hesitate/ | I | why customers abandon carts | checkout hesitation | not checked |
+| /thinking/when-channels-tell-different-stories/ | I | marketing attribution channels | channel data disagreement | not checked |
+| /thinking/adoption-is-a-behaviour-problem/ | I | technology adoption | user adoption, tool adoption | not checked |
+| /thinking/what-should-ai-speed-up/ | I | what to automate with AI | AI decision automation | not checked |
+| /thinking/ai-scales-content-behaviour-creates-trust/ | I | AI content and trust | | not checked |
+| /editorial-standards/ | N | Cognexa editorial standards | | n/a |
+
+## Cannibalisation check (2 Dec 2026)
+
+No two URLs share a primary keyword. Overlaps found and what was done:
+
+1. **AI adoption.** /thinking/what-should-ai-speed-up/ was titled "An AI Adoption Guide", competing with the commercial /ai-adoption-race/. Fixed: retitled "Deciding What to Automate". /ai-adoption-race/ alone owns "AI adoption consulting and strategy".
+2. **Consumer insights.** Home ("consumer insights agency"), consulting ("consumer insights consulting") and the what-is article ("what are consumer insights") share the phrase but split by intent: brand and agency, service, and definition. Watch in Search Console: if the home page and the consulting page swap positions for the same query, give consulting a title led by "behavioural science consultancy" only.
+3. **CRO.** UX design owns "CRO agency". The digital marketing page mentions CRO in its description; keep it as a supporting mention and link to UX design rather than targeting it.
+4. **Cart abandonment.** /industries/e-commerce/ is commercial ("reduce cart abandonment"); /thinking/why-shoppers-hesitate/ is the informational piece. They link to each other; keep their titles distinct.
+
+Re-run this check monthly against Search Console's Performance report: any query where two Cognexa URLs both receive impressions in the same week is a candidate for consolidation or retitling.

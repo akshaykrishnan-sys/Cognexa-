@@ -1,4 +1,4 @@
-import { img, esc, arr, withArr, page, SERVICES, CTA, CTA_SUB, IND, videoBlock, mark, fpos } from './lib.mjs';
+import { img, esc, arr, withArr, page, SITE, SERVICES, CTA, CTA_SUB, IND, videoBlock, mark, fpos } from './lib.mjs';
 import { VERTS } from './data-verticals.mjs';
 import { SVCS } from './data-services.mjs';
 import { collection, readJSON } from './content.mjs';
@@ -143,7 +143,7 @@ ${s.video?.url ? `<section class="sec-m bg-ink vreel"><div class="wrap"><p class
 ${readingFor(`/services/${s.slug}/`).length ? relatedCards(readingFor(`/services/${s.slug}/`)) : ''}
 ${closingCta(s.cta, ctaTxt, `/contact/?service=${encodeURIComponent(s.name)}`)}
 `;
-  return page({ title: s.name, desc: s.hero.s, path: `/services/${s.slug}/`, active: 'services', body, crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`]], schema: [faqLd(s.faq), { '@type': 'Service', name: s.name, description: s.hero.s, provider: { '@type': 'Organization', name: 'Cognexa' }, hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.svcs.map(([h, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h, description: d } })) } }] });
+  return page({ title: s.name, desc: s.hero.s, path: `/services/${s.slug}/`, active: 'services', body, crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`]], schema: [faqLd(s.faq), { '@type': 'Service', name: s.name, description: s.hero.s, provider: { '@id': SITE.url + '/#org' }, areaServed: ['United Kingdom', 'United States', 'India'], hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.svcs.map(([h, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h, description: d } })) } }] });
 }
 
 
@@ -215,7 +215,7 @@ ${closingCta(s.cta, `Get a proposal for ${name}`, `/contact/?service=${encodeURI
 `;
   return page({ title: `${name} - ${s.name}`, desc: `${desc}. ${why} ${outcome} Part of Cognexa's ${s.name} discipline.`, path: url, active: 'services', body,
     crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`], [name, url]],
-    schema: [{ '@type': 'Service', name, description: desc, serviceType: s.name, provider: { '@type': 'Organization', name: 'Cognexa' } }, faqLd(s.faq)] });
+    schema: [{ '@type': 'Service', name, description: desc, serviceType: s.name, provider: { '@id': SITE.url + '/#org' }, areaServed: ['United Kingdom', 'United States', 'India'] }, faqLd(s.faq)] });
 }
 
 
@@ -324,6 +324,28 @@ ${fig.before ? `<section class="bg-paper" style="padding:88px 0"><div class="wra
 </div></section>
 ${caseCta()}`;
   return page({ title: `${c.title} - Case study`, desc: c.summary || c.title, path: `/case-studies/${c.slug}/`, body, crumbs: [['Case studies', '/case-studies/'], [c.title, `/case-studies/${c.slug}/`]] });
+}
+
+/* ================= EDITORIAL STANDARDS (same layout as the privacy policy) ================= */
+export function editorial() {
+  const ED = readJSON('pages/editorial.json');
+  const S = ED.sections.map(x => [x.heading, x.body]);
+  const body = `
+<section class="bg-ink" style="padding:96px 0"><div class="wrap">
+  <p class="mono c-grey2 rv">Standards</p>
+  <h1 class="t-display rv" style="--d:1;font-size:clamp(56px,6.4vw,96px);margin-top:24px">Editorial standards</h1>
+  <p class="rv" style="--d:2;font-size:20px;line-height:30px;max-width:640px;margin-top:24px">${esc(ED.intro)}</p>
+  <p class="mono rv" style="--d:3;font-size:12px;color:#b2b5bf;margin-top:24px">Last updated: ${esc(ED.updated)}</p>
+</div></section>
+<section class="bg-paper" style="padding:96px 0"><div class="wrap">
+  <div class="pcols">
+    <nav class="ptoc" aria-label="Contents"><p class="mono-s c-muted">Contents</p>${S.map(([h], i) => `<a href="#es${i + 1}">${pad2(i + 1)}&nbsp;&nbsp; ${esc(h)}</a>`).join('')}</nav>
+    <div>${S.map(([h, p], i) => `<section class="psec" id="es${i + 1}"><p class="mono-s c-muted">${pad2(i + 1)}</p><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}</div>
+  </div>
+</div></section>
+<section class="bg-ink" style="padding:96px 0"><div class="wrap"><h2 class="h-sec-s rv">Read the research behind our work.</h2><p class="rv" style="font-size:18px;color:var(--grey);margin-top:24px">Guides on consumer behaviour, research methods and digital decisions.</p><a class="btn rv" style="margin-top:24px" href="/thinking/">Go to Thinking ${arr}</a></div></section>`;
+  return page({ title: 'Editorial standards', desc: ED.intro, path: '/editorial-standards/', body, crumbs: [['Editorial standards', '/editorial-standards/']],
+    schema: [{ '@type': 'WebPage', '@id': SITE.url + '/editorial-standards/#webpage', url: SITE.url + '/editorial-standards/', name: 'Editorial standards', description: ED.intro, inLanguage: 'en-GB', isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#org' }, dateModified: '2026-12-02' }] });
 }
 
 /* ================= PRIVACY (Figma 366:2) ================= */

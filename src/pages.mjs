@@ -251,7 +251,7 @@ export function contact() {
   <div class="ocards" style="margin-top:48px">
     <div class="ocard rv"><small>LONDON, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a><small>UK time (GMT)</small></div>
     <div class="ocard rv" style="--d:1"><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a><small>India time (IST)</small></div>
-    <div class="ocard rv" style="--d:2"><small>ONLINE</small><a href="#book">cognexadigital.com</a><small>Send the brief through the form above</small></div>
+    <div class="ocard rv" style="--d:2"><small>ONLINE</small><a href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a><small>Or send the brief through the form above</small></div>
   </div>
 </div></section>
 

@@ -1,0 +1,14 @@
+{
+  "updated": "2 December 2026",
+  "intro": "How Cognexa Digital researches, writes, checks and corrects what it publishes on this website, including articles in Thinking and any original research.",
+  "sections": [
+    { "heading": "What we publish", "body": "Articles on consumer behaviour, behavioural science, consumer research, digital experience and growth, written for marketing, product, research and leadership teams in the UK, the US, India and elsewhere. Each article is written to be useful on its own, whether or not the reader ever works with us." },
+    { "heading": "Sources and citations", "body": "We cite primary sources wherever we can: peer-reviewed research, official publications from regulators and public bodies, and original data. References are listed at the end of each article with links where a public copy exists. Where the evidence is mixed or a famous finding has been challenged by later research, we say so rather than repeating the most quotable version." },
+    { "heading": "Numbers and examples", "body": "We do not publish statistics we cannot trace to a source. Examples from client work are anonymised and shared only with the client's permission. Figures used to illustrate an idea, rather than report a result, are labelled as illustrative." },
+    { "heading": "Original research", "body": "When we publish our own research, we state the method, sample, dates, country and limitations alongside the findings, keep the underlying data, and avoid claiming more than the data supports. Survey questions are published with the results." },
+    { "heading": "How we use AI tools", "body": "AI tools may help us draft, edit, summarise sources or check consistency. A person on the Cognexa team reviews every claim and every source before anything is published, and is responsible for it. We do not publish AI-generated statistics, quotes or references." },
+    { "heading": "Review and updates", "body": "Every article shows the date it was published, and an updated date when its substance changes. We review our main guides at least once a year and when important new evidence appears." },
+    { "heading": "Corrections", "body": "If you find an error, email hello@cognexadigital.com with the word Correction in the subject line, the page address and what you believe is wrong. We check every report. Where we were wrong, we correct the article and note the change and its date." },
+    { "heading": "Independence", "body": "We do not accept payment for coverage, mentions or links in our articles. If we write about a tool, platform or partner we have a commercial relationship with, we say so in the article." }
+  ]
+}

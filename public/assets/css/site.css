@@ -3013,3 +3013,6 @@ main:has(.ab-page) .briefs3 .cn b{color:#0b0b0c}
 .arefs li{font-size:15px;line-height:24px;color:#4a4c52}
 .arefs a{color:#141518;text-underline-offset:3px}
 @media (max-width:720px){.prose h3{font-size:22px;line-height:30px}.prose .plist li{font-size:18px;line-height:29px}}
+/* contact card: the email address must fit its card on phones */
+.ocard a[href^="mailto:"]{overflow-wrap:anywhere}
+@media (max-width:720px){.ocard a[href^="mailto:"]{font-size:clamp(18px,5.6vw,24px)}}

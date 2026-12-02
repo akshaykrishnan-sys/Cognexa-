@@ -64,7 +64,7 @@ export function articlePage(a) {
     ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}`).join('\n    ')}
     ${faq.length ? `<h2 id="faq" class="rv">Questions people ask</h2><div class="faq">${faq.map(([q, x], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(x)}</p></div></details>`).join('')}</div>` : ''}
     ${refs.length ? `<div class="arefs rv"><p class="mono-s" style="color:#595957">References</p><ol>${refs.map(([t, u]) => `<li>${esc(t)}${u ? ` <a href="${esc(u)}" rel="noopener" target="_blank">Source</a>` : ''}</li>`).join('')}</ol></div>` : ''}
-    <p class="mono rv" style="font-size:12px;color:#595957;border-top:1px solid var(--line);padding-top:20px;text-transform:none;letter-spacing:.02em">Written by ${esc(a.author || 'the Cognexa team')}.${a.sample ? ' Sample article text, to be replaced.' : ''}</p>
+    <p class="mono rv" style="font-size:12px;color:#595957;border-top:1px solid var(--line);padding-top:20px;text-transform:none;letter-spacing:.02em">Written by ${esc(a.author || 'the Cognexa team')}.${a.sample ? ' Sample article text, to be replaced.' : ''} How we research and write: <a href="/editorial-standards/">editorial standards</a>.</p>
   </div>
 </div></div>
 </article>
@@ -72,7 +72,7 @@ ${relatedCards(a.rel)}
 <section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Bring us the brief. We will tell you what may sit behind it.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a call ${arr}</a></div></section>`;
   const schema = [{ '@type': 'Article', '@id': url + '#article', headline: a.title, description: a.desc || a.lede, inLanguage: 'en-GB',
     author: { '@id': SITE.url + '/#org' }, publisher: { '@id': SITE.url + '/#org' },
-    datePublished: a.date, dateModified: a.updated || a.date, image: imgAbs, mainEntityOfPage: url, articleSection: a.topic,
+    datePublished: a.date, dateModified: a.updated || a.date, publishingPrinciples: SITE.url + '/editorial-standards/', image: imgAbs, mainEntityOfPage: url, articleSection: a.topic,
     ...(a.keywords ? { keywords: a.keywords } : {}), wordCount: words,
     ...(refs.length ? { citation: refs.map(([t, u]) => u ? { '@type': 'CreativeWork', name: t, url: u } : t) } : {}) }];
   if (faq.length) schema.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) });

@@ -16,6 +16,7 @@ Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Ba
 
 ## Main
 
+- [Editorial Standards | Cognexa Digital](https://cognexadigital.com/editorial-standards/): How Cognexa Digital researches, cites, checks and corrects its articles and original research, and how it uses AI tools.
 - [Consumer Insights Agency & Behavioural Science | Cognexa](https://cognexadigital.com/): Consumer insights agency and behavioral science consultancy for US, UK and global brands. We find why customers hesitate, then fix it with CRO, UX and AI.
 - [CRO, UX, Marketing & Software Services | Cognexa](https://cognexadigital.com/services/): Behavioral science applied to conversion rate optimization (CRO), UX design, performance marketing, paid media, web and software development, and video production.
 - [Behavioural Insights by Industry: E-commerce to Fintech | Cognexa](https://cognexadigital.com/industries/): Consumer insights and conversion work for e-commerce, B2B SaaS, healthcare, education and fintech. See how people decide in your industry and where they pause.
@@ -57,7 +58,7 @@ Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Ba
 - [What Are Consumer Insights? A Behaviour-Led Guide | Cognexa](https://cognexadigital.com/thinking/what-is-behaviour-led-consumer-insights/): What consumer insights are, with examples: how behaviour-led consumer insights differ from market research, the questions they answer and when a business needs them.
 - [AI Can Scale Content. Only Behaviour Creates Trust. | Cognexa](https://cognexadigital.com/thinking/ai-scales-content-behaviour-creates-trust/): Why producing more AI content is no longer an advantage, where AI should speed things up, and why trust and AI adoption are behaviours.
 - [Trust Signals and Social Proof That Cost Nothing | Cognexa](https://cognexadigital.com/thinking/trust-signals-that-cost-nothing/): Cheap, honest trust signals and social proof that answer a shopper’s silent doubts at the right moment, often doing more than a discount.
-- [What Should AI Speed Up? An AI Adoption Guide | Cognexa](https://cognexadigital.com/thinking/what-should-ai-speed-up/): An AI adoption guide: which decisions AI can safely speed up, which need a human check and which should stay with a person.
+- [What Should AI Speed Up? Deciding What to Automate | Cognexa](https://cognexadigital.com/thinking/what-should-ai-speed-up/): Which decisions AI can safely speed up, which need a human check and which should stay with a person.
 - [The Five-Second Rule: A Homepage UX Test | Cognexa](https://cognexadigital.com/thinking/five-second-rule-homepage/): A homepage UX test you can run today: what a first-time visitor understands in five seconds, why to trust it and what happens next.
 - [Loss Aversion in Marketing: Your Pricing Page | Cognexa](https://cognexadigital.com/thinking/loss-aversion-pricing-page/): Loss aversion in marketing, applied to a pricing page: why the same price reads differently depending on what sits beside it, and how to frame it.
 - [Technology Adoption Is a Behaviour Problem | Cognexa](https://cognexadigital.com/thinking/adoption-is-a-behaviour-problem/): Why good tools and AI go unused, and how to design user adoption as a behaviour: lower the effort, show an early win and fit into existing habits.
