@@ -1,0 +1,100 @@
+{
+ "order": 1,
+ "date": "2026-12-02",
+ "updated": "2026-12-02",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "consumer-insights-vs-market-research",
+ "topic": "Consumer Insights",
+ "title": "Consumer insights vs market research: what is the difference?",
+ "lede": "Market research measures what is happening. Consumer insight explains why, in a way a business can act on. Here is how to tell them apart and when to commission each.",
+ "desc": "Consumer insights vs market research explained: what each one delivers, how they work together, when to commission which, and what a good insight looks like.",
+ "keywords": "consumer insights vs market research, what is a consumer insight, consumer insight examples, market research agency, consumer insights agency",
+ "image": "/assets/img/ig-insight.webp",
+ "imageAlt": "Diagram: market research measures what and how many; consumer insight explains why and leads to a decision",
+ "intro": "Market research is the systematic collection and analysis of information about markets, customers and competitors: how big a market is, who buys, what they say they prefer. A consumer insight is a non-obvious truth about why people behave the way they do, specific enough to change a business decision. Research produces evidence. Insight is the interpretation of that evidence that tells you what to do differently. Most organisations need both, but they are often bought as if they were the same thing.",
+ "s": [
+  {
+   "heading": "What market research measures",
+   "text": "Market research answers questions of size, share and preference. How many people are in the market? How aware are they of our brand? Which concept do they prefer? How satisfied are existing customers? It is usually structured, often quantitative, and judged on whether the sample and method are sound.\n\nGood market research follows professional standards. In the UK the Market Research Society sets a Code of Conduct, and internationally the ICC/ESOMAR Code covers consent, privacy and honest reporting. Those standards matter because the value of research depends on trusting how it was collected.\n\nWhat market research does not do on its own is explain behaviour. A survey can tell you which option most visitors say they prefer. It rarely tells you why so many left without choosing anything at all."
+  },
+  {
+   "heading": "What a consumer insight is",
+   "text": "A consumer insight explains the reason behind a behaviour that matters to the business. A useful test is whether it meets four conditions:\n\n- It is true: it rests on evidence, not on a hunch that sounds plausible.\n- It is non-obvious: if everyone in the room already knew it, it is a fact, not an insight.\n- It explains behaviour: it says why people do or do not act, not just what they think.\n- It is actionable: it points to something the business could change.\n\nA simple way to write one is: people who are trying to do X hesitate at Y, because they believe Z, so we should change W. For example, purely as an illustration: first-time buyers of a subscription hesitate at the plan page because they fear being locked in, so the cancellation terms should sit beside the price rather than in the footer.\n\nThat last sentence is the point. An insight is only finished when it implies a decision."
+  },
+  {
+   "heading": "How research and insight work together",
+   "text": "Research and insight are stages of the same process rather than competing services.\n\n### Evidence\n\nResearch gathers what people say and do: interviews, surveys, analytics, usability tests, reviews, support conversations. Each source has blind spots, so the strongest insights usually draw on more than one.\n\n### Interpretation\n\nInsight work looks for the pattern behind the evidence. Behavioural science helps here, because many reasons people hesitate are predictable: unclear effort, missing trust, too many options, a loss that feels larger than the gain.\n\n### Decision\n\nThe insight is turned into a change that can be tested: a different message, a simpler step, a new default. Testing then becomes new evidence, and the cycle continues."
+  },
+  {
+   "heading": "When to commission which",
+   "text": "Commission market research when the question is about scale or comparison:\n\n- Sizing a market or segment before entering it.\n- Tracking awareness, consideration or satisfaction over time.\n- Choosing between concepts or messages with a large enough sample.\n- Understanding the competitive landscape.\n\nCommission insight work when the question is about behaviour and the numbers are not moving:\n\n- Conversion is flat even though traffic is healthy.\n- Customers say they like the product but do not buy or renew.\n- A new tool or feature is launched and nobody uses it.\n- Teams disagree about why a problem exists.\n\nIf you cannot yet say which of these you have, start with insight. It is cheaper to measure the right thing once you know why it matters."
+  },
+  {
+   "heading": "What a good insight brief includes",
+   "text": "Whoever does the work, a clear brief makes the difference between insight and a pile of findings:\n\n- The business decision the work should inform, written as a question.\n- The one behaviour that matters most, such as completing checkout or renewing.\n- What you already know, including data that contradicts your current view.\n- Who the decision-makers really are, which may not be the end user.\n- The markets involved, since reasons for hesitation can differ between the UK, the US and India.\n- How the answer will be judged and by whom.\n\nTwo common mistakes to avoid: asking for insight about everything at once, and treating the presentation as the end of the project. The work is finished when a decision has changed."
+  }
+ ],
+ "quote": "Research produces evidence. Insight tells you what to do differently.",
+ "callT": "Is it an insight?",
+ "call": [
+  {
+   "text": "Is it based on evidence?"
+  },
+  {
+   "text": "Would it surprise the team?"
+  },
+  {
+   "text": "Does it explain why people act or hesitate?"
+  },
+  {
+   "text": "Does it point to a change we can test?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the difference between consumer insights and market research?",
+   "answer": "Market research collects and analyses information about markets and customers, such as size, awareness and preference. Consumer insight interprets evidence to explain why people behave as they do, in a way that points to a specific business decision. Research is the evidence; insight is the actionable interpretation."
+  },
+  {
+   "question": "What is an example of a consumer insight?",
+   "answer": "An illustrative example: first-time subscription buyers hesitate at the plan page because they fear being locked in, so showing the cancellation terms beside the price could reduce hesitation. A real insight would rest on evidence from your own customers, such as interviews and analytics."
+  },
+  {
+   "question": "Is consumer insight qualitative or quantitative?",
+   "answer": "Both. Insights often start from qualitative work such as interviews, which explain the reasons behind behaviour, and are then checked with quantitative data such as analytics or surveys to see how widespread the behaviour is."
+  },
+  {
+   "question": "Do I need a market research agency or a consumer insights consultancy?",
+   "answer": "Use a market research agency when you need measurement at scale, such as market sizing or tracking studies. Use a consumer insights consultancy when you need to understand why customers behave as they do and what to change. Many projects need both, in that order or the reverse."
+  },
+  {
+   "question": "How long does consumer insight work take?",
+   "answer": "A focused piece of insight work on one behaviour can often be scoped in weeks rather than months, depending on access to customers and data. Larger programmes that combine qualitative research, quantitative validation and testing take longer."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Market Research Society (UK). Code of Conduct.",
+   "url": ""
+  },
+  {
+   "text": "ICC/ESOMAR International Code on Market, Opinion and Social Research and Data Analytics.",
+   "url": ""
+  },
+  {
+   "text": "Rohrer, C. When to Use Which User-Experience Research Methods. Nielsen Norman Group.",
+   "url": "https://www.nngroup.com/articles/which-ux-research-methods/"
+  }
+ ],
+ "rel": [
+  {
+   "text": "consumer-research-methods"
+  },
+  {
+   "text": "what-is-behaviour-led-consumer-insights"
+  }
+ ],
+ "read": 4
+}

@@ -179,6 +179,31 @@
       "path": "/editorial-standards/",
       "title": "Editorial Standards | Cognexa Digital",
       "description": "How Cognexa Digital researches, writes, checks and corrects what it publishes, including how we cite sources, label examples and use AI tools."
+    },
+    {
+      "path": "/thinking/consumer-insights-vs-market-research/",
+      "title": "Consumer Insights vs Market Research: The Difference | Cognexa",
+      "description": "Consumer insights vs market research: what each delivers, how they work together, when to commission which, and what a good consumer insight looks like."
+    },
+    {
+      "path": "/thinking/behavioural-science-frameworks/",
+      "title": "COM-B, EAST, MINDSPACE and Fogg Compared | Cognexa",
+      "description": "Four behavioural science frameworks compared: what COM-B, EAST, MINDSPACE and the Fogg Behavior Model are, when to use each, and how to apply them."
+    },
+    {
+      "path": "/thinking/cognitive-biases-in-purchasing/",
+      "title": "Cognitive Biases in Purchasing Decisions: Glossary | Cognexa",
+      "description": "Fifteen cognitive biases that shape purchasing decisions, from anchoring and the decoy effect to defaults and social proof, with examples and sources."
+    },
+    {
+      "path": "/thinking/behavioural-ux-audit-checklist/",
+      "title": "Behavioural UX Audit Checklist for Conversion | Cognexa",
+      "description": "A behavioural UX audit checklist for conversion rate optimisation: review first impressions, trust, choice and effort, then prioritise what to fix."
+    },
+    {
+      "path": "/thinking/ai-in-consumer-research/",
+      "title": "AI in Consumer Research: What to Automate | Cognexa",
+      "description": "How to use AI in consumer research: what to automate, what to keep human, what synthetic respondents can and cannot do, and a trustworthy workflow."
     }
   ]
 }

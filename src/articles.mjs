@@ -25,21 +25,57 @@ function blocks(text) {
 
 /* related reading on service and industry pages, so every article is reachable from the pages that sell the work */
 export const READING = {
-  '/services/consulting/': ['behavioural-science-in-marketing', 'what-is-behaviour-led-consumer-insights', 'consumer-research-methods'],
-  '/services/ux-design/': ['choice-overload-product-pages', 'five-second-rule-homepage', 'trust-signals-that-cost-nothing'],
-  '/services/digital-marketing/': ['behavioural-science-in-marketing', 'when-channels-tell-different-stories', 'ai-scales-content-behaviour-creates-trust'],
-  '/services/paid-media/': ['when-channels-tell-different-stories', 'trust-signals-that-cost-nothing', 'behavioural-science-in-marketing'],
-  '/services/web-development/': ['five-second-rule-homepage', 'choice-overload-product-pages', 'trust-signals-that-cost-nothing'],
-  '/services/software-development/': ['adoption-is-a-behaviour-problem', 'what-should-ai-speed-up', 'consumer-research-methods'],
-  '/services/video-creation/': ['ai-scales-content-behaviour-creates-trust', 'behavioural-science-in-marketing'],
+  '/services/consulting/': ['consumer-insights-vs-market-research', 'behavioural-science-frameworks', 'consumer-research-methods'],
+  '/services/ux-design/': ['behavioural-ux-audit-checklist', 'choice-overload-product-pages', 'cognitive-biases-in-purchasing'],
+  '/services/digital-marketing/': ['behavioural-science-in-marketing', 'cognitive-biases-in-purchasing', 'when-channels-tell-different-stories'],
+  '/services/paid-media/': ['cognitive-biases-in-purchasing', 'when-channels-tell-different-stories', 'trust-signals-that-cost-nothing'],
+  '/services/web-development/': ['behavioural-ux-audit-checklist', 'five-second-rule-homepage', 'trust-signals-that-cost-nothing'],
+  '/services/software-development/': ['ai-in-consumer-research', 'adoption-is-a-behaviour-problem', 'what-should-ai-speed-up'],
+  '/services/video-creation/': ['ai-scales-content-behaviour-creates-trust', 'behavioural-science-in-marketing', 'what-is-behaviour-led-consumer-insights'],
   '/services/corporate-films/': ['ai-scales-content-behaviour-creates-trust', 'what-is-behaviour-led-consumer-insights'],
-  '/industries/e-commerce/': ['choice-overload-product-pages', 'trust-signals-that-cost-nothing', 'loss-aversion-pricing-page'],
-  '/industries/b2b-saas/': ['loss-aversion-pricing-page', 'adoption-is-a-behaviour-problem', 'consumer-research-methods'],
-  '/industries/fintech/': ['trust-signals-that-cost-nothing', 'choice-overload-product-pages', 'adoption-is-a-behaviour-problem'],
-  '/industries/healthcare/': ['consumer-research-methods', 'five-second-rule-homepage', 'trust-signals-that-cost-nothing'],
-  '/industries/education/': ['consumer-research-methods', 'choice-overload-product-pages', 'five-second-rule-homepage'],
+  '/industries/e-commerce/': ['behavioural-ux-audit-checklist', 'choice-overload-product-pages', 'cognitive-biases-in-purchasing'],
+  '/industries/b2b-saas/': ['loss-aversion-pricing-page', 'behavioural-science-frameworks', 'adoption-is-a-behaviour-problem'],
+  '/industries/fintech/': ['trust-signals-that-cost-nothing', 'cognitive-biases-in-purchasing', 'adoption-is-a-behaviour-problem'],
+  '/industries/healthcare/': ['behavioural-science-frameworks', 'consumer-research-methods', 'five-second-rule-homepage'],
+  '/industries/education/': ['consumer-research-methods', 'behavioural-science-frameworks', 'five-second-rule-homepage'],
 };
 export const readingFor = (path) => (READING[path] || []).filter(sl => bySlug[sl]);
+
+/* every article links to the services that put it into practice, with descriptive anchors */
+const HELP_LINKS = {
+  consulting: ['/services/consulting/', 'Behavioural science consulting and consumer insights', 'research that finds why customers hesitate, and a ranked plan to change it'],
+  ux: ['/services/ux-design/', 'UX design, UX audits and conversion rate optimisation', 'behavioural UX research and redesigns tested with real users'],
+  marketing: ['/services/digital-marketing/', 'Performance and digital marketing', 'search, social, email and landing pages aligned to the decision customers face'],
+  paid: ['/services/paid-media/', 'Paid media and paid social', 'Meta ads, PPC and message match from ad to landing page'],
+  web: ['/services/web-development/', 'Web development and landing pages', 'fast sites built around what visitors need to believe before they act'],
+  software: ['/services/software-development/', 'Custom software and AI tools', 'tools and automations designed to be adopted, not just shipped'],
+  video: ['/services/video-creation/', 'Explainer video production', 'short films that answer the question a viewer already has'],
+  films: ['/services/corporate-films/', 'Corporate film production', 'brand films and interviews that build trust over time'],
+  ai: ['/ai-adoption-race/', 'AI adoption consulting', 'helping teams turn AI tools into daily habits'],
+  ecom: ['/industries/e-commerce/', 'E-commerce conversion and cart abandonment', 'checkout research and the changes that make the last step feel safe'],
+};
+export const HELP = {
+  'behavioural-science-in-marketing': ['consulting', 'marketing', 'ux'],
+  'choice-overload-product-pages': ['ux', 'ecom', 'consulting'],
+  'consumer-research-methods': ['consulting', 'ux'],
+  'what-is-behaviour-led-consumer-insights': ['consulting', 'marketing'],
+  'loss-aversion-pricing-page': ['ux', 'consulting'],
+  'trust-signals-that-cost-nothing': ['ux', 'ecom', 'web'],
+  'five-second-rule-homepage': ['ux', 'web'],
+  'when-channels-tell-different-stories': ['marketing', 'paid'],
+  'adoption-is-a-behaviour-problem': ['ai', 'software'],
+  'what-should-ai-speed-up': ['ai', 'software', 'consulting'],
+  'ai-scales-content-behaviour-creates-trust': ['marketing', 'video', 'ai'],
+  'consumer-insights-vs-market-research': ['consulting', 'marketing'],
+  'behavioural-science-frameworks': ['consulting', 'ux'],
+  'cognitive-biases-in-purchasing': ['ux', 'consulting', 'ecom'],
+  'behavioural-ux-audit-checklist': ['ux', 'web', 'ecom'],
+  'ai-in-consumer-research': ['consulting', 'ai', 'software'],
+};
+function helpBlock(slug) {
+  const ks = HELP[slug] || []; if (!ks.length) return '';
+  return `<div class="ahelp rv"><p class="mono-s" style="color:#595957">Where Cognexa can help</p><ul>${ks.map(k => { const [u, a, d] = HELP_LINKS[k]; return `<li><a href="${u}">${esc(a)}</a>: ${esc(d)}.</li>`; }).join('')}</ul></div>`;
+}
 
 export function articlePage(a) {
   const ids = a.s.map((_, i) => `s${i + 1}`);
@@ -63,6 +99,7 @@ export function articlePage(a) {
     <p class="rv">${esc(a.intro)}</p>
     ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}`).join('\n    ')}
     ${faq.length ? `<h2 id="faq" class="rv">Questions people ask</h2><div class="faq">${faq.map(([q, x], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(x)}</p></div></details>`).join('')}</div>` : ''}
+    ${helpBlock(a.slug)}
     ${refs.length ? `<div class="arefs rv"><p class="mono-s" style="color:#595957">References</p><ol>${refs.map(([t, u]) => `<li>${esc(t)}${u ? ` <a href="${esc(u)}" rel="noopener" target="_blank">Source</a>` : ''}</li>`).join('')}</ol></div>` : ''}
     <p class="mono rv" style="font-size:12px;color:#595957;border-top:1px solid var(--line);padding-top:20px;text-transform:none;letter-spacing:.02em">Written by ${esc(a.author || 'the Cognexa team')}.${a.sample ? ' Sample article text, to be replaced.' : ''} How we research and write: <a href="/editorial-standards/">editorial standards</a>.</p>
   </div>

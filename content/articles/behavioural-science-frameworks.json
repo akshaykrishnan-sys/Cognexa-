@@ -1,0 +1,108 @@
+{
+ "order": 2,
+ "date": "2026-12-02",
+ "updated": "2026-12-02",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "behavioural-science-frameworks",
+ "topic": "Behavioural Science",
+ "title": "Behavioural science frameworks compared: COM-B, EAST, MINDSPACE and Fogg",
+ "lede": "Four widely used frameworks for understanding and changing behaviour, what each is good for, and how to choose one for a business problem.",
+ "desc": "COM-B, EAST, MINDSPACE and the Fogg Behavior Model compared: what each framework is, when to use it, and how to apply it to marketing and product problems.",
+ "keywords": "behavioural science frameworks, COM-B model, EAST framework, MINDSPACE framework, Fogg behavior model, behaviour change framework",
+ "image": "/assets/img/ig-frameworks.webp",
+ "imageAlt": "Diagram: four behavioural science frameworks side by side, COM-B, EAST, MINDSPACE and Fogg",
+ "intro": "A behavioural science framework is a structured way to diagnose why a behaviour is or is not happening and to choose what to change. The four most widely used are COM-B, which diagnoses capability, opportunity and motivation; EAST, which says to make a behaviour easy, attractive, social and timely; MINDSPACE, a checklist of nine influences on mostly automatic behaviour; and the Fogg Behavior Model, which says behaviour happens when motivation, ability and a prompt meet. They overlap, but each is best at a different job.",
+ "s": [
+  {
+   "heading": "Why use a framework at all",
+   "text": "Most teams jump from a problem to a favourite tactic: add urgency, add reviews, add a discount. A framework slows that down just enough to ask what is actually stopping people. It also gives a team a shared language, so a designer, a marketer and an analyst can disagree productively about the same diagnosis.\n\nFrameworks do not replace evidence. They organise it. Used well, they tell you which questions to ask in research and which changes are worth testing first."
+  },
+  {
+   "heading": "COM-B and the Behaviour Change Wheel",
+   "text": "COM-B was published by Susan Michie, Maartje van Stralen and Robert West in 2011 as the hub of the Behaviour Change Wheel. It states that behaviour depends on three conditions:\n\n- Capability: whether people have the knowledge and skills, physical and psychological.\n- Opportunity: whether the environment and other people make it possible.\n- Motivation: whether people want to, through both reflection and habit or emotion.\n\nAround that hub the wheel lists nine intervention functions, such as education, persuasion, incentives, training, restrictions, environmental restructuring, modelling and enablement, and seven policy categories that can deliver them.\n\n### Best for\n\nDiagnosis. When you do not yet know why something is not happening, COM-B forces you to check all three conditions before reaching for persuasion. Many marketing problems turn out to be opportunity problems, such as a confusing form, rather than motivation problems."
+  },
+  {
+   "heading": "EAST",
+   "text": "EAST comes from the UK's Behavioural Insights Team, published in 2014. Its message is simple: if you want people to do something, make it Easy, Attractive, Social and Timely.\n\n- Easy: remove friction, simplify messages, use helpful defaults.\n- Attractive: draw attention and design rewards that matter to people.\n- Social: show what others do and use the power of commitment to others.\n- Timely: prompt people when they are most receptive and focus on immediate costs and benefits.\n\n### Best for\n\nDesign. Once you know what the barrier is, EAST is a fast checklist for generating changes. It is especially useful for forms, sign-up flows, reminders and communications."
+  },
+  {
+   "heading": "MINDSPACE",
+   "text": "MINDSPACE was published in 2010 by Paul Dolan, Michael Hallsworth, David Halpern, Dominic King and Ivo Vlaev for the Institute for Government and the UK Cabinet Office. It groups nine effects that shape behaviour in largely automatic ways:\n\n- Messenger: who delivers the message matters.\n- Incentives: responses to incentives follow predictable shortcuts, such as weighing losses more than gains.\n- Norms: people are influenced by what others do.\n- Defaults: people tend to go with pre-set options.\n- Salience: attention goes to what is novel and relevant.\n- Priming: subtle cues shape later actions.\n- Affect: emotions shape decisions.\n- Commitments: people try to be consistent with promises.\n- Ego: people act in ways that make them feel good about themselves.\n\n### Best for\n\nReviewing communications and environments. MINDSPACE is useful for auditing an existing page, campaign or service for influences you are using by accident, or missing."
+  },
+  {
+   "heading": "The Fogg Behavior Model",
+   "text": "BJ Fogg's Behavior Model, published in 2009, states that a behaviour happens when motivation, ability and a prompt are present at the same moment. If a behaviour is not happening, one of the three is missing: people do not want to enough, it is too hard, or nothing reminds them at the right time.\n\n### Best for\n\nProducts and habits. The model is popular in product design because it explains why a well-timed prompt to a motivated user can fail if the action is still too hard, and why making an action easier is often more reliable than raising motivation."
+  },
+  {
+   "heading": "How to choose, with a worked example",
+   "text": "A practical way to combine them:\n\n- Use COM-B to diagnose which condition is missing.\n- Use EAST to generate changes that make the behaviour easier and better timed.\n- Use MINDSPACE to review the final design for unintended influences.\n- Use the Fogg model when the behaviour must repeat, such as daily use of a product.\n\nAn illustrative example: a software company sees many free trials but few activated accounts. A COM-B diagnosis through interviews and analytics might show that motivation is fine but capability is low: new users do not know which first step creates value. EAST then suggests making that step easy, with a default template, and timely, with a prompt on day one rather than day seven. A test of that change against the current onboarding tells you whether the diagnosis was right.\n\nThe frameworks are tools for thinking, not guarantees. Effects found in one context do not always transfer to another, which is why every change should be tested with your own customers."
+  }
+ ],
+ "quote": "A framework does not replace evidence. It tells you which evidence to look for.",
+ "callT": "Before choosing a tactic",
+ "call": [
+  {
+   "text": "Which of capability, opportunity or motivation is missing?"
+  },
+  {
+   "text": "Is the action easy enough right now?"
+  },
+  {
+   "text": "Is anything prompting people at the right moment?"
+  },
+  {
+   "text": "Which influences are we using by accident?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the COM-B model?",
+   "answer": "COM-B is a model of behaviour published by Michie, van Stralen and West in 2011. It states that behaviour occurs when people have the capability, the opportunity and the motivation to perform it. It sits at the centre of the Behaviour Change Wheel, which links those conditions to types of intervention."
+  },
+  {
+   "question": "What does EAST stand for in behavioural science?",
+   "answer": "EAST stands for Easy, Attractive, Social and Timely. It is a framework published by the UK's Behavioural Insights Team in 2014, summarising four simple ways to encourage a behaviour."
+  },
+  {
+   "question": "What is the MINDSPACE framework?",
+   "answer": "MINDSPACE is a checklist of nine influences on behaviour: Messenger, Incentives, Norms, Defaults, Salience, Priming, Affect, Commitments and Ego. It was published in 2010 by the Institute for Government and the UK Cabinet Office."
+  },
+  {
+   "question": "What is the difference between COM-B and the Fogg Behavior Model?",
+   "answer": "Both say behaviour needs several conditions at once. COM-B is broader and designed for diagnosing problems and planning interventions across policy and organisations. The Fogg model focuses on motivation, ability and a prompt at the moment of action, which makes it popular in product and habit design."
+  },
+  {
+   "question": "Which behavioural science framework is best for marketing?",
+   "answer": "There is no single best framework. A common approach is to diagnose the problem with COM-B, generate changes with EAST, review the result with MINDSPACE, and use the Fogg model where repeat behaviour matters. Each change should then be tested with real customers."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Michie, S., van Stralen, M. M. and West, R. (2011). The behaviour change wheel: a new method for characterising and designing behaviour change interventions. Implementation Science, 6, 42.",
+   "url": "https://doi.org/10.1186/1748-5908-6-42"
+  },
+  {
+   "text": "The Behavioural Insights Team (2014). EAST: Four simple ways to apply behavioural insights.",
+   "url": "https://www.bi.team/publications/east-four-simple-ways-to-apply-behavioural-insights/"
+  },
+  {
+   "text": "Dolan, P., Hallsworth, M., Halpern, D., King, D. and Vlaev, I. (2010). MINDSPACE: Influencing behaviour through public policy. Institute for Government and Cabinet Office.",
+   "url": "https://www.instituteforgovernment.org.uk/publications/mindspace"
+  },
+  {
+   "text": "Fogg, B. J. (2009). A behavior model for persuasive design. Proceedings of the 4th International Conference on Persuasive Technology.",
+   "url": ""
+  }
+ ],
+ "rel": [
+  {
+   "text": "behavioural-science-in-marketing"
+  },
+  {
+   "text": "adoption-is-a-behaviour-problem"
+  }
+ ],
+ "read": 5
+}

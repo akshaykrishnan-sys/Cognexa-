@@ -1,0 +1,148 @@
+{
+ "order": 3,
+ "date": "2026-12-02",
+ "updated": "2026-12-02",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "cognitive-biases-in-purchasing",
+ "topic": "Consumer Psychology",
+ "title": "Cognitive biases in purchasing decisions: a practical glossary",
+ "lede": "Fifteen biases that shape how people buy, what each one means, where it shows up in a purchase journey, and how to work with it honestly.",
+ "desc": "A glossary of cognitive biases in purchasing decisions: anchoring, loss aversion, decoy effect, defaults, social proof and more, with buying examples and research sources.",
+ "keywords": "cognitive biases in purchasing, consumer psychology biases, buying behaviour biases, anchoring effect pricing, decoy effect, default effect, social proof",
+ "image": "/assets/img/ig-biases.webp",
+ "imageAlt": "Diagram: a purchase journey with the biases that act at each step, from first impression to checkout",
+ "intro": "A cognitive bias is a predictable pattern in how people judge and decide that departs from what a purely rational model would expect. In purchasing, biases explain why the same product sells differently depending on its price context, its default option or what other buyers appear to do. This glossary covers fifteen biases that matter most in buying decisions, each with a plain definition, where it appears in a purchase journey and how to use it without misleading anyone. The research behind each is listed at the end; effects vary by context, so treat each as something to test.",
+ "s": [
+  {
+   "heading": "Price and value",
+   "text": "### Anchoring\n\nThe first number people see becomes a reference for judging later numbers. In buying, it appears as list prices, the first plan shown or a suggested donation. Use real, checkable reference points; inflated anchors invite distrust.\n\n### Loss aversion\n\nLosses tend to feel larger than equivalent gains. Framing a choice around what a customer keeps or avoids losing often reads differently from the same choice framed as a gain. The frame must be true.\n\n### Framing effect\n\nThe same information presented in different terms, such as 90 percent success or 10 percent failure, can lead to different choices. Test framings with your own audience rather than assuming one is always better.\n\n### Mental accounting\n\nPeople treat money differently depending on the mental category it belongs to, such as a bonus, a gift or a monthly budget. It explains why a monthly price can feel lighter than the same annual total, and why bundling or splitting costs changes how they are judged.\n\n### Decoy effect\n\nAdding an option that is clearly worse than one existing option, but not the other, can increase the share choosing the option it makes look good. It is common on pricing pages. A decoy that is a real, sensible option is honest; one designed purely to manipulate is not."
+  },
+  {
+   "heading": "Choice and effort",
+   "text": "### Default effect\n\nPeople tend to stay with whatever is pre-selected. Defaults are powerful in sign-up flows, plan selection and settings. Choose defaults that serve the customer, and make changing them easy.\n\n### Status quo bias\n\nPeople prefer to keep the current state of affairs, even when switching would benefit them. It explains why competitors struggle to win customers who are only mildly dissatisfied, and why making switching easy matters.\n\n### Choice overload\n\nA large or complex set of options can make choosing harder and delay decisions. Research shows the effect is real under certain conditions rather than universal, which our guide to choice overload explains in more detail.\n\n### Present bias\n\nPeople give more weight to costs and benefits now than to those later. It explains why free trials, instant delivery and immediate rewards are effective, and why benefits that arrive months later need extra help to feel real."
+  },
+  {
+   "heading": "Trust and other people",
+   "text": "### Social proof\n\nWhen people are uncertain, they look at what others do. Reviews, usage counts and recognisable clients reduce doubt. Specific, recent and verifiable proof works better than vague praise, and fake proof is both unethical and, in many markets, unlawful.\n\n### Scarcity\n\nThings that seem scarce can seem more valuable. Real limits, such as a fixed number of places, are legitimate to show. Invented urgency, such as countdown timers that reset, damages trust and attracts regulators."
+  },
+  {
+   "heading": "Memory, attachment and commitment",
+   "text": "### Endowment effect\n\nPeople value things more once they own them. Trials, samples and personalisation before purchase create a sense of ownership that can make keeping the product feel natural.\n\n### Mere exposure effect\n\nRepeated exposure to something tends to increase liking for it. It is one reason consistent brand assets and repeated, recognisable messages matter more than constant reinvention.\n\n### Peak-end rule\n\nPeople judge an experience largely by its most intense moment and its end, rather than its average. In customer experience, a strong finish to onboarding, delivery or support can shape how the whole journey is remembered.\n\n### Sunk cost effect\n\nPeople continue with something because of what they have already invested, even when stopping would be better. It explains why customers keep using tools they have paid for, and why setup effort can increase retention. Using it to trap customers is not acceptable."
+  },
+  {
+   "heading": "How to use this glossary responsibly",
+   "text": "Biases are descriptions of how people tend to decide, not levers that work the same way every time. Three rules keep the work honest and effective:\n\n- Diagnose first: find where customers actually hesitate before choosing a bias to address.\n- Stay truthful: every frame, anchor, default and piece of proof must be accurate and in the customer's interest.\n- Test: measure the effect on the behaviour you care about, and watch for side effects such as refunds or complaints.\n\nRegulators increasingly treat manipulative design as a consumer protection issue. The UK Competition and Markets Authority's 2022 work on online choice architecture is a useful guide to where helpful design ends and harmful design begins."
+  }
+ ],
+ "quote": "A bias describes how people tend to decide. It is not a lever that works the same way every time.",
+ "callT": "Before using any bias",
+ "call": [
+  {
+   "text": "Where exactly do customers hesitate?"
+  },
+  {
+   "text": "Is every frame, anchor and claim true?"
+  },
+  {
+   "text": "Does the default serve the customer?"
+  },
+  {
+   "text": "How will we measure the effect?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What are cognitive biases in consumer behaviour?",
+   "answer": "Cognitive biases are predictable patterns in how people judge and decide that differ from purely rational choice. In consumer behaviour they explain effects such as anchoring on the first price seen, preferring default options and following what other buyers do."
+  },
+  {
+   "question": "What is the most common bias in purchasing decisions?",
+   "answer": "There is no single most common bias. Anchoring, loss aversion, defaults and social proof appear in most purchase journeys, but which one matters most depends on where customers hesitate, which research can identify."
+  },
+  {
+   "question": "What is the decoy effect in pricing?",
+   "answer": "The decoy effect is when adding an option that is clearly inferior to one existing option increases the share of people choosing that option. It was demonstrated by Huber, Payne and Puto in 1982 and is often seen on pricing pages with three tiers."
+  },
+  {
+   "question": "Is using cognitive biases in marketing ethical?",
+   "answer": "It can be, when the aim is to remove confusion and help people make decisions they would endorse, with accurate information. It is unethical, and often unlawful, when it relies on false urgency, hidden costs, fake reviews or defaults that work against the customer."
+  },
+  {
+   "question": "How do I know which bias affects my customers?",
+   "answer": "Start with behaviour: use analytics to find where customers drop out, then interviews or usability tests to learn why. Match the reason to a bias, design a change, and test it against your current version."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Tversky, A. and Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124 to 1131.",
+   "url": "https://doi.org/10.1126/science.185.4157.1124"
+  },
+  {
+   "text": "Kahneman, D. and Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica, 47(2), 263 to 291.",
+   "url": "https://www.jstor.org/stable/1914185"
+  },
+  {
+   "text": "Tversky, A. and Kahneman, D. (1981). The framing of decisions and the psychology of choice. Science, 211(4481), 453 to 458.",
+   "url": "https://doi.org/10.1126/science.7455683"
+  },
+  {
+   "text": "Thaler, R. (1985). Mental accounting and consumer choice. Marketing Science, 4(3), 199 to 214.",
+   "url": ""
+  },
+  {
+   "text": "Huber, J., Payne, J. W. and Puto, C. (1982). Adding asymmetrically dominated alternatives: Violations of regularity and the similarity hypothesis. Journal of Consumer Research, 9(1), 90 to 98.",
+   "url": "https://doi.org/10.1086/208899"
+  },
+  {
+   "text": "Johnson, E. J. and Goldstein, D. (2003). Do defaults save lives? Science, 302(5649), 1338 to 1339.",
+   "url": "https://doi.org/10.1126/science.1091721"
+  },
+  {
+   "text": "Samuelson, W. and Zeckhauser, R. (1988). Status quo bias in decision making. Journal of Risk and Uncertainty, 1, 7 to 59.",
+   "url": ""
+  },
+  {
+   "text": "Iyengar, S. S. and Lepper, M. R. (2000). When choice is demotivating. Journal of Personality and Social Psychology, 79(6), 995 to 1006.",
+   "url": "https://doi.org/10.1037/0022-3514.79.6.995"
+  },
+  {
+   "text": "Laibson, D. (1997). Golden eggs and hyperbolic discounting. Quarterly Journal of Economics, 112(2), 443 to 477.",
+   "url": ""
+  },
+  {
+   "text": "Cialdini, R. B. (1984). Influence: The Psychology of Persuasion. William Morrow.",
+   "url": ""
+  },
+  {
+   "text": "Kahneman, D., Knetsch, J. L. and Thaler, R. H. (1990). Experimental tests of the endowment effect and the Coase theorem. Journal of Political Economy, 98(6), 1325 to 1348.",
+   "url": ""
+  },
+  {
+   "text": "Zajonc, R. B. (1968). Attitudinal effects of mere exposure. Journal of Personality and Social Psychology, 9(2), 1 to 27.",
+   "url": ""
+  },
+  {
+   "text": "Kahneman, D., Fredrickson, B. L., Schreiber, C. A. and Redelmeier, D. A. (1993). When more pain is preferred to less: Adding a better end. Psychological Science, 4(6), 401 to 405.",
+   "url": ""
+  },
+  {
+   "text": "Arkes, H. R. and Blumer, C. (1985). The psychology of sunk cost. Organizational Behavior and Human Decision Processes, 35(1), 124 to 140.",
+   "url": ""
+  },
+  {
+   "text": "Competition and Markets Authority (2022). Online Choice Architecture: How digital design can harm competition and consumers.",
+   "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers"
+  }
+ ],
+ "rel": [
+  {
+   "text": "choice-overload-product-pages"
+  },
+  {
+   "text": "loss-aversion-pricing-page"
+  }
+ ],
+ "read": 5
+}

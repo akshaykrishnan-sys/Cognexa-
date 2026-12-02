@@ -70,6 +70,11 @@ Intent: **T** transactional (ready to hire or book), **C** commercial investigat
 | /thinking/adoption-is-a-behaviour-problem/ | I | technology adoption | user adoption, tool adoption | not checked |
 | /thinking/what-should-ai-speed-up/ | I | what to automate with AI | AI decision automation | not checked |
 | /thinking/ai-scales-content-behaviour-creates-trust/ | I | AI content and trust | | not checked |
+| /thinking/consumer-insights-vs-market-research/ | I, C | consumer insights vs market research | what is a consumer insight, consumer insight examples | not checked |
+| /thinking/behavioural-science-frameworks/ | I | behavioural science frameworks | COM-B model, EAST framework, MINDSPACE, Fogg behavior model | not checked |
+| /thinking/cognitive-biases-in-purchasing/ | I | cognitive biases in purchasing decisions | anchoring, decoy effect, default effect, social proof | not checked |
+| /thinking/behavioural-ux-audit-checklist/ | I, C | UX audit checklist | CRO audit checklist, behavioural UX audit | not checked |
+| /thinking/ai-in-consumer-research/ | I | AI in consumer research | synthetic respondents, AI market research | not checked |
 | /editorial-standards/ | N | Cognexa editorial standards | | n/a |
 
 ## Cannibalisation check (2 Dec 2026)
@@ -82,3 +87,17 @@ No two URLs share a primary keyword. Overlaps found and what was done:
 4. **Cart abandonment.** /industries/e-commerce/ is commercial ("reduce cart abandonment"); /thinking/why-shoppers-hesitate/ is the informational piece. They link to each other; keep their titles distinct.
 
 Re-run this check monthly against Search Console's Performance report: any query where two Cognexa URLs both receive impressions in the same week is a candidate for consolidation or retitling.
+
+### Pillars and their hubs (2 Dec 2026)
+
+| Pillar | Hub page | Supporting pages |
+|---|---|---|
+| Consumer insights and research | /thinking/consumer-insights-vs-market-research/ | what is behaviour-led consumer insights, consumer research methods, AI in consumer research |
+| Behavioural science in business | /thinking/behavioural-science-in-marketing/ | behavioural science frameworks, adoption is a behaviour problem |
+| Consumer psychology and purchasing | /thinking/cognitive-biases-in-purchasing/ | choice overload, loss aversion pricing, trust signals, why shoppers hesitate |
+| Customer experience and UX research | /thinking/behavioural-ux-audit-checklist/ | five-second rule, choice overload |
+| Digital marketing and consumer behaviour | /services/digital-marketing/ | when channels tell different stories, AI scales content |
+| AI-powered research and adoption | /thinking/ai-in-consumer-research/ | what should AI speed up, AI adoption race |
+| Brand strategy and perception | not yet written | needs founder input on real positioning work |
+| Market research and competitive intelligence | not yet written | needs a real example or method from client work |
+

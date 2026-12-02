@@ -188,6 +188,10 @@
   ],
   "faq": [
     {
+      "question": "What is bespoke software development?",
+      "answer": "Bespoke or custom software development is building software for one organisation’s own process, customers or data, rather than buying an off-the-shelf product. We design it around how people will actually use it, because a tool that is not adopted delivers nothing."
+    },
+    {
       "question": "Do you build bespoke software and AI tools?",
       "answer": "Yes. We build bespoke software, internal tools, AI assistants and automations, designed around how people will actually adopt them, so the tool is used after launch, not just shipped."
     },

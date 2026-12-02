@@ -311,6 +311,7 @@ ${c.results?.length ? `<section class="bg-paper" style="padding:88px 0"><div cla
   ${c.note ? `<p class="note2" style="margin-top:40px">${esc(c.note)}</p>` : ''}
 </div></section>` : ''}
 ${c.story?.length ? `<section class="bg-paper3" style="padding:88px 0"><div class="wrap">
+  <h2 class="sr-only">How the work unfolded</h2>
   ${c.story.map(({ label: k, title: h, text: p }, i) => `<div class="story rv"><p class="k">${pad2(i + 1)}&nbsp;&nbsp;/&nbsp;&nbsp;${esc(k)}</p><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('')}
 </div></section>` : ''}
 ${fig.before ? `<section class="bg-paper" style="padding:88px 0"><div class="wrap">
