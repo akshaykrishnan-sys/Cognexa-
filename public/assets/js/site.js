@@ -1291,8 +1291,8 @@ void main(){
       y.setProperty('--p', p.toFixed(4)); y.setProperty('--tin', ss(.12, .4, p).toFixed(3)); y.setProperty('--out', ss(.9, 1, p).toFixed(3)); y.setProperty('--sh', ss(.5, 1, p).toFixed(4));
       const g = s.gl;
       if (g && g.ready) {
-        const dpr = Math.min(devicePixelRatio || 1, 1.6), w = Math.round(g.cv.clientWidth * dpr), h = Math.round(g.cv.clientHeight * dpr);
-        const k = Math.min(1, Math.sqrt(2.2e6 / (w * h || 1))), W = Math.round(w * k), H = Math.round(h * k);
+        const small = innerWidth < 761, dpr = Math.min(devicePixelRatio || 1, small ? 1.25 : 1.6), w = Math.round(g.cv.clientWidth * dpr), h = Math.round(g.cv.clientHeight * dpr);   /* phones: lower resolution and pixel budget */
+        const k = Math.min(1, Math.sqrt((small ? 1.2e6 : 2.2e6) / (w * h || 1))), W = Math.round(w * k), H = Math.round(h * k);
         if (g.cv.width !== W || g.cv.height !== H) { g.cv.width = W; g.cv.height = H; g.gl.viewport(0, 0, W, H); }
         const gl = g.gl, U = g.U;
         gl.uniform1i(U.T, 0); gl.uniform2f(U.R, W, H); gl.uniform2f(U.I, g.iw, g.ih); gl.uniform1f(U.P, p);

@@ -4,7 +4,7 @@ Copy these exact details into every profile. Search engines and AI assistants tr
 
 ## The facts, word for word
 
-- **Name:** Cognexa Digital (short name: Cognexa)
+- **Name:** Cognexa Digital, everywhere. Never "Cognexa Ltd", "CognexaDigital" or "Cognexa" alone in the name field: at least three other companies use similar names (cogneXa in Slovakia, Cognexa AI in South Africa, Cognex Corp). Pair it with "behavioural science" or "consumer insights" in every description.
 - **Website:** https://cognexadigital.com
 - **Email:** hello@cognexadigital.com
 - **Phone, London:** +44 7546 872154
@@ -25,6 +25,38 @@ Cognexa is one of the world's first behaviour-led consumer insights consultancie
 ## Long description (about 750 characters)
 
 Cognexa (Cognexa Digital) is one of the world's first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Founded in 2020 by a psychologist and behavioural strategist with partners in narrative and technology, we have worked with 600+ clients from London and Bangalore. Every project starts with psychology and behavioural science: how people notice, trust and decide. We find the moment a customer hesitates, then design the strategy, experience, content and technology that removes the doubt. Services include behavioural consulting, digital marketing, paid media, web design and UX, web and software development, video and corporate films. Book a 15-minute fit call at cognexadigital.com/contact.
+
+## Descriptions without the unverified claims (use these until the owner decides)
+
+"One of the world's first" and "600+ clients" cannot be checked by a directory or a reader. Until there is proof to show, these versions say the same thing without them.
+
+**Short (under 160 characters):** Cognexa Digital is a behavioural science-led consumer insights consultancy. We find why customers hesitate, then fix it. London and Bangalore.
+
+**Medium (about 300 characters):** Cognexa Digital is a behavioural science-led consumer insights consultancy and an agency that builds what it finds. Founded in 2020 by a psychologist and behavioural strategist, we find the moment customers hesitate and design the strategy, experience and technology that removes the doubt.
+
+## LinkedIn company page
+
+**Tagline (120 characters):** Behavioural science-led consumer insights consultancy. We design for the moment people decide.
+
+**About (paste as is):** Cognexa Digital is a behavioural science-led consumer insights consultancy, and an agency that builds what it finds. We start from psychology and behavioural science: how people notice, trust and decide. We find the moment a customer or team hesitates, explain why, and design the strategy, experience, content and technology that changes it. Founded in 2020, with offices in London and Bangalore, we work with brands in the UK, the US, India and beyond. Services: behavioural science consulting and consumer insights, UX design and conversion rate optimisation, performance and digital marketing, paid media, web and software development, explainer video and corporate film. We publish practical guides on consumer behaviour, research methods and AI in research at cognexadigital.com/thinking.
+
+**Specialties:** Behavioural science, Consumer insights, Consumer research, Consumer psychology, Conversion rate optimisation, UX research, Brand strategy, Digital marketing, AI adoption
+
+## Clutch and DesignRush: field notes
+
+- **Service lines to choose:** Market research, Marketing strategy, UX/UI design, Web development, Digital strategy, Video production. Pick the same lines on both.
+- **Minimum project size:** the smallest published range on the site is $5,000 (paid media sprint). Use $5,000+ unless the owner sets another number.
+- **Hourly rate:** not published on the site. The owner must choose a range; do not guess.
+- **Portfolio:** only one case study is published with full detail. Add more once real, approved results exist; directories reject placeholder work.
+- **Reviews:** Clutch collects them by phone or form from real clients. Ask two or three clients the owner is comfortable naming.
+
+## Links to use in every profile
+
+- Website field: https://cognexadigital.com
+- About or team link, where offered: https://cognexadigital.com/about/
+- Contact or booking link: https://cognexadigital.com/contact/
+- Content or portfolio link, where offered: https://cognexadigital.com/thinking/
+- If a profile allows featured links: https://cognexadigital.com/thinking/consumer-insights-vs-market-research/ and https://cognexadigital.com/thinking/cognitive-biases-in-purchasing/
 
 ## Services list
 
@@ -57,9 +89,10 @@ Behavioural consulting · Consumer insights · Digital marketing · Paid media �
 
 ## Already done on the site
 
-- Verified in Google Search Console; sitemap submitted
+- Verified in Google Search Console; sitemap submitted (resubmit after each release with new pages)
 - All pages pushed to Bing, Yandex, Seznam and Naver through IndexNow
-- Structured data for the company, all three founders, services, articles and FAQs
+- Structured data for the company, all three founders, services, articles and FAQs, all linked to one organisation id
+- Editorial standards page and 17 articles with references (as of 3 Dec 2026)
 - An FAQ on the About page written for AI answers
 - `llms.txt` summary for AI assistants
 - AI and search crawlers named and allowed in `robots.txt`

@@ -158,7 +158,7 @@ ${ldTag}<meta name="theme-color" content="#f3eee6">
 ${path === '/' ? '<link rel="preload" as="image" href="/assets/img/hero-premium.webp" fetchpriority="high">\n' : ''}<link rel="stylesheet" href="/assets/css/site.css?v=${V_CSS}">
 <script defer src="/assets/js/vendor/lenis.min.js"></script>
 <script defer src="/assets/js/site.js?v=${V_JS}"></script>
-${S.analytics?.plausibleDomain ? `<script defer data-domain="${esc(S.analytics.plausibleDomain)}" src="https://plausible.io/js/script.outbound-links.js"></script>` : ''}${S.analytics?.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(S.analytics.ga4Id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(S.analytics.ga4Id)}',{anonymize_ip:true});</script>` : ''}
+${S.analytics?.plausibleDomain ? `<script defer data-domain="${esc(S.analytics.plausibleDomain)}" src="https://plausible.io/js/script.outbound-links.js"></script>` : ''}${S.analytics?.ga4Id ? `<script>/* Google Analytics loads after the page has finished loading, so it never competes with the first paint */addEventListener('load',function(){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${esc(S.analytics.ga4Id)}';document.head.appendChild(g);});window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(S.analytics.ga4Id)}',{anonymize_ip:true});</script>` : ''}
 </head>
 <body>
 ${header(active, path === '/')}

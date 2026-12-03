@@ -18,6 +18,7 @@
   ];
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PHONE = window.innerWidth < 761;   /* phones: lower resolution and half the particles, so the scene stays smooth */
 
   /* ---------- small helpers ---------- */
   function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
@@ -87,7 +88,7 @@
     var bandScene = new THREE.Scene(); bandScene.add(band);
 
     // stars: two thirds crowd the band, the rest scatter across the sky
-    var NS = 9000, pos = new Float32Array(NS * 3), sz = new Float32Array(NS), col = new Float32Array(NS * 3), ph = new Float32Array(NS);
+    var NS = PHONE ? 4500 : 9000, pos = new Float32Array(NS * 3), sz = new Float32Array(NS), col = new Float32Array(NS * 3), ph = new Float32Array(NS);
     var tints = [[1, 1, 1], [0.78, 0.86, 1], [1, 0.9, 0.74], [1, 0.8, 0.62], [0.86, 0.92, 1]];
     for (var s = 0; s < NS; s++) {
       var d = new THREE.Vector3();
@@ -334,7 +335,7 @@
 
   /* ---------- drifting dust for depth ---------- */
   var dustArr = [];
-  for (var di = 0; di < 1800; di++) {
+  for (var di = 0; di < (PHONE ? 900 : 1800); di++) {
     var dr = 8 + Math.random() * 26, dt = Math.random() * Math.PI * 2, du = Math.random() * 2 - 1, ds = Math.sqrt(1 - du * du);
     dustArr.push(Math.cos(dt) * ds * dr, du * dr * 0.7, Math.sin(dt) * ds * dr - 6);
   }
@@ -343,7 +344,7 @@
   scene.add(dust);
 
   /* ---------- warp streaks: a tunnel of lines around the camera, used only on the way out ---------- */
-  var WARP_N = 900, warpArr = new Float32Array(WARP_N * 6), warpZ = new Float32Array(WARP_N);
+  var WARP_N = PHONE ? 500 : 900, warpArr = new Float32Array(WARP_N * 6), warpZ = new Float32Array(WARP_N);
   for (var wj = 0; wj < WARP_N; wj++) {
     var wr = 1.6 + Math.pow(Math.random(), 0.7) * 16, wt = Math.random() * Math.PI * 2, wz = -Math.random() * 90;
     warpArr[wj * 6] = warpArr[wj * 6 + 3] = Math.cos(wt) * wr; warpArr[wj * 6 + 1] = warpArr[wj * 6 + 4] = Math.sin(wt) * wr;
@@ -374,7 +375,7 @@
   var W = 1, H = 1, aspect = 1;
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; aspect = W / H;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, PHONE ? 1.5 : 2));
     renderer.setSize(W, H, false);
     sky.size(W, H, renderer.getPixelRatio());
     camera.aspect = aspect; camera.updateProjectionMatrix();
