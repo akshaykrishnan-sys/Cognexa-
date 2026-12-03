@@ -25,23 +25,28 @@
   // wallpaper: a quiet dusk over the bay
   root.querySelector('.sc-wall').innerHTML = `<svg viewBox="0 0 1600 1035" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="scA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ebe4da"/><stop offset="1" stop-color="#b9b0a6"/></linearGradient>
-      <linearGradient id="scB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f3ee"/><stop offset=".6" stop-color="#d6cdc2"/><stop offset="1" stop-color="#9f978e"/></linearGradient>
-      <linearGradient id="scC" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c3c7d2"/><stop offset=".5" stop-color="#e4e3e6"/><stop offset="1" stop-color="#fbfaf8"/></linearGradient>
-      <filter id="scSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+      <linearGradient id="scBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1464"/><stop offset=".5" stop-color="#4b1d8f"/><stop offset="1" stop-color="#140b3a"/></linearGradient>
+      <linearGradient id="scW1" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".45" stop-color="#ff4f7b"/><stop offset="1" stop-color="#b23cf0"/></linearGradient>
+      <linearGradient id="scW2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset=".4" stop-color="#ff7a45"/><stop offset="1" stop-color="#e0306e"/></linearGradient>
+      <linearGradient id="scW3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3a2bd8"/><stop offset=".55" stop-color="#8b3df2"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient>
+      <linearGradient id="scHi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <filter id="scBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+      <filter id="scSoft2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
     </defs>
-    <path d="M-80 180 C 260 60 520 120 700 300 C 880 480 1100 520 1680 380 L1680 -40 L-80 -40Z" fill="url(#scA)"/>
-    <path d="M-80 180 C 260 60 520 120 700 300 C 880 480 1100 520 1680 380" fill="none" stroke="#8f877e" stroke-opacity=".35" stroke-width="22" filter="url(#scSoft)"/>
-    <path d="M-80 1100 C 200 760 520 700 820 760 C 1120 820 1340 700 1680 560 L1680 1100Z" fill="url(#scB)"/>
-    <path d="M-80 1100 C 200 760 520 700 820 760 C 1120 820 1340 700 1680 560" fill="none" stroke="#7c746b" stroke-opacity=".3" stroke-width="26" filter="url(#scSoft)"/>
-    <path d="M1680 520 C 1420 600 1240 560 1060 470 C 900 390 760 420 600 560 C 480 660 300 700 -80 640 L-80 760 C 300 820 520 760 700 640 C 860 540 980 520 1120 590 C 1300 680 1480 700 1680 640Z" fill="url(#scC)" opacity=".9"/>
+    <rect width="1600" height="1035" fill="url(#scBg)"/>
+    <path d="M-100 520 C 220 300 520 260 820 420 C 1080 560 1300 520 1700 300 L1700 1100 L-100 1100Z" fill="url(#scW3)"/>
+    <path d="M-100 300 C 260 120 560 140 860 330 C 1120 500 1380 470 1700 220 L1700 520 C 1380 760 1100 760 840 600 C 560 430 280 440 -100 640Z" fill="url(#scW1)"/>
+    <path d="M-100 300 C 260 120 560 140 860 330 C 1120 500 1380 470 1700 220" fill="none" stroke="url(#scHi)" stroke-width="10" filter="url(#scSoft2)"/>
+    <path d="M-100 860 C 240 640 600 640 900 760 C 1180 870 1420 820 1700 640 L1700 1100 L-100 1100Z" fill="url(#scW2)"/>
+    <path d="M-100 860 C 240 640 600 640 900 760 C 1180 870 1420 820 1700 640" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="8" filter="url(#scSoft2)"/>
+    <path d="M-100 640 C 280 440 560 430 840 600 C 1100 760 1380 760 1700 520" fill="none" stroke="#2a0d5c" stroke-opacity=".45" stroke-width="40" filter="url(#scBlur)"/>
   </svg>`;
   // menu bar
   const now = new Date(), days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const hh = now.getHours() % 12 || 12, mm = String(now.getMinutes()).padStart(2, '0');
   root.querySelector('.sc-notch').innerHTML = '<i></i>';
-  root.querySelector('.sc-menu').innerHTML = `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#1d1d1f" stroke-width="2"/><circle cx="10" cy="10" r="2.6"/></svg><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><span class="sp"></span><span class="gap"></span><span class="sp"></span>
-    <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1d1d1f"/><rect x="2" y="2" width="16" height="8" rx="1.6"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg>
+  root.querySelector('.sc-menu').innerHTML = `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="2"/><circle cx="10" cy="10" r="2.6"/></svg><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><span class="sp"></span><span class="gap"></span><span class="sp"></span>
+    <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2" y="2" width="16" height="8" rx="1.6"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg>
     <svg viewBox="0 0 16 12"><path d="M8 11.5L.6 4.3a10.5 10.5 0 0114.8 0z"/></svg>
     <span>${days[now.getDay()]} ${mons[now.getMonth()]} ${now.getDate()}&nbsp; ${hh}:${mm} ${now.getHours() < 12 ? 'AM' : 'PM'}</span>`;
   // dock: plain tiles with simple glyphs, no real app marks
