@@ -22,17 +22,21 @@
 
   /* click sound: a short soft tick like a trackpad click, synthesised on the fly */
   let AC = null;
-  const tick = (vol = 0.18) => {
-    if (reduce) return;
+  const click1 = (ctx, at, vol, f) => {
+    const n = Math.floor(ctx.sampleRate * 0.006), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const nz = ctx.createBufferSource(); nz.buffer = buf; const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2400;
+    const o = ctx.createOscillator(); o.type = 'square'; o.frequency.setValueAtTime(f, at); o.frequency.exponentialRampToValueAtTime(f * 0.45, at + 0.012);
+    const og = ctx.createGain(); og.gain.setValueAtTime(vol * 0.35, at); og.gain.exponentialRampToValueAtTime(0.0001, at + 0.014);
+    const ng = ctx.createGain(); ng.gain.setValueAtTime(vol, at); ng.gain.exponentialRampToValueAtTime(0.0001, at + 0.02);
+    nz.connect(hp).connect(ng).connect(ctx.destination); o.connect(og).connect(ctx.destination);
+    nz.start(at); nz.stop(at + 0.03); o.start(at); o.stop(at + 0.02);
+  };
+  const tick = (vol = 0.32) => {
     try {
       AC = AC || new (W.AudioContext || W.webkitAudioContext)();
       if (AC.state === 'suspended') AC.resume();
-      const t0 = AC.currentTime, n = Math.floor(AC.sampleRate * 0.018), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
-      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
-      const src = AC.createBufferSource(); src.buffer = buf;
-      const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 0.9;
-      const g = AC.createGain(); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
-      src.connect(bp).connect(g).connect(AC.destination); src.start(t0); src.stop(t0 + 0.06);
+      const t0 = AC.currentTime + 0.005; click1(AC, t0, vol, 2600); click1(AC, t0 + 0.07, vol * 0.4, 3400);
     } catch (e) {}
   };
   root.addEventListener('click', e => { if (e.target.closest('button, a')) tick(); }, true);
@@ -46,11 +50,18 @@
   const hh = now.getHours() % 12 || 12, mm = String(now.getMinutes()).padStart(2, '0');
   root.querySelector('.sc-notch').innerHTML = '<i></i>';
   root.querySelector('.sc-menu').innerHTML = `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="2"/><circle cx="10" cy="10" r="2.6"/></svg><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><span class="sp"></span><span class="gap"></span><span class="sp"></span>
-    <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2" y="2" width="16" height="8" rx="1.6"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg>
-    <svg viewBox="0 0 16 12"><path d="M8 11.5L.6 4.3a10.5 10.5 0 0114.8 0z"/></svg>
-    <button type="button" class="sc-np" aria-label="Play music" hidden><svg viewBox="0 0 16 16"><path d="M11 2v8.2a2.3 2.3 0 11-1.5-2.1V4.6L6 5.4v6.8a2.3 2.3 0 11-1.5-2.1V4z"/></svg><em>Playing</em></button><span class="sc-clock"></span>`;
+    <span class="sc-st">
+      <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="2" y="2" width="16" height="10.5" rx="1.4"/><path d="M7 15h6M10 12.5V15" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <button type="button" class="sc-np" aria-label="Play music"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#fff" stroke-width="1.5"/><path class="pl" d="M6.6 5.4l4 2.6-4 2.6z"/><path class="pa" d="M6 5.3h1.4v5.4H6zM8.6 5.3H10v5.4H8.6z"/></svg></button>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 2.2A6.2 6.2 0 1013.8 12a5.4 5.4 0 01-3.2-9.8z"/></svg>
+      <svg viewBox="0 0 30 14" aria-hidden="true" class="bat"><rect x=".75" y=".75" width="25" height="12.5" rx="3.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><rect x="2.6" y="2.6" width="6.4" height="8.8" rx="1.8"/><path d="M27.6 4.8v4.4c.9-.3 1.4-1.2 1.4-2.2s-.5-1.9-1.4-2.2z" fill-opacity=".55"/></svg>
+      <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M9 12.6l2.4-2.5a3.5 3.5 0 00-4.8 0z"/><path d="M4.4 7.9a6.5 6.5 0 019.2 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M1.6 5.1a10.4 10.4 0 0114.8 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M10.3 10.3L14 14" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" class="eq"><rect x="1.5" y="5" width="1.6" height="6" rx=".8"/><rect x="4.6" y="2" width="1.6" height="12" rx=".8"/><rect x="7.7" y="4" width="1.6" height="8" rx=".8"/><rect x="10.8" y="1.5" width="1.6" height="13" rx=".8"/><rect x="13.9" y="5.5" width="1.6" height="5" rx=".8"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="4.5" cy="4.5" r="1.6"/><rect x="1.5" y="9" width="13" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="11.5" cy="11.5" r="1.6"/></svg>
+    </span><span class="sc-clock"></span>`;
   const clockEl = root.querySelector('.sc-clock');
-  const tickClock = () => { const n = new Date(), h = n.getHours() % 12 || 12; clockEl.textContent = `${days[n.getDay()]} ${mons[n.getMonth()]} ${n.getDate()}  ${h}:${String(n.getMinutes()).padStart(2, '0')} ${n.getHours() < 12 ? 'AM' : 'PM'}`; };
+  const tickClock = () => { const n = new Date(), h = n.getHours() % 12 || 12; clockEl.innerHTML = `<span>${days[n.getDay()]} ${n.getDate()} ${mons[n.getMonth()]}</span><span>${h}:${String(n.getMinutes()).padStart(2, '0')}\u202f${n.getHours() < 12 ? 'AM' : 'PM'}</span>`; };
   const wg = el('div', 'sc-widgets'); wg.setAttribute('aria-hidden', 'true');
   const face = (city, tz) => `<div class="sc-wclock" data-tz="${tz}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19"/>${Array.from({ length: 12 }, (_, i) => `<text x="${(20 + 14.5 * Math.sin(i * Math.PI / 6)).toFixed(1)}" y="${(21.6 - 14.5 * Math.cos(i * Math.PI / 6)).toFixed(1)}">${i || 12}</text>`).join('')}<line class="h" x1="20" y1="20" x2="20" y2="11"/><line class="m" x1="20" y1="20" x2="20" y2="6"/><line class="s" x1="20" y1="23" x2="20" y2="5"/><circle cx="20" cy="20" r="1.2" class="c"/></svg><span>${city}</span></div>`;
   wg.innerHTML = `<div class="sc-wd sc-wd-clocks">${face('London', 'Europe/London')}${face('Bangalore', 'Asia/Kolkata')}</div><div class="sc-wd sc-wd-cal"><b class="d"></b><span class="w"></span><span class="m"></span><p>Free for a 15-minute call</p></div>`;
@@ -212,21 +223,23 @@
         };
         play(); seq = setInterval(play, 4000);
       }
-      playing = true; np.hidden = false; np.classList.add('on'); np.setAttribute('aria-label', 'Pause music'); musicDot();
+      playing = true; np.classList.add('on'); root.classList.add('music-on'); np.setAttribute('aria-label', 'Pause music'); musicDot();
     } catch (e) {}
   }
   function musicStop(user) {
     if (user) wantMusic = false;
     if (MX) MX.out.gain.setTargetAtTime(0, MX.ctx.currentTime, 0.35);
-    clearInterval(seq); seq = null; playing = false; np.classList.remove('on'); np.setAttribute('aria-label', 'Play music'); musicDot();
+    clearInterval(seq); seq = null; playing = false; np.classList.remove('on'); root.classList.remove('music-on'); np.setAttribute('aria-label', 'Play music'); musicDot();
   }
   const musicToggle = () => { if (playing) musicStop(true); else { wantMusic = true; musicStart(); } };
   function musicDot() { const m = root.querySelector('.sc-dk[data-k="5"]'); if (m) m.classList.toggle('run', playing); }
   np.addEventListener('click', e => { e.stopPropagation(); musicToggle(); });
   // browsers only allow sound after a tap or key press: start on the first one while the desktop is on screen
-  const kick = () => { if (inView && wantMusic && !playing) musicStart(); };
-  ['pointerdown', 'keydown'].forEach(ev => D.addEventListener(ev, kick, { passive: true }));
-  if ('IntersectionObserver' in W) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) { tickClock(); np.hidden = false; kick(); } else if (playing) musicStop(false); }), { threshold: .3 }).observe(root.querySelector('.sc-mac'));
+  let unlocked = false;
+  const kick = () => { if (inView && wantMusic && !playing && unlocked) musicStart(); };
+  const unlock = () => { if (!unlocked) { unlocked = true; try { AC = AC || new (W.AudioContext || W.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} } kick(); };
+  ['pointerdown', 'keydown', 'touchend'].forEach(ev => D.addEventListener(ev, unlock, { passive: true }));
+  if ('IntersectionObserver' in W) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) { tickClock(); kick(); } else if (playing) musicStop(false); }), { threshold: .3 }).observe(root.querySelector('.sc-mac'));
 
   /* ---------------- right-click on the desktop ---------------- */
   const ctx = el('div', 'sc-ctx'); ctx.setAttribute('role', 'menu'); screen.appendChild(ctx);

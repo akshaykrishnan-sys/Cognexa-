@@ -309,3 +309,17 @@
 .sc-ctx button:disabled{color:rgba(29,29,31,.35)}
 .sc-ctx hr{border:0;border-top:.5px solid rgba(0,0,0,.14);margin:.4cqw .6cqw}
 @media (max-width:819px){.sc-widgets{display:none}}
+
+/* the whole laptop fits on screen under the site header, at any window size */
+.sc-mac{width:min(1060px,calc(100% - 48px),calc((100svh - var(--hh,84px) - 72px) * 16 / 11))!important}
+/* status bar, as on a current Mac */
+.sc-menu .sc-st{display:flex;align-items:center;gap:1.45cqw;margin-left:auto}
+.sc-st svg{height:1.45cqw;width:auto;fill:#fff;display:block}
+.sc-st .bat{height:1.25cqw}
+.sc-st .sc-np{padding:0;opacity:1}.sc-st .sc-np svg{height:1.45cqw;fill:#fff}
+.sc-np .pa{display:none}.sc.music-on .sc-np .pa{display:block}.sc.music-on .sc-np .pl{display:none}
+.sc-st .eq rect{transform-origin:50% 50%;transform-box:fill-box}
+.sc.music-on .sc-st .eq rect{animation:scEq 1s ease-in-out infinite}
+.sc.music-on .sc-st .eq rect:nth-child(2){animation-delay:-.3s}.sc.music-on .sc-st .eq rect:nth-child(3){animation-delay:-.6s}.sc.music-on .sc-st .eq rect:nth-child(4){animation-delay:-.15s}.sc.music-on .sc-st .eq rect:nth-child(5){animation-delay:-.45s}
+@keyframes scEq{50%{transform:scaleY(.45)}}
+.sc-clock{display:flex;gap:1cqw;margin-left:1.6cqw;font-weight:500}
