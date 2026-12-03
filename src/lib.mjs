@@ -1,4 +1,3 @@
-import { OFFERS } from './method.mjs';
 import { SEO } from './seo.mjs';
 import { readJSON, collection, ROOT } from './content.mjs';
 import { readFileSync as _rf } from 'node:fs';
@@ -38,8 +37,8 @@ export const CTA_SUB = S.ctaSub;
 // slug, name, card image, headline, question, typical pause, what we change (from each industry's "card" fields)
 export const IND = collection('industries').map(v => [v.slug, v.name.replace('&', 'and'), v.card.image, v.card.headline, v.card.question, v.card.pause, v.card.change]);
 const IND_DD = IND.map(([s, n, , d]) => [s, n, d]);
-const SVC_BY = Object.fromEntries(collection('services').map(x => [x.slug, x]));
-const SVC_DD = OFFERS.map(o => [o.name, [...(o.entry ? [['behavioural-diagnosis', 'Behavioural Diagnosis', 'Where most clients start']] : []), ...o.svcs.map(k => [k, SVC_BY[k]?.nav?.label || SVC_BY[k]?.name, SVC_BY[k]?.nav?.tagline || ''])]]);
+const SYS = [['growth', 'GROWTH'], ['experience', 'EXPERIENCE'], ['transformation', 'TRANSFORMATION']];
+const SVC_DD = SYS.map(([k, g]) => [g, collection('services').filter(x => x.sys === k).map(x => [x.slug, x.nav?.label || x.name, x.nav?.tagline || ''])]);
 const chev = '<svg class="chev" width="9" height="5" viewBox="0 0 9 5" fill="none" aria-hidden="true"><path d="M.5.5l4 4 4-4" stroke="currentColor"/></svg>';
 
 function header(active, home = false) {
@@ -49,8 +48,8 @@ function header(active, home = false) {
       <div class="ddp-ind">${IND.map(([s, n, im, d, , pause]) => `<a class="ddi" href="/industries/${s}/"><span class="th"><img src="${img(im)}" alt="" loading="lazy"></span><b>${n}</b><span class="d">${d}</span><span class="pz"><em>Typical pause</em>${pause}</span></a>`).join('')}</div>
     </div></div>`;
   const svcPanel = `<div class="ddp" id="dd-svc" role="region" aria-label="Services"><div class="wrap ddp-in">
-      <div class="ddp-intro"><p class="mono c-muted">Services</p><p class="ddp-h">Diagnose first, then build.</p><p class="ddp-s">Three ways to work with us, one method. Strategy, design, technology, media and film deliver the change.</p><a class="ddp-chk" href="/method/">The Decision Moment Method ${arr}</a><a class="link" href="/services/">See all services ${arr}</a><a class="ddp-chk" href="/check/">Not sure what you need? Take the 2-minute hesitation check ${arr}</a></div>
-      <div class="ddp-svc">${SVC_DD.map(([g, items], gi) => `<div class="ddg"><p class="ddg-h mono-s">${g}</p>${items.map(([s, n, d]) => `<a class="dds" href="/services/${s}/"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`).join('')}</div>
+      <div class="ddp-intro"><p class="mono c-muted">Services</p><p class="ddp-h">Eight disciplines, three systems.</p><p class="ddp-s">Strategy, design, technology and film, each shaped by how people actually decide.</p><a class="link" href="/services/">See all services ${arr}</a><a class="ddp-chk" href="/check/">Not sure what you need? Take the 2-minute hesitation check ${arr}</a></div>
+      <div class="ddp-svc">${SVC_DD.map(([g, items], gi) => `<div class="ddg"><p class="ddg-h mono-s">0${gi + 1}&nbsp;&nbsp;/&nbsp;&nbsp;${g}</p>${items.map(([s, n, d]) => `<a class="dds" href="/services/${s}/"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`).join('')}</div>
     </div></div>`;
   const mrow = (label, href, k, sub) => sub
     ? `<div class="mrow" data-acc><button class="mrow-h" aria-expanded="false"><span>${label}</span>${chev}</button><div class="mrow-sub"><a class="all" href="${href}">See all ${label.toLowerCase()} ${arr}</a>${sub}</div></div>`

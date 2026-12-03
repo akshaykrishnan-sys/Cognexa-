@@ -1,7 +1,6 @@
 import { img, esc, arr, page , CTA, CTA_SUB, IND, mark, fpos } from './lib.mjs';
 import { readFileSync } from 'node:fs';
 import { readJSON, collection } from './content.mjs';
-import { METHOD, METHOD_NAME } from './method.mjs';
 import { dims } from './imgsize.mjs';
 
 const scope = readFileSync(new URL('../public/assets/svg/nested-scope.svg', import.meta.url), 'utf8')
@@ -15,7 +14,7 @@ const briefs = [
 ];
 
 const CL = readJSON('settings/clients.json');
-const clients = CL.logos.map(l => [l.logo, l.name, l.context]);
+const clients = CL.logos.filter(l => !['Challenger Gold', 'HotCar'].includes(l.name)).map(l => [l.logo, l.name, l.context]);
 const PT = CL.partner;
 const HW = ['tvs-hlx', 'optiorx', 'longeny'].map(k => collection('cases').find(c => c.slug === k)).filter(Boolean);
 // every logo gets the same optical area, whatever its shape
@@ -82,7 +81,7 @@ function homeBody() {
 <section class="hx hxc" aria-labelledby="h1">
   <div class="hxc-bg" aria-hidden="true"><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
   <div class="wrap hxc-in">
-    <h1 id="h1">We design for the moment people decide.</h1>
+    <h1 id="h1" aria-label="We design for the moment people decide.">We design for the moment <span class="cw-l">people <span class="cw" aria-hidden="true" data-cw="decide.|notice.|trust.|choose.|commit.|buy.|return." data-cc="#ffffff|#9ec9e6|#e7b494|#b9d8a8|#c9b8ea|#f2c6a0|#a9dcd0"><span class="cw-in">decide.</span></span></span></h1>
     <p class="hxc-sub">A behavioural science and consumer insights consultancy. We find why customers hesitate, then build the fix.</p>
     <div class="hxc-ctas"><a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a><a class="hxc-chk" href="/check/">Take the 2-minute hesitation check ${arr}</a></div>
   </div>
@@ -98,9 +97,9 @@ function homeBody() {
     </div>
   </div>
   <div class="sh-slides">
-    <article class="sh-s"><p class="k mono">The number</p><h2>Every business has a number <em>it wants to move.</em></h2><p>But numbers don’t make decisions. People do.</p></article>
-    <article class="sh-s"><p class="k mono">The behaviour</p><h2>So we start with behaviour, <em>not the brief.</em></h2><p>We observe how people really decide, and find the moment they hesitate.</p></article>
-    <article class="sh-s"><p class="k mono">The change</p><h2>Then we design the change <em>that moves them.</em></h2><p>Strategy, design, technology and film, shaped by behavioural science.</p><a class="btn-amber" href="/contact/">Book a call <span class="arr" aria-hidden="true">→</span></a></article>
+    <article class="sh-s"><p class="k mono">01 &nbsp;/&nbsp; The number</p><h2>Every business has a number <em>it wants to move.</em></h2><p>But numbers don’t make decisions. People do.</p></article>
+    <article class="sh-s"><p class="k mono">02 &nbsp;/&nbsp; The behaviour</p><h2>So we start with behaviour, <em>not the brief.</em></h2><p>We observe how people really decide, and find the moment they hesitate.</p></article>
+    <article class="sh-s"><p class="k mono">03 &nbsp;/&nbsp; The change</p><h2>Then we design the change <em>that moves them.</em></h2><p>Strategy, design, technology and film, shaped by behavioural science.</p><a class="btn-amber" href="/contact/">Book a call <span class="arr" aria-hidden="true">→</span></a></article>
   </div>
   <div class="sh-dots" role="group" aria-label="Hero slides"><button type="button" aria-label="Slide 1: hero image"><i></i></button><button type="button" aria-label="Slide 2"><i></i></button><button type="button" aria-label="Slide 3"><i></i></button><button type="button" aria-label="Slide 4"><i></i></button></div>
 </div>
@@ -144,8 +143,10 @@ function homeBody() {
 <section class="clients" aria-labelledby="cl-h">
   <div class="wrap">
     <p class="mono c-muted rv">Clients</p>
-    <h2 id="cl-h" class="rv" style="--d:1">Brands we have worked with.</h2>
-    <ul class="cl2-grid rv" style="--d:2">${clients.slice(0, 18).map(c => logoTile(c, false)).join('')}</ul>
+    <h2 id="cl-h" class="rv" style="--d:1">Brands we have <span style="color:var(--muted-2)">worked with.</span></h2>
+  </div>
+  <div class="lw rv" style="--d:2">
+    ${[0, 1].map(r => { const row = clients.filter((_, i) => i % 2 === r); return `<div class="lw-row" style="--n:${row.length}"><ul class="lw-track">${[0, 1].map(k => row.map(c => logoTile(c, k)).join('')).join('')}</ul></div>`; }).join('\n    ')}
   </div>
 </section>
 
@@ -251,7 +252,7 @@ function homeBody() {
     <p class="dcap-sub rv" style="--d:1">Every ad, film and page starts with one question: what makes someone stop, trust and choose? We answer it first, then design for that moment.</p>
   </div>
   <div class="dx" data-dx>
-    <div class="wrap dx-head"><p class="dx-lbl">Ads</p><h3 class="dx-t">Stop the scroll. Start the story.</h3></div>
+    <div class="wrap dx-head"><p class="dx-lbl"><b>01</b> Ads</p><h3 class="dx-t">Stop the scroll. Start the story.</h3></div>
 
     <div class="dx-panel" id="dxp-ads">
       <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
@@ -263,7 +264,7 @@ function homeBody() {
     </div>
 
     <div class="dx-panel dx-film" id="dxp-film">
-      <div class="wrap dx-head"><p class="dx-lbl">Motion and AI films</p><h3 class="dx-t">Motion that evokes emotion.</h3></div>
+      <div class="wrap dx-head"><p class="dx-lbl"><b>02</b> Motion and AI films</p><h3 class="dx-t">Motion that evokes emotion.</h3></div>
       <div class="wrap df" data-df>
         <figure class="df-reel"><video data-src="/assets/video/dc/showreel-v3.mp4" poster="/assets/video/dc/showreel.webp" muted loop playsinline preload="none" aria-label="Design showreel: ad creatives, UI/UX, motion and AI work"></video><figcaption>Showreel</figcaption></figure>
         <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
@@ -273,7 +274,7 @@ function homeBody() {
     </div>
 
     <div class="dx-panel dx-film" id="dxp-web">
-      <div class="wrap dx-head"><p class="dx-lbl">Websites and UI/UX</p><h3 class="dx-t">Pages that turn visits into decisions.</h3></div>
+      <div class="wrap dx-head"><p class="dx-lbl"><b>03</b> Websites and UI/UX</p><h3 class="dx-t">Pages that turn visits into decisions.</h3></div>
       <div class="wrap dv" data-dv>
         <div class="dv-stage">
           <figure class="dv-laptop"><div class="dv-lid"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-web.webp" alt="${esc(DV[0][1])}: desktop page" loading="lazy" decoding="async"></div></div><div class="dv-base"></div></figure>
@@ -333,53 +334,17 @@ function homeBody() {
   </div>
 </section>
 
-<!-- SELECTED WORK -->
-<section class="hw" aria-labelledby="hw-h">
+<!-- 09 PROOF -->
+<section class="hw" aria-labelledby="pf-h">
   <div class="wrap">
-    <div class="hw-head"><div><p class="mono c-muted rv">Selected work</p><h2 id="hw-h" class="rv" style="--d:1">Three problems we solved, and how.</h2></div><a class="link rv" href="/case-studies/">See all our work ${arr}</a></div>
+    <div class="hw-head"><div><p class="mono c-muted rv">Selected work</p><h2 id="pf-h" class="rv" style="--d:1">Three problems we solved, and how.</h2></div><a class="link rv" href="/case-studies/">See all our work ${arr}</a></div>
     <div class="hw-grid">${HW.map((c, i) => `<a class="hw-card rv" style="--d:${i}" href="/case-studies/${c.slug}/">
       <span class="hw-im"><img src="${c.hero.src.replace(/\.webp$/, '-800.webp')}" alt="${esc(c.hero.alt)}" loading="lazy"${c.hero.pos ? ` style="object-position:${c.hero.pos}"` : ''}></span>
       <span class="hw-k">${esc(c.client)}</span>
       <span class="hw-h">${esc(c.title)}</span>
-      <dl class="hw-dl"><dt>The problem</dt><dd>${esc(c.short.problem)}</dd><dt>The insight</dt><dd class="sigq">${esc(c.insight.line)}</dd><dt>What changed</dt><dd>${esc(c.short.change)}</dd><dt>${c.slug === 'tvs-hlx' ? 'Context' : 'Result'}</dt><dd>${esc(c.short.result)}</dd></dl>
+      <dl class="hw-dl"><dt>The problem</dt><dd>${esc(c.short.problem)}</dd><dt>The insight</dt><dd>${esc(c.insight.line)}</dd><dt>What changed</dt><dd>${esc(c.short.change)}</dd><dt>${c.slug === 'tvs-hlx' ? 'Context' : 'Result'}</dt><dd>${esc(c.short.result)}</dd></dl>
       <span class="hw-go">Read the case study ${arr}</span>
     </a>`).join('')}</div>
-  </div>
-</section>
-
-<!-- METHOD -->
-<section class="hm bg-ink" aria-labelledby="hm-h">
-  <div class="wrap">
-    <div class="hm-head"><div><p class="mono c-grey2 rv">How we work</p><h2 id="hm-h" class="rv" style="--d:1">${METHOD_NAME}.</h2></div><p class="hm-lede rv" style="--d:2">One method on every engagement, from the first question to the measured result. It is how a diagnosis turns into a change that pays for itself.</p></div>
-    <ol class="hm-steps">${METHOD.map((m, i) => `<li class="rv" style="--d:${i}"><p class="hm-k">${m.k}</p><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><p class="hm-d"><span>You receive</span>${esc(m.d)}</p></li>`).join('')}</ol>
-    <a class="link rv" href="/method/">How the method works ${arr}</a>
-  </div>
-</section>
-
-<!-- 09 PROOF -->
-<section class="sec proof bg-paper" aria-labelledby="pf-h">
-  <div class="wrap">
-    <h2 id="pf-h"><span class="a rv">An intervention only matters</span><span class="b rv" style="--d:1">if something consequential moves.</span></h2>
-    <div class="chart io">
-      <ul aria-label="Outcomes that count">${['Revenue.', 'Conversion.', 'Customer value.', 'Efficiency.', 'Adoption.', 'Decision quality.', 'Business performance.'].map(t => `<li>${t}</li>`).join('')}</ul>
-      <svg viewBox="0 0 1042 300" fill="none" role="img" aria-label="Illustrative outcome line: flat through the brief, rising sharply after the intervention">
-        <g stroke="#14161A" stroke-opacity=".08">${[0, 50, 100, 150, 200, 250].map(y => `<path d="M0 ${y}H1042"/>`).join('')}</g>
-        <path d="M260.5 0V300M781.5 0V300" stroke="#14161A" stroke-opacity=".15"/>
-        <path d="M521 0V300" stroke="#14161A" stroke-opacity=".6" stroke-dasharray="6 6"/>
-        <path class="draw0" d="M0 230C130.25 236 260.5 222 390.75 232C521 242 521 228 521 228" stroke="#14161A" stroke-opacity=".55" stroke-width="2.5"/>
-        <path class="draw" d="M521 228C677.3 224 755.45 120 885.7 70C1015.95 20 1032 40 1032 40" stroke="#14161A" stroke-width="10" stroke-linecap="round"/>
-        <path class="draw" d="M521 228C677.3 224 755.45 120 885.7 70C1015.95 20 1032 40 1032 40" stroke="#F4A024" stroke-width="6" stroke-linecap="round"/>
-        <circle class="endpt" cx="1032" cy="40" r="10" fill="#F4A024" stroke="#14161A" stroke-width="2"/>
-        <path d="M0 299.5H1042" stroke="#14161A"/>
-      </svg>
-    </div>
-    <div class="stages-x">
-      <div class="rv"><span class="lbl r">THE BRIEF</span><p>What the organisation initially believed it needed.</p><span class="ar" aria-hidden="true">↓</span></div>
-      <div class="rv" style="--d:1"><span class="lbl">WHAT WE FOUND</span><p>What the evidence revealed beneath the visible problem.</p><span class="ar" aria-hidden="true">↓</span></div>
-      <div class="rv" style="--d:2"><span class="lbl">WHAT CHANGED</span><p>The intervention across strategy, technology, experience, communication, process or behaviour.</p><span class="ar" aria-hidden="true">↓</span></div>
-      <div class="rv" style="--d:3"><span class="lbl a">THE IMPACT</span><p>The commercial, operational or behavioural outcome.</p></div>
-    </div>
-    <a class="link rv" href="/case-studies/">Explore selected work ${arr}</a>
   </div>
 </section>
 
@@ -454,7 +419,7 @@ const blocks = () => {
   homeBody().split(/\n(?=<!-- )/).forEach(b => { const m = b.match(/^<!--\s*(?:\d+b?\s+)?([A-Z][A-Z \-≠]+?)(?::|\s*-->)/); if (m) out[m[1].trim()] = b + '\n'; });
   return out;
 };
-const HOME_KEEP = ['HERO', 'CLIENTS', 'SELECTED WORK', 'METHOD', 'BRIEF CHOOSER', 'FINAL CTA'];
+const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'PROOF', 'AI RACE', 'FINAL CTA'];
 export function home() {
   const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
   const body = HOME_KEEP.map(k => B[k]).join('');

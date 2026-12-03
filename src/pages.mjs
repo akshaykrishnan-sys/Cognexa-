@@ -40,38 +40,93 @@ const methodStrip = (dark) => `<ol class="ms${dark ? ' on-dark' : ''}">${METHOD.
 const PRICE_ROWS = [['Sprint', '$8k to $20k', 'Audit and roadmap in 2 to 3 weeks.'], ['Project', '$25k to $120k', 'Build and launch in 2 to 4 months.'], ['Retainer', '$6k to $20k a month', 'Ongoing work with monthly reviews.']];
 
 export function hub() {
-  const body = `
-<section class="sv-hero bg-paper"><div class="wrap">
-  <p class="mono c-muted rv">Services</p>
-  <h1 class="t-display rv" style="--d:1">Diagnose first. Then build what the diagnosis calls for.</h1>
-  <div class="sv-sub"><p class="cw-lede rv" style="--d:2">Three ways to work with us. Every engagement starts with the same question: where, and why, do people hesitate? Strategy, design, technology, media and film are how the answer gets delivered.</p>
-  <div class="ctas rv" style="--d:3"><a class="btn" href="/services/behavioural-diagnosis/">Start with a Behavioural Diagnosis ${arr}</a><a class="link" href="/contact/">Or book a call</a></div></div>
-</div></section>
-<section class="sv-offers bg-paper"><div class="wrap">
-  ${OFFERS.map((o, i) => `<article class="sv-o rv" id="${o.slug}">
-    <div class="sv-o-a"><p class="sv-o-n">${esc(o.name)}</p>${o.entry ? '<p class="sv-o-tag">Where most clients start</p>' : ''}</div>
-    <div class="sv-o-b"><h2>${esc(o.h)}</h2><p>${esc(o.p)}</p><p class="sv-o-m">Method stages: <a href="/method/">${esc(o.stages)}</a></p></div>
-    <div class="sv-o-c">${o.entry ? `<a class="btn" href="${o.href}">See the diagnosis ${arr}</a><p class="sv-o-via">Delivered through <a href="/services/consulting/">Consulting</a></p>` : `<p class="sv-o-via">Delivered through</p><ul>${o.svcs.map(k => `<li><a href="/services/${k}/">${esc(SVC_ALL[k]?.name || k)} ${arr}</a></li>`).join('')}</ul>`}</div>
-  </article>`).join('')}
-</div></section>
-<section class="sv-method bg-ink"><div class="wrap">
-  <div class="hm-head"><div><p class="mono c-grey2 rv">How we work</p><h2 class="rv" style="--d:1">${METHOD_NAME}.</h2></div><p class="hm-lede rv" style="--d:2">The same four stages on every engagement, whichever of the three you start with.</p></div>
-  ${methodStrip(true)}
-  <a class="link rv" href="/method/">How the method works ${arr}</a>
-</div></section>
-<section class="hw bg-paper"><div class="wrap">
-  <div class="hw-head"><div><p class="mono c-muted rv">Selected work</p><h2 class="rv" style="--d:1">The method, applied.</h2></div><a class="link rv" href="/case-studies/">See all our work ${arr}</a></div>
-  ${workCards(['us-dermatology-brand', 'optiorx', 'bravelabs'])}
-</div></section>
-<section class="sv-price bg-paper3"><div class="wrap">
-  <div class="sv-price-h"><p class="mono c-muted rv">Pricing</p><h2 class="h-sec-s rv" style="--d:1">Know the range before the call.</h2></div>
-  <div class="sv-price-g">${PRICE_ROWS.map(([k, b, p], i) => `<div class="rv" style="--d:${i}"><p class="k">${k}</p><b>${b}</b><p>${p}</p></div>`).join('')}</div>
-  <p class="cw-small">Indicative ranges in US dollars. Ask for a quote in your own currency. Scope and price are confirmed in writing after the fit call.</p>
-  <div class="faq">${[['How soon will we see movement?', 'Early signals usually show within 4 to 8 weeks of a change going live. We agree the behaviour and its baseline before work starts, so you can see what moved.'], ['Can you work with our team and tools?', 'Yes. We fit into your stack and reporting rhythm, and can hand the plan to your team after the diagnosis.'], ['Do we have to use you for the build?', 'No. The Behavioural Diagnosis stands on its own. Many teams act on it themselves; others ask us to make the change.'], ['How do you handle security and privacy?', 'We sign an NDA before any data is shared and work within your security and privacy policies.']].map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${q}<i aria-hidden="true">+</i></summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div>
-</div></section>
-${calmCta('Not sure where to start?', 'Most clients begin with a Behavioural Diagnosis. Bring us the problem as you see it, and we will tell you whether that is the right first step.')}`;
-  return page({ title: 'Services', desc: 'Behavioural Diagnosis, experience and conversion redesign, and growth and creative execution. Three ways to work with Cognexa, one method.', path: '/services/', active: 'services', body,
-    schema: [{ '@type': 'ItemList', name: 'Ways to work with Cognexa', itemListElement: OFFERS.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.name, description: o.h, ...(o.href ? { url: SITE.url + o.href } : {}) })) }] });
+  let disc = 0;
+  const hero = `<section class="ohero hub-hero" aria-labelledby="hh">
+  <div class="wrap">
+    <p class="crumb mono">SERVICES</p>
+    <p class="mono c-grey" style="position:absolute;top:48px;right:var(--pad)">HOW A DECISION GETS MADE</p>
+    <div class="copy">
+      <h1 id="hh"><span class="k rv" style="display:block">The service comes second.</span><span class="t rv" style="--d:1"><span>We start with the</span><span class="c-amber">behaviour.</span></span></h1>
+      <p class="s rv" style="--d:2">Strategy, design, technology and film, each shaped by how people actually decide.</p>
+      <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="link" href="/services/behavioural-diagnosis/">Start with a Behavioural Diagnosis</a></div>
+      <nav class="svc-jump rv" style="--d:4" aria-label="Our services"><p>Our services</p><div>${DISC.flatMap(d => d.items).map(([sl, , n]) => `<a href="/services/${sl}/">${n}</a>`).join('')}</div></nav>
+    </div>
+    <div class="ophoto io">
+      <img class="par" data-par="0.05" src="/assets/img/svc-hero.webp" style="${fpos('/assets/img/svc-hero.webp')}" alt="A man in a café weighing up the menu before ordering" fetchpriority="high">
+      ${mark('/assets/img/svc-hero.webp', 'Which one? the menu', 'tag-amber')}
+    </div>
+    <div class="opath io" style="--n:5;--pw:640px">
+      <div class="track">${[['01  /  TRIGGER', 'what prompts the moment'], ['02  /  CONTEXT', 'where & who with'], ['03  /  BIAS', 'what tips the weight'], ['04  /  FRICTION', 'what slows it'], ['05  /  CHOICE', 'what they do']].map(([b, s], i) => `<div class="node${i === 4 ? ' end' : ''}" style="--i:${i}"><b>${b}</b><small>${s}</small></div>`).join('')}</div>
+      <p class="foot">SAME DECISION. DIFFERENT CONTEXT.</p>
+      <div class="legend"><span><i class="d"></i>DECISION OBSERVED</span><span><i class="l"></i>SIGNAL</span><span><i class="r"></i>CONTEXT SHAPES IT</span></div>
+    </div>
+  </div>
+</section>`;
+
+  const framing = `<section class="sec bg-ink"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,656px) minmax(0,560px);justify-content:space-between;gap:56px 96px" data-grid="framing">
+  <div><p class="rv" style="font-size:clamp(34px,3.6vw,52px);line-height:1.1;color:var(--grey)">Behaviour is the diagnosis.</p><h2 class="rv t-display" style="--d:1;font-size:clamp(60px,7.5vw,108px);margin-top:10px">The services are <span class="c-bluel">the intervention.</span></h2></div>
+  <div class="io">
+    
+    <div class="probsel"><p class="mono-s c-grey">Start from your problem</p>${[['People arrive but do not buy or sign up', 'ux-design', 'Web Design and UX'], ['Ad spend rises, results do not', 'paid-media', 'Paid Media'], ['Nobody is sure what to fix first', 'consulting', 'Consulting'], ['A new tool or system is not being adopted', 'software-development', 'Software Development'], ['People do not understand or remember us', 'video-creation', 'Video Creation']].map(([t, sl, n]) => `<a href="/services/${sl}/"><span>${t}</span><b>${n} ${arr}</b></a>`).join('')}<a href="/check/" class="alt"><span>Not sure? Take the 2-minute hesitation check</span><b>${arr}</b></a></div>
+  </div>
+</div></section>`;
+
+  const systems = DISC.map(S => `<section class="sec-m ${S.bg}" id="${S.sys}" style="scroll-margin-top:80px"><div class="wrap">
+  <div class="sys-h"><div><p class="lbl rv"><i></i>${S.label}</p><h2 class="rv" style="--d:1">${esc(S.title)}</h2></div><span class="ghost" aria-hidden="true">${S.n}</span></div>
+  <div class="discs">${S.items.map(([slug, im, n, d, q, tags], i) => { disc++; return `<article class="disc${S.alt ? ' alt' : ''} rv" style="--d:${i}">
+    <div class="ph"><img src="${img(im)}" alt="" loading="lazy"><span class="cnt">08 SERVICES</span></div>
+    <div class="bd"><p class="k">DISCIPLINE ${pad2(disc)}</p><h3>${esc(n)}</h3><p>${esc(d)}</p><hr><div><span class="chip">We also ask:</span><p class="aq">${esc(q)}</p></div>
+    <div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}<span class="more">+5</span></div>
+    <a class="link" href="/services/${slug}/">Explore ${esc(n)} ${arr}</a></div></article>`; }).join('')}
+    ${S.sys === 'transformation' ? `<aside class="lnote rv" style="--d:2"><div><i></i><p class="k">ONE LAYER, EVERY SERVICE</p><p>Behavioural science runs across all three as an additional way of seeing the problem.</p></div></aside>` : ''}
+  </div>
+</div></section>`).join('\n');
+
+  const fq = [['140:46', 'SIGNAL', 'What changed, or isn’t changing?'], ['140:58', 'SYSTEM', 'Where is it happening?'], ['140:70', 'BEHAVIOUR', 'What are people actually doing?', 1], ['140:83', 'CONTEXT', 'What is shaping that behaviour?'], ['140:102', 'EVIDENCE', 'What supports the hypothesis?']];
+  const questions = `<section class="sec bg-black" id="questions"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap"><h2><span class="rv" style="display:block;font-size:clamp(36px,3.9vw,56px);line-height:1.1">Different services.</span><span class="rv t-display c-bluel" style="--d:1;display:block;font-size:clamp(56px,7.2vw,104px);line-height:1">The same first questions.</span></h2></div>
+  <div class="fq" style="margin-top:80px">${fq.map(([im, k, h, on], i) => `<div class="rv" style="--d:${i}"><div class="tl"><i${on ? ' class="on"' : ''}></i><s></s></div><div class="crop rv-img"><img src="${img(im)}" alt="" loading="lazy"></div><span class="lb${on ? ' on' : ''}">${pad2(i + 1)}  /  ${k}</span><h3>${esc(h)}</h3></div>`).join('')}</div>
+</div></section>`;
+
+  const rows = [['ONE', [4]], ['THREE', [1, 2, 6]]];
+  const scale = `<section class="sec bg-ink"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,676px) minmax(0,540px);justify-content:space-between;gap:56px 96px;align-items:center" data-grid="scale">
+  <h2 class="t-display rv" style="font-size:clamp(52px,6.4vw,92px)">Some briefs need<br>one service.<br>Some need three.<br><span class="c-amberl">We’ll tell you which.</span></h2>
+  <div class="scope-sel io" aria-label="Scope: one discipline, three disciplines, or decided after the diagnosis">
+    ${rows.map(([l, on]) => `<div class="srow"><span class="rl">${l}</span>${Array.from({ length: 8 }, (_, i) => `<b class="${on.includes(i + 1) ? 'on' : ''}" style="--i:${i}">${pad2(i + 1)}</b>`).join('')}</div>`).join('')}
+    <div class="srow"><span class="rl">AFTER THE DIAGNOSIS</span>${Array.from({ length: 8 }, (_, i) => `<b class="q">?</b>`).join('')}</div>
+  </div>
+</div></section>`;
+
+  const angles = `<section class="sec-m bg-paper"><div class="wrap">
+  <p class="mono c-muted rv">Behavioural angles</p><h2 class="h-sec rv" style="--d:1;margin-top:16px;font-size:clamp(44px,5.3vw,76px)">Two ways to read<br><span style="color:var(--muted-2)">the same problem.</span></h2>
+  <div class="angles" style="margin-top:56px">
+    ${[['273:40', 'The data view', 'What the numbers show.', ['Where people hesitate, drop off or come back.', 'Which step carries the most friction.', 'What the behaviour says.']], ['273:54', 'The brand view', 'What the brand signals.', ['How it looks, sounds and feels at the moment of choice.', 'Whether trust is built or lost on the page.', 'What the message promises against what the page delivers.']]].map(([im, h, s, li], i) => `<article class="angle rv" style="--d:${i}"><div class="im"><img src="${img(im)}" alt="" loading="lazy"></div><h3>${h}</h3><p class="sub">${s}</p><ul>${li.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}
+  </div>
+  <p class="serif rv" style="font-size:40px;line-height:46px;margin-top:56px">We read both before we recommend anything.</p>
+</div></section>`;
+
+  const chips = ['All', 'Digital Marketing', 'Consulting', 'Web Development', 'Software', 'Web Design and UX', 'Video', 'Ads', 'Corporate Films'];
+  const pcases = [['273:122', 'D2C RETAIL  /  DIGITAL MARKETING', 'Intent-led search rebuilt', '+41%', 'organic leads', 'Digital Marketing|Ads'], ['273:130', 'SAAS  /  WEB DESIGN AND UX', 'Sign-up flow redesigned', '+21%', 'sign-up completion', 'Web Design and UX|Web Development'], ['273:138', 'FINTECH  /  SOFTWARE DEVELOPMENT', 'Onboarding steps halved', '+26%', 'completion rate', 'Software|Consulting']];
+  const cases = `<section class="sec-m bg-ink" id="cases"><div class="wrap">
+  <p class="mono c-grey2 rv">Deliverables</p><h2 class="h-sec rv" style="--d:1;margin-top:16px;font-size:clamp(44px,5.3vw,76px)">What you receive.<br><span class="c-grey2">How it is measured.</span></h2>
+  
+  <div class="dv">
+    <div class="rv"><p class="k">WHAT YOU RECEIVE</p><ul class="rlist">${['Behavioural audit', 'Journey and friction map', 'Prioritised roadmap', 'Messaging and page structure', 'Design system and prototypes', 'Build and quality assurance', 'Campaign and media plan', 'Measurement dashboard'].map((t, i) => `<li><small>${pad2(i + 1)}</small>${t}</li>`).join('')}</ul></div>
+    <div class="rv" style="--d:1"><p class="k">HOW IT IS MEASURED</p><p style="font-size:20px;line-height:1.5;color:var(--paper);margin-top:16px">One behaviour and its baseline are agreed before work starts, so you can see what moved. <a href="/case-studies/" style="color:inherit">See our work ${arr}</a></p></div>
+  </div>
+</div></section>`;
+
+  const pricing = `<section class="sec-m bg-paper3"><div class="wrap">
+  <p class="mono c-muted rv">Pricing and questions</p><h2 class="h-sec rv" style="--d:1;margin-top:16px;font-size:clamp(44px,5.3vw,76px)">Know the range<br><span style="color:var(--muted-2)">before the call.</span></h2>
+  <div class="prices" style="margin-top:56px">${[['SPRINT', '$8k to $20k', 'Audit and roadmap in 2 to 3 weeks.'], ['PROJECT', '$25k to $120k', 'Build and launch in 2 to 4 months.'], ['RETAINER', '$6k to $20k a month', 'Ongoing work with monthly reviews.']].map(([k, b, p], i) => `<div class="price rv${i === 1 ? ' feat' : ''}" style="--d:${i}"><p class="k">${k}</p><b>${b}</b><p>${p}</p></div>`).join('')}</div>
+  <div class="faq">${[['How soon will we see movement?', 'Early signals show in 4 to 8 weeks. Compounding gains follow.'], ['Can you work with our team and tools?', 'Yes. We fit into your stack and reporting rhythm.'], ['What does scope look like?', 'One clear behaviour per phase, with outcomes agreed before we start.'], ['How do you handle security and privacy?', 'We sign an NDA before any data is shared and work within your security and privacy policies.']].map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${q}<i aria-hidden="true">+</i></summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div>
+  <p class="note" style="color:var(--muted-2)">Indicative ranges. Scope and price are confirmed in writing after the fit call.</p>
+</div></section>`;
+
+  const cta = `<section class="empty-cta"><img class="par" data-par="0.06" src="${img('140:172')}" alt="" loading="lazy"><span class="anno">Where do we start?</span>
+  <div class="wrap in"><p class="mono c-grey rv">Begin here</p><h2 class="rv" style="--d:1">Not sure what<br><span class="c-bluel">you need?</span></h2><p class="s1 rv" style="--d:2">Good. That usually means the brief needs a second look.</p><p class="s2 rv" style="--d:3">Bring us the problem as you see it. We’ll start with the questions it may have missed.</p><a class="btn rv" style="--d:4" href="/contact/">${CTA} ${arr}</a></div></section>`;
+
+  return page({ title: 'Services', desc: 'Strategy, design, technology and film, each shaped by how people actually decide. Start with a Behavioural Diagnosis.', path: '/services/', active: 'services', body: [hero, framing, systems, questions, scale, angles, cases, pricing, cta].join('\n') });
 }
 
 /* ======================= BEHAVIOURAL DIAGNOSIS (entry offer) ======================= */
@@ -86,12 +141,12 @@ export function diagnosis() {
   <div class="sv-sub"><p class="cw-lede rv" style="--d:2">A fixed-scope study of one journey, product or process. We find where people stall and why, and hand you a prioritised plan. It is where most work with Cognexa begins.</p>
   <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/?service=${encodeURIComponent('Behavioural Diagnosis')}">Book a call about a diagnosis ${arr}</a><a class="link" href="/check/">Try the 2-minute hesitation check first</a></div></div>
 </div></section>
-<section class="cw-sec"><div class="wrap cw-g"><h2 class="cw-l rv">Who it is for</h2><ul class="dg-list rv" style="--d:1">${forWho.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
+<section class="cw-sec"><div class="wrap cw-g"><h2 class="wk-l rv">Who it is for</h2><ul class="dg-list rv" style="--d:1">${forWho.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
 <section class="sv-method bg-ink"><div class="wrap">
   <div class="hm-head"><div><p class="mono c-grey2 rv">What we do</p><h2 class="rv" style="--d:1">The first two stages of the method.</h2></div><p class="hm-lede rv" style="--d:2">The diagnosis covers Find and Frame from ${METHOD_NAME}. Make and Move follow if you want us to build and measure the change.</p></div>
   <div class="dg-two">${METHOD.slice(0, 2).map((m, i) => `<div class="rv" style="--d:${i}"><p class="hm-k">${m.k}</p><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p></div>`).join('')}</div>
 </div></section>
-<section class="cw-sec"><div class="wrap cw-g"><h2 class="cw-l rv">What you receive</h2><ul class="dg-recv rv" style="--d:1">${recv.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
+<section class="cw-sec"><div class="wrap cw-g"><h2 class="wk-l rv">What you receive</h2><ul class="dg-recv rv" style="--d:1">${recv.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
 <section class="hw bg-paper3"><div class="wrap">
   <div class="hw-head"><div><p class="mono c-muted rv">Diagnosis in practice</p><h2 class="rv" style="--d:1">What a diagnosis has uncovered.</h2></div><a class="link rv" href="/case-studies/">See all our work ${arr}</a></div>
   ${workCards(['longeny', 'us-dermatology-brand', 'bravelabs'])}
@@ -174,12 +229,12 @@ export function about() {
 <script defer src="/assets/js/hero3d.js?v=11"></script>
 
 <section class="sec bg-black" id="founders"><div class="wrap">
-  <p class="secl c-grey rv">The founders</p>
+  <p class="secl c-grey rv">THE FOUNDERS</p>
   <h2 class="h-sec rv" style="--d:1;margin-top:20px;font-size:clamp(52px,6.1vw,88px)">A psychologist, a storyteller<br>and an engineer.</h2>
   <div class="founders" style="margin-top:72px">
-    ${[['238:41', 'Hari Bala Krishnan P', 'Behaviour', 'Behavioural strategy and experience', 'tag-amber', 'c-amber', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', 'https://www.linkedin.com/in/haricv/'],
-       ['238:54', 'Akshay Krishnan', 'Narrative', 'Narrative, content and growth', 'tag-paper', 'c-paper', 'Leads narrative, content and growth: brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
-       ['238:67', 'Hari Krishnan', 'Technology', 'Technology and digital systems', 'tag-grey', 'c-grey', 'Leads technology and digital systems: web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, t, r, tc, rc, p, li], i) => `<article class="founder rv" style="--d:${i}"><div class="pt"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ov"><span class="tag ${tc}" style="font-size:11px">${t}</span><h3>${esc(n)}</h3><p class="r ${rc}">${esc(r)}</p></div></div><p>${esc(p)}</p>${li ? `<a class="founder-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">in</a>` : ''}</article>`).join('')}
+    ${[['238:41', 'Hari Bala Krishnan P', '01  /  BEHAVIOUR', 'BEHAVIOURAL STRATEGY & EXPERIENCE', 'tag-amber', 'c-amber', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', 'https://www.linkedin.com/in/haricv/'],
+       ['238:54', 'Akshay Krishnan', '02  /  NARRATIVE', 'NARRATIVE, CONTENT & GROWTH', 'tag-paper', 'c-paper', 'Leads narrative, content and growth: brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
+       ['238:67', 'Hari Krishnan', '03  /  TECHNOLOGY', 'TECHNOLOGY & DIGITAL SYSTEMS', 'tag-grey', 'c-grey', 'Leads technology and digital systems: web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, t, r, tc, rc, p, li], i) => `<article class="founder rv" style="--d:${i}"><div class="pt"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ov"><span class="tag ${tc}" style="font-size:11px">${t}</span><h3>${esc(n)}</h3><p class="r ${rc}">${esc(r)}</p></div></div><p>${esc(p)}</p>${li ? `<a class="founder-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">in</a>` : ''}</article>`).join('')}
   </div>
   ${videoBlock(SETTINGS.foundersVideo, { label: 'Meet the founders' })}
   
@@ -192,7 +247,7 @@ export function about() {
 </div></section>
 
 <section class="sec-m bg-paper"><div class="wrap">
-  <p class="secl c-muted rv">Founder perspective</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">On AI and human behaviour</h2>
+  <p class="secl c-muted rv">FOUNDER PERSPECTIVE</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">On AI and human behaviour</h2>
   <blockquote class="quote rv" style="margin-top:56px"><p>“If anything, those questions become more important when technology moves faster than behaviour.”</p><cite>HARI BALA KRISHNAN P&nbsp;&nbsp;/&nbsp;&nbsp;CO-FOUNDER</cite></blockquote>
   <p class="rv" style="font-size:18px;line-height:28px;color:var(--muted-2);margin-top:56px">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p>
 </div></section>
@@ -215,7 +270,7 @@ ${homeMoved(['COLOUR-BLOCK FILM'])}
     <button class="btn" type="submit" style="grid-column:1/-1;justify-self:start;margin-top:12px">Send my brief ${arr}</button>
   </form>
   <div class="form-ok" role="status">Thank you. We have your note and will be in touch within one working day.</div>
-  <div class="offices rv" style="margin-top:24px"><div><small>London, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>Bangalore, India</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>Online</small><a href="/contact/">cognexadigital.com</a></div></div>
+  <div class="offices rv" style="margin-top:24px"><div><small>LONDON, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>ONLINE</small><a href="/contact/">cognexadigital.com</a></div></div>
 </div></section>`;
   return page({ title: 'About', desc: 'Cognexa Digital: strategy, design, growth and technology shaped by applied behavioural science. Meet the founders.', path: '/about/', active: 'about', body, schema: [
     { '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', url: SITE.url, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'], foundingDate: '2020', description: 'One of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients.', founder: [{ '@id': SITE.url + '/about/#hari-bala-krishnan' }, { '@id': SITE.url + '/about/#akshay-krishnan' }, { '@id': SITE.url + '/about/#hari-krishnan' }] },
@@ -231,14 +286,14 @@ export function contact() {
   const body = `
 <section class="sec-m bg-ink"><div class="wrap chero">
   <div><p class="mono c-amber rv">Book a conversation</p><h1 class="rv" style="--d:1;margin-top:28px"><span>Bring us the problem.</span><span class="c-amber">Bring us the brief too.</span></h1><p class="s rv" style="--d:2">Fifteen minutes. We may agree with the brief, take it apart, or find the real opportunity somewhere else. You leave with a clear next step either way.</p></div>
-  <div class="c15 rv" style="--d:2"><p class="mono-s" style="color:#9ea1ad">In 15 minutes</p><ul>${['Your brief, as you see it.', 'Our first read of what may sit behind it.', 'A plain next step, even if it is not us.'].map((t, i) => `<li>${t}</li>`).join('')}</ul></div>
+  <div class="c15 rv" style="--d:2"><p class="mono-s" style="color:#9ea1ad">In 15 minutes</p><ul>${['Your brief, as you see it.', 'Our first read of what may sit behind it.', 'A plain next step, even if it is not us.'].map((t, i) => `<li><b>${pad2(i + 1)}</b>${t}</li>`).join('')}</ul></div>
 </div></section>
 
 <section class="sec-m bg-paper" id="book"><div class="wrap">
-  <p class="secl rv" style="color:#595957">Book</p><h2 class="h-sec-s rv" style="--d:1;margin-top:12px">Pick a time. Tell us the brief.</h2>
+  <p class="secl rv" style="color:#595957">01&nbsp;&nbsp;/&nbsp;&nbsp;BOOK</p><h2 class="h-sec-s rv" style="--d:1;margin-top:12px">Pick a time. Tell us the brief.</h2>
   <div class="bcols" style="margin-top:48px">
     <div class="bcard rv">
-      <p class="k">Choose a time</p>${SETTINGS.bookingUrl ? `<a class="live-cal" href="${esc(SETTINGS.bookingUrl)}" target="_blank" rel="noopener">See live availability and book instantly ${arr}</a>` : ''}
+      <p class="k">STEP 1&nbsp;&nbsp;/&nbsp;&nbsp;CHOOSE A TIME</p>${SETTINGS.bookingUrl ? `<a class="live-cal" href="${esc(SETTINGS.bookingUrl)}" target="_blank" rel="noopener">See live availability and book instantly ${arr}</a>` : ''}
       <div class="tgl" data-group data-target="#f-office" data-tz="#tz" role="group" aria-label="Office">
         <button aria-pressed="true" data-value="London, UK" data-tz="Times shown in UK time (GMT)">London, UK</button>
         <button aria-pressed="false" data-value="Bangalore, India" data-tz="Times shown in India time (IST)">Bangalore, India</button>
@@ -250,7 +305,7 @@ export function contact() {
       <p class="tz">Pick a preferred time. We confirm the slot by email within one working day.</p>
     </div>
     <div class="bcard rv" style="--d:1">
-      <p class="k">Tell us the brief</p>
+      <p class="k">STEP 2&nbsp;&nbsp;/&nbsp;&nbsp;TELL US THE BRIEF</p>
       <form class="bform" name="fit-call" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
         <input type="hidden" name="form-name" value="fit-call">
         <input type="hidden" name="referrer" value="">
@@ -264,7 +319,7 @@ export function contact() {
         <label>Organisation (optional)<input name="organisation" autocomplete="organization"></label>
         <label>The brief, as you see it <span style="font-weight:400;opacity:.7">(optional)</span><textarea name="brief" placeholder="What is happening, what you have tried, and what would count as a win."></textarea></label>
         <div class="bprompts" aria-label="Start from an example"><span class="mono-s">Start from an example</span>${['Traffic is steady but checkout completion is flat.', 'Demos happen, but deals stall at the committee.', 'We launched a new tool and teams are not using it.'].map(t => `<button type="button" data-prompt="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-        <div><span class="mono-s" style="color:#595957">Which area is closest?</span><div class="achips" data-group data-target="#f-area" role="group" aria-label="Area">${['Diagnosis', 'Redesign', 'Growth', 'Not sure'].map(t => `<button type="button" aria-pressed="${t === 'Not sure'}">${t}</button>`).join('')}</div></div>
+        <div><span class="mono-s" style="color:#595957">Which area is closest?</span><div class="achips" data-group data-target="#f-area" role="group" aria-label="Area">${['Growth', 'Experience', 'Transformation', 'Not sure'].map(t => `<button type="button" aria-pressed="${t === 'Not sure'}">${t}</button>`).join('')}</div></div>
         <p class="fn">By booking, you agree to us contacting you about this call. See our <a href="/privacy/">privacy policy</a>.</p>
         <button class="btn" type="submit">Confirm my 15-min fit call ${arr}</button>
         <div class="who"><span class="faces">${[['238:41', 'Hari Bala Krishnan P'], ['238:54', 'Akshay Krishnan'], ['238:67', 'Hari Krishnan']].map(([id, n]) => `<img src="${img(id)}" alt="${n}" width="40" height="40" loading="lazy">`).join('')}</span><p><b>You speak with one of the three founders.</b> ${CTA_SUB.split('. ')[0]}. No pitch deck, no obligation.</p></div>
@@ -275,17 +330,17 @@ export function contact() {
 </div></section>
 
 <section class="sec-m bg-ink"><div class="wrap">
-  <p class="secl rv" style="color:#9ea1ad">Offices</p><h2 class="h-sec rv" style="--d:1;margin-top:12px;font-size:clamp(48px,5.5vw,80px)">Two cities. One conversation.</h2>
+  <p class="secl rv" style="color:#9ea1ad">02&nbsp;&nbsp;/&nbsp;&nbsp;OFFICES</p><h2 class="h-sec rv" style="--d:1;margin-top:12px;font-size:clamp(48px,5.5vw,80px)">Two cities. One conversation.</h2>
   <div class="ocards" style="margin-top:48px">
-    <div class="ocard rv"><small>London, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a><small>UK time (GMT)</small></div>
-    <div class="ocard rv" style="--d:1"><small>Bangalore, India</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a><small>India time (IST)</small></div>
-    <div class="ocard rv" style="--d:2"><small>Online</small><a href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a><small>Or send the brief through the form above</small></div>
+    <div class="ocard rv"><small>LONDON, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a><small>UK time (GMT)</small></div>
+    <div class="ocard rv" style="--d:1"><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a><small>India time (IST)</small></div>
+    <div class="ocard rv" style="--d:2"><small>ONLINE</small><a href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a><small>Or send the brief through the form above</small></div>
   </div>
 </div></section>
 
 <section class="sec-m bg-paper"><div class="wrap">
-  <p class="secl rv" style="color:#595957">After you book</p><h2 class="h-sec rv" style="--d:1;margin-top:12px;font-size:clamp(48px,5.5vw,80px)">What happens next.</h2>
-  <div class="nsteps" style="margin-top:48px">${[['We read your brief', 'Before the call, we read what you send and note what the brief may be hiding.'], ['Fifteen minutes', 'We tell you whether behavioural work is the right next step for you.'], ['A clear next step', 'You leave knowing what to look at first, even if the answer is not us.']].map(([h, p], i) => `<div class="rv" style="--d:${i}"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+  <p class="secl rv" style="color:#595957">03&nbsp;&nbsp;/&nbsp;&nbsp;AFTER YOU BOOK</p><h2 class="h-sec rv" style="--d:1;margin-top:12px;font-size:clamp(48px,5.5vw,80px)">What happens next.</h2>
+  <div class="nsteps" style="margin-top:48px">${[['We read your brief', 'Before the call, we read what you send and note what the brief may be hiding.'], ['Fifteen minutes', 'We tell you whether behavioural work is the right next step for you.'], ['A clear next step', 'You leave knowing what to look at first, even if the answer is not us.']].map(([h, p], i) => `<div class="rv" style="--d:${i}"><p class="mono-s" style="color:#595957">${pad2(i + 1)}</p><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
 </div></section>
 <script>
 (function(){var d=document.getElementById('days');if(!d)return;var n=new Date(),out=[],t=new Date(n);t.setDate(t.getDate()+1);
