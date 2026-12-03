@@ -80,6 +80,7 @@ const SC_DATA = { collections: [
   { id: 'ads', name: 'Advertising and social', short: 'Advertising', items: SC_ADS.map(f => ({ src: `/assets/img/dc/${f}.webp`, ...wh(`/assets/img/dc/${f}.webp`) })) },
   { id: 'motion', name: 'Motion and film', short: 'Motion', items: SC_VID.map(([v, pst]) => ({ src: `/assets/video/dc/${v}.mp4`, poster: `/assets/video/dc/${pst || v}.webp`, ...wh(`/assets/video/dc/${pst || v}.webp`) })) },
   { id: 'web', name: 'Websites and digital experiences', short: 'Websites', items: DV.map(([k, , t]) => ({ web: `/assets/img/ui/${k}-web.webp`, mob: `/assets/img/ui/${k}-mob.webp`, title: t })) },
+  { id: 'cases', name: 'Case studies', short: 'Case studies', items: collection('cases').filter(c => c.published).map(c => { const src = c.hero.src.replace(/\.webp$/, '-800.webp'); return { src, title: c.client, href: `/case-studies/${c.slug}/`, ...wh(src) }; }) },
 ] };
 const DC_SOC = ['soc-agora', 'soc-turbo', 'soc-smarthop', 'soc-lightphone', 'soc-alphaloops', 'soc-when', 'soc-appendix', 'soc-aven', 'soc-afanotes', 'soc-trixel', 'soc-zana', 'soc-flex', 'soc-sereneaid', 'soc-lupa', 'soc-pug', 'soc-econnex'];
 function homeBody() {
@@ -254,9 +255,9 @@ function homeBody() {
 </section>
 
 <!-- DESIGN CAPABILITIES: Dhiren Sharma's work for Cognexa clients (assets only), shown as a MacBook desktop -->
-<link rel="stylesheet" href="/assets/css/showcase.css?v=4">
+<link rel="stylesheet" href="/assets/css/showcase.css?v=5">
 <section class="sc" data-sc aria-labelledby="sc-h">
-  <div class="wrap sc-head"><p class="sc-k rv">Creative work</p><h2 id="sc-h" class="rv" style="--d:1">Made for the moment people decide.</h2><p class="rv" style="--d:2">Campaigns, films and websites for our clients, kept in three folders. Hover over a folder to peek inside, or open it.</p></div>
+  <div class="wrap sc-head"><p class="sc-k rv">Creative work</p><h2 id="sc-h" class="rv" style="--d:1">Made for the moment people decide.</h2><p class="rv" style="--d:2">Campaigns, films and websites for our clients, kept in four folders. Hover over a folder to peek inside, or open it.</p></div>
   <div class="sc-scroll"><div class="sc-pin"><div class="sc-glow" aria-hidden="true"></div>
     <div class="sc-mac"><div class="sc-lid"><div class="sc-screen"><span class="sc-notch" aria-hidden="true"></span><div class="sc-wall" aria-hidden="true"></div><div class="sc-menu" aria-hidden="true"></div><div class="sc-folders" role="group" aria-label="Folders of our work"></div><div class="sc-finder" role="region" aria-label="Folder contents" aria-hidden="true"></div><div class="sc-dock" aria-hidden="true"></div></div></div><div class="sc-base" aria-hidden="true"></div><div class="sc-floor" aria-hidden="true"></div></div>
     <p class="sc-note">Open a folder to see the work we have done lately.</p>
@@ -264,7 +265,7 @@ function homeBody() {
   <noscript><p class="wrap" style="color:#aaa;padding:24px 0">Turn on JavaScript to browse the work.</p></noscript>
   <script type="application/json" id="sc-data">${JSON.stringify(SC_DATA).replace(/</g, '\\u003c')}</script>
 </section>
-<script defer src="/assets/js/showcase.js?v=4"></script>
+<script defer src="/assets/js/showcase.js?v=5"></script>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
 <section class="bf" aria-labelledby="bf-h" data-bf>

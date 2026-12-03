@@ -10,7 +10,7 @@
   const easeBack = t => { const c = 1.35; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
   const el = (tag, cls, html) => { const e = D.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const C = DATA.collections; // [{id,name,short,items:[...]}]
-  const thumbOf = (c, it) => c.id === 'motion' ? u(it.poster) : c.id === 'web' ? u(it.web) : u(it.src);
+  const thumbOf = (c, it) => c.id === 'cases' ? u(it.src) : c.id === 'motion' ? u(it.poster) : c.id === 'web' ? u(it.web) : u(it.src);
   const ICON = {
     play: '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>',
     open: '<svg viewBox="0 0 12 12"><path d="M4 1h7v7M11 1L4.5 7.5M8 11H1V4" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -20,27 +20,49 @@
     full: '<svg viewBox="0 0 16 16"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>',
   };
 
+  /* click sound: a short soft tick like a trackpad click, synthesised on the fly */
+  let AC = null;
+  const tick = (vol = 0.18) => {
+    if (reduce) return;
+    try {
+      AC = AC || new (W.AudioContext || W.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      const t0 = AC.currentTime, n = Math.floor(AC.sampleRate * 0.018), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+      const src = AC.createBufferSource(); src.buffer = buf;
+      const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 0.9;
+      const g = AC.createGain(); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.05);
+      src.connect(bp).connect(g).connect(AC.destination); src.start(t0); src.stop(t0 + 0.06);
+    } catch (e) {}
+  };
+  root.addEventListener('click', e => { if (e.target.closest('button, a')) tick(); }, true);
+
   /* ---------------- desktop scene ---------------- */
   const pin = root.querySelector('.sc-pin'), screen = root.querySelector('.sc-screen'), mac = root.querySelector('.sc-mac');
   // wallpaper: a quiet dusk over the bay
-  root.querySelector('.sc-wall').innerHTML = `<svg viewBox="0 0 1600 1035" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  root.querySelector('.sc-wall').innerHTML = (() => {
+    const cx = 1500, cy = 1180, blades = [];
+    for (let r = 0; r < 5; r++) {
+      const n = 13 + r * 2, R = 520 + r * 330;
+      for (let k = 0; k < n; k++) {
+        const a = (-178 + (k + (r % 2) * 0.5) * (92 / n)) * Math.PI / 180, L = R + ((k * 37) % 90), w = 0.055 + 0.01 * (r % 3);
+        const p = (ang, rad) => [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad].map(v => v.toFixed(1)).join(' ');
+        const tip = p(a, L), b1 = p(a - w, L * 0.55), b2 = p(a + w * 1.6, L * 0.62), base = p(a, L * 0.12);
+        blades.push({ d: `M${base} Q${b1} ${tip} Q${b2} ${base}Z`, g: (k + r) % 3, o: (0.55 + 0.45 * ((k * 7 + r * 3) % 10) / 10).toFixed(2), z: R });
+      }
+    }
+    blades.sort((x, y) => y.z - x.z);
+    return `<svg viewBox="0 0 1600 1035" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="scBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1464"/><stop offset=".5" stop-color="#4b1d8f"/><stop offset="1" stop-color="#140b3a"/></linearGradient>
-      <linearGradient id="scW1" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".45" stop-color="#ff4f7b"/><stop offset="1" stop-color="#b23cf0"/></linearGradient>
-      <linearGradient id="scW2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset=".4" stop-color="#ff7a45"/><stop offset="1" stop-color="#e0306e"/></linearGradient>
-      <linearGradient id="scW3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3a2bd8"/><stop offset=".55" stop-color="#8b3df2"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient>
-      <linearGradient id="scHi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <filter id="scBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
-      <filter id="scSoft2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+      <radialGradient id="rbBg" cx="85%" cy="105%" r="120%"><stop offset="0" stop-color="#1c4fd6"/><stop offset=".45" stop-color="#0b1f63"/><stop offset="1" stop-color="#040a24"/></radialGradient>
+      <linearGradient id="rb0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe4ff"/><stop offset=".35" stop-color="#5f9cff"/><stop offset="1" stop-color="#0d2a8a"/></linearGradient>
+      <linearGradient id="rb1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset=".5" stop-color="#2f6bf0"/><stop offset="1" stop-color="#071a5c"/></linearGradient>
+      <linearGradient id="rb2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a1f6e"/><stop offset=".6" stop-color="#3d7cff"/><stop offset="1" stop-color="#e3efff"/></linearGradient>
     </defs>
-    <rect width="1600" height="1035" fill="url(#scBg)"/>
-    <path d="M-100 520 C 220 300 520 260 820 420 C 1080 560 1300 520 1700 300 L1700 1100 L-100 1100Z" fill="url(#scW3)"/>
-    <path d="M-100 300 C 260 120 560 140 860 330 C 1120 500 1380 470 1700 220 L1700 520 C 1380 760 1100 760 840 600 C 560 430 280 440 -100 640Z" fill="url(#scW1)"/>
-    <path d="M-100 300 C 260 120 560 140 860 330 C 1120 500 1380 470 1700 220" fill="none" stroke="url(#scHi)" stroke-width="10" filter="url(#scSoft2)"/>
-    <path d="M-100 860 C 240 640 600 640 900 760 C 1180 870 1420 820 1700 640 L1700 1100 L-100 1100Z" fill="url(#scW2)"/>
-    <path d="M-100 860 C 240 640 600 640 900 760 C 1180 870 1420 820 1700 640" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="8" filter="url(#scSoft2)"/>
-    <path d="M-100 640 C 280 440 560 430 840 600 C 1100 760 1380 760 1700 520" fill="none" stroke="#2a0d5c" stroke-opacity=".45" stroke-width="40" filter="url(#scBlur)"/>
+    <rect width="1600" height="1035" fill="url(#rbBg)"/>
+    ${blades.map(b => `<path d="${b.d}" fill="url(#rb${b.g})" opacity="${b.o}" stroke="#020821" stroke-opacity=".55" stroke-width="3"/>`).join('')}
   </svg>`;
+  })();
   // menu bar
   const now = new Date(), days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const hh = now.getHours() % 12 || 12, mm = String(now.getMinutes()).padStart(2, '0');
@@ -73,7 +95,7 @@
     const fan = fanOf(c).map((it, k) => `<span class="sc-pk" style="--k:${k - 2}"><img data-src="${thumbOf(c, it)}" alt=""></span>`).join('');
     const b = el('button', 'sc-fold', `<span class="sc-ficon"><span class="b"></span><span class="sc-pop" aria-hidden="true">${fan}</span><span class="f"></span></span><span class="sc-fname">${c.short}</span><small>${c.items.length} items</small>`);
     b.type = 'button'; b.setAttribute('aria-label', `Open the ${c.short} folder, ${c.items.length} items`);
-    b.addEventListener('click', () => { if (W.innerWidth < 820) openGal(ci, 0, b); else openFolder(ci, b); });
+    b.addEventListener('click', () => { if (c.id === 'cases' && W.innerWidth < 820) { setTimeout(() => { location.href = '/case-studies/'; }, 120); return; } if (W.innerWidth < 820) openGal(ci, 0, b); else openFolder(ci, b); });
     folders.appendChild(b);
   });
   // Finder window: shows one folder's work; any piece opens the gallery
@@ -81,11 +103,11 @@
     const c = C[ci];
     finder.innerHTML = `<div class="sc-fbar"><button type="button" class="sc-lights sc-fclose" aria-label="Close the folder"><i></i><i></i><i></i></button><div class="sc-ftitle">${c.name}<small>${c.items.length} items</small></div><div class="sc-seg" aria-hidden="true"><span class="on">Grid</span><span>List</span></div></div>
       <div class="sc-fbody"><nav class="sc-side" aria-label="Folders"><p>Favourites</p>${C.map((x, i) => `<button type="button" data-c="${i}" class="${i === ci ? 'on' : ''}"${i === ci ? ' aria-current="true"' : ''}><i></i>${x.short}</button>`).join('')}</nav>
-      <div class="sc-fgrid${c.id === 'web' ? ' web' : c.id === 'motion' ? ' mo' : ''}">${c.items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Open ${c.short} ${i + 1} of ${c.items.length}"><span class="th"><img loading="lazy" src="${thumbOf(c, it)}" alt="">${c.id === 'motion' ? `<span class="pl">${ICON.play}</span>` : ''}</span><span>${c.id === 'web' ? it.title : (c.id === 'motion' ? 'Film ' : 'Ad ') + String(i + 1).padStart(2, '0')}</span></button>`).join('')}</div></div>`;
+      <div class="sc-fgrid${c.id === 'web' ? ' web' : c.id === 'motion' ? ' mo' : c.id === 'cases' ? ' cs' : ''}">${c.items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Open ${c.short} ${i + 1} of ${c.items.length}"><span class="th"><img loading="lazy" src="${thumbOf(c, it)}" alt="">${c.id === 'motion' ? `<span class="pl">${ICON.play}</span>` : ''}</span><span>${c.id === 'web' || c.id === 'cases' ? it.title : (c.id === 'motion' ? 'Film ' : 'Ad ') + String(i + 1).padStart(2, '0')}</span></button>`).join('')}</div></div>`;
     finder.dataset.c = ci; finder.classList.add('on'); finder.removeAttribute('aria-hidden'); root.classList.add('folder-open');
     finder.querySelector('.sc-fclose').addEventListener('click', closeFolder);
     finder.querySelector('.sc-side').addEventListener('click', e => { const x = e.target.closest('button[data-c]'); if (x) openFolder(+x.dataset.c); });
-    finder.querySelector('.sc-fgrid').addEventListener('click', e => { const x = e.target.closest('button[data-i]'); if (x) openGal(ci, +x.dataset.i, x); });
+    finder.querySelector('.sc-fgrid').addEventListener('click', e => { const x = e.target.closest('button[data-i]'); if (!x) return; if (c.id === 'cases') { const it = c.items[+x.dataset.i]; setTimeout(() => { location.href = it.href; }, 120); return; } openGal(ci, +x.dataset.i, x); });
     lastFolder = from || lastFolder;
     setTimeout(() => { const f = finder.querySelector('.sc-fgrid button'); if (f) f.focus({ preventScroll: true }); }, 350);
   }
