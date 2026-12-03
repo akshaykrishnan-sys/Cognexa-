@@ -7,10 +7,10 @@ const scope = readFileSync(new URL('../public/assets/svg/nested-scope.svg', impo
   .replace('<svg ', '<svg aria-hidden="true" ');
 
 const briefs = [
-  { tab: '“We need more leads.”', q: 'What makes acquisition the constraint?', opts: ['Not enough people arriving?', 'The wrong people arriving?', 'Enough people arriving, but too few deciding?'], a: 'More leads may be the answer.', b: 'Or they may simply make the existing problem bigger.' },
-  { tab: '“We need AI.”', q: 'What needs to become better?', opts: ['Speed?', 'Cost?', 'Decision quality?', 'Customer experience?', 'Capability?'], a: 'AI is a capability.', b: 'The business outcome is the brief.' },
-  { tab: '“We need a new website.”', q: 'What needs to change because of it?', opts: ['Perception?', 'Understanding?', 'Trust?', 'Navigation?', 'Conversion?'], a: '', b: 'A new interface matters when it changes the right outcome.' },
-  { tab: '“We need automation.”', q: 'What should become automatic?', opts: ['And what should not?'], a: 'Faster isn’t always better.', b: 'Better is better.' },
+  { v: 3, tab: '“We need a new website.”', q: 'What needs to change because of it?', opts: ['Perception?', 'Understanding?', 'Trust?', 'Navigation?', 'Conversion?'], a: '', b: 'A new interface matters when it changes the right outcome.' },
+  { v: 1, tab: '“We need more leads.”', q: 'What makes acquisition the constraint?', opts: ['Not enough people arriving?', 'The wrong people arriving?', 'Enough people arriving, but too few deciding?'], a: 'More leads may be the answer.', b: 'Or they may simply make the existing problem bigger.' },
+  { v: 2, tab: '“We need AI.”', q: 'What needs to become better?', opts: ['Speed?', 'Cost?', 'Decision quality?', 'Customer experience?', 'Capability?'], a: 'AI is a capability.', b: 'The business outcome is the brief.' },
+  { v: 4, tab: '“We need automation.”', q: 'What should become automatic?', opts: ['And what should not?'], a: 'Faster isn’t always better.', b: 'Better is better.' },
 ];
 
 const CL = readJSON('settings/clients.json');
@@ -171,7 +171,7 @@ function homeBody() {
     <div class="vc-view">
       <ul class="vc-track">
         ${briefs.map((b, i) => `<li class="vc-s${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${briefs.length}">
-          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-${i + 1}.webp" data-src="/assets/video/brief-${i + 1}.mp4" data-src-sm="/assets/video/brief-${i + 1}-sm.mp4" aria-hidden="true"></video>
+          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-${b.v}.webp" data-src="/assets/video/brief-${b.v}.mp4" data-src-sm="/assets/video/brief-${b.v}-sm.mp4" aria-hidden="true"></video>
           <div class="vc-shade" aria-hidden="true"></div>
           <div class="vc-body">
             <p class="vc-t">${esc(b.tab)}</p>
