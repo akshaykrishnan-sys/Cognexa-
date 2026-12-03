@@ -61,113 +61,41 @@
     g('linear-gradient(180deg,rgba(255,255,255,.55),rgba(220,225,235,.4))', '<svg viewBox="0 0 24 24"><path d="M7 7h10l-1 12H8z" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M6 7h12M10 5h4" stroke="#fff" stroke-width="1.5"/></svg>'),
   ].join('');
 
-  // three folders on the desktop
-  const folders = root.querySelector('.sc-folders');
+  // three folders on the desktop. Hovering one makes its work pop up out of it; clicking opens it.
+  const folders = root.querySelector('.sc-folders'), finder = root.querySelector('.sc-finder');
+  const fanOf = c => c.items.slice(0, 5);
   C.forEach((c, ci) => {
-    const b = el('button', 'sc-fold', `<span class="sc-ficon"><span class="b"></span><img data-src="${thumbOf(c, c.items[0])}" alt=""><span class="f"></span></span>${c.short}<small>${c.items.length} items</small>`);
-    b.type = 'button'; b.setAttribute('aria-label', `Open ${c.name}, ${c.items.length} items`);
-    b.addEventListener('click', () => openGal(ci, 0, b));
+    const fan = fanOf(c).map((it, k) => `<span class="sc-pk" style="--k:${k - 2}"><img data-src="${thumbOf(c, it)}" alt=""></span>`).join('');
+    const b = el('button', 'sc-fold', `<span class="sc-ficon"><span class="b"></span><span class="sc-pop" aria-hidden="true">${fan}</span><span class="f"></span></span><span class="sc-fname">${c.short}</span><small>${c.items.length} items</small>`);
+    b.type = 'button'; b.setAttribute('aria-label', `Open the ${c.short} folder, ${c.items.length} items`);
+    b.addEventListener('click', () => { if (W.innerWidth < 820) openGal(ci, 0, b); else openFolder(ci, b); });
     folders.appendChild(b);
   });
-  // Finder window showing the first collection
-  const ads = C[0];
-  root.querySelector('.sc-finder').innerHTML = `<div class="sc-fbar"><span class="sc-lights" aria-hidden="true"><i></i><i></i><i></i></span><div class="sc-ftitle">${ads.name}<small>${ads.items.length} items</small></div><div class="sc-seg" aria-hidden="true"><span class="on">Grid</span><span>List</span></div></div>
-    <div class="sc-fbody"><div class="sc-side" aria-hidden="true"><p>Collections</p>${C.map((c, i) => `<span class="${i ? '' : 'on'}"><i></i>${c.short}</span>`).join('')}<p style="margin-top:1.4cqw">Locations</p><span><i style="background:#c7ccd6"></i>Studio</span></div>
-    <div class="sc-fgrid" aria-hidden="true">${ads.items.slice(0, 18).map((it, i) => `<figure><img data-src="${u(it.src)}" alt=""><span>Ad ${String(i + 1).padStart(2, '0')}</span></figure>`).join('')}</div></div>`;
+  // Finder window: shows one folder's work; any piece opens the gallery
+  function openFolder(ci, from) {
+    const c = C[ci];
+    finder.innerHTML = `<div class="sc-fbar"><button type="button" class="sc-lights sc-fclose" aria-label="Close the folder"><i></i><i></i><i></i></button><div class="sc-ftitle">${c.name}<small>${c.items.length} items</small></div><div class="sc-seg" aria-hidden="true"><span class="on">Grid</span><span>List</span></div></div>
+      <div class="sc-fbody"><nav class="sc-side" aria-label="Folders"><p>Favourites</p>${C.map((x, i) => `<button type="button" data-c="${i}" class="${i === ci ? 'on' : ''}"${i === ci ? ' aria-current="true"' : ''}><i></i>${x.short}</button>`).join('')}</nav>
+      <div class="sc-fgrid${c.id === 'web' ? ' web' : c.id === 'motion' ? ' mo' : ''}">${c.items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Open ${c.short} ${i + 1} of ${c.items.length}"><span class="th"><img loading="lazy" src="${thumbOf(c, it)}" alt="">${c.id === 'motion' ? `<span class="pl">${ICON.play}</span>` : ''}</span><span>${c.id === 'web' ? it.title : (c.id === 'motion' ? 'Film ' : 'Ad ') + String(i + 1).padStart(2, '0')}</span></button>`).join('')}</div></div>`;
+    finder.dataset.c = ci; finder.classList.add('on'); finder.removeAttribute('aria-hidden'); root.classList.add('folder-open');
+    finder.querySelector('.sc-fclose').addEventListener('click', closeFolder);
+    finder.querySelector('.sc-side').addEventListener('click', e => { const x = e.target.closest('button[data-c]'); if (x) openFolder(+x.dataset.c); });
+    finder.querySelector('.sc-fgrid').addEventListener('click', e => { const x = e.target.closest('button[data-i]'); if (x) openGal(ci, +x.dataset.i, x); });
+    lastFolder = from || lastFolder;
+    setTimeout(() => { const f = finder.querySelector('.sc-fgrid button'); if (f) f.focus({ preventScroll: true }); }, 350);
+  }
+  let lastFolder = null;
+  function closeFolder() { finder.classList.remove('on'); finder.setAttribute('aria-hidden', 'true'); root.classList.remove('folder-open'); if (lastFolder) lastFolder.focus({ preventScroll: true }); }
+  D.addEventListener('keydown', e => { if (e.key === 'Escape' && finder.classList.contains('on') && !gal.classList.contains('on')) closeFolder(); });
 
-  // the pieces that emerge from the screen: [collection, index, x, y (in screen widths from the screen centre), z, rotateY, width (screen widths)]
-  const LAYOUT = [
-    ['web', 0, -.47, -.2, 140, 16, .34], ['web', 5, .47, -.14, 110, -16, .32],
-    ['motion', 0, 0, -.42, 230, 0, .15], ['motion', 6, .64, .22, 60, -24, .13],
-    ['ads', 0, -.2, -.5, 190, 7, .15], ['ads', 1, .2, -.52, 200, -7, .14], ['ads', 2, -.68, .12, 50, 24, .14],
-    ['ads', 4, -.43, .25, 170, 10, .12], ['ads', 6, .42, .27, 180, -10, .12],
-  ];
-  const floatBox = root.querySelector('.sc-float');
-  const pieces = LAYOUT.map(([cid, i, fx, fy, fz, ry, fw], k) => {
-    const ci = C.findIndex(c => c.id === cid), c = C[ci], it = c.items[i];
-    const b = el('button', 'sc-p' + (cid === 'web' ? ' web' : ''));
-    b.type = 'button';
-    let inner, aspect;
-    if (cid === 'web') { aspect = .64; inner = `<span class="sc-pi"><span class="sc-chrome"><span class="sc-lights"><i></i><i></i><i></i></span><b></b></span><span class="sc-viewport"><img data-src="${u(it.web)}" alt=""></span><span class="sc-tag">${ICON.open}Explore site</span></span>`; }
-    else if (cid === 'motion') { aspect = it.h / it.w; inner = `<span class="sc-pi"><video muted loop playsinline preload="none" data-src="${u(it.src)}" data-poster="${u(it.poster)}"></video><span class="sc-play">${ICON.play}</span><span class="sc-tag">${ICON.play}Play film</span></span>`; }
-    else { aspect = it.h / it.w; inner = `<span class="sc-pi"><img data-src="${u(it.src)}" alt=""><span class="sc-tag">${ICON.open}View</span></span>`; }
-    b.innerHTML = inner;
-    b.setAttribute('aria-label', `${cid === 'web' ? 'Explore website design' : cid === 'motion' ? 'Play film' : 'View advertisement'} ${i + 1} of ${c.items.length} in ${c.name}`);
-    b.addEventListener('click', () => openGal(ci, i, b));
-    b.addEventListener('mouseenter', () => floatBox.classList.add('hovering')); b.addEventListener('mouseleave', () => floatBox.classList.remove('hovering'));
-    b.addEventListener('focus', () => floatBox.classList.add('hovering')); b.addEventListener('blur', () => floatBox.classList.remove('hovering'));
-    floatBox.appendChild(b);
-    return { b, fx, fy, fz, ry, fw, aspect, web: cid === 'web', vid: b.querySelector('video'), dl: k * .055 };
-  });
-
-  // mobile shelves
-  const mob = root.querySelector('.sc-mob');
-  mob.innerHTML = C.map((c, ci) => `<section class="sc-shelf" aria-label="${c.name}"><h3>${c.name}<small>${c.items.length} items</small></h3><div class="sc-row${c.id === 'web' ? ' wide' : c.id === 'motion' ? ' mo' : ''}">${c.items.map((it, i) => `<button type="button" data-c="${ci}" data-i="${i}" aria-label="Open ${c.short} ${i + 1} of ${c.items.length}"><img loading="lazy" src="${thumbOf(c, it)}" alt=""></button>`).join('')}</div></section>`).join('');
-  mob.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) openGal(+b.dataset.c, +b.dataset.i, b); });
-
-  // CTA after the composition settles
-  const cta = root.querySelector('.sc-cta');
-  cta.innerHTML = C.map((c, ci) => `<button type="button" data-c="${ci}">${c.short}</button>`).join('');
-  cta.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) openGal(+b.dataset.c, 0, b); });
-
-  /* lazy load the scene when it gets close */
+  /* load the folder previews when the section gets close, and bring the laptop in */
   let loaded = false;
-  const loadScene = () => { if (loaded) return; loaded = true; root.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; }); pieces.forEach(p => { if (p.vid) p.vid.poster = p.vid.dataset.poster; }); };
-  let inView = false;
-  if ('IntersectionObserver' in W) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadScene(); inView = e.isIntersecting; if (!inView) pieces.forEach(p => p.vid && p.vid.pause()); else kick(); }), { rootMargin: '900px 0px' }).observe(root);
-  else loadScene();
-
-  /* geometry */
-  let G = {}, desktop = false;
-  const scroller = root.querySelector('.sc-scroll');
-  function measure() {
-    desktop = W.innerWidth >= 820;
-    if (!desktop) return;
-    const vw = pin.clientWidth, vh = pin.clientHeight;
-    const mw = Math.min(1060, vw * .66, vh * .54 * 16 / 10.35), lidH = mw * 10.35 / 16, bh = Math.max(10, mw * .02), my = vh * .6;
-    root.style.setProperty('--mw', mw + 'px'); root.style.setProperty('--bh', bh + 'px'); root.style.setProperty('--my', (my / vh * 100) + '%');
-    const top = my - (lidH + bh) / 2, pad = mw * .0135, sw = mw - pad * 2, sh = lidH - pad - mw * .022;
-    G = { vw, vh, sx: vw / 2, sy: top + pad + sh / 2, sw, sh };
-  }
-
-  /* scroll progress, eased toward its target for a fluid feel */
-  let target = 0, prog = 0, raf = 0;
-  const readTarget = () => { const r = scroller.getBoundingClientRect(), span = r.height - W.innerHeight; target = span > 0 ? clamp(-r.top / span) : 1; };
-  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
-  function tick() {
-    raf = 0;
-    if (!desktop) return;
-    readTarget();
-    if (reduce) prog = target > .02 ? 1 : 1; else prog += (target - prog) * .14;
-    if (Math.abs(target - prog) < .0005) prog = target;
-    paint(prog);
-    if (Math.abs(target - prog) > .0005) kick();
-  }
-  const set = (k, v) => root.style.setProperty(k, v);
-  let wasLive = false;
-  function paint(p) {
-    const e1 = ease(clamp(p / .12)), e3 = ease(clamp((p - .26) / .18)), e4 = clamp((p - .42) / .42), live = p > .84;
-    set('--mo', e1); set('--mty', (1 - e1) * 70 + 'px'); set('--ms', .92 + .08 * e1); set('--g', clamp((p - .3) / .4) * .9);
-    root.querySelectorAll('.sc-fold').forEach((f, i) => { const t = easeBack(clamp((p - .1 - i * .035) / .14)); f.style.setProperty('--fo', clamp(t)); f.style.setProperty('--fty', (1 - t) * 12 + 'px'); f.style.setProperty('--fsc', .8 + .2 * t); f.style.setProperty('--fx', i === 0 ? (-38 * e3) + 'deg' : '0deg'); });
-    set('--wo', e3); set('--wsc', .4 + .6 * easeBack(clamp((p - .26) / .18))); set('--tg', 1 - e4 * .65);
-    pieces.forEach(pc => {
-      const t = clamp((e4 - pc.dl) / .55), k = easeBack(t), w = pc.fw * G.sw, h = w * pc.aspect + (pc.web ? 28 : 0);
-      if (pc.web) pc.b.style.setProperty('--vh', (w * pc.aspect) + 'px');
-      const fx = G.sx + pc.fx * G.sw, fy = G.sy + pc.fy * G.sw;
-      const sx = G.sx + pc.fx * G.sw * .12, sy = G.sy + pc.fy * G.sw * .12;
-      const x = sx + (fx - sx) * k - w / 2, y = sy + (fy - sy) * k - h / 2;
-      const s = pc.b.style;
-      s.setProperty('--w', w + 'px'); s.setProperty('--x', x + 'px'); s.setProperty('--y', y + 'px'); s.setProperty('--z', (pc.fz * k) + 'px');
-      s.setProperty('--ry', (pc.ry * k) + 'deg'); s.setProperty('--rx', (6 * (1 - k)) + 'deg'); s.setProperty('--s', .32 + .68 * k); s.setProperty('--o', clamp(t * 2.2));
-      pc.b.tabIndex = t > .6 ? 0 : -1; pc.b.style.pointerEvents = t > .6 ? 'auto' : 'none';
-    });
-    set('--co', live ? 1 : 0); set('--ho', 1 - clamp(p / .2));
-    root.classList.toggle('live', live);
-    if (live !== wasLive) { wasLive = live; pieces.forEach(pc => { if (!pc.vid || reduce) return; if (live && inView) { if (!pc.vid.src) pc.vid.src = pc.vid.dataset.src; pc.vid.play().catch(() => {}); } else pc.vid.pause(); }); }
-  }
-  W.addEventListener('scroll', kick, { passive: true });
-  W.addEventListener('resize', () => { measure(); kick(); });
-  measure(); kick();
+  const loadScene = () => { if (loaded) return; loaded = true; root.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; }); };
+  if ('IntersectionObserver' in W) {
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadScene(); }), { rootMargin: '900px 0px' }).observe(root);
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) root.classList.add('in'); }), { threshold: .25 }).observe(root.querySelector('.sc-mac'));
+  } else { loadScene(); root.classList.add('in'); }
+  if (reduce) root.classList.add('in');
 
   /* ---------------- gallery ---------------- */
   const gal = el('div', 'sc-gal'); gal.setAttribute('role', 'dialog'); gal.setAttribute('aria-modal', 'true'); gal.setAttribute('aria-label', 'Work gallery');
@@ -204,7 +132,6 @@
   function openGal(ci, i, from) {
     opener = from || D.activeElement; cur = { c: ci, i }; renderStrip(); show();
     gal.classList.add('on'); D.documentElement.style.overflow = 'hidden';
-    pieces.forEach(p => p.vid && p.vid.pause());
     gal.querySelector('.sc-x').focus({ preventScroll: true });
   }
   function closeGal() {
@@ -212,7 +139,6 @@
     gal.classList.remove('on'); D.documentElement.style.overflow = '';
     if (D.fullscreenElement) D.exitFullscreen().catch(() => {});
     if (opener && opener.focus) opener.focus({ preventScroll: true });
-    if (wasLive && inView && !reduce) pieces.forEach(p => p.vid && p.vid.src && p.vid.play().catch(() => {}));
   }
   const step = d => { const n = C[cur.c].items.length; cur.i = (cur.i + d + n) % n; show(); };
   gal.querySelector('.sc-x').addEventListener('click', closeGal);
