@@ -84,5 +84,10 @@
     "consulting",
     "software-development"
   ],
-  "industryLink": "healthcare"
+  "industryLink": "healthcare",
+  "short": {
+    "problem": "Fragmented administration and workflows that people quietly worked around.",
+    "change": "SOPs, structured processes and AI support designed around how work actually happens.",
+    "result": "A consistent operating framework and a clearer base for technology-enabled administration."
+  }
 }

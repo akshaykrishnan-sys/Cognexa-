@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { home } from './home.mjs';
 import { vertical, service, VERTS, SVCS, industriesLanding, caseStudies, caseStudy, privacy, editorial, CASES } from './inner.mjs';
 import { ARTICLES, articlePage } from './articles.mjs';
-import { hub, about, contact, thinking, article, thanks, notFound, aiRace } from './pages.mjs';
+import { hub, about, contact, thinking, article, thanks, notFound, aiRace, diagnosis, methodPage } from './pages.mjs';
 import { SITE } from './lib.mjs';
 import { check } from './check.mjs';
 import { markItalics, unmatched } from './italics.mjs';
@@ -16,6 +16,8 @@ const routes = {};
 const LASTMOD = Object.fromEntries(ARTICLES.map(a => [`/thinking/${a.slug}/`, String(a.updated || a.date || '').slice(0, 10)]).filter(([, d]) => d));
 routes['/'] = home();
 routes['/services/'] = hub();
+routes['/services/behavioural-diagnosis/'] = diagnosis();
+routes['/method/'] = methodPage();
 for (const s of SVCS) routes[`/services/${s.slug}/`] = service(s);
 for (const v of VERTS) routes[`/industries/${v.slug}/`] = vertical(v);
 routes['/industries/'] = industriesLanding();
@@ -46,10 +48,10 @@ console.log(`Built ${Object.keys(routes).length + 1} pages`);
 
 
 // Signal highlight: wrap behave / behaviour words inside h1 and h2 text (never attributes)
-/* every in-page "Book a call" button gets a line beneath it naming who the call is with (not the header or the sticky phone bar) */
+/* the closing "Book a call" sections say who the call is with; other buttons stay clean */
 function withHead(html) {
-  return html.replace(/<a class="(btn(?:-amber)?(?: [^"]*)?)"([^>]*href="\/contact\/"[^>]*)>Book a call ([\s\S]*?)<\/a>/g, (m, cls) =>
-    /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">with the Head of Behavioural Science, Cognexa</span></span>`);
+  return html.replace(/<section class="(?:ccta|fcta|empty-cta)[\s\S]*?<\/section>/g, sec => sec.replace(/<a class="(btn(?:-amber)?(?: [^"]*)?)"([^>]*href="\/contact\/[^"]*"[^>]*)>([\s\S]*?)<\/a>/, (m, cls) =>
+    /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">Speak with our Head of Behavioural Growth today.</span></span>`));
 }
 function markBehave(html) {
   return html.replace(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) =>

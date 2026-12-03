@@ -1,6 +1,7 @@
 import { img, esc, arr, page , CTA, CTA_SUB, IND, mark, fpos } from './lib.mjs';
 import { readFileSync } from 'node:fs';
-import { readJSON } from './content.mjs';
+import { readJSON, collection } from './content.mjs';
+import { METHOD, METHOD_NAME } from './method.mjs';
 import { dims } from './imgsize.mjs';
 
 const scope = readFileSync(new URL('../public/assets/svg/nested-scope.svg', import.meta.url), 'utf8')
@@ -16,6 +17,7 @@ const briefs = [
 const CL = readJSON('settings/clients.json');
 const clients = CL.logos.map(l => [l.logo, l.name, l.context]);
 const PT = CL.partner;
+const HW = ['tvs-hlx', 'optiorx', 'longeny'].map(k => collection('cases').find(c => c.slug === k)).filter(Boolean);
 // every logo gets the same optical area, whatever its shape
 const logoTile = ([id, n], dup) => {
   const [w, h] = dims(id) || [3, 1], ar = w / h;
@@ -65,7 +67,7 @@ const HX_ROW1 = ['ai-ks-tortoise', 'ui-mock-devin', 'showreel', 'ai-ks-floral', 
 const HX_ROW2 = ['ks-sleeve-7', 'cx-maison-celia', 'cx-collide', 'cx-chimney-fire', 'ks-navratri-0', 'cx-ugly-face', 'cx-noomf', 'cx-lanes', 'cx-bohempia', 'cx-flower-bar'];
 const DX_TABS = [['ads', 'Ads'], ['film', 'Motion & AI films'], ['web', 'Websites & UI/UX']];
 const DV = [['pelican', 'Pelican', 'iPhone brand-story page', 'Benefits ordered by the question a buyer asks next, so the page answers before doubt sets in.'], ['morgan', 'Kate Spade NY', 'Morgan wallets page', 'One hero product per screen: fewer choices, faster yes.'], ['devin', 'Kate Spade NY', 'Devin clutch page', 'Close-up texture before price, so value is felt before it is judged.'], ['pouch', 'Case-Mate', 'Waterproof pouch page', 'Proof shown in use, in water, which removes the risk a buyer is weighing.'], ['studio52', 'Studio 52', 'Creative production studio', 'The work leads the page, so visitors judge the quality before they read a word.'], ['sharpeagle', 'SharpEagle', 'Industrial safety products', 'Certifications and standards up front: proof first for buyers in high-risk industries.'], ['saudifilm', 'Saudi Film Permit', 'Film permit service, Saudi Arabia', 'One clear Apply now path, repeated as the page builds confidence.'], ['uaefilm', 'UAE Film Permit', 'Film permit service, UAE', 'Locations sell the destination first, so the permit feels like the easy next step.'], ['optiorx', 'OptioRx', 'US pharmacy', 'Warm, human imagery and plain language for patients looking for care.']];
-const DF_SAAS = [['saas-1', 'SaaS launch film: the story'], ['saas-2', 'SaaS launch film: the AI assistant'], ['saas-3', 'SaaS launch film: at scale']];
+const DF_SAAS = [['saas-1', 'SaaS launch film: the story'], ['saas-2', 'SaaS launch film: the AI assistant']];
 const DF_AI = [['ai-ks-tortoise', 'Kate Spade New York: tortoiseshell case'], ['ai-ks-floral', 'Kate Spade New York: floral case'], ['ai-ks-sleeves', 'Kate Spade New York: laptop sleeve'], ['ai-pelican', 'Pelican: iPhone case launch']];
 const DF_MG = [['mg-podosphere', 'Explainer'], ['mg-vision-ai', 'Product explainer'], ['mg-never-slow', 'Kinetic type'], ['mg-security', '3D motion'], ['mg-it-team', 'Character animation'], ['mg-business', 'Motion graphics']];
 const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-mock-morgan', 'Kate Spade NY', 'Morgan wallets page'], ['ui-mock-pelican', 'Pelican', 'iPhone brand page'], ['ui-mock-pouch', 'Case-Mate', 'Waterproof pouch page']];
@@ -80,8 +82,9 @@ function homeBody() {
 <section class="hx hxc" aria-labelledby="h1">
   <div class="hxc-bg" aria-hidden="true"><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
   <div class="wrap hxc-in">
-    <h1 id="h1" aria-label="We design for the moment people decide.">We design for the moment <span class="cw-l">people <span class="cw" aria-hidden="true" data-cw="decide.|notice.|trust.|choose.|commit.|buy.|return." data-cc="#ffffff|#9ec9e6|#e7b494|#b9d8a8|#c9b8ea|#f2c6a0|#a9dcd0"><span class="cw-in">decide.</span></span></span></h1>
-    <a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a>
+    <h1 id="h1">We design for the moment people decide.</h1>
+    <p class="hxc-sub">A behavioural science and consumer insights consultancy. We find why customers hesitate, then build the fix.</p>
+    <div class="hxc-ctas"><a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a><a class="hxc-chk" href="/check/">Take the 2-minute hesitation check ${arr}</a></div>
   </div>
 </section>
   <div class="sh-reel">
@@ -95,9 +98,9 @@ function homeBody() {
     </div>
   </div>
   <div class="sh-slides">
-    <article class="sh-s"><p class="k mono">01 &nbsp;/&nbsp; The number</p><h2>Every business has a number <em>it wants to move.</em></h2><p>But numbers don’t make decisions. People do.</p></article>
-    <article class="sh-s"><p class="k mono">02 &nbsp;/&nbsp; The behaviour</p><h2>So we start with behaviour, <em>not the brief.</em></h2><p>We observe how people really decide, and find the moment they hesitate.</p></article>
-    <article class="sh-s"><p class="k mono">03 &nbsp;/&nbsp; The change</p><h2>Then we design the change <em>that moves them.</em></h2><p>Strategy, design, technology and film, shaped by behavioural science.</p><a class="btn-amber" href="/contact/">Book a call <span class="arr" aria-hidden="true">→</span></a></article>
+    <article class="sh-s"><p class="k mono">The number</p><h2>Every business has a number <em>it wants to move.</em></h2><p>But numbers don’t make decisions. People do.</p></article>
+    <article class="sh-s"><p class="k mono">The behaviour</p><h2>So we start with behaviour, <em>not the brief.</em></h2><p>We observe how people really decide, and find the moment they hesitate.</p></article>
+    <article class="sh-s"><p class="k mono">The change</p><h2>Then we design the change <em>that moves them.</em></h2><p>Strategy, design, technology and film, shaped by behavioural science.</p><a class="btn-amber" href="/contact/">Book a call <span class="arr" aria-hidden="true">→</span></a></article>
   </div>
   <div class="sh-dots" role="group" aria-label="Hero slides"><button type="button" aria-label="Slide 1: hero image"><i></i></button><button type="button" aria-label="Slide 2"><i></i></button><button type="button" aria-label="Slide 3"><i></i></button><button type="button" aria-label="Slide 4"><i></i></button></div>
 </div>
@@ -140,14 +143,9 @@ function homeBody() {
 <!-- CLIENTS -->
 <section class="clients" aria-labelledby="cl-h">
   <div class="wrap">
-    <p class="mono c-muted rv">Worked with</p>
-    <h2 id="cl-h" class="rv" style="--d:1">Brands that <span style="color:var(--muted-2)">behave.</span></h2>
-  </div>
-  <div class="lw rv" style="--d:2">
-    ${[0, 1].map(r => { const row = clients.filter((_, i) => i % 2 === r); return `<div class="lw-row" style="--n:${row.length}"><ul class="lw-track">${[0, 1].map(k => row.map(c => logoTile(c, k)).join('')).join('')}</ul></div>`; }).join('\n    ')}
-  </div>
-  <div class="wrap">
-    <p class="fine">${esc(CL.note)}</p>
+    <p class="mono c-muted rv">Clients</p>
+    <h2 id="cl-h" class="rv" style="--d:1">Brands we have worked with.</h2>
+    <ul class="cl2-grid rv" style="--d:2">${clients.slice(0, 18).map(c => logoTile(c, false)).join('')}</ul>
   </div>
 </section>
 
@@ -253,7 +251,7 @@ function homeBody() {
     <p class="dcap-sub rv" style="--d:1">Every ad, film and page starts with one question: what makes someone stop, trust and choose? We answer it first, then design for that moment.</p>
   </div>
   <div class="dx" data-dx>
-    <div class="wrap dx-head"><p class="dx-lbl"><b>01</b> Ads</p><h3 class="dx-t">Stop the scroll. Start the story.</h3></div>
+    <div class="wrap dx-head"><p class="dx-lbl">Ads</p><h3 class="dx-t">Stop the scroll. Start the story.</h3></div>
 
     <div class="dx-panel" id="dxp-ads">
       <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
@@ -265,7 +263,7 @@ function homeBody() {
     </div>
 
     <div class="dx-panel dx-film" id="dxp-film">
-      <div class="wrap dx-head"><p class="dx-lbl"><b>02</b> Motion and AI films</p><h3 class="dx-t">Motion that evokes emotion.</h3></div>
+      <div class="wrap dx-head"><p class="dx-lbl">Motion and AI films</p><h3 class="dx-t">Motion that evokes emotion.</h3></div>
       <div class="wrap df" data-df>
         <figure class="df-reel"><video data-src="/assets/video/dc/showreel-v3.mp4" poster="/assets/video/dc/showreel.webp" muted loop playsinline preload="none" aria-label="Design showreel: ad creatives, UI/UX, motion and AI work"></video><figcaption>Showreel</figcaption></figure>
         <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
@@ -275,7 +273,7 @@ function homeBody() {
     </div>
 
     <div class="dx-panel dx-film" id="dxp-web">
-      <div class="wrap dx-head"><p class="dx-lbl"><b>03</b> Websites and UI/UX</p><h3 class="dx-t">Pages that turn visits into decisions.</h3></div>
+      <div class="wrap dx-head"><p class="dx-lbl">Websites and UI/UX</p><h3 class="dx-t">Pages that turn visits into decisions.</h3></div>
       <div class="wrap dv" data-dv>
         <div class="dv-stage">
           <figure class="dv-laptop"><div class="dv-lid"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-web.webp" alt="${esc(DV[0][1])}: desktop page" loading="lazy" decoding="async"></div></div><div class="dv-base"></div></figure>
@@ -332,6 +330,29 @@ function homeBody() {
       <div class="rv" style="--d:2"><h3>You may not need more automation.</h3><p>The workflow itself may need reconsidering first.</p></div>
     </div>
     <div class="matters rv"><span class="sq" aria-hidden="true"></span><div><p>We size the intervention to the problem.</p><p class="serif">We look for the one that matters.</p></div></div>
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section class="hw" aria-labelledby="hw-h">
+  <div class="wrap">
+    <div class="hw-head"><div><p class="mono c-muted rv">Selected work</p><h2 id="hw-h" class="rv" style="--d:1">Three problems we solved, and how.</h2></div><a class="link rv" href="/case-studies/">See all our work ${arr}</a></div>
+    <div class="hw-grid">${HW.map((c, i) => `<a class="hw-card rv" style="--d:${i}" href="/case-studies/${c.slug}/">
+      <span class="hw-im"><img src="${c.hero.src.replace(/\.webp$/, '-800.webp')}" alt="${esc(c.hero.alt)}" loading="lazy"${c.hero.pos ? ` style="object-position:${c.hero.pos}"` : ''}></span>
+      <span class="hw-k">${esc(c.client)}</span>
+      <span class="hw-h">${esc(c.title)}</span>
+      <dl class="hw-dl"><dt>The problem</dt><dd>${esc(c.short.problem)}</dd><dt>The insight</dt><dd class="sigq">${esc(c.insight.line)}</dd><dt>What changed</dt><dd>${esc(c.short.change)}</dd><dt>${c.slug === 'tvs-hlx' ? 'Context' : 'Result'}</dt><dd>${esc(c.short.result)}</dd></dl>
+      <span class="hw-go">Read the case study ${arr}</span>
+    </a>`).join('')}</div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="hm bg-ink" aria-labelledby="hm-h">
+  <div class="wrap">
+    <div class="hm-head"><div><p class="mono c-grey2 rv">How we work</p><h2 id="hm-h" class="rv" style="--d:1">${METHOD_NAME}.</h2></div><p class="hm-lede rv" style="--d:2">One method on every engagement, from the first question to the measured result. It is how a diagnosis turns into a change that pays for itself.</p></div>
+    <ol class="hm-steps">${METHOD.map((m, i) => `<li class="rv" style="--d:${i}"><p class="hm-k">${m.k}</p><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><p class="hm-d"><span>You receive</span>${esc(m.d)}</p></li>`).join('')}</ol>
+    <a class="link rv" href="/method/">How the method works ${arr}</a>
   </div>
 </section>
 
@@ -433,11 +454,11 @@ const blocks = () => {
   homeBody().split(/\n(?=<!-- )/).forEach(b => { const m = b.match(/^<!--\s*(?:\d+b?\s+)?([A-Z][A-Z \-≠]+?)(?::|\s*-->)/); if (m) out[m[1].trim()] = b + '\n'; });
   return out;
 };
-const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'PROOF', 'AI RACE', 'FINAL CTA'];
+const HOME_KEEP = ['HERO', 'CLIENTS', 'SELECTED WORK', 'METHOD', 'BRIEF CHOOSER', 'FINAL CTA'];
 export function home() {
   const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
   const body = HOME_KEEP.map(k => B[k]).join('');
-  return page({ title: 'Cognexa', desc: 'Cognexa combines behavioural science, AI and digital transformation to understand what is really driving a business outcome, before deciding what to change.', path: '/', body, fitFooter: false });
+  return page({ title: 'Cognexa', desc: 'Cognexa is a behavioural science and consumer insights consultancy. We find why customers hesitate, then design and build the fix.', path: '/', body, fitFooter: false });
 }
 export const partnerStrip = () => PT ? `<div class="gx io">
       <div class="gx-stage">

@@ -304,7 +304,7 @@
   const w = window, d = document;
   function bind() {
     const hdr = d.querySelector('.hdr');
-    const onS = () => { hdr && hdr.classList.toggle('scrolled', w.scrollY > 8); const m = d.querySelector('.mcta'); if (m) { const f = d.querySelector('.ftr'); const nearEnd = f && f.getBoundingClientRect().top < w.innerHeight; m.classList.toggle('on', w.scrollY > 480 && !nearEnd && !d.body.classList.contains('menu-open')); } };
+    let lastY = w.scrollY; const onS = () => { const y = w.scrollY, up = y < lastY - 4, down = y > lastY + 4; hdr && hdr.classList.toggle('scrolled', y > 8); const m = d.querySelector('.mcta'); if (m && (up || down || y < 480)) { const f = d.querySelector('.ftr'); const nearEnd = f && f.getBoundingClientRect().top < w.innerHeight; m.classList.toggle('on', y > 480 && up && !nearEnd && !d.body.classList.contains('menu-open')); } if (up || down) lastY = y; };
     w.addEventListener('scroll', onS, { passive: true }); onS();
     d.querySelectorAll('.vfacade:not([data-b])').forEach(b => { b.dataset.b = 1; b.addEventListener('click', () => { const f = d.createElement('iframe'); f.src = b.dataset.embed; f.title = b.getAttribute('aria-label') || 'Video'; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.loading = 'lazy'; b.replaceWith(f); }); });
     d.querySelectorAll('[data-mcollapse]:not([data-b])').forEach(c => {
@@ -1305,17 +1305,14 @@ void main(){
   kick();
 })();
 
-/* Highlighted behave/behaviour words in headlines: same typeface, colour fades slowly between four tones */
+/* Highlighted behave/behaviour words in headlines are static (styled in CSS) */
+
+
+
+/* reduced motion: stop autoplaying, looping video */
 (() => {
-  const hosts = [...document.querySelectorAll('h1 .sig, h2 .sig')]; if (!hosts.length) return;
-  const onDark = ['#f5a624', '#ff6b4a', '#7aa2ff', '#3fd1c0'];
-  const onLight = ['#c27a00', '#e0482a', '#2f5bea', '#0a8f80'];
-  const isDark = el => { for (let n = el; n && n !== document.documentElement; n = n.parentElement) { const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g); if (m && (m.length < 4 || +m[3] > 0.5)) return (.299 * m[0] + .587 * m[1] + .114 * m[2]) < 140; } return false; };
-  const items = hosts.map((el, k) => ({ el, k, pal: isDark(el) ? onDark : onLight }));
-  const paint = i => items.forEach(it => it.el.style.setProperty('color', it.pal[(i + it.k) % 4], 'important'));
-  items.forEach(it => it.el.style.transition = 'color .9s ease');
-  let i = 0; paint(i);
-  setInterval(() => paint(++i), 1800);
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)'); if (!mq.matches) return;
+  const stop = () => document.querySelectorAll('video[autoplay], video[loop]').forEach(v => { v.removeAttribute('autoplay'); v.loop = false; try { v.pause(); } catch (e) {} });
+  stop(); document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO' && !e.target.dataset.userPlay) e.target.pause(); }, true);
+  document.addEventListener('click', e => { const v = e.target.closest && e.target.closest('.cbf-facade,.bf-sound,.vfacade'); if (v) document.querySelectorAll('video').forEach(x => x.dataset.userPlay = 1); }, true);
 })();
-
-

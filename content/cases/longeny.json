@@ -87,5 +87,10 @@
     "consulting",
     "digital-marketing"
   ],
-  "industryLink": "healthcare"
+  "industryLink": "healthcare",
+  "short": {
+    "problem": "Interest in longevity was rising, but trust and action were not keeping pace.",
+    "change": "Mindset-based personas and positioning beyond generic supplement marketing.",
+    "result": "A clearer proposition for each type of longevity consumer."
+  }
 }

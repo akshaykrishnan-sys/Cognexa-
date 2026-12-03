@@ -83,5 +83,10 @@
     "consulting",
     "digital-marketing"
   ],
-  "industryLink": "healthcare"
+  "industryLink": "healthcare",
+  "short": {
+    "problem": "In a crowded category, every brand was making the same promise.",
+    "change": "Personas, positioning around personalised dermatological care, and messaging by audience.",
+    "result": "A distinct position built on what different consumers want from their skin care."
+  }
 }

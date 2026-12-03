@@ -3,6 +3,8 @@ import { VERTS } from './data-verticals.mjs';
 import { SVCS } from './data-services.mjs';
 import { collection, readJSON } from './content.mjs';
 import { relatedCards, readingFor } from './articles.mjs';
+import { METHOD, METHOD_NAME, OFFERS } from './method.mjs';
+import { homeMoved } from './home.mjs';
 const SITE_URL = readJSON('settings/site.json').url;
 
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -32,12 +34,22 @@ function oHero({ crumb, h, pathNodes, legend = true, foot = 'SAME DECISION. DIFF
 </section>`;
 }
 
-const secHead = (label, h, dark) => `<div class="sech"><p class="secl rv ${dark ? 'c-grey' : 'c-muted'}">${label}</p><h2 class="h-sec-s rv" style="--d:1">${esc(h)}</h2></div>`;
+const tcase = (x) => String(x).split(' ').map((w, i) => /^[A-Z&/]{1,3}$/.test(w) ? w : i ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+const quiet = (l) => { const t = String(l).replace(/^\s*\d+(?:&nbsp;|\s)*\/(?:&nbsp;|\s)*/, '').trim(); return t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t; };
+const secHead = (label, h, dark) => `<div class="sech"><p class="secl rv ${dark ? 'c-grey' : 'c-muted'}">${quiet(label)}</p><h2 class="h-sec-s rv" style="--d:1">${esc(h)}</h2></div>`;
 
 function faq(items) {
   return `<div class="faq">${items.map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>`;
 }
 
+function calm(h, p, href = '/contact/') {
+  return `<section class="ccta" aria-labelledby="cc-h"><div class="wrap"><div class="in">
+    <h2 id="cc-h" class="rv">${esc(h)}</h2>
+    <p class="rv" style="--d:1">${esc(p)}</p>
+    <div class="ctas rv" style="--d:2"><a class="btn" href="${href}">${withArr(CTA)}</a></div>
+    <p class="mc rv" style="--d:3">${CTA_SUB}</p>
+  </div></div></section>`;
+}
 function closingCta(c, btn, href = '/contact/') {
   return `<section class="ccta" aria-labelledby="cc-h">
   ${c.img ? `<img class="par" data-par="0.06" src="${img(c.img)}" alt="" loading="lazy">` : ''}
@@ -61,90 +73,99 @@ const icons = {
 const SVC_LINK = { 'LANDING PAGE DESIGN': 'ux-design', 'CRO': 'digital-marketing', 'UX AUDITS': 'ux-design', 'E-COMMERCE DEV': 'web-development', 'SEARCH ADS': 'paid-media', 'RETARGETING': 'paid-media', 'CREATIVE TESTING': 'paid-media', 'EMAIL & AUTOMATION': 'digital-marketing', 'ANALYTICS': 'digital-marketing', 'PRODUCT DEMOS': 'video-creation', 'TESTIMONIAL VIDEOS': 'video-creation', 'BRAND POSITIONING': 'consulting', 'SALES ENABLEMENT': 'consulting', 'CASE FILMS': 'corporate-films', 'ONBOARDING DESIGN': 'ux-design', 'PRICING PAGE DESIGN': 'ux-design', 'TESTING': 'ux-design', 'APP STORE DESIGN': 'ux-design', 'LIFECYCLE EMAIL': 'digital-marketing', 'PUSH & EMAIL': 'digital-marketing', 'EXPLAINER FILMS': 'video-creation', 'CONTENT DESIGN': 'ux-design' };
 const svcHref = (x) => { const k = Object.keys(SVC_LINK).find(k => x.toUpperCase().includes(k)) ; return `/services/${SVC_LINK[k] || (/FILM|VIDEO/.test(x.toUpperCase()) ? 'video-creation' : /ADS|MEDIA/.test(x.toUpperCase()) ? 'paid-media' : /EMAIL|SEO|SOCIAL|CONTENT|ANALYTIC/.test(x.toUpperCase()) ? 'digital-marketing' : /APP|DEV|PORTAL|BUILD/.test(x.toUpperCase()) ? 'web-development' : 'ux-design')}/`; };
 
+const ALL_CASES = () => collection('cases').filter(c => c.published);
+const caseRow = (list) => `<div class="hw-grid">${list.map((c, i) => `<a class="hw-card rv" style="--d:${i}" href="/case-studies/${c.slug}/">
+      <span class="hw-im"><img src="${c.hero.src.replace(/\.webp$/, '-800.webp')}" alt="${esc(c.hero.alt)}" loading="lazy"${c.hero.pos ? ` style="object-position:${c.hero.pos}"` : ''}></span>
+      <span class="hw-k">${esc(c.client)}</span><span class="hw-h">${esc(c.title)}</span>
+      <dl class="hw-dl"><dt>The insight</dt><dd class="sigq">${esc(c.insight.line)}</dd><dt>What changed</dt><dd>${esc(c.short.change)}</dd></dl>
+      <span class="hw-go">Read the case study ${arr}</span></a>`).join('')}</div>`;
+const edHero = ({ crumbs, h1, sub, img: im, alt, ctaHref = '/contact/', ctaTxt = CTA, second }) => `<section class="ed-hero bg-paper" aria-labelledby="hh"><div class="wrap ed-grid">
+  <div class="ed-copy">
+    <p class="mono c-muted rv">${crumbs}</p>
+    <h1 id="hh" class="t-display rv" style="--d:1">${esc(h1)}</h1>
+    <p class="cw-lede rv" style="--d:2">${esc(sub)}</p>
+    <div class="ctas rv" style="--d:3"><a class="btn" href="${ctaHref}">${esc(ctaTxt)} ${arr}</a>${second ? `<a class="link" href="${second[1]}">${esc(second[0])}</a>` : ''}</div>
+  </div>
+  <div class="ed-im rv-img"><img src="${img(im)}" style="${fpos(im)}" alt="${esc(alt)}" fetchpriority="high"></div>
+</div></section>`;
+const methodRows = (lines) => `<ol class="ms">${METHOD.map((m, i) => `<li class="rv" style="--d:${i}"><p class="hm-k">${m.k}</p><p class="ms-h">${esc(m.h)}</p>${lines[i] ? `<p class="ms-d">${esc(lines[i])}</p>` : ''}<p class="ms-r"><span>You receive</span>${esc(m.d)}</p></li>`).join('')}</ol>`;
+const IND_CLOSE = { 'e-commerce': 'Every abandoned cart has a reason. Let us find it.', 'b2b-saas': 'Where does your buying committee stall?', healthcare: 'What makes patients delay the next step?', education: 'Where do learners decide to stop?', fintech: 'What would make your product feel safe to try?' };
+const IND_CASES = { healthcare: ['optiorx', 'us-dermatology-brand', 'longeny'] };
+
 export function vertical(v) {
-  const nodes = v.hero.path.map(([b, s], i) => ({ b, s, cls: i === 3 ? 'warn' : i === 4 ? 'end' : '' }));
+  const real = (IND_CASES[v.slug] || []).map(k => ALL_CASES().find(c => c.slug === k)).filter(Boolean);
   const body = `
-${oHero({ crumb: `INDUSTRIES&nbsp;&nbsp;/&nbsp;&nbsp;${v.crumb}`, h: v.hero, pathNodes: nodes, secondary: ['Check your symptoms', '#symptoms'] })}
+${edHero({ crumbs: `<a href="/industries/">Industries</a> / ${esc(v.name)}`, h1: v.hero.k, sub: v.hero.s, img: v.hero.img, alt: `${v.name}: a person mid-decision`, second: ['Check your symptoms', '#symptoms'] })}
 <section class="sec-m bg-ink" id="symptoms" style="scroll-margin-top:80px"><div class="wrap">
-  ${secHead(`02&nbsp;&nbsp;/&nbsp;&nbsp;${v.mapL}`, v.mapH, true)}
+  ${secHead(v.mapL, v.mapH, true)}
   <p class="sym-intro rv">Tick what you are seeing. We turn it into a brief for your fit call, so the first 15 minutes start on your real problem.</p>
   <form class="symptoms" data-symptoms action="/contact/" method="get">
-  <div class="map-h" aria-hidden="true"><span>WHAT YOU SEE</span><span></span><span>WHAT WE CHANGE</span><span>SERVICES</span></div>
-  ${v.map.map(([p, c, s], i) => `<label class="map-r rv" style="--d:${i}"><span class="p"><input type="checkbox" name="s" value="${esc(p)}"><i aria-hidden="true"></i>${esc(p)}</span><span class="ar" aria-hidden="true">→</span><span class="c">${esc(c)}</span><span class="sv">${s.map(x => `<a class="schip" href="${svcHref(x)}">${esc(x)}</a>`).join('')}</span></label>`).join('')}
+  <div class="map-h" aria-hidden="true"><span>What you see</span><span></span><span>What we change</span><span>Services</span></div>
+  ${v.map.map(([p, c, sv], i) => `<label class="map-r rv" style="--d:${i}"><span class="p"><input type="checkbox" name="s" value="${esc(p)}"><i aria-hidden="true"></i>${esc(p)}</span><span class="ar" aria-hidden="true">→</span><span class="c">${esc(c)}</span><span class="sv">${sv.map(x => `<a class="schip" href="${svcHref(x)}">${esc(tcase(x))}</a>`).join('')}</span></label>`).join('')}
   <div class="sym-go"><p class="sym-count" aria-live="polite">Tick at least one symptom.</p><button class="btn" type="submit" disabled>Add these to my brief ${arr}</button></div>
   </form>
 </div></section>
 <section class="sec-m bg-paper"><div class="wrap">
-  ${secHead('03&nbsp;&nbsp;/&nbsp;&nbsp;BEHAVIOURAL INSIGHTS', v.insightsH)}
-  <div class="cards4">${v.insights.map(([t, h, p], i) => `<article class="icard rv" style="--d:${i}">${icons[['doubt', 'choice', 'loss', 'habit'][i]]}<p class="tg">${t}</p><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div>
+  ${secHead('Behavioural insights', v.insightsH)}
+  <div class="cards4">${v.insights.map(([t, h, p], i) => `<article class="icard rv" style="--d:${i}">${icons[['doubt', 'choice', 'loss', 'habit'][i]]}<p class="tg">${esc(t.charAt(0) + t.slice(1).toLowerCase())}</p><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div>
 </div></section>
-<section class="sec-m bg-paper sec-tight"><div class="wrap">
-  ${secHead('04&nbsp;&nbsp;/&nbsp;&nbsp;HOW AN ENGAGEMENT RUNS', 'Example engagements, and how we measure them')}
-  <div class="grid-3">${v.cases.map(([id, k, h, n, m, lv], i) => `<article class="case rv" style="--d:${i}"><div class="im"><img src="${img(id)}" alt="${esc(h)}" loading="lazy"></div><div class="b"><p class="k">${esc(k)}</p><h3>${esc(h)}</h3><div class="mz"><span>Measured by</span><b>${esc(m)}</b></div><span class="lever lv-${lv}">LEVER: ${lv.toUpperCase()}</span></div></article>`).join('')}</div>
-  <p class="note2">Every engagement agrees one behaviour and its baseline before work starts. <a href="/case-studies/">See our work ${arr}</a></p>
-</div></section>
-<section class="sec-m bg-ink"><div class="wrap">
-  ${secHead('05&nbsp;&nbsp;/&nbsp;&nbsp;WHAT WE BUILD WITH YOU', v.modsH || 'Six ways we help', true)}
-  <div class="mods">${v.mods.map(([h, p], i) => `<article class="mod rv" style="--d:${i % 3}"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div>
-</div></section>
+${real.length ? `<section class="hw bg-paper3"><div class="wrap">
+  <div class="hw-head"><div><p class="mono c-muted rv">Our work in ${esc(v.name.toLowerCase())}</p><h2 class="rv" style="--d:1">What we found, and what changed.</h2></div><a class="link rv" href="/case-studies/">See all our work ${arr}</a></div>
+  ${caseRow(real)}
+</div></section>` : `<section class="sv-method bg-ink"><div class="wrap">
+  <div class="hm-head"><div><p class="mono c-grey2 rv">How we would start</p><h2 class="rv" style="--d:1">${METHOD_NAME}, applied to ${esc(v.name.toLowerCase())}.</h2></div><p class="hm-lede rv" style="--d:2">Most ${esc(v.name.toLowerCase())} engagements begin with a <a href="/services/behavioural-diagnosis/">Behavioural Diagnosis</a> of the one journey where people stall.</p></div>
+  ${methodRows([])}
+</div></section>`}
 <section class="sec-m bg-paper"><div class="wrap">
-  ${secHead('06&nbsp;&nbsp;/&nbsp;&nbsp;QUESTIONS', 'What teams ask first')}
+  ${secHead('What we build with you', v.modsH || 'Six ways we help')}
+  <div class="mods mods-l">${v.mods.map(([h, p], i) => `<article class="mod rv" style="--d:${i % 3}"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div>
+</div></section>
+<section class="sec-m bg-paper3"><div class="wrap">
+  ${secHead('Questions', 'What teams ask first')}
   ${faq(v.faq)}
 </div></section>
 ${readingFor(`/industries/${v.slug}/`).length ? relatedCards(readingFor(`/industries/${v.slug}/`)) : ''}
-${closingCta(v.cta, v.cta.btn)}
+${calm(IND_CLOSE[v.slug] || v.mapH, v.cta.p)}
 `;
   return page({ title: `${v.name} behavioural insights`, desc: v.hero.s, path: `/industries/${v.slug}/`, active: 'industries', body, crumbs: [['Industries', '/industries/'], [v.name, `/industries/${v.slug}/`]], schema: [faqLd(v.faq)] });
 }
 
 /* ---------------- SERVICE PAGE ---------------- */
+const SVC_CLOSE = { consulting: 'Bring us the decision you keep postponing.', 'digital-marketing': 'Where are people losing interest?', 'paid-media': 'Is the spend reaching people who are ready to act?', 'video-creation': 'What should people understand in the first ten seconds?', 'corporate-films': 'What must your buyers believe before they say yes?', 'ux-design': 'Show us the page where people stop.', 'web-development': 'Tell us where the build gets in the way.', 'software-development': 'A tool nobody uses? Start with why.' };
 export function service(s) {
-  const nodes = s.hero.path.map((b, i) => ({ b: `${pad2(i + 1)} - ${b}`, cls: i === 0 ? 'end' : '' }));
-  const short = s.short || s.name;
-  const stepK = ['SIGNAL', 'SYSTEM', 'FRICTION', 'INTERVENE', 'OUTCOME'];
-  const ctaTxt = CTA;
+  const offer = OFFERS.find(o => o.svcs.includes(s.slug)) || OFFERS[0];
+  const real = ALL_CASES().filter(c => (c.services || []).includes(s.slug)).slice(0, 3);
+  const st = s.steps;
   const body = `
-${oHero({ crumb: `SERVICES&nbsp;&nbsp;/&nbsp;&nbsp;${esc(s.crumb)}`, h: { ...s.hero, cta: ctaTxt }, ctaHref: `/contact/?service=${encodeURIComponent(s.name)}`, pathNodes: nodes, legend: false, foot: '8 SERVICES. ONE BEHAVIOURAL BACKBONE.', pw: '1204px', ink: true, secondary: ['See how we work', '#approach'] })}
+${edHero({ crumbs: `<a href="/services/">Services</a> / ${esc(s.name)}`, h1: s.hero.k, sub: s.hero.s, img: s.hero.img, alt: `${s.name}: ${s.hero.k}`, ctaHref: `/contact/?service=${encodeURIComponent(s.name)}`, second: ['See how we apply the method', '#approach'] })}
+<section class="sv-fit bg-paper"><div class="wrap"><p>Part of <a href="/services/#${offer.slug}">${esc(offer.name)}</a>. ${offer.entry ? 'This is where most engagements start.' : `Usually follows a <a href="/services/behavioural-diagnosis/">Behavioural Diagnosis</a>, so we build what the evidence calls for.`}</p></div></section>
 ${s.video?.url ? `<section class="sec-m bg-ink vreel"><div class="wrap"><p class="mono c-grey2 rv">${esc(s.video.title || 'Showreel')}</p>${videoBlock(s.video, { label: 'Play the reel' })}</div></section>` : ''}
-<section class="sec-m bg-paper"><div class="wrap">
-  ${secHead('02&nbsp;&nbsp;/&nbsp;&nbsp;THE PROBLEM', s.problemH)}
-  <div class="pains">${s.pains.map(([h, p], i) => `<article class="pain rv" style="--d:${i}"><p class="k">PROBLEM ${pad2(i + 1)}</p><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')}</div>
+<section class="cw-sec"><div class="wrap cw-g"><h2 class="cw-l rv">The problem</h2><div class="cw-t rv" style="--d:1"><p class="cw-big">${esc(s.problemH)}.</p>
+  <dl class="sv-pains">${s.pains.map(([h, p]) => `<dt>${esc(h)}</dt><dd>${esc(p)}</dd>`).join('')}</dl></div></div></section>
+<section class="sv-method bg-ink" id="approach" style="scroll-margin-top:80px"><div class="wrap">
+  <div class="hm-head"><div><p class="mono c-grey2 rv">How we apply the method</p><h2 class="rv" style="--d:1">${METHOD_NAME}, in ${esc(s.name.toLowerCase())}.</h2></div><p class="hm-lede rv" style="--d:2">${esc(s.lens)}</p></div>
+  ${methodRows([`${st[0]} ${st[1]}`, st[2], st[3], st[4]])}
 </div></section>
-<section class="sec-m bg-black" id="approach"><div class="wrap">
-  ${secHead('03&nbsp;&nbsp;/&nbsp;&nbsp;OUR APPROACH', 'Five steps, in plain language', true)}
-  <div class="steps5 io">${s.steps.map((p, i) => `<div class="step5${i === 3 ? ' hot' : ''}${i === 4 ? ' last' : ''}" style="--i:${i}"><p class="n">${pad2(i + 1)}</p><p class="k">${stepK[i]}</p><p>${esc(p)}</p></div>`).join('')}</div>
+<section class="cw-sec"><div class="wrap cw-g"><h2 class="cw-l rv">What we do</h2>
+  <ul class="sv-list rv" style="--d:1">${s.svcs.map(([h, d, w, o]) => `<li><h3>${esc(h)}</h3><p>${esc(d)}.</p><p class="o">${esc(o)}</p></li>`).join('')}</ul>
 </div></section>
-<section class="sec-m bg-ink"><div class="wrap">
-  ${secHead('04&nbsp;&nbsp;/&nbsp;&nbsp;BEHAVIOURAL ANGLES', 'Two ways of seeing the same work', true)}
-  <div class="views">
-    <article class="view rv"><p class="k c-blue">DATA-DRIVEN VIEW</p><h3>What the data shows</h3><p>${esc(s.views[0])}</p></article>
-    <article class="view rv" style="--d:1"><p class="k c-amber">BRAND-FOCUSED VIEW</p><h3>What the brand signals</h3><p>${esc(s.views[1])}</p></article>
-  </div>
-  <div class="lensbar rv"><p class="mono" style="font-size:12px">Behavioural lens</p><p>${esc(s.lens)}</p></div>
-</div></section>
-<section class="sec-m bg-paper"><div class="wrap">
-  ${secHead('05&nbsp;&nbsp;/&nbsp;&nbsp;EIGHT SERVICES, ONE FLOW', 'What we do, why it works, what you get')}
-  <div class="svcs">${s.svcs.map(([h, d, w, o], i) => `<article class="svc rv" style="--d:${i % 4}"><p class="n">${pad2(i + 1)}</p><h3>${esc(h)}</h3><p class="d">${esc(d)}</p><div class="wo"><small>WHY</small><p>${esc(w)}</p><small>OUTCOME</small><p class="o">${esc(o)}</p></div><a href="/contact/?service=${encodeURIComponent(h)}">GET A PROPOSAL ${arr}</a></article>`).join('')}</div>
-</div></section>
-<section class="sec-m bg-black"><div class="wrap">
-  ${secHead('06&nbsp;&nbsp;/&nbsp;&nbsp;PROOF AND DELIVERABLES', 'What you get, and how it is measured', true)}
-  <div class="deliv">
-    <div class="dlist rv"><p class="k">WHAT YOU GET</p><ul>${s.deliv.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
-    <div class="dcases">${s.cases.map(([k, h, n, m, lv], i) => `<article class="dcase rv" style="--d:${i}"><p class="k">${esc(k)}</p><h3>${esc(h)}</h3><div class="mz"><span>Measured by</span><b>${esc(m)}</b></div><span class="lever lv-${lv}">LEVER: ${lv.toUpperCase()}</span></article>`).join('')}</div>
-  </div>
-  <p class="note2">Example engagements. Each one agrees a single behaviour and its baseline before work starts.</p>
-</div></section>
-<section class="sec-m bg-paper"><div class="wrap">
-  ${secHead('07&nbsp;&nbsp;/&nbsp;&nbsp;PRICING AND QUESTIONS', 'Know the range before the call')}
-  <div class="prices">${['SPRINT', 'PROJECT', 'RETAINER'].map((k, i) => `<div class="price rv${i === 1 ? ' feat' : ''}" style="--d:${i}"><p class="k">${k}</p><b>${esc(s.prices[i])}</b><p>${['Audit and roadmap in 2 to 3 weeks.', 'Build and launch in 2 to 4 months.', 'Ongoing work with monthly reviews.'][i]}</p></div>`).join('')}</div>
+<section class="cw-sec"><div class="wrap cw-g"><h2 class="cw-l rv">What you receive</h2><ul class="dg-recv rv" style="--d:1">${s.deliv.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></section>
+${s.slug === 'digital-marketing' ? homeMoved(['DESIGN CAPABILITIES']).replace('Transformation meets<br><span class="dcap-h2b">Human Behaviour</span>', 'Creative we have made<br><span class="dcap-h2b">for clients</span>') : ''}
+${real.length ? `<section class="hw bg-paper3"><div class="wrap">
+  <div class="hw-head"><div><p class="mono c-muted rv">In our work</p><h2 class="rv" style="--d:1">Where ${esc(s.name.toLowerCase())} played a part.</h2></div><a class="link rv" href="/case-studies/">See all our work ${arr}</a></div>
+  ${caseRow(real)}
+</div></section>` : ''}
+<section class="sv-price bg-paper"><div class="wrap">
+  <div class="sv-price-h"><p class="mono c-muted rv">Pricing and questions</p><h2 class="h-sec-s rv" style="--d:1">Know the range before the call.</h2></div>
+  <div class="sv-price-g">${['Sprint', 'Project', 'Retainer'].map((k, i) => `<div class="rv" style="--d:${i}"><p class="k">${k}</p><b>${esc(s.prices[i])}</b><p>${['Audit and roadmap in 2 to 3 weeks.', 'Build and launch in 2 to 4 months.', 'Ongoing work with monthly reviews.'][i]}</p></div>`).join('')}</div>
+  <p class="cw-small">Indicative ranges in US dollars for ${esc(s.name)}. Ask for a quote in your own currency. Scope and price are confirmed in writing after the fit call.</p>
   ${faq(s.faq)}
 </div></section>
 ${readingFor(`/services/${s.slug}/`).length ? relatedCards(readingFor(`/services/${s.slug}/`)) : ''}
-${closingCta(s.cta, ctaTxt, `/contact/?service=${encodeURIComponent(s.name)}`)}
+${calm(SVC_CLOSE[s.slug] || `Talk to us about ${s.name}.`, s.cta.p, `/contact/?service=${encodeURIComponent(s.name)}`)}
 `;
   return page({ title: s.name, desc: s.hero.s, path: `/services/${s.slug}/`, active: 'services', body, crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`]], schema: [faqLd(s.faq), { '@type': 'Service', name: s.name, description: s.hero.s, provider: { '@id': SITE.url + '/#org' }, areaServed: ['United Kingdom', 'United States', 'India'], hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.svcs.map(([h, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h, description: d } })) } }] });
 }
-
 
 /* ---------------- INDIVIDUAL SERVICE PAGE (64) ---------------- */
 const RELATED = { 'digital-marketing': ['e-commerce', 'b2b-saas', 'education'], 'consulting': ['b2b-saas', 'fintech', 'healthcare'], 'web-development': ['e-commerce', 'education', 'fintech'], 'software-development': ['fintech', 'b2b-saas', 'healthcare'], 'ux-design': ['e-commerce', 'fintech', 'healthcare'], 'video-creation': ['education', 'healthcare', 'b2b-saas'], 'paid-media': ['e-commerce', 'education', 'fintech'], 'corporate-films': ['b2b-saas', 'healthcare', 'education'] };
@@ -233,7 +254,7 @@ export function industriesLanding() {
 ${oHero({ crumb: 'INDUSTRIES', h, pathNodes: nodes, secondary: ['Explore the five industries', '#five'] })}
 <section class="sec-m bg-paper" id="five" style="scroll-margin-top:80px"><div class="wrap">
   ${secHead('02&nbsp;&nbsp;/&nbsp;&nbsp;FIVE INDUSTRIES', 'Where do your buyers hesitate?')}
-  <div class="ind-cards mscroll">${cards.map(([im, slug, k, t, p, n], i) => `<a class="ind-card rv" style="--d:${i % 3}" href="/industries/${slug}/"><div class="im"><img src="${img(im)}" alt="" loading="lazy"></div><div class="bd"><p class="k">${pad2(i + 1)}&nbsp;&nbsp;/&nbsp;&nbsp;${k}</p><h3>${esc(t)}</h3><p>${esc(p)}</p><span class="link">Explore ${esc(n)} ${arr}</span></div></a>`).join('')}</div>
+  <div class="ind-cards mscroll">${cards.map(([im, slug, k, t, p, n], i) => `<a class="ind-card rv" style="--d:${i % 3}" href="/industries/${slug}/"><div class="im"><img src="${img(im)}" alt="" loading="lazy"></div><div class="bd"><p class="k">${esc(tcase(k))}</p><h3>${esc(t)}</h3><p>${esc(p)}</p><span class="link">Explore ${esc(n)} ${arr}</span></div></a>`).join('')}</div>
 </div></section>
 <section class="sec-m bg-ink"><div class="wrap">
   ${secHead('03&nbsp;&nbsp;/&nbsp;&nbsp;HOW DECISIONS DIFFER', 'Same method, different pause.', true)}

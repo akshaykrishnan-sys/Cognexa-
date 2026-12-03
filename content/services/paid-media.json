@@ -1,7 +1,7 @@
 {
   "order": 2,
   "slug": "paid-media",
-  "name": "Ads (Paid Media)",
+  "name": "Paid Media",
   "short": "Ads",
   "crumb": "ADS (PAID MEDIA)",
   "sys": "growth",
@@ -212,7 +212,7 @@
     "p": "A 15 minute fit call. We bring a first read of where your ads lose people."
   },
   "nav": {
-    "label": "Ads (Paid Media)",
+    "label": "Paid Media",
     "tagline": "Spend that follows evidence"
   }
 }

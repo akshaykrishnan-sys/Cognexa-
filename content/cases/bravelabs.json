@@ -79,5 +79,10 @@
     "consulting",
     "digital-marketing"
   ],
-  "industryLink": null
+  "industryLink": null,
+  "short": {
+    "problem": "Broad, generalist marketing that spoke to everyone and convinced few.",
+    "change": "Behaviour-based segments and specialised positioning and messaging.",
+    "result": "A more focused, audience-led approach to communication and strategy."
+  }
 }

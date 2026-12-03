@@ -12,8 +12,8 @@
     },
     {
       "path": "/services/",
-      "title": "CRO, UX, Marketing & Software Services | Cognexa",
-      "description": "Behavioral science applied to CRO, UX design, performance marketing, paid media, web and software development, and video production for UK and US brands."
+      "title": "Services: Behavioural Diagnosis, Redesign and Growth | Cognexa",
+      "description": "Three ways to work with Cognexa: a Behavioural Diagnosis, experience and conversion redesign, and growth and creative execution. One method."
     },
     {
       "path": "/industries/e-commerce/",
@@ -229,6 +229,16 @@
       "path": "/thinking/ai-in-consumer-research/",
       "title": "AI in Consumer Research: What to Automate | Cognexa",
       "description": "How to use AI in consumer research: what to automate, what to keep human, what synthetic respondents can and cannot do, and a trustworthy workflow."
+    },
+    {
+      "path": "/services/behavioural-diagnosis/",
+      "title": "Behavioural Diagnosis: Find Why Customers Hesitate | Cognexa",
+      "description": "A fixed-scope behavioural diagnosis of one journey, product or process: where customers stall, why, and a prioritised plan to fix it."
+    },
+    {
+      "path": "/method/",
+      "title": "The Decision Moment Method: How We Work | Cognexa",
+      "description": "Find the moment people hesitate, frame why, make the change, move the number. The four-stage behavioural method behind every Cognexa engagement."
     }
   ]
 }
