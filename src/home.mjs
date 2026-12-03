@@ -72,6 +72,7 @@ const DF_MG = [['mg-podosphere', 'Explainer'], ['mg-vision-ai', 'Product explain
 const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-mock-morgan', 'Kate Spade NY', 'Morgan wallets page'], ['ui-mock-pelican', 'Pelican', 'iPhone brand page'], ['ui-mock-pouch', 'Case-Mate', 'Waterproof pouch page']];
 const DC_KS = ['ks-sleeve-1', 'ks-sleeve-7', 'ks-navratri-0', 'ks-exclusive-1', 'ks-baddie-2', 'ks-carousel-3', 'ks-sleeve-2', 'ks-navratri-2', 'ks-sleeve-3', 'ks-exclusive-3', 'ks-carousel-1', 'ks-baddie-1', 'ks-sleeve-5', 'ks-exclusive-4'];
 const DC_CX = [['cx-better-butchers', 'The Better Butchers'], ['cx-chimney-fire', 'Chimney Fire Coffee'], ['cx-base-culture', 'Base Culture'], ['cx-busy-brains', 'Busy Brains'], ['cx-plonty', 'Plonty'], ['cx-faircode', 'Faircode'], ['cx-lanes', 'Lanes'], ['cx-ugly-face', 'Ugly Face'], ['cx-collide', 'Collide'], ['cx-bohempia', 'Bohempia'], ['cx-vgan', 'VGAN Chocolate'], ['cx-maison-celia', 'Maison Celia'], ['cx-noomf', 'Noomf'], ['cx-mach', 'Mach'], ['cx-blanc-bloc', 'Blanc Bloc'], ['cx-aliange', 'Aliange'], ['cx-mycogenius', 'Mycogenius'], ['cx-magnolia-soap', 'Magnolia Soap'], ['cx-flower-bar', 'The Flower Bar Co'], ['cx-lyons-leather', 'Lyons Leather Co']];
+const WG = [['faircode-1', 'Faircode', 1], ['cx-maison-celia', 'Maison Celia'], ['ks-sleeve-7', 'Kate Spade New York'], ['cx-collide', 'Collide'], ['cx-noomf', 'Noomf'], ['faircode-2', 'Faircode', 1], ['ks-baddie-1', 'Kate Spade New York'], ['cx-chimney-fire', 'Chimney Fire Coffee'], ['cx-aliange', 'Aliange'], ['cx-mycogenius', 'Mycogenius'], ['faircode-3', 'Faircode', 1], ['ks-navratri-0', 'Kate Spade New York'], ['cx-blanc-bloc', 'Blanc Bloc'], ['cx-plonty', 'Plonty'], ['cx-bohempia', 'Bohempia'], ['faircode-4', 'Faircode', 1], ['ks-carousel-3', 'Kate Spade New York'], ['cx-vgan', 'VGAN Chocolate'], ['ks-sleeve-3', 'Kate Spade New York'], ['ks-baddie-2', 'Kate Spade New York']];
 const DC_SOC = ['soc-agora', 'soc-turbo', 'soc-smarthop', 'soc-lightphone', 'soc-alphaloops', 'soc-when', 'soc-appendix', 'soc-aven', 'soc-afanotes', 'soc-trixel', 'soc-zana', 'soc-flex', 'soc-sereneaid', 'soc-lupa', 'soc-pug', 'soc-econnex'];
 function homeBody() {
   const body = `
@@ -255,12 +256,12 @@ function homeBody() {
     <div class="wrap dx-head"><p class="dx-lbl"><b>01</b> Ads</p><h3 class="dx-t">Stop the scroll. Start the story.</h3></div>
 
     <div class="dx-panel" id="dxp-ads">
-      <div class="dcf" data-dcf data-start="2" role="region" aria-roledescription="carousel" aria-label="Meta ads for Cognexa clients">
-        <div class="dcf-stage"><ul class="dcf-ring">${DC_CX.map(([f, b], i) => `<li class="dcf-card" data-i="${i}"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: Meta ad" width="900" height="1122" loading="lazy" decoding="async" draggable="false"><i class="dcf-shade"></i></li>`).join('')}</ul></div>
+      <div class="wg" data-wg role="region" aria-roledescription="carousel" aria-label="Selected ads and social creative for Cognexa clients">
+        <div class="wg-stage"><div class="wg-ring">${WG.map(([f, b, sq], i) => `<button type="button" class="wg-card${sq ? ' sq' : ''}" data-t="${esc(b)}" data-src="/assets/img/dc/${f}.webp" aria-label="${esc(b)}: open full size"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: ad creative" loading="lazy" decoding="async" draggable="false"></button>`).join('')}</div></div>
+        <div class="wrap wg-bar"><p class="wg-cap" aria-live="polite"></p><p class="wg-hint">Drag to browse. Select to open.</p><div class="wg-nav"><button type="button" class="wg-prev" aria-label="Previous">&larr;</button><button type="button" class="wg-next" aria-label="Next">&rarr;</button></div></div>
       </div>
-      <div class="dcap-rows" aria-label="More ad and social creatives">
-        ${[[DC_KS, 'p'], [DC_SOC, 's']].map(([row, k]) => `<div class="dcap-row dcap-${k}" style="--n:${row.length}"><ul class="dcap-track">${[0, 1].map(d => row.map(f => `<li${d ? ' aria-hidden="true"' : ''}><img src="/assets/img/dc/${f}.webp" alt="${d ? '' : 'Ad creative'}" loading="lazy"></li>`).join('')).join('')}</ul></div>`).join('')}
-      </div>
+      <dialog class="wg-lb" aria-label="Creative, full size"><img alt=""><button type="button" class="wg-x" aria-label="Close">&times;</button></dialog>
+    </div>
     </div>
 
     <div class="dx-panel dx-film" id="dxp-film">

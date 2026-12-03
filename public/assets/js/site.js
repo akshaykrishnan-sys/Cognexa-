@@ -1307,3 +1307,44 @@ void main(){
 
 /* Highlighted behave/behaviour words in headlines are static (styled in CSS) */
 
+
+/* work gallery: a 3D ring that turns slowly, can be dragged or stepped, and opens a piece full size */
+(() => {
+  document.querySelectorAll('[data-wg]').forEach(root => {
+    const stage = root.querySelector('.wg-stage'), ring = root.querySelector('.wg-ring'), cards = [...ring.children], n = cards.length, step = 360 / n;
+    const cap = root.querySelector('.wg-cap'), lb = root.parentElement.querySelector('.wg-lb');
+    let rot = 0, vel = 0, target = null, drag = false, moved = 0, lastX = 0, idleUntil = 0, visible = true, hover = false, radius = 0;
+    const layout = () => { const w = cards.reduce((a, c) => a + c.offsetWidth, 0) / n; radius = Math.round((w * 1.12) / (2 * Math.tan(Math.PI / n))); ring.style.setProperty('--r', radius + 'px'); cards.forEach((c, i) => c.style.setProperty('--a', i * step + 'deg')); };
+    layout(); addEventListener('resize', layout);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting)).observe(root);
+    stage.addEventListener('mouseenter', () => hover = true); stage.addEventListener('mouseleave', () => hover = false);
+    const go = d => { target = Math.round(rot / step) * step - d * step; idleUntil = Date.now() + 5000; };
+    root.querySelector('.wg-prev').addEventListener('click', () => go(-1));
+    root.querySelector('.wg-next').addEventListener('click', () => go(1));
+    stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+    stage.addEventListener('pointerdown', e => { drag = true; moved = 0; lastX = e.clientX; target = null; vel = 0; stage.classList.add('is-drag'); });
+    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); rot += dx * 0.16; vel = dx * 0.16; });
+    addEventListener('pointerup', () => { if (!drag) return; drag = false; stage.classList.remove('is-drag'); idleUntil = Date.now() + 4000; target = Math.round((rot + vel * 8) / step) * step; });
+    cards.forEach(c => c.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); return; } if (lb && lb.showModal) { lb.querySelector('img').src = c.dataset.src; lb.querySelector('img').alt = c.dataset.t + ': ad creative, full size'; lb.showModal(); } }));
+    if (lb) { lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.wg-x')) lb.close(); }); }
+    let shown = -1;
+    const frame = () => {
+      if (!drag) {
+        if (target !== null) { rot += (target - rot) * 0.1; if (Math.abs(target - rot) < 0.05) { rot = target; target = null; } }
+        else if (visible && !hover && Date.now() > idleUntil) rot -= 0.05;
+      }
+      ring.style.transform = `translateZ(${-radius}px) rotateY(${rot}deg)`;
+      let best = 0, bd = 999;
+      cards.forEach((c, i) => {
+        const a = ((i * step + rot) % 360 + 540) % 360 - 180, d = Math.abs(a);
+        if (d < bd) { bd = d; best = i; }
+        c.style.opacity = d > 110 ? 0 : (1 - Math.max(0, d - 18) / 92 * 0.9).toFixed(3);
+        c.style.filter = `brightness(${(1 - Math.min(d, 100) / 100 * 0.5).toFixed(3)})`;
+        c.tabIndex = d < step / 2 ? 0 : -1; c.style.pointerEvents = d < 60 ? 'auto' : 'none';
+      });
+      if (best !== shown && cap) { shown = best; cap.textContent = `${cards[best].dataset.t}, ${best + 1} of ${n}`; }
+      requestAnimationFrame(frame);
+    };
+    stage.tabIndex = 0; requestAnimationFrame(frame);
+  });
+})();
