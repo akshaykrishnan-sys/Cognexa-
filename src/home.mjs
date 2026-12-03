@@ -73,6 +73,14 @@ const DC_MK = [['ui-mock-devin', 'Kate Spade NY', 'Devin clutch page'], ['ui-moc
 const DC_KS = ['ks-sleeve-1', 'ks-sleeve-7', 'ks-navratri-0', 'ks-exclusive-1', 'ks-baddie-2', 'ks-carousel-3', 'ks-sleeve-2', 'ks-navratri-2', 'ks-sleeve-3', 'ks-exclusive-3', 'ks-carousel-1', 'ks-baddie-1', 'ks-sleeve-5', 'ks-exclusive-4'];
 const DC_CX = [['cx-better-butchers', 'The Better Butchers'], ['cx-chimney-fire', 'Chimney Fire Coffee'], ['cx-base-culture', 'Base Culture'], ['cx-busy-brains', 'Busy Brains'], ['cx-plonty', 'Plonty'], ['cx-faircode', 'Faircode'], ['cx-lanes', 'Lanes'], ['cx-ugly-face', 'Ugly Face'], ['cx-collide', 'Collide'], ['cx-bohempia', 'Bohempia'], ['cx-vgan', 'VGAN Chocolate'], ['cx-maison-celia', 'Maison Celia'], ['cx-noomf', 'Noomf'], ['cx-mach', 'Mach'], ['cx-blanc-bloc', 'Blanc Bloc'], ['cx-aliange', 'Aliange'], ['cx-mycogenius', 'Mycogenius'], ['cx-magnolia-soap', 'Magnolia Soap'], ['cx-flower-bar', 'The Flower Bar Co'], ['cx-lyons-leather', 'Lyons Leather Co']];
 const WG = [['faircode-1', 'Faircode', 1], ['cx-maison-celia', 'Maison Celia'], ['ks-sleeve-7', 'Kate Spade New York'], ['cx-collide', 'Collide'], ['cx-noomf', 'Noomf'], ['faircode-2', 'Faircode', 1], ['ks-baddie-1', 'Kate Spade New York'], ['cx-chimney-fire', 'Chimney Fire Coffee'], ['cx-aliange', 'Aliange'], ['cx-mycogenius', 'Mycogenius'], ['faircode-3', 'Faircode', 1], ['ks-navratri-0', 'Kate Spade New York'], ['cx-blanc-bloc', 'Blanc Bloc'], ['cx-plonty', 'Plonty'], ['cx-bohempia', 'Bohempia'], ['faircode-4', 'Faircode', 1], ['ks-carousel-3', 'Kate Spade New York'], ['cx-vgan', 'VGAN Chocolate'], ['ks-sleeve-3', 'Kate Spade New York'], ['ks-baddie-2', 'Kate Spade New York']];
+const SC_ADS = ['faircode-1', 'cx-maison-celia', 'ks-sleeve-7', 'cx-collide', 'cx-noomf', 'ks-baddie-1', 'faircode-2', 'cx-chimney-fire', 'cx-aliange', 'cx-mycogenius', 'ks-navratri-0', 'cx-blanc-bloc', 'faircode-3', 'cx-plonty', 'cx-bohempia', 'ks-carousel-3', 'cx-vgan', 'ks-sleeve-3', 'faircode-4', 'ks-baddie-2', 'cx-aliange', 'cx-base-culture', 'cx-better-butchers', 'cx-busy-brains', 'cx-faircode', 'cx-flower-bar', 'cx-lanes', 'cx-lyons-leather', 'cx-mach', 'cx-magnolia-soap', 'cx-ugly-face', 'ks-carousel-1', 'ks-exclusive-1', 'ks-exclusive-3', 'ks-exclusive-4', 'ks-navratri-2', 'ks-sleeve-1', 'ks-sleeve-2', 'ks-sleeve-5', 'soc-lightphone', 'soc-turbo', 'soc-agora', 'soc-trixel', 'soc-when', 'soc-afanotes', 'soc-smarthop', 'soc-flex', 'soc-zana', 'soc-alphaloops', 'soc-appendix', 'soc-aven', 'soc-econnex', 'soc-lupa', 'soc-pug', 'soc-sereneaid'].filter((x, i, a) => a.indexOf(x) === i);
+const SC_VID = [['showreel-v3', 'showreel'], ['ai-ks-tortoise'], ['ai-ks-floral'], ['ai-ks-sleeves'], ['ai-pelican'], ['mg-podosphere'], ['mg-vision-ai'], ['mg-never-slow'], ['mg-security'], ['mg-it-team'], ['mg-business'], ['saas-1'], ['saas-2'], ['saas-3']];
+const wh = (src) => { const d = dims(src) || [1, 1]; return { w: d[0], h: d[1] }; };
+const SC_DATA = { collections: [
+  { id: 'ads', name: 'Advertising and social', short: 'Advertising', items: SC_ADS.map(f => ({ src: `/assets/img/dc/${f}.webp`, ...wh(`/assets/img/dc/${f}.webp`) })) },
+  { id: 'motion', name: 'Motion and film', short: 'Motion', items: SC_VID.map(([v, pst]) => ({ src: `/assets/video/dc/${v}.mp4`, poster: `/assets/video/dc/${pst || v}.webp`, ...wh(`/assets/video/dc/${pst || v}.webp`) })) },
+  { id: 'web', name: 'Websites and digital experiences', short: 'Websites', items: DV.map(([k, , t]) => ({ web: `/assets/img/ui/${k}-web.webp`, mob: `/assets/img/ui/${k}-mob.webp`, title: t })) },
+] };
 const DC_SOC = ['soc-agora', 'soc-turbo', 'soc-smarthop', 'soc-lightphone', 'soc-alphaloops', 'soc-when', 'soc-appendix', 'soc-aven', 'soc-afanotes', 'soc-trixel', 'soc-zana', 'soc-flex', 'soc-sereneaid', 'soc-lupa', 'soc-pug', 'soc-econnex'];
 function homeBody() {
   const body = `
@@ -245,50 +253,20 @@ function homeBody() {
   </div>
 </section>
 
-<!-- DESIGN CAPABILITIES: Dhiren Sharma's work for Cognexa clients (assets only) -->
-<section class="dcap" aria-labelledby="dc-h">
-  <div class="wrap dcap-head">
-    <p class="mono dcap-k">Selected work</p>
-    <h2 id="dc-h" class="rv">Transformation meets<br><span class="dcap-h2b">Human Behaviour</span></h2>
-    <p class="dcap-sub rv" style="--d:1">Every ad, film and page starts with one question: what makes someone stop, trust and choose? We answer it first, then design for that moment.</p>
-  </div>
-  <div class="dx" data-dx>
-    <div class="wrap dx-head"><p class="dx-lbl"><b>01</b> Ads</p><h3 class="dx-t">Stop the scroll. Start the story.</h3></div>
-
-    <div class="dx-panel" id="dxp-ads">
-      <div class="wg" data-wg role="region" aria-roledescription="carousel" aria-label="Selected ads and social creative for Cognexa clients">
-        <div class="wg-stage"><div class="wg-ring">${WG.map(([f, b, sq], i) => `<button type="button" class="wg-card${sq ? ' sq' : ''}" data-t="${esc(b)}" data-src="/assets/img/dc/${f}.webp" aria-label="${esc(b)}: open full size"><img src="/assets/img/dc/${f}.webp" alt="${esc(b)}: ad creative" loading="lazy" decoding="async" draggable="false"></button>`).join('')}</div></div>
-        <div class="wrap wg-bar"><p class="wg-cap" aria-live="polite"></p><p class="wg-hint">Drag to browse. Select to open.</p><div class="wg-nav"><button type="button" class="wg-prev" aria-label="Previous">&larr;</button><button type="button" class="wg-next" aria-label="Next">&rarr;</button></div></div>
-      </div>
-      <dialog class="wg-lb" aria-label="Creative, full size"><img alt=""><button type="button" class="wg-x" aria-label="Close">&times;</button></dialog>
-    </div>
-    </div>
-
-    <div class="dx-panel dx-film" id="dxp-film">
-      <div class="wrap dx-head"><p class="dx-lbl"><b>02</b> Motion and AI films</p><h3 class="dx-t">Motion that evokes emotion.</h3></div>
-      <div class="wrap df" data-df>
-        <figure class="df-reel"><video data-src="/assets/video/dc/showreel-v3.mp4" poster="/assets/video/dc/showreel.webp" muted loop playsinline preload="none" aria-label="Design showreel: ad creatives, UI/UX, motion and AI work"></video><figcaption>Showreel</figcaption></figure>
-        <ul class="df-ai">${DF_AI.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
-        <ul class="df-mg">${DF_MG.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
-        <ul class="df-saas">${DF_SAAS.map(([v, t]) => `<li><figure><video data-src="/assets/video/dc/${v}.mp4" poster="/assets/video/dc/${v}.webp" muted loop playsinline preload="none"></video><figcaption>${esc(t)}</figcaption></figure></li>`).join('')}</ul>
-      </div>
-    </div>
-
-    <div class="dx-panel dx-film" id="dxp-web">
-      <div class="wrap dx-head"><p class="dx-lbl"><b>03</b> Websites and UI/UX</p><h3 class="dx-t">Pages that turn visits into decisions.</h3></div>
-      <div class="wrap dv" data-dv>
-        <div class="dv-stage">
-          <figure class="dv-laptop"><div class="dv-lid"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-web.webp" alt="${esc(DV[0][1])}: desktop page" loading="lazy" decoding="async"></div></div><div class="dv-base"></div></figure>
-          <figure class="dv-phone"><div class="dv-screen"><img class="dv-page" src="/assets/img/ui/${DV[0][0]}-mob.webp" alt="${esc(DV[0][1])}: mobile page" loading="lazy" decoding="async"></div></figure>
-        </div>
-        <div class="dv-side">
-          <ul class="dv-pick">${DV.map(([k, b, t, why], i) => `<li><button type="button" data-k="${k}" aria-pressed="${i ? 'false' : 'true'}"><b>${esc(b)}</b><span>${esc(t)}</span><em>${esc(why)}</em></button></li>`).join('')}</ul>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap"><p class="dcap-note">Before anything is made, we ask where people will look first, what they will understand in a second, and what will make the next step feel safe.</p></div>
+<!-- DESIGN CAPABILITIES: Dhiren Sharma's work for Cognexa clients (assets only), shown as a MacBook desktop -->
+<link rel="stylesheet" href="/assets/css/showcase.css?v=1">
+<section class="sc" data-sc aria-labelledby="sc-h">
+  <div class="wrap sc-head"><p class="sc-k rv">Selected work</p><h2 id="sc-h" class="rv" style="--d:1">Made for the moment people decide.</h2><p class="rv" style="--d:2">Campaigns, films and websites for our clients. Open a folder, or keep scrolling and watch the work come out of the screen.</p></div>
+  <div class="sc-scroll"><div class="sc-pin"><div class="sc-glow" aria-hidden="true"></div>
+    <div class="sc-mac"><div class="sc-lid"><span class="sc-notch" aria-hidden="true"></span><div class="sc-screen"><div class="sc-wall" aria-hidden="true"></div><div class="sc-menu" aria-hidden="true"></div><div class="sc-finder" aria-hidden="true"></div><div class="sc-folders" role="group" aria-label="Collections"></div><div class="sc-dock" aria-hidden="true"></div></div></div><div class="sc-base" aria-hidden="true"></div><div class="sc-floor" aria-hidden="true"></div></div>
+    <div class="sc-float" role="group" aria-label="Featured work"></div>
+    <p class="sc-hint" aria-hidden="true">Scroll to open the desktop</p><div class="sc-cta" role="group" aria-label="Open a collection"></div>
+  </div></div>
+  <div class="sc-mob"></div>
+  <noscript><p class="wrap" style="color:#aaa;padding:24px 0">Turn on JavaScript to browse the work.</p></noscript>
+  <script type="application/json" id="sc-data">${JSON.stringify(SC_DATA).replace(/</g, '\\u003c')}</script>
 </section>
+<script defer src="/assets/js/showcase.js?v=1"></script>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
 <section class="bf" aria-labelledby="bf-h" data-bf>
