@@ -50,7 +50,7 @@ console.log(`Built ${Object.keys(routes).length + 1} pages`);
 // Signal highlight: wrap behave / behaviour words inside h1 and h2 text (never attributes)
 /* the closing "Book a call" sections say who the call is with; other buttons stay clean */
 function withHead(html) {
-  return html.replace(/<section class="(?:ccta|fcta|empty-cta)[\s\S]*?<\/section>/g, sec => sec.replace(/<a class="(btn(?:-amber)?(?: [^"]*)?)"([^>]*href="\/contact\/[^"]*"[^>]*)>([\s\S]*?)<\/a>/, (m, cls) =>
+  return html.replace(/<section class="(?:ccta|fcta|fx|empty-cta)[\s\S]*?<\/section>/g, sec => sec.replace(/<a class="(btn(?:-amber)?(?: [^"]*)?)"([^>]*href="\/contact\/[^"]*"[^>]*)>([\s\S]*?)<\/a>/, (m, cls) =>
     /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">Speak with our Head of Behavioural Growth today.</span></span>`));
 }
 function markBehave(html) {

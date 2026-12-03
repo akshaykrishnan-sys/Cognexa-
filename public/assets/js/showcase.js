@@ -256,37 +256,6 @@
   D.addEventListener('pointerdown', e => { if (!e.target.closest('.sc-ctx')) hideCtx(); });
   D.addEventListener('keydown', e => { if (e.key === 'Escape') hideCtx(); });
 
-  /* ---------------- engine rev as the race car comes into view (once per visit, after sound is unlocked, muted by the music pause) ---------------- */
-  let revved = false;
-  const rev = force => {
-    if ((!force && (revved || !unlocked || !wantMusic)) || reduce && !force) return; revved = true;
-    try {
-      const ctx = AC || (AC = new (W.AudioContext || W.webkitAudioContext)()); if (ctx.state === 'suspended') ctx.resume();
-      const t0 = ctx.currentTime + 0.04, T = 2.1;
-      // engine note: firing frequency rises, a quick gear change, rises again, then lifts off
-      const f = ctx.createConstantSource ? null : null;
-      const rpm = (p) => p; // placeholder for readability
-      const freq = [[0, 42], [0.55, 150], [0.68, 104], [1.25, 168], [1.6, 120], [T, 48]];
-      const out = ctx.createGain(); out.gain.setValueAtTime(0.0001, t0); out.gain.exponentialRampToValueAtTime(0.24, t0 + 0.12); out.gain.setValueAtTime(0.24, t0 + 1.35); out.gain.exponentialRampToValueAtTime(0.0001, t0 + T);
-      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4;
-      const ws = ctx.createWaveShaper(), cv = new Float32Array(2048); for (let i = 0; i < 2048; i++) { const x = i / 1024 - 1; cv[i] = (1 + 2.4) * x / (1 + 2.4 * Math.abs(x)); } ws.curve = cv; ws.oversample = '2x';
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 3; const bp = ctx.createBiquadFilter(); bp.type = 'peaking'; bp.frequency.value = 320; bp.gain.value = 6; bp.Q.value = 1.2;
-      const am = ctx.createGain(); am.gain.value = 0.6; const lfo = ctx.createOscillator(); lfo.type = 'square'; const lfoG = ctx.createGain(); lfoG.gain.value = 0.4; lfo.connect(lfoG).connect(am.gain);
-      ws.connect(am).connect(lp).connect(bp).connect(comp).connect(out).connect(ctx.destination);
-      const ramp = (param, mult) => { param.setValueAtTime(freq[0][1] * mult, t0); freq.slice(1).forEach(([tt, v]) => param.exponentialRampToValueAtTime(v * mult, t0 + tt)); };
-      [[1, 'sawtooth', 0.42], [2, 'sawtooth', 0.22], [0.5, 'square', 0.3], [3, 'triangle', 0.1]].forEach(([m, type, g]) => { const o = ctx.createOscillator(); o.type = type; ramp(o.frequency, m); o.detune.value = (Math.random() - 0.5) * 14; const gg = ctx.createGain(); gg.gain.value = g; o.connect(gg).connect(ws); o.start(t0); o.stop(t0 + T + 0.1); });
-      ramp(lfo.frequency, 0.5); lfo.start(t0); lfo.stop(t0 + T + 0.1);
-      lp.frequency.setValueAtTime(700, t0); lp.frequency.exponentialRampToValueAtTime(3400, t0 + 0.55); lp.frequency.exponentialRampToValueAtTime(1600, t0 + 0.7); lp.frequency.exponentialRampToValueAtTime(4200, t0 + 1.25); lp.frequency.exponentialRampToValueAtTime(600, t0 + T);
-      // exhaust air: filtered noise that follows the revs
-      const n = ctx.sampleRate * (T + 0.1) | 0, nb = ctx.createBuffer(1, n, ctx.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < n; i++) nd[i] = Math.random() * 2 - 1;
-      const ns = ctx.createBufferSource(); ns.buffer = nb; const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.Q.value = 0.8; ramp(nf.frequency, 9); const ng = ctx.createGain(); ng.gain.value = 0.07; ns.connect(nf).connect(ng).connect(comp); ns.start(t0); ns.stop(t0 + T + 0.1);
-      if (MX) { MX.out.gain.setTargetAtTime(0.04, ctx.currentTime, 0.08); MX.out.gain.setTargetAtTime(playing ? 0.16 : 0, ctx.currentTime + T, 0.6); }
-      const hb = D.querySelector('.rc-hear'); if (hb) { hb.classList.add('on'); setTimeout(() => hb.classList.remove('on'), T * 1000); }
-    } catch (e) {}
-  };
-  const arx = D.querySelector('.arx');
-  if (arx && 'IntersectionObserver' in W) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rev(false); }), { threshold: .45 }).observe(arx);
-  const hear = D.querySelector('.rc-hear'); if (hear) hear.addEventListener('click', () => { unlocked = true; rev(true); });
 
   /* ---------------- dock magnification ---------------- */
   const dock = root.querySelector('.sc-dock');
