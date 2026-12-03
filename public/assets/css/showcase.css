@@ -267,3 +267,45 @@
 .sc-np svg{width:1cqw;height:1cqw;fill:currentColor}.sc-np em{font-style:normal}
 .sc-np:not(.on) em::before{content:'Paused';}.sc-np:not(.on) em{font-size:0}.sc-np:not(.on) em::before{font-size:1.05cqw}
 .sc-np.on{opacity:1}
+
+/* ===== closer to macOS: widgets, Finder toolbar, right-click menu, dock magnification ===== */
+.sc-dk:hover{transform:none}
+.sc-dk{transform:translateY(calc(var(--mag,0) * -1.1cqw)) scale(calc(1 + var(--mag,0) * .45));transform-origin:50% 100%;transition:transform .12s ease-out}
+.sc-widgets{position:absolute;left:2cqw;top:5.4cqw;z-index:2;display:flex;flex-direction:column;gap:1.4cqw;pointer-events:none}
+.sc-wd{border-radius:2cqw;background:rgba(30,40,45,.34);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22),0 .6cqw 2cqw rgba(0,0,0,.25);color:#fff}
+.sc-wd-clocks{display:flex;gap:1.2cqw;padding:1.2cqw 1.4cqw}
+.sc-wclock{display:flex;flex-direction:column;align-items:center;gap:.5cqw;font:600 .95cqw/1 var(--sc-ui)}
+.sc-wclock svg{width:6.2cqw;height:6.2cqw}
+.sc-wclock circle{fill:rgba(255,255,255,.92)}.sc-wclock text{font:600 4.2px/1 var(--sc-ui);fill:#1d1d1f;text-anchor:middle}
+.sc-wclock line{stroke:#1d1d1f;stroke-linecap:round}.sc-wclock .h{stroke-width:1.6}.sc-wclock .m{stroke-width:1.1}.sc-wclock .s{stroke:#ff9f0a;stroke-width:.5}.sc-wclock .c{fill:#ff9f0a}
+.sc-wd-cal{width:15.6cqw;padding:1.2cqw 1.4cqw;display:grid;grid-template-columns:auto 1fr;column-gap:.9cqw;align-items:end}
+.sc-wd-cal .d{grid-row:1/3;font:300 4.4cqw/0.9 var(--sc-ui)}
+.sc-wd-cal .w{font:700 1.05cqw/1.2 var(--sc-ui);color:#ff6b5e;text-transform:uppercase;letter-spacing:.04em}
+.sc-wd-cal .m{font:600 1.15cqw/1.2 var(--sc-ui)}
+.sc-wd-cal p{grid-column:1/-1;margin:.9cqw 0 0;font:500 .95cqw/1.3 var(--sc-ui);color:rgba(255,255,255,.75)}
+/* Finder toolbar */
+.sc-hist{display:flex;gap:.2cqw;margin-left:.6cqw}
+.sc-hist button,.sc-seg button{border:0;background:none;cursor:pointer;color:rgba(29,29,31,.75);font:inherit}
+.sc-hist button{width:2.4cqw;height:2.4cqw;border-radius:.6cqw;display:grid;place-items:center}
+.sc-hist button:hover:not(:disabled){background:rgba(0,0,0,.06)}
+.sc-hist button:disabled{opacity:.3;cursor:default}
+.sc-hist svg{width:1.3cqw;height:1.3cqw;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sc-seg button{font-size:1.05cqw;padding:.45cqw 1.1cqw;border-radius:1.1cqw}
+.sc-seg button.on{background:rgba(255,255,255,.9);color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sc-search{display:flex;align-items:center;gap:.5cqw;height:2.5cqw;padding:0 .9cqw;border-radius:.8cqw;background:rgba(0,0,0,.06);width:12cqw}
+.sc-search svg{width:1.1cqw;height:1.1cqw;fill:none;stroke:rgba(29,29,31,.55);stroke-width:1.6;stroke-linecap:round;flex:none}
+.sc-search input{border:0;background:none;outline:none;width:100%;font:500 1.05cqw/1 var(--sc-ui);color:#1d1d1f}
+.sc-fgrid.list{display:flex!important;flex-direction:column;gap:0}
+.sc-fgrid.list>button{display:flex;flex-direction:row;align-items:center;gap:1.2cqw;padding:.5cqw 1cqw;border-radius:.6cqw;text-align:left}
+.sc-fgrid.list>button:nth-child(odd){background:rgba(0,0,0,.035)}
+.sc-fgrid.list .th{width:4.6cqw!important;height:3.2cqw!important;aspect-ratio:auto!important;flex:none;overflow:hidden;border-radius:.4cqw}
+.sc-fgrid.list .th img{width:100%;height:100%;object-fit:cover}
+.sc-fgrid [hidden]{display:none!important}
+/* right-click menu */
+.sc-ctx{position:absolute;z-index:20;display:none;min-width:17cqw;padding:.45cqw;border-radius:1cqw;background:rgba(236,236,240,.82);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 1.2cqw 3.4cqw rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.6),0 0 0 .5px rgba(0,0,0,.18)}
+.sc-ctx.on{display:block}
+.sc-ctx button{display:flex;justify-content:space-between;width:100%;padding:.4cqw .9cqw;border:0;border-radius:.55cqw;background:none;font:500 1.15cqw/1.35 var(--sc-ui);color:#1d1d1f;text-align:left;cursor:default}
+.sc-ctx button:hover:not(:disabled){background:#2f7cf6;color:#fff}
+.sc-ctx button:disabled{color:rgba(29,29,31,.35)}
+.sc-ctx hr{border:0;border-top:.5px solid rgba(0,0,0,.14);margin:.4cqw .6cqw}
+@media (max-width:819px){.sc-widgets{display:none}}

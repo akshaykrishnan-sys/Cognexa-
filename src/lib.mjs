@@ -60,10 +60,8 @@ function header(active, home = false) {
     <a class="logo" href="/" aria-label="Cognexa — home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62">${home ? '<img class="logo-l" src="/assets/img/logo-light.webp" alt="" aria-hidden="true" width="276" height="62">' : ''}</a>
     <nav class="nav" aria-label="Primary">
       <a href="/services/"${cur('services')}>Services</a>
-      <a href="/case-studies/"${cur('work')}>Our work</a>
       <a href="/about/"${cur('about')}>About us</a>
       <a href="/contact/"${cur('contact')}>Contact</a>
-      <a href="/thinking/"${cur('thinking')}>Thinking</a>
     </nav>
     <a class="btn btn-ink hdr-cta" href="/contact/">${CTA} ${arr}</a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
@@ -72,10 +70,8 @@ function header(active, home = false) {
 </header>
 <div class="mmenu" id="mmenu">
   ${mrow('Services', '/services/', 'services')}
-  ${mrow('Our work', '/case-studies/', 'work')}
   ${mrow('About us', '/about/', 'about')}
   ${mrow('Contact', '/contact/', 'contact')}
-  ${mrow('Thinking', '/thinking/', 'thinking')}
   <div class="mm-act"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="mm-chk" href="/check/">Take the 2-minute hesitation check ${arr}</a><p class="mono-s c-grey2">London, UK&nbsp;&nbsp; Bangalore, India</p><a class="mm-priv" href="/privacy/">Privacy policy</a></div>
 </div>`;
 }

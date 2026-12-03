@@ -51,7 +51,16 @@
     <button type="button" class="sc-np" aria-label="Play music" hidden><svg viewBox="0 0 16 16"><path d="M11 2v8.2a2.3 2.3 0 11-1.5-2.1V4.6L6 5.4v6.8a2.3 2.3 0 11-1.5-2.1V4z"/></svg><em>Playing</em></button><span class="sc-clock"></span>`;
   const clockEl = root.querySelector('.sc-clock');
   const tickClock = () => { const n = new Date(), h = n.getHours() % 12 || 12; clockEl.textContent = `${days[n.getDay()]} ${mons[n.getMonth()]} ${n.getDate()}  ${h}:${String(n.getMinutes()).padStart(2, '0')} ${n.getHours() < 12 ? 'AM' : 'PM'}`; };
-  tickClock(); setInterval(tickClock, 10000);
+  const wg = el('div', 'sc-widgets'); wg.setAttribute('aria-hidden', 'true');
+  const face = (city, tz) => `<div class="sc-wclock" data-tz="${tz}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19"/>${Array.from({ length: 12 }, (_, i) => `<text x="${(20 + 14.5 * Math.sin(i * Math.PI / 6)).toFixed(1)}" y="${(21.6 - 14.5 * Math.cos(i * Math.PI / 6)).toFixed(1)}">${i || 12}</text>`).join('')}<line class="h" x1="20" y1="20" x2="20" y2="11"/><line class="m" x1="20" y1="20" x2="20" y2="6"/><line class="s" x1="20" y1="23" x2="20" y2="5"/><circle cx="20" cy="20" r="1.2" class="c"/></svg><span>${city}</span></div>`;
+  wg.innerHTML = `<div class="sc-wd sc-wd-clocks">${face('London', 'Europe/London')}${face('Bangalore', 'Asia/Kolkata')}</div><div class="sc-wd sc-wd-cal"><b class="d"></b><span class="w"></span><span class="m"></span><p>Free for a 15-minute call</p></div>`;
+  screen.appendChild(wg);
+  const tzParts = tz => { const f = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false }).formatToParts(new Date()); const g = k => +f.find(x => x.type === k).value; return [g('hour'), g('minute'), g('second')]; };
+  const tickWidgets = () => {
+    wg.querySelectorAll('.sc-wclock').forEach(c => { let h, m, s2; try { [h, m, s2] = tzParts(c.dataset.tz); } catch (e) { const n = new Date(); [h, m, s2] = [n.getHours(), n.getMinutes(), n.getSeconds()]; } c.querySelector('.h').setAttribute('transform', `rotate(${(h % 12) * 30 + m / 2} 20 20)`); c.querySelector('.m').setAttribute('transform', `rotate(${m * 6} 20 20)`); c.querySelector('.s').setAttribute('transform', `rotate(${s2 * 6} 20 20)`); });
+    const n = new Date(); wg.querySelector('.sc-wd-cal .d').textContent = n.getDate(); wg.querySelector('.sc-wd-cal .w').textContent = n.toLocaleDateString('en-GB', { weekday: 'long' }); wg.querySelector('.sc-wd-cal .m').textContent = n.toLocaleDateString('en-GB', { month: 'long' });
+  };
+  tickClock(); tickWidgets(); setInterval(tickClock, 10000); setInterval(tickWidgets, 1000);
   // dock: plain tiles with simple glyphs, no real app marks
   const DOCK = ['Finder', 'Safari: our websites', 'Messages: contact us', 'Mail: hello@cognexadigital.com', 'Photos: our ads', 'Music: play or pause', 'Calendar: book a call', 'Notes: our thinking', 'Settings: about us', 'Case studies', 'Trash: close all windows'];
   let di = 0;
@@ -84,11 +93,18 @@
   // Finder window: shows one folder's work; any piece opens the gallery
   function openFolder(ci, from) {
     const c = C[ci];
-    finder.innerHTML = `<div class="sc-fbar"><div class="sc-lights sc-wl"><button type="button" class="sc-fclose" aria-label="Close window"><i></i></button><button type="button" class="sc-fmin" aria-label="Minimise window"><i></i></button><button type="button" class="sc-fmax" aria-label="Maximise window"><i></i></button></div><div class="sc-ftitle">${c.name}<small>${c.items.length} items</small></div><div class="sc-seg" aria-hidden="true"><span class="on">Grid</span><span>List</span></div></div>
+    finder.innerHTML = `<div class="sc-fbar"><div class="sc-lights sc-wl"><button type="button" class="sc-fclose" aria-label="Close window"><i></i></button><button type="button" class="sc-fmin" aria-label="Minimise window"><i></i></button><button type="button" class="sc-fmax" aria-label="Maximise window"><i></i></button></div><div class="sc-ftitle">${c.name}<small>${c.items.length} items</small></div><div class="sc-hist"><button type="button" class="sc-back" aria-label="Back"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" class="sc-fwd" aria-label="Forward"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div><div class="sc-seg" role="group" aria-label="View"><button type="button" class="on" data-v="grid">Grid</button><button type="button" data-v="list">List</button></div><label class="sc-search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input type="search" placeholder="Search" aria-label="Search this folder"></label></div>
       <div class="sc-fbody"><nav class="sc-side" aria-label="Folders"><p>Favourites</p>${C.map((x, i) => `<button type="button" data-c="${i}" class="${i === ci ? 'on' : ''}"${i === ci ? ' aria-current="true"' : ''}><i></i>${x.short}</button>`).join('')}</nav>
       <div class="sc-fgrid${c.id === 'web' ? ' web' : c.id === 'motion' ? ' mo' : c.id === 'cases' ? ' cs' : ''}">${c.items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Open ${c.short} ${i + 1} of ${c.items.length}"><span class="th"><img loading="lazy" src="${thumbOf(c, it)}" alt="">${c.id === 'motion' ? `<span class="pl">${ICON.play}</span>` : ''}</span><span>${c.id === 'web' || c.id === 'cases' ? it.title : (c.id === 'motion' ? 'Film ' : 'Ad ') + String(i + 1).padStart(2, '0')}</span></button>`).join('')}</div></div>`;
     finder.dataset.c = ci; finder.classList.add('on'); finder.removeAttribute('aria-hidden'); root.classList.add('folder-open');
     finder.querySelector('.sc-fclose').addEventListener('click', closeFolder);
+    const grid = finder.querySelector('.sc-fgrid');
+    finder.querySelectorAll('.sc-seg button').forEach(sb => sb.addEventListener('click', () => { finder.querySelectorAll('.sc-seg button').forEach(x => x.classList.toggle('on', x === sb)); grid.classList.toggle('list', sb.dataset.v === 'list'); }));
+    finder.querySelector('.sc-search input').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); grid.querySelectorAll('button[data-i]').forEach(x => { x.hidden = q && !x.textContent.toLowerCase().includes(q); }); });
+    if (hist[hp] !== ci) { hist = hist.slice(0, hp + 1); hist.push(ci); hp = hist.length - 1; }
+    finder.querySelector('.sc-back').disabled = hp <= 0; finder.querySelector('.sc-fwd').disabled = hp >= hist.length - 1;
+    finder.querySelector('.sc-back').addEventListener('click', () => { if (hp > 0) openFolder(hist[--hp]); });
+    finder.querySelector('.sc-fwd').addEventListener('click', () => { if (hp < hist.length - 1) openFolder(hist[++hp]); });
     finder.querySelector('.sc-fmin').addEventListener('click', minFolder);
     finder.querySelector('.sc-fmax').addEventListener('click', () => { finder.classList.toggle('max'); });
     finder.classList.remove('min'); openCi = ci; dockDot();
@@ -98,7 +114,7 @@
     setTimeout(() => { const f = finder.querySelector('.sc-fgrid button'); if (f) f.focus({ preventScroll: true }); }, 350);
   }
   let lastFolder = null;
-  let openCi = -1;
+  let openCi = -1, hist = [], hp = -1;
   function minFolder() { finder.classList.add('min'); finder.classList.remove('on'); root.classList.remove('folder-open'); dockDot(); }
   function restoreFolder() { if (openCi < 0) return openFolder(0); finder.classList.remove('min'); finder.classList.add('on'); root.classList.add('folder-open'); dockDot(); }
   function dockDot() { const f = root.querySelector('.sc-dk[data-k="0"]'); if (f) f.classList.toggle('run', finder.classList.contains('on') || finder.classList.contains('min')); }
@@ -211,6 +227,28 @@
   const kick = () => { if (inView && wantMusic && !playing) musicStart(); };
   ['pointerdown', 'keydown'].forEach(ev => D.addEventListener(ev, kick, { passive: true }));
   if ('IntersectionObserver' in W) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) { tickClock(); np.hidden = false; kick(); } else if (playing) musicStop(false); }), { threshold: .3 }).observe(root.querySelector('.sc-mac'));
+
+  /* ---------------- right-click on the desktop ---------------- */
+  const ctx = el('div', 'sc-ctx'); ctx.setAttribute('role', 'menu'); screen.appendChild(ctx);
+  const CTX = [['New Folder', null], ['Get Info', () => go('/about/')], ['Change Wallpaper…', null], 0, ['Open Case Studies', () => { const i = idx('cases'); if (i >= 0) openFolder(i); }], ['Book a Call…', () => go('/contact/')], ['Read Our Thinking', () => go('/thinking/')], 0, ['Use Stacks', null], ['Sort By', null, true], ['Clean Up', () => { root.querySelectorAll('.sc-fold').forEach((f, i) => { f.animate([{ transform: 'scale(.9)' }, { transform: 'none' }], { duration: 300, delay: i * 60, easing: 'cubic-bezier(.3,1.5,.5,1)' }); }); }], ['Show View Options', null]];
+  ctx.innerHTML = CTX.map((x, i) => x === 0 ? '<hr>' : `<button type="button" role="menuitem" data-i="${i}"${x[1] ? '' : ' disabled'}>${x[0]}${x[2] ? '<span>›</span>' : ''}</button>`).join('');
+  const hideCtx = () => ctx.classList.remove('on');
+  screen.addEventListener('contextmenu', e => {
+    if (e.target.closest('.sc-finder, .sc-dock, .sc-menu')) return;
+    e.preventDefault(); const r = screen.getBoundingClientRect();
+    ctx.classList.add('on'); const w = ctx.offsetWidth, h = ctx.offsetHeight;
+    ctx.style.left = Math.min(e.clientX - r.left, r.width - w - 6) + 'px'; ctx.style.top = Math.min(e.clientY - r.top, r.height - h - 6) + 'px';
+  });
+  ctx.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b || b.disabled) return; hideCtx(); CTX[+b.dataset.i][1](); });
+  D.addEventListener('pointerdown', e => { if (!e.target.closest('.sc-ctx')) hideCtx(); });
+  D.addEventListener('keydown', e => { if (e.key === 'Escape') hideCtx(); });
+
+  /* ---------------- dock magnification ---------------- */
+  const dock = root.querySelector('.sc-dock');
+  if (W.matchMedia('(hover: hover)').matches && !reduce) {
+    dock.addEventListener('mousemove', e => { dock.querySelectorAll('.sc-dk').forEach(b => { const r = b.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)) / r.width; b.style.setProperty('--mag', Math.max(0, 1 - d / 2.2).toFixed(3)); }); });
+    dock.addEventListener('mouseleave', () => dock.querySelectorAll('.sc-dk').forEach(b => b.style.setProperty('--mag', 0)));
+  }
 
   /* ---------------- dock: every icon does something real ---------------- */
   const go = href => setTimeout(() => { location.href = href; }, 140);
