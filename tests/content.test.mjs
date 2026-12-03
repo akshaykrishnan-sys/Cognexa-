@@ -30,5 +30,5 @@ test('the CMS config names every content folder', () => {
 test('the site builds and every page exists', () => {
   const out = execFileSync('node', ['src/build.mjs'], { cwd: ROOT }).toString();
   assert.match(out, /Built \d+ pages/);
-  for (const p of ['index.html', 'industries/fintech/index.html', 'services/ux-design/index.html', 'thinking/index.html', 'case-studies/checkout-trust-gap-closed/index.html', 'check/index.html', 'privacy/index.html']) assert.ok(existsSync(`${ROOT}/public/${p}`), p);
+  for (const p of ['index.html', 'industries/fintech/index.html', 'services/ux-design/index.html', 'thinking/index.html', 'case-studies/index.html', 'case-studies/tvs-hlx/index.html', 'check/index.html', 'privacy/index.html']) assert.ok(existsSync(`${ROOT}/public/${p}`), p);
 });

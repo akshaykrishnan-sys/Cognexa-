@@ -2,7 +2,6 @@ import { img, esc, arr, withArr, page, SITE, SERVICES, CTA, CTA_SUB, IND, videoB
 import { VERTS } from './data-verticals.mjs';
 import { SVCS } from './data-services.mjs';
 import { collection, readJSON } from './content.mjs';
-import { homeMoved } from './home.mjs';
 import { relatedCards, readingFor } from './articles.mjs';
 const SITE_URL = readJSON('settings/site.json').url;
 
@@ -82,7 +81,7 @@ ${oHero({ crumb: `INDUSTRIES&nbsp;&nbsp;/&nbsp;&nbsp;${v.crumb}`, h: v.hero, pat
 <section class="sec-m bg-paper sec-tight"><div class="wrap">
   ${secHead('04&nbsp;&nbsp;/&nbsp;&nbsp;HOW AN ENGAGEMENT RUNS', 'Example engagements, and how we measure them')}
   <div class="grid-3">${v.cases.map(([id, k, h, n, m, lv], i) => `<article class="case rv" style="--d:${i}"><div class="im"><img src="${img(id)}" alt="${esc(h)}" loading="lazy"></div><div class="b"><p class="k">${esc(k)}</p><h3>${esc(h)}</h3><div class="mz"><span>Measured by</span><b>${esc(m)}</b></div><span class="lever lv-${lv}">LEVER: ${lv.toUpperCase()}</span></div></article>`).join('')}</div>
-  <p class="note2">Every engagement agrees one behaviour and its baseline before work starts. <a href="/case-studies/checkout-trust-gap-closed/">Read a full case ${arr}</a></p>
+  <p class="note2">Every engagement agrees one behaviour and its baseline before work starts. <a href="/case-studies/">See our work ${arr}</a></p>
 </div></section>
 <section class="sec-m bg-ink"><div class="wrap">
   ${secHead('05&nbsp;&nbsp;/&nbsp;&nbsp;WHAT WE BUILD WITH YOU', v.modsH || 'Six ways we help', true)}
@@ -251,80 +250,114 @@ ${closingCta({ a: 'Find the pause.', b: 'Ease it.', p: 'A 15-minute fit call. We
     schema: [faqLd(faqs), { '@type': 'CollectionPage', name: 'Behavioural insights by industry' }, { '@type': 'ItemList', itemListElement: cards.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/industries/${c[1]}/`, name: c[5] })) }] });
 }
 
-/* ================= CASE STUDIES (Figma 371:2, 372:2) ================= */
-// Case studies: /content/cases/*.json (edited in the CMS). published=true gets a full page.
+/* ================= OUR WORK: case studies hub and case pages ================= */
+// Case studies: /content/cases/*.json. published=true gets a page. Every case follows one structure:
+// client and industry, overview, challenge, behavioural insight, approach, solution, outcome, visuals.
 const CASE_DATA = collection('cases');
-export const CASES = CASE_DATA.map(c => ({ ...c, ind: c.industry, k: c.kicker, h: c.title, m: c.measure, lv: c.lever, b: c.chart?.before ?? 110, a: c.chart?.after ?? 130, full: !!c.published }))
-  .sort((x, y) => Number(y.full) - Number(x.full));
-const caseCard = (c, i) => {
-  const inner = `<div class="dtile io"><div class="bars"><div class="bar"><i style="height:${c.b}px"></i>BEFORE</div><div class="bar after"><i style="height:${c.a}px"></i>AFTER</div></div><span class="il">ILLUSTRATIVE</span></div>
-  <div class="bd"><p class="k">${esc(c.k)}</p><h3>${esc(c.h)}</h3><div class="m"><b>${c.n}</b><span>${esc(c.m)}</span></div><span class="lever lv-${c.lv}">LEVER: ${c.lv.toUpperCase()}</span>${c.full ? `<span class="link">Read the case ${arr}</span>` : `<span class="mono-s c-muted">Full case to follow</span>`}</div>`;
-  return c.full ? `<a class="ccard rv" style="--d:${i % 3}" data-tags="${esc(c.ind)}" href="/case-studies/${c.slug}/">${inner}</a>` : `<article class="ccard rv" style="--d:${i % 3}" data-tags="${esc(c.ind)}">${inner}</article>`;
-};
-const caseCta = () => closingCta({ a: 'Bring us the brief.', b: 'See what moves.', p: 'A 15-minute fit call. We bring a first read of where your buyers hesitate.' }, 'Book your review');
+export const CASES = CASE_DATA.map(c => ({ ...c, full: !!c.published }));
+const PUB = () => CASES.filter(c => c.full);
+const WORK_DATE = '2026-12-03';
+const SITES = { 'tvs-hlx': 'https://www.tvsmotor.com/', optiorx: 'https://optiorx.com/', bravelabs: 'https://thebravelabs.com/' };
+const srcset = (src) => { const s = src.replace(/\.webp$/, '-800.webp'); return `srcset="${s} 800w, ${src} 1600w"`; };
+const pic = (im, sizes, eager) => `<img src="${im.src}" ${srcset(im.src)} sizes="${sizes}" alt="${esc(im.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+const logoPlate = (c, cls = '') => c.logo ? `<span class="cw-logo ${cls}"><img src="${c.logo}" alt="${esc(c.logoAlt || c.client)}" loading="lazy"></span>` : `<span class="cw-logo cw-logo-t ${cls}">${esc(c.client)}</span>`;
+const PHOTO_NOTE = 'Photography is licensed stock from Pexels, chosen to show the setting and the people the work was about. It does not show project activity.';
+const SVC_NAME = Object.fromEntries(collection('services').map(x => [x.slug, x.name]));
+const caseCta = () => closingCta({ a: 'Bring us the decision.', b: 'We will find the behaviour behind it.', p: 'A 15-minute fit call. We bring a first read of where your customers, patients or teams hesitate.' }, 'Book a call');
 
 export function caseStudies() {
-  const pub = CASES.filter(c => c.full);
-  const f = pub[0];
-  const next = CASES.filter(c => !c.full);
+  const list = PUB();
   const body = `
-<section class="bg-ink" style="padding:96px 0 80px"><div class="wrap">
-  <p class="mono c-grey2 rv">Case studies</p>
-  <h1 class="t-display rv" style="--d:1;font-size:clamp(64px,7.2vw,104px);margin-top:24px">Proof from real work.</h1>
-  <p class="rv" style="--d:2;font-size:20px;line-height:30px;max-width:640px;margin-top:24px">Each case follows the same four steps: the brief, what we saw, what we changed and what moved.</p>
+<section class="cw-hero bg-paper"><div class="wrap">
+  <p class="cw-l rv">Our work</p>
+  <h1 class="t-display rv" style="--d:1">How people decide shapes what we build.</h1>
+  <p class="cw-lede rv" style="--d:2">Five engagements across mobility, pharmacy, skincare, longevity and marketing. Each one starts with how people think, perceive and choose, and ends with a strategy a business can act on.</p>
+  <nav class="cw-index rv" style="--d:3" aria-label="Case studies on this page">${list.map(c => `<a href="#${c.slug}"><b>${esc(c.client)}</b><span>${esc(c.industry.split(',')[0])}</span></a>`).join('')}</nav>
 </div></section>
-<section class="bg-paper" style="padding:80px 0 40px"><div class="wrap">
-  <a class="cfeat rv" href="/case-studies/${f.slug}/">
-    <div class="im"><img src="${img(f.image)}" alt="${esc(f.imageAlt || '')}" loading="lazy"></div>
-    <div class="bd"><p class="k">${esc(f.k)}</p><h2>${esc(f.h)}</h2>
-      <ol class="steps4">${(f.story || []).slice(0, 3).map(x => `<li><b>${esc(x.label[0] + x.label.slice(1).toLowerCase())}</b>${esc(x.title)}</li>`).join('')}<li><b>Measured by</b>${esc(f.measure)}</li></ol>
-      <span class="btn">Read the case ${arr}</span></div>
-  </a>
-  ${pub.slice(1).map(c => `<a class="cfeat rv" style="margin-top:24px" href="/case-studies/${c.slug}/"><div class="im"><img src="${img(c.image)}" alt="${esc(c.imageAlt || '')}" loading="lazy"></div><div class="bd"><p class="k">${esc(c.k)}</p><h2>${esc(c.h)}</h2><p>${esc(c.summary || '')}</p><span class="btn">Read the case ${arr}</span></div></a>`).join('')}
+<section class="cw-list bg-paper"><div class="wrap">
+  ${list.map((c, i) => `<article class="cw-row${i % 2 ? ' flip' : ''}" id="${c.slug}">
+    <a class="cw-im rv-img" href="/case-studies/${c.slug}/" tabindex="-1" aria-hidden="true">${pic(c.hero, '(max-width: 900px) 100vw, 58vw', i === 0)}</a>
+    <div class="cw-bd">
+      <div class="cw-who rv">${logoPlate(c)}<p>${esc(c.industry)}${c.market ? `<br>${esc(c.market)}` : ''}</p></div>
+      <h2 class="rv" style="--d:1"><a href="/case-studies/${c.slug}/">${esc(c.title)}</a></h2>
+      <p class="cw-dek rv" style="--d:2">${esc(c.dek)}</p>
+      <blockquote class="cw-q rv" style="--d:3"><span>The insight</span>${esc(c.insight.line)}</blockquote>
+      <a class="link rv" style="--d:4" href="/case-studies/${c.slug}/">Read the ${esc(c.client.startsWith('A ') ? 'case study' : c.client + ' case study')} ${arr}</a>
+    </div>
+  </article>`).join('')}
 </div></section>
-${next.length ? `<section class="bg-paper" style="padding:40px 0 104px"><div class="wrap">
-  <p class="mono c-muted rv">Being written up now</p>
-  <h2 class="h-sec-s rv" style="--d:1;margin-top:12px">More cases on the way.</h2>
-  <ul class="cnext">${next.map((c, i) => `<li class="rv" style="--d:${i}"><span class="k">${esc(c.ind)}</span><b>${esc(c.h)}</b><span class="lever lv-${c.lv}">LEVER: ${c.lv.toUpperCase()}</span></li>`).join('')}</ul>
-  <p class="note2">Want the case closest to your industry? Ask on your fit call and we will walk you through it.</p>
-</div></section>` : ''}
-${homeMoved(['OUTCOME GRID'])}
+<section class="cw-how bg-paper3"><div class="wrap">
+  <div><p class="cw-l rv">How these cases are written</p><h2 class="h-sec-s rv" style="--d:1">The thinking, not a highlight reel.</h2></div>
+  <div class="cw-how-t rv" style="--d:2">
+    <p>Every case follows the same structure: the client and the brief, the challenge, the behavioural insight, our approach, what we delivered and what it led to. We describe the scope we worked on and the reasoning behind it.</p>
+    <p>We do not publish invented figures. Where a client milestone is mentioned, it is shown as business context with its public source, not claimed as our result. One client is not named at its request.</p>
+    <p class="cw-small">${PHOTO_NOTE} Client logos are trademarks of their owners.</p>
+  </div>
+</div></section>
 ${caseCta()}`;
-  return page({ title: 'Case studies', desc: 'Selected projects, the behaviour behind each one and what moved. Case studies from Cognexa across five industries.', path: '/case-studies/', active: '', body, crumbs: [['Case studies', '/case-studies/']] });
+  return page({ title: 'Our work', desc: '', path: '/case-studies/', active: 'work', body, crumbs: [['Our work', '/case-studies/']], ogImage: list[0]?.hero.src,
+    schema: [{ '@type': 'CollectionPage', '@id': SITE.url + '/case-studies/#webpage', url: SITE.url + '/case-studies/', name: 'Our work: case studies from Cognexa', inLanguage: 'en-GB', isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#org' },
+      mainEntity: { '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/case-studies/${c.slug}/`, name: `${c.client}: ${c.title}` })) } }] });
 }
 
-export function caseStudy(c = CASES.find(x => x.full)) {
-  const others = CASES.filter(x => x.slug !== c.slug);
-  const fig = c.figure || {};
-  const pct = (v) => parseFloat(String(v).replace(/[^0-9.]/g, '')) || 0;
-  const mx = Math.max(pct(fig.before), pct(fig.after), 1);
+const journey = (d) => `<figure class="cw-jr">
+  <p class="cw-l">${esc(d.title)}</p>
+  <ol>${d.steps.map((t, i) => `<li class="rv${i === d.focus ? ' on' : ''}" style="--d:${i}"${i === d.focus ? ' aria-current="step"' : ''}><i aria-hidden="true"></i><span>${esc(t)}</span>${i === d.focus ? '<em>Where the work focused</em>' : ''}</li>`).join('')}</ol>
+  <figcaption>${esc(d.caption)}</figcaption>
+</figure>`;
+
+export function caseStudy(c) {
+  const list = PUB(); const k = list.findIndex(x => x.slug === c.slug); const nx = list[(k + 1) % list.length];
+  const url = `${SITE.url}/case-studies/${c.slug}/`;
+  const site = SITES[c.slug];
+  const sec = (label, inner, cls = '') => `<section class="cw-sec ${cls}"><div class="wrap cw-g"><h2 class="cw-l rv">${label}</h2><div class="cw-t rv" style="--d:1">${inner}</div></div></section>`;
+  const paras = (a) => a.map(x => `<p>${esc(x)}</p>`).join('');
+  const meta = [['Client', c.clientFull], ['Industry', c.industry], ['Market', c.market], ['Scope', c.scope], ['Engagement', c.relationship]].filter(([, v]) => v);
   const body = `
-<section class="bg-ink" style="padding:88px 0"><div class="wrap">
-  <p class="mono c-grey2 rv"><a href="/case-studies/" style="text-decoration:none">Case studies</a>&nbsp;&nbsp;/&nbsp;&nbsp;${esc(c.industry)}</p>
-  <h1 class="t-display rv" style="--d:1;font-size:clamp(56px,6.7vw,96px);margin-top:24px">${esc(c.title)}</h1>
-  <p class="rv" style="--d:2;font-size:20px;line-height:1.5;max-width:720px;margin-top:24px">${esc(c.summary || '')}</p>
-  <div class="cs-meta rv" style="--d:3">${[['INDUSTRY', c.industry], ['SERVICES', c.services], ['TIMELINE', c.timeline], ['LEVER', c.lever ? c.lever[0].toUpperCase() + c.lever.slice(1) : '']].filter(([, v]) => v).map(([k, v]) => `<div><small>${k}</small><span>${esc(v)}</span></div>`).join('')}</div>
+<section class="cw-chero bg-paper"><div class="wrap">
+  <p class="cw-crumb rv"><a href="/case-studies/">Our work</a> <span aria-hidden="true">/</span> ${esc(c.client)}</p>
+  <div class="cw-chead">
+    <div>${logoPlate(c, 'rv')}<h1 class="t-display rv" style="--d:1">${esc(c.title)}</h1><p class="cw-lede rv" style="--d:2">${esc(c.dek)}</p></div>
+  </div>
+  <dl class="cw-meta rv" style="--d:3">${meta.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}${site ? `<div><dt>Website</dt><dd><a href="${site}" target="_blank" rel="noopener">${site.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd></div>` : ''}</dl>
 </div></section>
-${c.results?.length ? `<section class="bg-paper" style="padding:88px 0"><div class="wrap">
-  <p class="secl c-muted rv">02&nbsp;&nbsp;/&nbsp;&nbsp;WHAT MOVED</p>
-  <div class="grid-3" style="margin-top:40px">${c.results.map(({ value: n, prefix: pre = '', suffix: suf = '', label: l }, i) => `<div class="res rv" style="--d:${i}"><b data-count="${esc(n)}" data-pre="${esc(pre)}" data-suf="${esc(suf)}">${esc(pre)}${esc(n)}${esc(suf)}</b><span>${esc(l)}</span></div>`).join('')}</div>
-  ${c.note ? `<p class="note2" style="margin-top:40px">${esc(c.note)}</p>` : ''}
-</div></section>` : ''}
-${c.story?.length ? `<section class="bg-paper3" style="padding:88px 0"><div class="wrap">
-  <h2 class="sr-only">How the work unfolded</h2>
-  ${c.story.map(({ label: k, title: h, text: p }, i) => `<div class="story rv"><p class="k">${pad2(i + 1)}&nbsp;&nbsp;/&nbsp;&nbsp;${esc(k)}</p><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('')}
-</div></section>` : ''}
-${fig.before ? `<section class="bg-paper" style="padding:88px 0"><div class="wrap">
-  <figure><div class="fig1 io"><span class="t">${esc(fig.title || '')}</span><div class="bars"><div class="bar"><b>${esc(fig.before)}</b><i style="height:${Math.round(267 * pct(fig.before) / mx)}px"></i>BEFORE</div><div class="bar after"><b>${esc(fig.after)}</b><i style="height:${Math.round(267 * pct(fig.after) / mx)}px"></i>AFTER</div></div></div>
-  <figcaption class="mono-s c-muted" style="margin-top:16px;text-transform:none;letter-spacing:.02em">${esc(fig.caption || '')}</figcaption></figure>
-</div></section>` : ''}
-<section class="bg-paper" style="padding:8px 0 88px"><div class="wrap">
-  <p class="secl c-muted rv">More cases</p><h2 class="serif rv" style="--d:1;font-size:48px;line-height:64px;margin:16px 0 40px">Other places people pause</h2>
-  <ul class="cnext">${others.map((o, i) => `<li class="rv" style="--d:${i}"><span class="k">${esc(o.industry)}</span><b>${o.full ? `<a href="/case-studies/${o.slug}/">${esc(o.title)}</a>` : esc(o.title)}</b><span class="lever lv-${o.lever}">LEVER: ${String(o.lever).toUpperCase()}</span></li>`).join('')}</ul>
-  ${others.some(o => !o.full) ? '<p class="note2">Some cases are still being written up. Ask on your fit call for the one closest to your industry.</p>' : ''}
+<figure class="cw-full rv-img">${pic(c.hero, '100vw', true)}</figure>
+${sec('Project overview', `<p class="cw-big">${esc(c.overview)}</p>`)}
+${sec('The challenge', paras(c.challenge))}
+<section class="cw-ins bg-ink"><div class="wrap cw-g">
+  <h2 class="cw-l rv">The behavioural insight</h2>
+  <div><p class="cw-ins-q rv" style="--d:1">${esc(c.insight.line)}</p><p class="cw-ins-t rv" style="--d:2">${esc(c.insight.text)}</p></div>
+</div></section>
+${sec('Our strategic approach', paras(c.approach))}
+<section class="cw-sec"><div class="wrap">
+  <div class="cw-g"><h2 class="cw-l rv">The solution</h2><p class="cw-t cw-big rv" style="--d:1">What the engagement delivered.</p></div>
+  <ul class="cw-sol">${c.solution.map(([h, p], i) => `<li class="rv" style="--d:${i % 3}"><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul>
+</div></section>
+<section class="cw-sec cw-vis"><div class="wrap">
+  ${journey(c.diagram)}
+  ${c.gallery.length ? `<div class="cw-gal n${c.gallery.length}">${c.gallery.map(g => `<figure class="rv-img">${pic(g, '(max-width: 900px) 100vw, 50vw')}</figure>`).join('')}</div>` : ''}
+  <p class="cw-small rv">${PHOTO_NOTE}</p>
+</div></section>
+<section class="cw-sec cw-out bg-paper3"><div class="wrap cw-g">
+  <h2 class="cw-l rv">${c.slug === 'tvs-hlx' ? 'Business context' : 'Outcome'}</h2>
+  <div class="cw-t rv" style="--d:1">${c.outcome.text.map((x, i) => `<p${i === 0 ? ' class="cw-big"' : ''}>${esc(x)}</p>`).join('')}
+  ${c.outcome.refs?.length ? `<div class="cw-refs"><p class="cw-l">Sources</p><ul>${c.outcome.refs.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>` : ''}</div>
+</div></section>
+<section class="cw-sec cw-rel"><div class="wrap cw-g">
+  <h2 class="cw-l rv">Related services</h2>
+  <ul class="cw-svc rv" style="--d:1">${c.services.map(s => `<li><a href="/services/${s}/">${esc(SVC_NAME[s] || s)} ${arr}</a></li>`).join('')}${c.industryLink ? `<li><a href="/industries/${c.industryLink}/">${esc(IND.find(([x]) => x === c.industryLink)?.[1] || 'Healthcare')} insights ${arr}</a></li>` : ''}</ul>
+</div></section>
+<section class="cw-next bg-paper"><div class="wrap">
+  <a class="cw-nx" href="/case-studies/${nx.slug}/"><span class="cw-l">Next case study</span><b>${esc(nx.title)}</b><span class="cw-nx-c">${esc(nx.client)} ${arr}</span></a>
 </div></section>
 ${caseCta()}`;
-  return page({ title: `${c.title} - Case study`, desc: c.summary || c.title, path: `/case-studies/${c.slug}/`, body, crumbs: [['Case studies', '/case-studies/'], [c.title, `/case-studies/${c.slug}/`]] });
+  const about = c.logo || c.slug !== 'us-dermatology-brand' ? { '@type': 'Organization', name: c.client, ...(site ? { url: site } : {}) } : undefined;
+  return page({ title: `${c.client}: ${c.title}`, desc: c.dek, path: `/case-studies/${c.slug}/`, active: 'work', body, ogType: 'article', ogImage: c.hero.src, published: WORK_DATE, modified: WORK_DATE,
+    crumbs: [['Our work', '/case-studies/'], [c.client, `/case-studies/${c.slug}/`]],
+    schema: [{ '@type': 'Article', '@id': url + '#article', headline: `${c.client}: ${c.title}`, description: c.dek, inLanguage: 'en-GB', articleSection: 'Case study',
+      author: { '@id': SITE.url + '/#org' }, publisher: { '@id': SITE.url + '/#org' }, datePublished: WORK_DATE, dateModified: WORK_DATE, image: SITE.url + c.hero.src, mainEntityOfPage: url,
+      isPartOf: { '@id': SITE.url + '/case-studies/#webpage' }, publishingPrinciples: SITE.url + '/editorial-standards/', ...(about ? { about } : {}),
+      ...(c.outcome.refs?.length ? { citation: c.outcome.refs.map(([t, u]) => ({ '@type': 'CreativeWork', name: t, url: u })) } : {}) }] });
 }
 
 /* ================= EDITORIAL STANDARDS (same layout as the privacy policy) ================= */

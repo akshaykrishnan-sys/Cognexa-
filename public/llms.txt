@@ -20,7 +20,12 @@ Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Ba
 - [Consumer Insights Agency & Behavioural Science | Cognexa](https://cognexadigital.com/): Consumer insights agency and behavioral science consultancy for US, UK and global brands. We find why customers hesitate, then fix it with CRO, UX and AI.
 - [CRO, UX, Marketing & Software Services | Cognexa](https://cognexadigital.com/services/): Behavioral science applied to conversion rate optimization (CRO), UX design, performance marketing, paid media, web and software development, and video production.
 - [Behavioural Insights by Industry: E-commerce to Fintech | Cognexa](https://cognexadigital.com/industries/): Consumer insights and conversion work for e-commerce, B2B SaaS, healthcare, education and fintech. See how people decide in your industry and where they pause.
-- [Case Studies: Conversion & Behaviour Change Results | Cognexa](https://cognexadigital.com/case-studies/): Case studies across e-commerce, SaaS, healthcare, education and fintech: the behaviour behind each brief, what we changed and what moved.
+- [Our Work: Behavioural Insight Case Studies | Cognexa](https://cognexadigital.com/case-studies/): Case studies from Cognexa: TVS HLX, OptioRx, Longeny, BraveLabs and a US skincare brand. How people decide, and the strategy we built from it.
+- [TVS HLX: When the people who ride the brand feel seen](https://cognexadigital.com/case-studies/tvs-hlx/): Behavioural research into HLX riders in Africa and a brand experience built on recognition. Sales milestones are cited as TVS Motor Company business context, not as Cognexa results.
+- [OptioRx: Making the right way of working the easy way](https://cognexadigital.com/case-studies/optiorx/): Workflow research, SOPs, structured administration and AI support for a US pharmacy business. HIPAA-conscious, subject to verified compliance requirements. No efficiency figures published.
+- [A US dermatology and skincare brand: Finding the gap in a category where every promise sounds the same](https://cognexadigital.com/case-studies/us-dermatology-brand/): Consumer research, personas and a positioning built on personalised dermatological care. Client not named at its request.
+- [Longeny: There is no single longevity consumer](https://cognexadigital.com/case-studies/longeny/): Research into how urban consumers in India perceive longevity, preventive health and supplements, segmented by mindset rather than demographics.
+- [BraveLabs: From marketing to everyone to being chosen by someone](https://cognexadigital.com/case-studies/bravelabs/): Client engagement on the shift from broad marketing to specialised, behaviour-led positioning.
 - [About Cognexa: Behavioural Science & Consumer Insights](https://cognexadigital.com/about/): One of the world’s first behavior-led consumer insights consultancies and agencies. Six years, 600+ clients, offices in London and Bangalore. Meet the founders.
 - [AI Adoption Strategy & Consulting: The AI Adoption Race | Cognexa](https://cognexadigital.com/ai-adoption-race/): AI adoption consulting and AI change management for teams that bought the tools but not the habit. An AI adoption strategy built on behavioral science.
 - [Contact Cognexa: Book a 15-Minute Fit Call | London](https://cognexadigital.com/contact/): Book a 15-minute fit call with a founder. Tell us the brief and we will start with the questions it may have missed. Offices in London, UK and Bangalore, India.
@@ -48,7 +53,6 @@ Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Ba
 
 ## Case studies
 
-- [Checkout trust gap closed - Case study](https://cognexadigital.com/case-studies/checkout-trust-gap-closed/): A fashion and D2C brand saw shoppers reach checkout and stop. We found the doubt and made the last step feel safe.
 
 ## Thinking
 

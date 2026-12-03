@@ -60,8 +60,8 @@ function header(active, home = false) {
     <a class="logo" href="/" aria-label="Cognexa — home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62">${home ? '<img class="logo-l" src="/assets/img/logo-light.webp" alt="" aria-hidden="true" width="276" height="62">' : ''}</a>
     <nav class="nav" aria-label="Primary">
       <a href="/services/"${cur('services')}>Services</a>
+      <a href="/case-studies/"${cur('work')}>Our work</a>
       <a href="/about/"${cur('about')}>About us</a>
-      
       <a href="/contact/"${cur('contact')}>Contact</a>
       <a href="/thinking/"${cur('thinking')}>Thinking</a>
     </nav>
@@ -72,6 +72,7 @@ function header(active, home = false) {
 </header>
 <div class="mmenu" id="mmenu">
   ${mrow('Services', '/services/', 'services')}
+  ${mrow('Our work', '/case-studies/', 'work')}
   ${mrow('About us', '/about/', 'about')}
   ${mrow('Contact', '/contact/', 'contact')}
   ${mrow('Thinking', '/thinking/', 'thinking')}
@@ -92,7 +93,7 @@ export function footer({ fit = false } = {}) {
     <nav class="ftr-map" aria-label="Site map">
       <div><p class="mono-s">Industries</p>${IND.map(([s, n]) => `<a href="/industries/${s}/">${n}</a>`).join('')}<a href="/industries/">All industries</a></div>
       <div><p class="mono-s">Services</p>${SVC_DD.flatMap(([, items]) => items).map(([s, n]) => `<a href="/services/${s}/">${n}</a>`).join('')}</div>
-      <div><p class="mono-s">Company</p><a href="/about/">About us</a><a href="/case-studies/">Case studies</a><a href="/thinking/">Thinking</a><a href="/contact/">Contact</a></div>
+      <div><p class="mono-s">Company</p><a href="/about/">About us</a><a href="/case-studies/">Our work</a><a href="/thinking/">Thinking</a><a href="/contact/">Contact</a></div>
       <div><p class="mono-s">Start here</p><a href="/contact/">${CTA}</a><a href="/check/">2-minute hesitation check</a><a href="/thinking/why-shoppers-hesitate/">Read: Why shoppers hesitate</a><p class="ftr-note">${CTA_SUB}</p></div>
     </nav>
     ${S.newsletter ? `<div class="ftr-news-w"><form class="ftr-news" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/?n=1"><input type="hidden" name="form-name" value="newsletter"><p hidden><label>Leave empty <input name="bot-field"></label></p><div><p class="mono-s">Thinking, by email</p><p class="ftr-note">One short note a month on how people decide. No spam, unsubscribe any time.</p></div><label class="sr" for="nl-email">Work email</label><input id="nl-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email"><button class="btn" type="submit">Subscribe</button></form><p class="form-ok ftr-ok" role="status">You are subscribed. The next note arrives at the start of the month.</p></div>` : ''}

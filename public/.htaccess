@@ -16,6 +16,7 @@ RewriteRule ^services/ads-paid-media/?(.*)$ /services/paid-media/$1 [R=301,L]
 RewriteRule ^services/web-design-ux/?(.*)$ /services/ux-design/$1 [R=301,L]
 RewriteRule ^industries/ecommerce/?(.*)$ /industries/e-commerce/$1 [R=301,L]
 RewriteRule ^(principles|approach)(/.*)?$ /about/ [R=301,L]
+RewriteRule ^case-studies/checkout-trust-gap-closed/?$ /case-studies/ [R=301,L]
 
 <IfModule mod_expires.c>
   ExpiresActive On

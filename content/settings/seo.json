@@ -137,8 +137,33 @@
     },
     {
       "path": "/case-studies/",
-      "title": "Case Studies: Conversion & Behaviour Change Results | Cognexa",
-      "description": "Case studies across e-commerce, SaaS, healthcare, education and fintech: the behaviour behind each brief, what we changed and what moved."
+      "title": "Our Work: Behavioural Insight Case Studies | Cognexa",
+      "description": "Case studies from Cognexa: TVS HLX, OptioRx, Longeny, BraveLabs and a US skincare brand. How people decide, and the strategy we built from it."
+    },
+    {
+      "path": "/case-studies/tvs-hlx/",
+      "title": "TVS HLX Case Study: Rider Recognition in Africa | Cognexa",
+      "description": "How behavioural research into HLX riders in Africa shaped a brand experience built on recognising the people whose livelihoods depend on the bike."
+    },
+    {
+      "path": "/case-studies/optiorx/",
+      "title": "OptioRx Case Study: Pharmacy Workflows and SOPs | Cognexa",
+      "description": "How Cognexa studied real administrative workflows at a US pharmacy business and designed SOPs, structured processes and AI support people follow."
+    },
+    {
+      "path": "/case-studies/us-dermatology-brand/",
+      "title": "Skincare Positioning Case Study: US Dermatology | Cognexa",
+      "description": "How consumer research into skincare decisions gave a US dermatology brand a position built on personalised care, not another category claim."
+    },
+    {
+      "path": "/case-studies/longeny/",
+      "title": "Longeny Case Study: The Longevity Consumer | Cognexa",
+      "description": "How Cognexa studied urban attitudes to longevity, preventive health and supplements in India, and why mindset matters more than age or income."
+    },
+    {
+      "path": "/case-studies/bravelabs/",
+      "title": "BraveLabs Case Study: Broad to Niche Positioning | Cognexa",
+      "description": "How behavioural research into how buyers discover, judge and trust a firm supported BraveLabs' move from broad marketing to specialised positioning."
     },
     {
       "path": "/thinking/loss-aversion-pricing-page/",

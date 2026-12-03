@@ -1,0 +1,83 @@
+{
+  "order": 5,
+  "slug": "bravelabs",
+  "published": true,
+  "client": "BraveLabs",
+  "clientFull": "BraveLabs",
+  "logo": "/assets/img/work/logo-bravelabs.webp",
+  "logoAlt": "BraveLabs logo",
+  "industry": "Digital strategy, creative, marketing",
+  "market": "",
+  "scope": "Behavioural research, segmentation, positioning strategy",
+  "relationship": "Client engagement",
+  "title": "From marketing to everyone to being chosen by someone",
+  "dek": "A digital marketing and technology agency in a market where broad, generalist positioning is easy to ignore. We studied how clients choose and trust an agency, and supported a shift towards specialised positioning.",
+  "overview": "BraveLabs is a digital marketing and technology agency. Today it presents itself publicly as a healthcare digital marketing and technology agency, serving clinics, hospitals, pharmaceutical companies, diagnostics and health brands. Our engagement looked at the shift from broad, generalist marketing to specialised positioning informed by behaviour.",
+  "challenge": [
+    "In competitive markets, conventional marketing tends to treat audiences as broad demographic groups. The result is generic messaging, positioning that is hard to tell apart and communication that misses how people actually decide.",
+    "For an agency, that problem is doubled: it shapes both how the agency markets itself and how it markets its clients."
+  ],
+  "insight": {
+    "line": "Specialisation earns trust because it signals understanding.",
+    "text": "People who look alike on paper can discover, judge and trust a brand in very different ways. When a buyer sees that a firm understands their world specifically, the case for choosing it gets simpler. Broad positioning asks buyers to do that work themselves."
+  },
+  "approach": [
+    "We looked beyond traditional audience segmentation to the behavioural differences that shape how people discover, evaluate, trust and engage with brands.",
+    "We then explored how a deeper understanding of motivations and decision patterns could support more focused positioning and specialised marketing strategies."
+  ],
+  "solution": [
+    [
+      "Behavioural pattern analysis",
+      "How different audiences discover, compare and decide."
+    ],
+    [
+      "Motivations and decision-making",
+      "What each audience is trying to achieve, and what makes them hesitate."
+    ],
+    [
+      "From broad to specific segments",
+      "Moving from broad audience assumptions to segments defined by how people behave."
+    ],
+    [
+      "Niche-specific positioning",
+      "Positioning and communication written for a defined audience, not a general one."
+    ],
+    [
+      "Insight into marketing and creative",
+      "Behavioural findings translated into focused marketing and creative strategy."
+    ]
+  ],
+  "outcome": {
+    "text": [
+      "A more specialised, audience-led approach to brand communication and marketing strategy. BraveLabs' current public positioning is its own; we describe our contribution to the thinking behind the shift, not the agency's results."
+    ],
+    "refs": []
+  },
+  "diagram": {
+    "title": "Where a buyer decides to trust",
+    "steps": [
+      "Discovers the brand",
+      "Evaluates the fit",
+      "Looks for signs of understanding",
+      "Trusts and engages",
+      "Refers others"
+    ],
+    "focus": 2,
+    "caption": "A simplified view of how a buyer chooses a firm and the point specialisation addresses. An illustration, not project data."
+  },
+  "hero": {
+    "src": "/assets/img/work/bl-workshop.webp",
+    "alt": "Two people mapping ideas on a whiteboard covered in notes and sticky labels"
+  },
+  "gallery": [
+    {
+      "src": "/assets/img/work/bl-clinic.webp",
+      "alt": "A clinician talking with a patient in a bright clinic waiting area"
+    }
+  ],
+  "services": [
+    "consulting",
+    "digital-marketing"
+  ],
+  "industryLink": null
+}

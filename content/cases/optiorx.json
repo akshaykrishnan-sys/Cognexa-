@@ -1,0 +1,84 @@
+{
+  "order": 2,
+  "slug": "optiorx",
+  "published": true,
+  "client": "OptioRx",
+  "clientFull": "OptioRx",
+  "logo": "/assets/img/n250-90.webp",
+  "logoAlt": "OptioRx logo",
+  "industry": "Healthcare, pharmacy, health technology",
+  "market": "United States",
+  "scope": "Workflow research, operations design, SOPs, AI integration",
+  "relationship": "Client engagement",
+  "title": "Making the right way of working the easy way",
+  "dek": "A US pharmacy business with fragmented administration and a regulated environment to respect. We studied how people actually worked, then designed processes and AI support that are easier to follow than to avoid.",
+  "overview": "OptioRx is a US pharmacy business working in compounded medication, where accuracy, documentation and patient privacy carry real weight. Our work sat across behaviour, operations and technology: how administrative work was done, how it should be done and what would help people do it consistently.",
+  "challenge": [
+    "Administrative processes were fragmented. Workflows did not connect, and systems were used in different ways by different people. The result was inefficiency, rework and an operation that depended too much on individual habits.",
+    "The business needed more structure without slowing people down, and every change had to respect the standards expected in a regulated healthcare environment."
+  ],
+  "insight": {
+    "line": "People follow the process that is easiest in the moment, not the one written in the manual.",
+    "text": "Workarounds are rarely carelessness. They appear where the official path costs more effort than the unofficial one. A process holds when the right step is also the simplest step, so the design work starts with where friction sits, not with the rulebook."
+  },
+  "approach": [
+    "We approached the challenge at the intersection of behavioural understanding, operational strategy and technology.",
+    "We looked at how people interacted with existing workflows, where tasks stalled or were handed over unclearly, and where workarounds had become the norm. Those friction points shaped the processes and the systems we designed."
+  ],
+  "solution": [
+    [
+      "Behavioural workflow analysis",
+      "A review of how administrative work actually moved, where it slowed and why people chose the paths they did."
+    ],
+    [
+      "Standard operating procedures",
+      "Clear SOPs written around real tasks, so the documented way and the practical way are the same."
+    ],
+    [
+      "Structured administration",
+      "Defined steps, owners and handovers that reduce reliance on individual memory."
+    ],
+    [
+      "AI integration",
+      "AI support designed around the organisation's requirements, used where it removes effort from repetitive administrative work."
+    ],
+    [
+      "HIPAA-conscious workflows",
+      "Implementation and workflows designed to be HIPAA-conscious, subject to verified compliance requirements."
+    ]
+  ],
+  "outcome": {
+    "text": [
+      "A more structured operating framework, greater consistency in how processes are followed and a clearer foundation for technology-enabled administration.",
+      "We do not publish efficiency or cost figures for this engagement. The value lies in a working model the team can follow and build on."
+    ],
+    "refs": []
+  },
+  "diagram": {
+    "title": "Where a process holds or breaks",
+    "steps": [
+      "A task arrives",
+      "Finds the right step",
+      "Follows it or works around it",
+      "Records the work",
+      "Hands it over"
+    ],
+    "focus": 2,
+    "caption": "A simplified view of an administrative task and the point the work addressed. An illustration, not project data."
+  },
+  "hero": {
+    "src": "/assets/img/work/rx-pharmacist.webp",
+    "alt": "A pharmacist taking a medicine box from a well-stocked pharmacy shelf"
+  },
+  "gallery": [
+    {
+      "src": "/assets/img/work/rx-compounding.webp",
+      "alt": "A pharmacist in gloves holding a mortar and pestle used for compounding"
+    }
+  ],
+  "services": [
+    "consulting",
+    "software-development"
+  ],
+  "industryLink": "healthcare"
+}

@@ -1,0 +1,87 @@
+{
+  "order": 3,
+  "slug": "us-dermatology-brand",
+  "published": true,
+  "client": "A US dermatology and skincare brand",
+  "clientFull": "A US dermatology and skincare brand",
+  "logo": null,
+  "logoAlt": "",
+  "industry": "Dermatology, skincare, consumer healthcare",
+  "market": "United States",
+  "scope": "Consumer research, personas, positioning, communication strategy",
+  "relationship": "Client engagement. The client is not named at its request.",
+  "title": "Finding the gap in a category where every promise sounds the same",
+  "dek": "A dermatology and skincare brand in one of the most crowded consumer categories in the US. We studied how people choose skincare and found a position built on care that feels personal.",
+  "overview": "The client is a US dermatology and skincare business competing for attention against brands that make similar claims in similar language. Our work set out to understand what different consumer groups want from skincare, and to turn that into a position the brand could own.",
+  "challenge": [
+    "The skincare category is crowded with brands competing through near-identical promises: clinically proven, dermatologist approved, visible results. When every brand says the same thing, none of it helps a buyer decide.",
+    "The brand needed a more distinctive market position, built on what different consumer groups actually want from their skincare, not on another claim."
+  ],
+  "insight": {
+    "line": "People are not looking for a better claim. They are looking for confidence that this is right for their skin.",
+    "text": "In a category full of claims, the real question at the moment of choice is personal: will this work for me? Uncertainty about fit, not a lack of information, is what slows decisions and drives switching. A position built on personal relevance answers the question the category leaves open."
+  },
+  "approach": [
+    "We took a behavioural and consumer insights-led approach to how people perceive skincare, what influences their purchases and how expectations differ across audience segments.",
+    "Instead of starting from the brand's product claims, we started from the decision: what people notice, compare, doubt and trust when they choose a skincare product."
+  ],
+  "solution": [
+    [
+      "Behavioural audit of the US market",
+      "A review of how the category communicates and where consumer decisions stall."
+    ],
+    [
+      "Perceptions and motivations",
+      "Analysis of what drives purchase, what creates doubt and what makes people stay or switch."
+    ],
+    [
+      "Audience personas",
+      "Personas built from consumer insight, showing how needs and expectations differ between groups."
+    ],
+    [
+      "Unmet needs and positioning opportunities",
+      "The gaps competitors leave open, and which of them the brand can credibly own."
+    ],
+    [
+      "Personalised dermatological care",
+      "A positioning centred on care that feels tailored to the individual."
+    ],
+    [
+      "Communication and differentiation strategy",
+      "Consumer-centric messaging that replaces generic claims with what each audience needs to hear."
+    ]
+  ],
+  "outcome": {
+    "text": [
+      "A sharper positioning strategy grounded in consumer behaviour, with personalised skincare experiences at its centre and communication that differs by audience rather than repeating category claims."
+    ],
+    "refs": []
+  },
+  "diagram": {
+    "title": "Where the skincare decision stalls",
+    "steps": [
+      "Notices a skin concern",
+      "Compares brands and claims",
+      "Asks: is this right for my skin?",
+      "Tries a product",
+      "Stays or switches"
+    ],
+    "focus": 2,
+    "caption": "A simplified view of the skincare decision and the point the positioning addresses. An illustration, not project data."
+  },
+  "hero": {
+    "src": "/assets/img/work/derm-consult.webp",
+    "alt": "A skincare specialist showing a client information on a tablet in a treatment room"
+  },
+  "gallery": [
+    {
+      "src": "/assets/img/work/derm-serum.webp",
+      "alt": "A hand holding a dropper above a bottle of skincare serum"
+    }
+  ],
+  "services": [
+    "consulting",
+    "digital-marketing"
+  ],
+  "industryLink": "healthcare"
+}

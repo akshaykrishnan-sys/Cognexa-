@@ -1,0 +1,92 @@
+{
+  "order": 1,
+  "slug": "tvs-hlx",
+  "published": true,
+  "client": "TVS HLX",
+  "clientFull": "TVS HLX, TVS Motor Company",
+  "logo": "/assets/img/n250-43.webp",
+  "logoAlt": "TVS Motor Company logo",
+  "industry": "Automotive, two-wheelers, emerging markets",
+  "market": "Africa",
+  "scope": "Behavioural research, brand experience, experiential engagement",
+  "relationship": "Client engagement",
+  "title": "When the people who ride the brand feel seen",
+  "dek": "A practical motorcycle that millions depend on, and riders who did not always feel the brand saw them. We studied what the bike means in their working lives and built the brand experience around recognition.",
+  "overview": "TVS HLX is the motorcycle range from TVS Motor Company built for tough roads and long working days. It first launched in Africa in 2013 and has become one of the most familiar commuter motorcycles across the continent. Our work focused on the relationship between the brand and the riders who rely on it every day.",
+  "challenge": [
+    "The HLX range was widely accessible and trusted as a practical machine. The brand relationship was thinner. Many riders did not feel recognised or valued by the brand they depended on for their income and their daily movement.",
+    "Product marketing alone could not close that gap. Lower prices, better features and longer warranties speak to the machine. The opportunity was to build an emotional relationship with the people behind the handlebars."
+  ],
+  "insight": {
+    "line": "For a rider who earns a living on the bike, recognising the rider is recognising the work.",
+    "text": "For many HLX riders, the motorcycle is a livelihood, a way to provide for a family and a source of standing in the community. Treating them as vehicle buyers misses that. Recognition that honours the rider's work carries more meaning than another message about the machine."
+  },
+  "approach": [
+    "We studied the behaviour, motivations, aspirations and perceptions of HLX riders to understand what the brand meant in their everyday lives.",
+    "Rather than approaching the audience as vehicle buyers, we looked at them as individuals whose mobility, livelihoods and ambitions were tied to the product. That reframed the brief from selling a motorcycle to acknowledging the people who make it work."
+  ],
+  "solution": [
+    [
+      "Behavioural analysis",
+      "A study of how riders use the HLX, what they depend on it for and what they hope it makes possible."
+    ],
+    [
+      "Perceptions and emotional associations",
+      "A map of what riders associate with the brand, where they feel respected and where they feel overlooked."
+    ],
+    [
+      "Recognition-led brand experience",
+      "Brand experience initiatives designed around recognising and celebrating riders rather than promoting features."
+    ],
+    [
+      "Experiential activities and events",
+      "Events and activities that put riders at the centre, so customers felt valued and acknowledged in person."
+    ],
+    [
+      "Insight-led engagement",
+      "Brand engagement built from the research, so every touchpoint answered what riders said mattered to them."
+    ]
+  ],
+  "outcome": {
+    "text": [
+      "The engagement took place during a period of strong commercial momentum for the HLX range. By TVS Motor Company's own reporting, the series passed one million units sold globally in August 2019, four million across 57 countries in March 2025 and five million in June 2026.",
+      "These milestones reflect many years of product, distribution and commercial work by TVS Motor Company. We share them as the business context for the brand we worked with, not as a result of our work alone."
+    ],
+    "refs": [
+      [
+        "TVS Motor Company: TVS HLX series crosses 1 million sales mark across the globe (30 August 2019)",
+        "https://www.tvsmotor.com/media/press-release/tvs-hlx-series-crosses-1-million-sales-mark-across-the-globe"
+      ],
+      [
+        "TVS Motor Company: TVS HLX crosses 4 million in global sales (stock exchange filing, 25 March 2025)",
+        "https://nsearchives.nseindia.com/corporate/TVSMOTOR_25032025120239_TVSMBSENSEPRESSRELEASE.pdf"
+      ],
+      [
+        "Business Wire: TVS HLX crosses 5 million in global sales (June 2026)",
+        "https://www.businesswire.com/news/home/20260605018254/en/TVS-HLX-Crosses-5-Million-in-Global-Sales"
+      ]
+    ]
+  },
+  "diagram": {
+    "title": "Where the relationship is decided",
+    "steps": [
+      "Needs dependable mobility",
+      "Chooses on price and reliability",
+      "Rides it to earn a living",
+      "Looks for recognition from the brand",
+      "Stays and recommends"
+    ],
+    "focus": 3,
+    "caption": "A simplified view of the rider relationship and the point the work addressed. An illustration, not project data."
+  },
+  "hero": {
+    "src": "/assets/img/work/tvs-rider.webp",
+    "alt": "Two motorcycle riders with a delivery box on a busy street in Nairobi"
+  },
+  "gallery": [],
+  "services": [
+    "consulting",
+    "digital-marketing"
+  ],
+  "industryLink": null
+}

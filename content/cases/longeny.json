@@ -1,0 +1,91 @@
+{
+  "order": 4,
+  "slug": "longeny",
+  "published": true,
+  "client": "Longeny",
+  "clientFull": "Longeny",
+  "logo": "/assets/img/work/logo-longeny.webp",
+  "logoAlt": "Longeny logo",
+  "industry": "Longevity, preventive health, wellness",
+  "market": "India",
+  "scope": "Consumer research, segmentation, personas, positioning",
+  "relationship": "Client engagement",
+  "title": "There is no single longevity consumer",
+  "dek": "A doctor-led preventive health programme for people over 40 in India. We studied how urban consumers think about longevity, supplements and long-term health, and what stops them acting on it.",
+  "overview": "Longeny is a doctor-led preventive health and longevity programme in India for people over 40, working on areas such as metabolic health, gut health and hormones. Our work looked at the wider category: how urban consumers perceive longevity, preventive health and supplementation, and what that means for how the brand presents itself.",
+  "challenge": [
+    "Longevity, preventive health and supplements are growing fast among urban consumers. Perceptions are far from simple. People differ in what they want, how much they know, what they expect and how far they trust the category.",
+    "The challenge was to understand how urban consumers perceive longevity and supplementation, what draws them in and what holds them back."
+  ],
+  "insight": {
+    "line": "Interest in longevity divides by mindset, not by age or income.",
+    "text": "Two people of the same age and income can sit at opposite ends of the category: one tracking every marker, the other avoiding the subject until a test result forces it. Segmenting by demographics hides that. Segmenting by mindset, motivation and trust shows who to speak to, and how."
+  },
+  "approach": [
+    "We explored the behavioural side of the longevity and supplementation category, looking beyond conventional demographic segmentation.",
+    "The work focused on mindsets, motivations, lifestyle patterns, health aspirations, purchase triggers and the trust barriers that stop interest from turning into action."
+  ],
+  "solution": [
+    [
+      "Urban consumer perceptions",
+      "A behavioural exploration of how urban consumers think and talk about longevity and preventive health."
+    ],
+    [
+      "How segments read longevity",
+      "How different groups interpret ageing well, prevention and long-term wellness."
+    ],
+    [
+      "Motivations and hesitation",
+      "What prompts supplement purchases, and the doubts that stop people from starting."
+    ],
+    [
+      "Consumer personas",
+      "Personas built around mindset and motivation rather than age and income alone."
+    ],
+    [
+      "Attitudes to long-term health",
+      "A map of how attitudes to long-term health and wellness differ across the audience."
+    ],
+    [
+      "Positioning and communication",
+      "Recommendations for positioning and messaging, drawn from the behavioural findings."
+    ]
+  ],
+  "outcome": {
+    "text": [
+      "A clearer view of who the longevity consumer is and what each group needs before they trust the category, with positioning and communication recommendations to move the brand beyond generic supplement marketing towards an insight-led, consumer-centric longevity proposition."
+    ],
+    "refs": []
+  },
+  "diagram": {
+    "title": "Where interest stalls before action",
+    "steps": [
+      "Feels fine today",
+      "Notices a signal or a test result",
+      "Weighs effort against benefit",
+      "Asks who to trust",
+      "Commits to a plan"
+    ],
+    "focus": 3,
+    "caption": "A simplified view of the path from interest to action and the point the work addressed. An illustration, not project data."
+  },
+  "hero": {
+    "src": "/assets/img/work/lon-consult.webp",
+    "alt": "A doctor in a white coat talking with a patient across a consulting desk"
+  },
+  "gallery": [
+    {
+      "src": "/assets/img/work/lon-meal.webp",
+      "alt": "A home-style Indian meal of curries and flatbread served in steel bowls"
+    },
+    {
+      "src": "/assets/img/work/lon-walk.webp",
+      "alt": "An older couple walking together on a path through a park"
+    }
+  ],
+  "services": [
+    "consulting",
+    "digital-marketing"
+  ],
+  "industryLink": "healthcare"
+}
