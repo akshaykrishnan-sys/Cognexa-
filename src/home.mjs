@@ -162,28 +162,32 @@ function homeBody() {
 </section>
 
 <!-- 01b BRIEF CHOOSER -->
-<section class="bx" aria-labelledby="bx-h" data-bx>
-  <div class="bx-in">
-    <div class="bx-head"><h2 id="bx-h" class="rv">Every brief is a guess about the problem.</h2><p class="rv" style="--d:1">Pick the one that sounds like yours. We will show you the questions we ask before anything gets built.</p></div>
-    <div class="bx-grid">
-      <div class="bx-left">
-        <div class="bx-list" role="tablist" aria-label="Briefs we hear">${briefs.map((b, i) => `<button type="button" role="tab" id="bx-t${i}" aria-controls="bx-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="n">0${i + 1}</span><span class="t">${esc(b.tab)}</span></button>`).join('')}</div>
-        ${briefs.map((b, i) => `<div class="bx-panel" role="tabpanel" id="bx-p${i}" aria-labelledby="bx-t${i}"${i ? ' hidden' : ''}>
-          <h3>${esc(b.q)}</h3>
-          <ul class="bx-opts">${b.opts.map(o => `<li><button type="button" aria-pressed="false"><i aria-hidden="true"></i>${esc(o)}</button></li>`).join('')}</ul>
-          <p class="bx-find">${b.a ? `<b>${esc(b.a)}</b> ` : ''}${esc(b.b)}</p>
-          <a class="btn bx-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">${CTA} ${arr}</a>
-        </div>`).join('')}
-      </div>
-      <div class="bx-media" aria-hidden="true">${briefs.map((b, i) => `<video class="${i ? '' : 'on'}" muted loop playsinline preload="none" poster="/assets/img/brief-${i + 1}.webp" data-src="/assets/video/brief-${i + 1}.mp4"></video>`).join('')}</div>
+<section class="vcs" aria-labelledby="cx-h">
+  <div class="wrap vc-head">
+    <h2 id="cx-h">Every brief is a guess about the problem.</h2>
+    <p>Pick the one that sounds like yours. We’ll show you the questions we ask before anything gets built.</p>
+  </div>
+  <div class="vc vc-static" data-vc role="region" aria-label="Briefs we hear">
+    <div class="vc-view">
+      <ul class="vc-track">
+        ${briefs.map((b, i) => `<li class="vc-s${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${briefs.length}">
+          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-${i + 1}.webp" data-src="/assets/video/brief-${i + 1}.mp4" data-src-sm="/assets/video/brief-${i + 1}-sm.mp4" aria-hidden="true"></video>
+          <div class="vc-shade" aria-hidden="true"></div>
+          <div class="vc-body">
+            <p class="vc-t">${esc(b.tab)}</p>
+            <h3>${esc(b.q)}</h3>
+            <div class="vc-opts">${b.opts.map(o => `<button type="button" class="vc-o" aria-pressed="false">${esc(o)}</button>`).join('')}</div>
+            <p class="vc-find">${b.a ? `<span>${esc(b.a)}</span> ` : ''}${esc(b.b)}</p>
+            <a class="vc-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Book a call ${arr}</a>
+          </div>
+        </li>`).join('')}
+      </ul>
+    </div>
+    <div class="wrap vc-bar">
+      <div class="vc-prog" role="tablist" aria-label="Choose a brief">${briefs.map((b, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${esc(b.tab)}"><i></i><span>${esc(b.tab)}</span></button>`).join('')}</div>
+      <div class="vc-nav"><button type="button" class="vc-prev" aria-label="Previous brief">&larr;</button><button type="button" class="vc-next" aria-label="Next brief">&rarr;</button></div>
     </div>
   </div>
-  <script>(function(){var r=document.querySelector('[data-bx]');if(!r)return;var tabs=[].slice.call(r.querySelectorAll('[role=tab]')),panels=[].slice.call(r.querySelectorAll('[role=tabpanel]')),vids=[].slice.call(r.querySelectorAll('.bx-media video')),small=innerWidth<761,seen=false;
-  function play(v){if(small||!seen)return;if(!v.src){v.src=v.dataset.src}var p=v.play();if(p&&p.catch)p.catch(function(){})}
-  function go(i,focus){tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[k].hidden=!on;vids[k].classList.toggle('on',on);if(!on&&vids[k].src)vids[k].pause()});play(vids[i]);if(focus)tabs[i].focus()}
-  tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i)});t.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go((i+d+tabs.length)%tabs.length,true)}})});
-  r.addEventListener('click',function(e){var o=e.target.closest('.bx-opts button');if(o)o.setAttribute('aria-pressed',o.getAttribute('aria-pressed')!=='true')});
-  if('IntersectionObserver'in window)new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;var a=tabs.findIndex(function(t){return t.getAttribute('aria-selected')==='true'});if(seen)play(vids[a]);else vids.forEach(function(v){if(v.src)v.pause()})})},{threshold:.25}).observe(r);})();</script>
 </section>
 
 <!-- INDUSTRY TILES -->
