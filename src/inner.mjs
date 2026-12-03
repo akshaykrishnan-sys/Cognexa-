@@ -267,35 +267,43 @@ const caseCta = () => closingCta({ a: 'Bring us the decision.', b: 'We will find
 
 export function caseStudies() {
   const list = PUB();
+  const [f, ...rest] = list;
+  const where = (c) => [c.industry.split(',')[0], c.market].filter(Boolean).join(', ');
+  const card = (c, i, big) => `<a class="cw2-card${big ? ' big' : ''} rv" style="--d:${i % 2}" href="/case-studies/${c.slug}/" id="${c.slug}">
+    <span class="cw2-im">${pic(c.hero, big ? '100vw' : '(max-width: 900px) 100vw, 50vw', big)}</span>
+    <span class="cw2-in">
+      <span class="cw2-k">${esc(c.client.replace(/^A US dermatology and skincare brand$/, 'US dermatology brand'))}<i aria-hidden="true"></i>${esc(where(c))}</span>
+      <span class="cw2-h">${esc(c.title)}</span>
+      ${big ? `<span class="cw2-d">${esc(c.dek)}</span>` : ''}
+      <span class="cw2-go">Read the case study ${arr}</span>
+    </span>
+  </a>`;
   const body = `
-<section class="cw-hero bg-paper"><div class="wrap">
-  <p class="cw-l rv">Our work</p>
-  <h1 class="t-display rv" style="--d:1">How people decide shapes what we build.</h1>
-  <p class="cw-lede rv" style="--d:2">Five engagements across mobility, pharmacy, skincare, longevity and marketing. Each one starts with how people think, perceive and choose, and ends with a strategy a business can act on.</p>
-  <nav class="cw-index rv" style="--d:3" aria-label="Case studies on this page">${list.map(c => `<a href="#${c.slug}"><b>${esc(c.client)}</b><span>${esc(c.industry.split(',')[0])}</span></a>`).join('')}</nav>
+<section class="cw2-hero bg-paper"><div class="wrap">
+  <div class="cw2-top">
+    <div><p class="cw-l rv">Our work</p><h1 class="t-display rv" style="--d:1">How people decide shapes what we build.</h1></div>
+    <p class="cw-lede rv" style="--d:2">Behavioural research and strategy for brands in mobility, pharmacy, skincare, longevity and marketing. Every case starts with how people think, perceive and choose.</p>
+  </div>
+  <ul class="cw2-logos rv" style="--d:3" aria-label="Clients in these case studies">${list.map(c => `<li>${c.logo ? `<img src="${c.logo}" alt="${esc(c.logoAlt || c.client)}" loading="lazy">` : `<span>US dermatology brand</span>`}</li>`).join('')}</ul>
 </div></section>
-<section class="cw-list bg-paper"><div class="wrap">
-  ${list.map((c, i) => `<article class="cw-row${i % 2 ? ' flip' : ''}" id="${c.slug}">
-    <a class="cw-im rv-img" href="/case-studies/${c.slug}/" tabindex="-1" aria-hidden="true">${pic(c.hero, '(max-width: 900px) 100vw, 58vw', i === 0)}</a>
-    <div class="cw-bd">
-      <div class="cw-who rv">${logoPlate(c)}<p>${esc(c.industry)}${c.market ? `<br>${esc(c.market)}` : ''}</p></div>
-      <h2 class="rv" style="--d:1"><a href="/case-studies/${c.slug}/">${esc(c.title)}</a></h2>
-      <p class="cw-dek rv" style="--d:2">${esc(c.dek)}</p>
-      <blockquote class="cw-q rv" style="--d:3"><span>The insight</span>${esc(c.insight.line)}</blockquote>
-      <a class="link rv" style="--d:4" href="/case-studies/${c.slug}/">Read the ${esc(c.client.startsWith('A ') ? 'case study' : c.client + ' case study')} ${arr}</a>
-    </div>
-  </article>`).join('')}
+<section class="cw2-grid bg-paper"><div class="wrap">
+  ${card(f, 0, true)}
+  <div class="cw2-two">${rest.map((c, i) => card(c, i)).join('')}</div>
 </div></section>
-<section class="cw-how bg-paper3"><div class="wrap">
+<section class="cw2-ins bg-ink"><div class="wrap">
+  <div class="cw2-ins-h"><p class="cw-l rv">The insight behind each brief</p><h2 class="h-sec-s rv" style="--d:1">Every brief had a behaviour underneath it.</h2></div>
+  <ul class="cw2-list">${list.map((c, i) => `<li class="rv" style="--d:${i}"><a href="/case-studies/${c.slug}/"><span class="c">${esc(c.client)}</span><span class="q">${esc(c.insight.line)}</span><span class="a" aria-hidden="true">→</span></a></li>`).join('')}</ul>
+</div></section>
+<section class="cw-how bg-paper"><div class="wrap">
   <div><p class="cw-l rv">How these cases are written</p><h2 class="h-sec-s rv" style="--d:1">The thinking, not a highlight reel.</h2></div>
   <div class="cw-how-t rv" style="--d:2">
-    <p>Every case follows the same structure: the client and the brief, the challenge, the behavioural insight, our approach, what we delivered and what it led to. We describe the scope we worked on and the reasoning behind it.</p>
-    <p>We do not publish invented figures. Where a client milestone is mentioned, it is shown as business context with its public source, not claimed as our result. One client is not named at its request.</p>
+    <p>Every case follows the same structure: the client and the brief, the challenge, the behavioural insight, our approach, what we delivered and what it led to.</p>
+    <p>We do not publish invented figures. Where a client milestone is mentioned, it is shown as business context with its public source. One client is not named at its request.</p>
     <p class="cw-small">${PHOTO_NOTE} Client logos are trademarks of their owners.</p>
   </div>
 </div></section>
 ${caseCta()}`;
-  return page({ title: 'Our work', desc: '', path: '/case-studies/', active: 'work', body, crumbs: [['Our work', '/case-studies/']], ogImage: list[0]?.hero.src,
+  return page({ title: 'Our work', desc: '', path: '/case-studies/', active: 'work', body, crumbs: [['Our work', '/case-studies/']], ogImage: f?.hero.src,
     schema: [{ '@type': 'CollectionPage', '@id': SITE.url + '/case-studies/#webpage', url: SITE.url + '/case-studies/', name: 'Our work: case studies from Cognexa', inLanguage: 'en-GB', isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#org' },
       mainEntity: { '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/case-studies/${c.slug}/`, name: `${c.client}: ${c.title}` })) } }] });
 }
