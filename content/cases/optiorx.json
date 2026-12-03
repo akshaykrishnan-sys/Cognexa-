@@ -67,10 +67,14 @@
     "caption": "A simplified view of an administrative task and the point the work addressed. An illustration, not project data."
   },
   "hero": {
-    "src": "/assets/img/work/rx-pharmacist.webp",
-    "alt": "A pharmacist taking a medicine box from a well-stocked pharmacy shelf"
+    "src": "/assets/img/work/rx-lab.webp",
+    "alt": "A pharmacy scientist in a lab coat, mask and gloves preparing a sample in a bright laboratory"
   },
   "gallery": [
+    {
+      "src": "/assets/img/work/rx-desk.webp",
+      "alt": "A clipboard, stethoscope and tablets laid out on a clean white desk"
+    },
     {
       "src": "/assets/img/work/rx-compounding.webp",
       "alt": "A pharmacist in gloves holding a mortar and pestle used for compounding"

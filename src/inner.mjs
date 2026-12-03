@@ -259,7 +259,7 @@ const PUB = () => CASES.filter(c => c.full);
 const WORK_DATE = '2026-12-03';
 const SITES = { 'tvs-hlx': 'https://www.tvsmotor.com/', optiorx: 'https://optiorx.com/', bravelabs: 'https://thebravelabs.com/' };
 const srcset = (src) => { const s = src.replace(/\.webp$/, '-800.webp'); return `srcset="${s} 800w, ${src} 1600w"`; };
-const pic = (im, sizes, eager) => `<img src="${im.src}" ${srcset(im.src)} sizes="${sizes}" alt="${esc(im.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+const pic = (im, sizes, eager) => `<img src="${im.src}" ${srcset(im.src)} sizes="${sizes}" alt="${esc(im.alt)}"${im.pos ? ` style="object-position:${im.pos}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 const logoPlate = (c, cls = '') => c.logo ? `<span class="cw-logo ${cls}"><img src="${c.logo}" alt="${esc(c.logoAlt || c.client)}" loading="lazy"></span>` : `<span class="cw-logo cw-logo-t ${cls}">${esc(c.client)}</span>`;
 const PHOTO_NOTE = 'Photography is licensed stock from Pexels, chosen to show the setting and the people the work was about. It does not show project activity.';
 const SVC_NAME = Object.fromEntries(collection('services').map(x => [x.slug, x.name]));

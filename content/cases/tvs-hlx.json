@@ -80,8 +80,9 @@
     "caption": "A simplified view of the rider relationship and the point the work addressed. An illustration, not project data."
   },
   "hero": {
-    "src": "/assets/img/work/tvs-rider.webp",
-    "alt": "Two motorcycle riders with a delivery box on a busy street in Nairobi"
+    "src": "/assets/img/work/tvs-sunset.webp",
+    "alt": "A motorcycle rider in a helmet pausing at the roadside as the sun sets over Kampala",
+    "pos": "50% 30%"
   },
   "gallery": [],
   "services": [
