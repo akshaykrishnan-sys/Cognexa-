@@ -18,7 +18,7 @@ const clients = CL.logos.filter(l => !['Challenger Gold', 'HotCar'].includes(l.n
 const PT = CL.partner;
 // logo grid: case-study clients first, then everyone else; Longeny has no logo file, so it is set as a wordmark
 const LG_CS = { 'TVS': 'tvs-hlx', 'OptioRx': 'optiorx', 'BraveLabs': 'bravelabs' };
-const LG = [...clients.filter(c => LG_CS[c[1]]).map(c => [c[0], c[1], LG_CS[c[1]]]), [null, 'Longeny', 'longeny'], ...clients.filter(c => !LG_CS[c[1]]).map(c => [c[0], c[1], ''])];
+const LG = (() => { const cs = [...clients.filter(c => LG_CS[c[1]]).map(c => [c[0], c[1], LG_CS[c[1]]]), [null, 'Longeny', 'longeny']], rest = clients.filter(c => !LG_CS[c[1]]).map(c => [c[0], c[1], '']), out = [...rest], at = [1, 9, 14, 22]; cs.forEach((c, i) => out.splice(Math.min(at[i], out.length), 0, c)); return out; })();
 const logoBox = id => { const [w, h] = dims(id) || [3, 1], ar = w / h; let lw = Math.sqrt(5200 * ar), lh = lw / ar; if (lw > 150) { lw = 150; lh = lw / ar; } if (lh > 54) { lh = 54; lw = lh * ar; } return [Math.round(lw), Math.round(lh)]; };
 const HW = ['tvs-hlx', 'optiorx', 'longeny'].map(k => collection('cases').find(c => c.slug === k)).filter(Boolean);
 // every logo gets the same optical area, whatever its shape
@@ -167,7 +167,7 @@ function homeBody() {
     <h2 id="cx-h">Every brief is a guess about the problem.</h2>
     <p>Pick the one that sounds like yours. We’ll show you the questions we ask before anything gets built.</p>
   </div>
-  <div class="vc" data-vc role="region" aria-roledescription="carousel" aria-label="Briefs we hear">
+  <div class="vc vc-static" data-vc role="region" aria-label="Briefs we hear">
     <div class="vc-view">
       <ul class="vc-track">
         ${briefs.map((b, i) => `<li class="vc-s${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${briefs.length}">
@@ -266,7 +266,7 @@ function homeBody() {
   <noscript><p class="wrap" style="color:#aaa;padding:24px 0">Turn on JavaScript to browse the work.</p></noscript>
   <script type="application/json" id="sc-data">${JSON.stringify(SC_DATA).replace(/</g, '\\u003c')}</script>
 </section>
-<script defer src="/assets/js/showcase.js?v=9"></script>
+<script defer src="/assets/js/showcase.js?v=10"></script>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
 <section class="bf" aria-labelledby="bf-h" data-bf>
@@ -375,18 +375,17 @@ function homeBody() {
 
 <!-- AI RACE -->
 <section class="arx" aria-labelledby="arx-h">
-${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The winners change behaviour.", { full: true, href: '/ai-adoption-race/', cta: 'Read the race', h: 'arx-h' })}
+${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The winners change behaviour.", { full: true, href: '/ai-adoption-race/', cta: 'Read the race', h: 'arx-h', sound: true })}
 <script>(function(){var p=document.querySelector('.arx .rc-pin');if(!p)return;var fx=document.createElement('div');fx.className='rc-fx';fx.setAttribute('aria-hidden','true');var h='<span class="glow"></span>',S=[[30,66,38,4,1.7,0],[34,71,30,3,1.5,.4],[26,62,44,2,1.9,.8],[38,75,26,3,1.4,1.1],[22,69,40,2,2.1,.2],[42,64,22,2,1.6,1.4]];S.forEach(function(s){h+='<span class="st" style="--x:'+s[0]+'%;--y:'+s[1]+'%;--l:'+s[2]+'vw;--t:'+s[3]+'px;--d:'+s[4]+'s;--dl:'+s[5]+'s"></span>'});fx.innerHTML=h;var sh=p.querySelector('.rc-shade');p.insertBefore(fx,sh?sh.nextSibling:null);})();</script>
 </section>
 <!-- 12 FINAL CTA -->
-<section class="fcta io" aria-labelledby="fc-h">
-  <img class="par" data-par="0.06" src="${img('140:172')}" alt="" loading="lazy">
-  <div class="wrap in">
-    <div class="dissolve" aria-hidden="true"><span>“We need more leads.”</span><span>“We need AI.”</span><span>“We need automation.”</span><span>“We need a new website.”</span></div>
-    <h2 id="fc-h" class="rv" data-words>What are you really trying to <span class="c-bluel">change?</span></h2>
-    <p class="s1 rv">Bring us the business problem as you currently see it.</p>
-    <p class="s2 rv" style="--d:1">We’ll start with the questions the brief may have missed.</p>
-    <a class="btn rv" style="--d:2" href="/contact/">${CTA} ${arr}</a>
+<section class="fx" aria-labelledby="fc-h">
+  <div class="fx-sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+  <div class="fx-in">
+    <p class="fx-k rv">Bring us the brief</p>
+    <h2 id="fc-h" class="fx-h rv" style="--d:1">What are you really trying to change?</h2>
+    <p class="fx-p rv" style="--d:2">Tell us the business problem as you see it. We will start with the questions the brief may have missed.</p>
+    <div class="fx-ctas rv" style="--d:3"><a class="btn fx-btn" href="/contact/">${CTA} ${arr}</a></div>
   </div>
 </section>
 `;
@@ -418,7 +417,7 @@ export function raceLap(n, k, name, line, o = {}) {
   const num = String(n).padStart(2, '0');
   const lap = o.lap === false ? '' : `<span class="rc-lap">${o.lapLabel || `Lap ${num} / 03`}</span><span class="rc-num">${num}</span>`;
   const head = o.h ? `<h2 id="${o.h}" class="rc-line">${line}</h2>` : `<span class="rc-line">${line}</span>`;
-  const cta = o.href ? `<a class="btn rc-cta" href="${o.href}">${o.cta} <span aria-hidden="true">→</span></a>` : '';
+  const cta = (o.href ? `<a class="btn rc-cta" href="${o.href}">${o.cta} <span aria-hidden="true">→</span></a>` : '') + (o.sound ? `<button type="button" class="rc-hear" aria-label="Hear the engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11 5.5c1 .7 1.5 1.6 1.5 2.5s-.5 1.8-1.5 2.5M12.8 3.6c1.6 1.2 2.4 2.7 2.4 4.4s-.8 3.2-2.4 4.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Hear the engine</span></button>` : '');
   return `<div class="rc rc-${k}${o.full ? ' rc-full' : ''}" data-rc="${k}"${o.h ? '' : ' aria-hidden="true"'}><div class="rc-pin">
 <img class="rc-img" src="/assets/img/race/rc-${k}-1280.webp" srcset="/assets/img/race/rc-${k}-1280.webp 1280w, /assets/img/race/rc-${k}-2560.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async">
 <div class="rc-shade"></div>

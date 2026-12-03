@@ -3763,7 +3763,6 @@ a.lg-a:hover{background:#f2f2f4}
 @media (max-width:760px){.vc-body{border-radius:22px;padding:18px}.vc-prog button{padding:9px 10px;font-size:12px}}
 
 /* ===== AI race teaser: red tail-light streaks and glow over the black-and-white car ===== */
-.arx .rc-pin{position:relative}
 .rc-fx{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
 .rc-fx .glow{position:absolute;left:var(--gx,52%);top:var(--gy,58%);width:46vw;height:30vw;transform:translate(-50%,-50%) rotate(-28deg);background:radial-gradient(closest-side,rgba(255,45,45,.55),rgba(255,45,45,.18) 45%,rgba(255,45,45,0) 75%);filter:blur(18px);animation:rcPulse 2.6s ease-in-out infinite}
 .rc-fx .st{position:absolute;left:var(--x);top:var(--y);width:var(--l);height:var(--t,3px);border-radius:3px;transform-origin:0 50%;transform:rotate(-28deg);background:linear-gradient(90deg,rgba(255,45,45,0),rgba(255,45,45,.9) 70%,#fff 100%);box-shadow:0 0 14px 3px rgba(255,45,45,.65),0 0 40px 8px rgba(255,45,45,.25);filter:blur(.4px);opacity:.9;animation:rcStreak var(--d,1.8s) linear infinite;animation-delay:var(--dl,0s)}
@@ -3773,3 +3772,60 @@ a.lg-a:hover{background:#f2f2f4}
 .arx .rc-num{-webkit-text-stroke-color:#ff2d2d}
 .arx{--signal:#ff2d2d}
 @media (prefers-reduced-motion:reduce){.rc-fx .st,.rc-fx .glow{animation:none}}
+
+/* ===== logo grid: borders as in the reference: long soft dashes, lines that run past the grid ===== */
+.lg-in{position:relative;padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px)}
+.lg-in::before,.lg-in::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:repeating-linear-gradient(to bottom,#d2d2d4 0 6px,transparent 6px 11px)}
+.lg-in::before{left:clamp(16px,3vw,40px)}.lg-in::after{right:clamp(16px,3vw,40px)}
+.lg{padding:0}
+.lg-grid{border:0;position:relative}
+.lg-grid::before,.lg-grid::after{content:"";position:absolute;left:-100vw;right:-100vw;height:1px;background:repeating-linear-gradient(to right,#d2d2d4 0 6px,transparent 6px 11px)}
+.lg-grid::before{top:0}.lg-grid::after{bottom:0}
+.lg-c{border:0;position:relative}
+.lg-c::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:repeating-linear-gradient(to bottom,#d2d2d4 0 6px,transparent 6px 11px)}
+.lg-c::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:repeating-linear-gradient(to right,#d2d2d4 0 6px,transparent 6px 11px)}
+.lg-grid .lg-c:nth-child(6n)::after{display:none}
+@media (max-width:1024px){.lg-grid .lg-c:nth-child(6n)::after{display:block}.lg-grid .lg-c:nth-child(4n)::after{display:none}}
+@media (max-width:620px){.lg-grid .lg-c:nth-child(4n)::after{display:block}.lg-grid .lg-c:nth-child(3n)::after{display:none}}
+.lg-a{aspect-ratio:1}
+.lg-h{font-size:clamp(17px,1.35vw,20px)}
+
+/* ===== brief: one clean stage, switched by the glass tabs (no sliding, no peeking slides, no timer) ===== */
+.vc-static .vc-view{padding-left:0!important;max-width:var(--max,1320px);margin:0 auto;padding:0 clamp(16px,3vw,40px)!important}
+.vc-static .vc-track{display:grid!important;transform:none!important;cursor:default}
+.vc-static .vc-s{grid-area:1/1;width:100%!important;opacity:0!important;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;filter:none!important}
+.vc-static .vc-s.is-on{opacity:1!important;visibility:visible;transition:opacity .6s ease}
+.vc-static .vc-nav{display:none}
+.vc-static .vc-bar{justify-content:center}
+.vc-static .vc-prog{flex:0 1 auto}
+.vc-static .vc-prog button i{display:none}
+
+/* ===== race teaser: "Hear the engine" glass pill ===== */
+.rc-hear{display:inline-flex;align-items:center;gap:10px;margin-left:14px;padding:14px 20px;border:0;border-radius:999px;color:#fff;font:500 13px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18);transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s;vertical-align:middle}
+.rc-hear svg{width:16px;height:16px;fill:currentColor}
+.rc-hear:hover{transform:scale(1.04)}
+.rc-hear.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,45,45,.7),0 0 24px rgba(255,45,45,.55)}
+
+/* ===== closing fold: black, with a slow aurora of light that echoes the showcase and the race ===== */
+.fx{position:relative;overflow:hidden;background:#05070a;color:#f3eee6;min-height:min(92vh,880px);display:grid;place-items:center;text-align:center;isolation:isolate}
+.fx-sky{position:absolute;inset:0;z-index:-1;filter:blur(60px) saturate(1.2);opacity:.9}
+.fx-sky i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.fx-sky .a{left:-10%;right:30%;bottom:-38%;height:70%;background:radial-gradient(closest-side,rgba(64,220,170,.55),rgba(64,220,170,0));animation:fxA 16s ease-in-out infinite alternate}
+.fx-sky .b{left:35%;right:-15%;bottom:-30%;height:62%;background:radial-gradient(closest-side,rgba(120,90,230,.45),rgba(120,90,230,0));animation:fxB 19s ease-in-out infinite alternate}
+.fx-sky .c{left:40%;right:40%;bottom:-12%;height:26%;background:radial-gradient(closest-side,rgba(255,45,45,.35),rgba(255,45,45,0));animation:fxA 11s ease-in-out infinite alternate-reverse}
+@keyframes fxA{to{transform:translate(8%,-10%) scale(1.15)}}
+@keyframes fxB{to{transform:translate(-10%,-6%) scale(1.1)}}
+.fx::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#05070a 0%,rgba(5,7,10,0) 45%);pointer-events:none}
+.fx-in{max-width:980px;padding:clamp(96px,12vw,160px) clamp(20px,4vw,40px)}
+.fx-k{margin:0 0 22px;font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+.fx-h{margin:0;font-family:var(--display);font-weight:300!important;font-size:clamp(44px,7vw,104px);line-height:.98;letter-spacing:-.045em!important;color:#f6f2ea;text-wrap:balance}
+.fx-p{margin:28px auto 0;max-width:34em;font-size:clamp(17px,1.4vw,21px);line-height:1.5;color:rgba(243,238,230,.72)}
+.fx-ctas{margin-top:40px;display:flex;justify-content:center}
+.fx-ctas .cta-with{align-items:center}
+.fx .fx-btn{border-radius:999px!important;padding:18px 30px!important;background:linear-gradient(180deg,#fff,#e9e9ee)!important;color:#000!important;box-shadow:inset 0 1px 0 #fff,0 14px 40px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){.fx-sky i{animation:none}}
+
+.lg{overflow:hidden}
+.lg-grid{margin:0 clamp(0px,0vw,0px)}
+.lg-grid .lg-c:nth-child(6n)::after{display:none}
+.rc-txt .rc-hear{justify-self:start;margin:6px 0 0}
