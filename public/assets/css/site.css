@@ -3701,8 +3701,6 @@ main:has(.ab-page) .briefs3 .cn b{color:#0b0b0c}
 @media (max-width:900px){.ed-hero{padding:80px 0 48px}.ed-grid{grid-template-columns:1fr;gap:36px}.ed-im{aspect-ratio:4/3}.sv-list{grid-template-columns:1fr}}
 .slots button small{display:block;font-size:11px;font-weight:400;opacity:.7;margin-top:2px}
 #tz-local:empty{display:none}
-/* reduced motion: no loops, no parallax, no reveal travel */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.rv,.rv-l,.rv-img>img{opacity:1!important;transform:none!important}.par{transform:none!important}}
 @media (max-width:640px){.cl2-grid{grid-template-columns:repeat(3,1fr)}.cl2-grid .lw-c{height:80px}.cl2-grid .lw-c img{width:calc(var(--w) * .52);height:calc(var(--h) * .52)}}
 .mods-l .mod{color:var(--ink)}.mods-l .mod h3{color:var(--ink)}.mods-l .mod p{color:#33363d!important}
 

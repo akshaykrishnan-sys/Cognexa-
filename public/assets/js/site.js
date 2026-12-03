@@ -1307,12 +1307,3 @@ void main(){
 
 /* Highlighted behave/behaviour words in headlines are static (styled in CSS) */
 
-
-
-/* reduced motion: stop autoplaying, looping video */
-(() => {
-  const mq = window.matchMedia('(prefers-reduced-motion: reduce)'); if (!mq.matches) return;
-  const stop = () => document.querySelectorAll('video[autoplay], video[loop]').forEach(v => { v.removeAttribute('autoplay'); v.loop = false; try { v.pause(); } catch (e) {} });
-  stop(); document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO' && !e.target.dataset.userPlay) e.target.pause(); }, true);
-  document.addEventListener('click', e => { const v = e.target.closest && e.target.closest('.cbf-facade,.bf-sound,.vfacade'); if (v) document.querySelectorAll('video').forEach(x => x.dataset.userPlay = 1); }, true);
-})();
