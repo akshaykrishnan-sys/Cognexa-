@@ -16,27 +16,32 @@
 .sc-mac{position:absolute;left:50%;top:var(--my,54%);width:var(--mw,900px);transform:translate(-50%,-50%) translateY(var(--mty,60px)) scale(var(--ms,.92));opacity:var(--mo,0);will-change:transform}
 .sc-lid{position:relative;aspect-ratio:16/10.35;border-radius:2.4% 2.4% .6% .6%/3.6% 3.6% 1% 1%;padding:1.35% 1.35% 2.2%;
   background:linear-gradient(180deg,#1a1a1d,#0b0b0c);box-shadow:0 0 0 1.2px #2c2c30,0 0 0 2.4px #6d6f75,inset 0 0 0 1px rgba(255,255,255,.04),0 60px 120px -40px rgba(0,0,0,.95)}
-.sc-notch{position:absolute;left:50%;top:1.35%;width:12%;height:3.4%;transform:translateX(-50%);background:#0b0b0c;border-radius:0 0 8px 8px;z-index:4}
-.sc-notch::after{content:"";position:absolute;left:50%;top:35%;width:9%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 40%,#2a3550,#0b0b0c 70%)}
+.sc-notch{position:absolute;left:50%;top:0;width:11.2cqw;height:3.3cqw;transform:translateX(-50%);background:#000;border-radius:0 0 1.05cqw 1.05cqw;z-index:8}
+.sc-notch::before,.sc-notch::after{content:"";position:absolute;top:0;width:.6cqw;height:.6cqw;background:radial-gradient(circle at 0 100%,transparent .6cqw,#000 .62cqw)}
+.sc-notch::before{left:-.6cqw;transform:scaleX(-1)}
+.sc-notch::after{right:-.6cqw}
+.sc-notch i{position:absolute;left:50%;top:48%;width:.62cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 38%,#3a4767 0,#10131c 55%,#000 100%);box-shadow:0 0 0 .12cqw #0d0d10}
 .sc-screen{position:relative;width:100%;height:100%;border-radius:.8%/1.2%;overflow:hidden;container-type:inline-size;background:#9fb3c8}
-.sc-wall{position:absolute;inset:0;background:linear-gradient(180deg,#203a5c 0%,#5c7ba3 34%,#e9b48c 58%,#c9734f 66%,#3c2a33 100%)}
+.sc-wall{position:absolute;inset:0;background:linear-gradient(165deg,#f1ece5 0%,#ddd5cb 45%,#c9c2ba 100%)}
 .sc-wall svg{position:absolute;inset:0;width:100%;height:100%}
 .sc-screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;background:linear-gradient(115deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.04) 100%)}
-.sc-menu{position:absolute;left:0;right:0;top:0;height:3.4cqw;min-height:10px;z-index:5;display:flex;align-items:center;gap:1.9cqw;padding:0 2cqw;font-size:1.25cqw;font-weight:500;color:#fff;background:rgba(20,24,34,.18);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);text-shadow:0 0 6px rgba(0,0,0,.2)}
+.sc-menu{position:absolute;left:0;right:0;top:0;height:3.3cqw;min-height:10px;z-index:5;display:flex;align-items:center;gap:1.9cqw;padding:0 2cqw;font-size:1.25cqw;font-weight:500;color:#fff;background:transparent;color:#1d1d1f;font-weight:500}
 .sc-menu b{font-weight:700}
 .sc-menu .sp{flex:1}
-.sc-menu svg{height:1.35cqw;width:auto;fill:#fff;opacity:.95}
+.sc-menu svg{height:1.35cqw;width:auto;fill:#1d1d1f}
+.sc-menu svg *[stroke]{stroke:#1d1d1f}
+.sc-menu .gap{width:12.4cqw;flex:none}
 .sc-dock{position:absolute;left:50%;bottom:1.2cqw;transform:translateX(-50%) translateY(var(--dy,0%));z-index:6;display:flex;align-items:flex-end;gap:.6cqw;padding:.65cqw .75cqw;border-radius:2.2cqw;
-  background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px -10px rgba(0,0,0,.4)}
+  background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.08),0 12px 30px -12px rgba(60,50,40,.35)}
 .sc-dock i{display:block;width:4.1cqw;aspect-ratio:1;border-radius:22.5%;position:relative;box-shadow:0 .2cqw .5cqw rgba(0,0,0,.22),inset 0 0 0 .5px rgba(255,255,255,.25)}
 .sc-dock i svg{position:absolute;inset:18%;width:64%;height:64%}
-.sc-dock .sep{width:.12cqw;height:3.4cqw;background:rgba(255,255,255,.4);border-radius:1px;margin:0 .2cqw .35cqw}
+.sc-dock .sep{width:.12cqw;height:3.4cqw;background:rgba(0,0,0,.14);border-radius:1px;margin:0 .2cqw .35cqw}
 
 /* desktop folders */
 .sc-folders{position:absolute;right:2.4cqw;top:6cqw;z-index:4;display:flex;flex-direction:column;gap:2.4cqw}
-.sc-fold{display:flex;flex-direction:column;align-items:center;gap:.6cqw;width:9.5cqw;padding:.6cqw;border:0;border-radius:1.2cqw;background:transparent;color:#fff;font:500 1.15cqw/1.2 var(--sc-ui);cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.55);
+.sc-fold{display:flex;flex-direction:column;align-items:center;gap:.6cqw;width:9.5cqw;padding:.6cqw;border:0;border-radius:1.2cqw;background:transparent;color:#1d1d1f;font:500 1.15cqw/1.2 var(--sc-ui);cursor:pointer;
   opacity:var(--fo,0);transform:translateY(var(--fty,10px)) scale(var(--fsc,.8));transition:background .2s}
-.sc-fold:hover,.sc-fold:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.sc-fold:hover,.sc-fold:focus-visible{background:rgba(0,0,0,.07);outline:none}
 .sc-fold:focus-visible{box-shadow:0 0 0 2px #7fb4ff}
 .sc-ficon{position:relative;width:6.4cqw;aspect-ratio:1/.8}
 .sc-ficon .b{position:absolute;inset:9% 0 0;border-radius:10%/13%;background:linear-gradient(180deg,#63a9f0,#3c80d8)}
@@ -44,11 +49,11 @@
 .sc-ficon img{position:absolute;left:16%;top:3%;width:68%;height:62%;object-fit:cover;border-radius:6%;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.3);transform:translateY(var(--pk,10%)) rotate(-3deg);transition:transform .6s var(--sc-spring)}
 .sc-ficon .f{position:absolute;left:0;right:0;bottom:0;height:68%;border-radius:9%/13%;background:linear-gradient(180deg,rgba(140,198,255,.92),rgba(88,152,238,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.6);transform-origin:50% 100%;transform:perspective(30cqw) rotateX(var(--fx,0deg));transition:transform .6s var(--sc-spring)}
 .sc-fold:hover .sc-ficon img{--pk:-6%}
-.sc-fold small{display:block;font-size:.95cqw;font-weight:400;opacity:.8}
+.sc-fold small{display:block;font-size:.95cqw;font-weight:400;color:rgba(29,29,31,.55)}
 
 /* Finder window, Liquid Glass */
 .sc-finder{position:absolute;left:7cqw;top:6.6cqw;width:66cqw;height:43cqw;z-index:3;border-radius:2cqw;overflow:hidden;color:#1d1d1f;
-  background:rgba(250,250,252,.58);-webkit-backdrop-filter:blur(26px) saturate(1.9);backdrop-filter:blur(26px) saturate(1.9);
+  background:rgba(252,252,253,.72);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
   box-shadow:inset 0 0 0 .5px rgba(255,255,255,.75),inset 0 1px 0 rgba(255,255,255,.9),0 3cqw 6cqw -2cqw rgba(0,0,0,.45),0 0 0 .5px rgba(0,0,0,.12);
   opacity:var(--wo,0);transform-origin:96% 20%;transform:scale(var(--wsc,.4)) translateY(var(--wty,0px))}
 .sc-fbar{display:flex;align-items:center;gap:1.4cqw;height:5cqw;padding:0 1.6cqw;border-bottom:.5px solid rgba(0,0,0,.08)}
