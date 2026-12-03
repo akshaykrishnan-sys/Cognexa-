@@ -40,29 +40,7 @@
   /* ---------------- desktop scene ---------------- */
   const pin = root.querySelector('.sc-pin'), screen = root.querySelector('.sc-screen'), mac = root.querySelector('.sc-mac');
   // wallpaper: a quiet dusk over the bay
-  root.querySelector('.sc-wall').innerHTML = (() => {
-    const cx = 1500, cy = 1180, blades = [];
-    for (let r = 0; r < 5; r++) {
-      const n = 13 + r * 2, R = 520 + r * 330;
-      for (let k = 0; k < n; k++) {
-        const a = (-178 + (k + (r % 2) * 0.5) * (92 / n)) * Math.PI / 180, L = R + ((k * 37) % 90), w = 0.055 + 0.01 * (r % 3);
-        const p = (ang, rad) => [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad].map(v => v.toFixed(1)).join(' ');
-        const tip = p(a, L), b1 = p(a - w, L * 0.55), b2 = p(a + w * 1.6, L * 0.62), base = p(a, L * 0.12);
-        blades.push({ d: `M${base} Q${b1} ${tip} Q${b2} ${base}Z`, g: (k + r) % 3, o: (0.55 + 0.45 * ((k * 7 + r * 3) % 10) / 10).toFixed(2), z: R });
-      }
-    }
-    blades.sort((x, y) => y.z - x.z);
-    return `<svg viewBox="0 0 1600 1035" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="rbBg" cx="85%" cy="105%" r="120%"><stop offset="0" stop-color="#1c4fd6"/><stop offset=".45" stop-color="#0b1f63"/><stop offset="1" stop-color="#040a24"/></radialGradient>
-      <linearGradient id="rb0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe4ff"/><stop offset=".35" stop-color="#5f9cff"/><stop offset="1" stop-color="#0d2a8a"/></linearGradient>
-      <linearGradient id="rb1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset=".5" stop-color="#2f6bf0"/><stop offset="1" stop-color="#071a5c"/></linearGradient>
-      <linearGradient id="rb2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a1f6e"/><stop offset=".6" stop-color="#3d7cff"/><stop offset="1" stop-color="#e3efff"/></linearGradient>
-    </defs>
-    <rect width="1600" height="1035" fill="url(#rbBg)"/>
-    ${blades.map(b => `<path d="${b.d}" fill="url(#rb${b.g})" opacity="${b.o}" stroke="#020821" stroke-opacity=".55" stroke-width="3"/>`).join('')}
-  </svg>`;
-  })();
+  root.querySelector('.sc-wall').innerHTML = `<img src="${u('/assets/img/sc-aurora-2000.webp')}" srcset="${u('/assets/img/sc-aurora-1200.webp')} 1200w, ${u('/assets/img/sc-aurora-2000.webp')} 2000w" sizes="(max-width: 900px) 100vw, 80vw" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
   // menu bar
   const now = new Date(), days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const hh = now.getHours() % 12 || 12, mm = String(now.getMinutes()).padStart(2, '0');
@@ -70,9 +48,14 @@
   root.querySelector('.sc-menu').innerHTML = `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="2"/><circle cx="10" cy="10" r="2.6"/></svg><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><span class="sp"></span><span class="gap"></span><span class="sp"></span>
     <svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2" y="2" width="16" height="8" rx="1.6"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg>
     <svg viewBox="0 0 16 12"><path d="M8 11.5L.6 4.3a10.5 10.5 0 0114.8 0z"/></svg>
-    <span>${days[now.getDay()]} ${mons[now.getMonth()]} ${now.getDate()}&nbsp; ${hh}:${mm} ${now.getHours() < 12 ? 'AM' : 'PM'}</span>`;
+    <button type="button" class="sc-np" aria-label="Play music" hidden><svg viewBox="0 0 16 16"><path d="M11 2v8.2a2.3 2.3 0 11-1.5-2.1V4.6L6 5.4v6.8a2.3 2.3 0 11-1.5-2.1V4z"/></svg><em>Playing</em></button><span class="sc-clock"></span>`;
+  const clockEl = root.querySelector('.sc-clock');
+  const tickClock = () => { const n = new Date(), h = n.getHours() % 12 || 12; clockEl.textContent = `${days[n.getDay()]} ${mons[n.getMonth()]} ${n.getDate()}  ${h}:${String(n.getMinutes()).padStart(2, '0')} ${n.getHours() < 12 ? 'AM' : 'PM'}`; };
+  tickClock(); setInterval(tickClock, 10000);
   // dock: plain tiles with simple glyphs, no real app marks
-  const g = (bg, svg) => `<i style="background:${bg}">${svg}</i>`;
+  const DOCK = ['Finder', 'Safari: our websites', 'Messages: contact us', 'Mail: hello@cognexadigital.com', 'Photos: our ads', 'Music: play or pause', 'Calendar: book a call', 'Notes: our thinking', 'Settings: about us', 'Case studies', 'Trash: close all windows'];
+  let di = 0;
+  const g = (bg, svg) => { const k = di++; return `<button type="button" class="sc-dk" data-k="${k}" aria-label="${DOCK[k]}" title="${DOCK[k]}"><i style="background:${bg}">${svg}</i><b class="sc-dot"></b></button>`; };
   root.querySelector('.sc-dock').innerHTML = [
     g('linear-gradient(180deg,#7cc4ff,#2b7de9)', '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="#fff"/></svg>'),
     g('linear-gradient(180deg,#fdfdfd,#dfe3ea)', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#3d8bfd"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="#fff"/></svg>'),
@@ -101,18 +84,25 @@
   // Finder window: shows one folder's work; any piece opens the gallery
   function openFolder(ci, from) {
     const c = C[ci];
-    finder.innerHTML = `<div class="sc-fbar"><button type="button" class="sc-lights sc-fclose" aria-label="Close the folder"><i></i><i></i><i></i></button><div class="sc-ftitle">${c.name}<small>${c.items.length} items</small></div><div class="sc-seg" aria-hidden="true"><span class="on">Grid</span><span>List</span></div></div>
+    finder.innerHTML = `<div class="sc-fbar"><div class="sc-lights sc-wl"><button type="button" class="sc-fclose" aria-label="Close window"><i></i></button><button type="button" class="sc-fmin" aria-label="Minimise window"><i></i></button><button type="button" class="sc-fmax" aria-label="Maximise window"><i></i></button></div><div class="sc-ftitle">${c.name}<small>${c.items.length} items</small></div><div class="sc-seg" aria-hidden="true"><span class="on">Grid</span><span>List</span></div></div>
       <div class="sc-fbody"><nav class="sc-side" aria-label="Folders"><p>Favourites</p>${C.map((x, i) => `<button type="button" data-c="${i}" class="${i === ci ? 'on' : ''}"${i === ci ? ' aria-current="true"' : ''}><i></i>${x.short}</button>`).join('')}</nav>
       <div class="sc-fgrid${c.id === 'web' ? ' web' : c.id === 'motion' ? ' mo' : c.id === 'cases' ? ' cs' : ''}">${c.items.map((it, i) => `<button type="button" data-i="${i}" aria-label="Open ${c.short} ${i + 1} of ${c.items.length}"><span class="th"><img loading="lazy" src="${thumbOf(c, it)}" alt="">${c.id === 'motion' ? `<span class="pl">${ICON.play}</span>` : ''}</span><span>${c.id === 'web' || c.id === 'cases' ? it.title : (c.id === 'motion' ? 'Film ' : 'Ad ') + String(i + 1).padStart(2, '0')}</span></button>`).join('')}</div></div>`;
     finder.dataset.c = ci; finder.classList.add('on'); finder.removeAttribute('aria-hidden'); root.classList.add('folder-open');
     finder.querySelector('.sc-fclose').addEventListener('click', closeFolder);
+    finder.querySelector('.sc-fmin').addEventListener('click', minFolder);
+    finder.querySelector('.sc-fmax').addEventListener('click', () => { finder.classList.toggle('max'); });
+    finder.classList.remove('min'); openCi = ci; dockDot();
     finder.querySelector('.sc-side').addEventListener('click', e => { const x = e.target.closest('button[data-c]'); if (x) openFolder(+x.dataset.c); });
     finder.querySelector('.sc-fgrid').addEventListener('click', e => { const x = e.target.closest('button[data-i]'); if (!x) return; if (c.id === 'cases') { const it = c.items[+x.dataset.i]; setTimeout(() => { location.href = it.href; }, 120); return; } openGal(ci, +x.dataset.i, x); });
     lastFolder = from || lastFolder;
     setTimeout(() => { const f = finder.querySelector('.sc-fgrid button'); if (f) f.focus({ preventScroll: true }); }, 350);
   }
   let lastFolder = null;
-  function closeFolder() { finder.classList.remove('on'); finder.setAttribute('aria-hidden', 'true'); root.classList.remove('folder-open'); if (lastFolder) lastFolder.focus({ preventScroll: true }); }
+  let openCi = -1;
+  function minFolder() { finder.classList.add('min'); finder.classList.remove('on'); root.classList.remove('folder-open'); dockDot(); }
+  function restoreFolder() { if (openCi < 0) return openFolder(0); finder.classList.remove('min'); finder.classList.add('on'); root.classList.add('folder-open'); dockDot(); }
+  function dockDot() { const f = root.querySelector('.sc-dk[data-k="0"]'); if (f) f.classList.toggle('run', finder.classList.contains('on') || finder.classList.contains('min')); }
+  function closeFolder() { finder.classList.remove('min', 'max'); openCi = -1; setTimeout(dockDot, 0); finder.classList.remove('on'); finder.setAttribute('aria-hidden', 'true'); root.classList.remove('folder-open'); if (lastFolder) lastFolder.focus({ preventScroll: true }); }
   D.addEventListener('keydown', e => { if (e.key === 'Escape' && finder.classList.contains('on') && !gal.classList.contains('on')) closeFolder(); });
 
   /* load the folder previews when the section gets close, and bring the laptop in */
@@ -185,4 +175,61 @@
   let tx = null;
   stage.addEventListener('touchstart', e => { if (e.target.closest('.sc-bview,video')) return; tx = e.touches[0].clientX; }, { passive: true });
   stage.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+
+  /* ---------------- music: a soft ambient loop, generated in the browser (no file, no licence) ---------------- */
+  const np = root.querySelector('.sc-np');
+  let MX = null, playing = false, wantMusic = true, inView = false, seq = null;
+  const CH = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 66]]; // Cmaj7, Am7, Fmaj7, G
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  function musicStart() {
+    try {
+      MX = MX || (() => { const ctx = AC || (AC = new (W.AudioContext || W.webkitAudioContext)()); const out = ctx.createGain(); out.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; const dl = ctx.createDelay(); dl.delayTime.value = 0.38; const fb = ctx.createGain(); fb.gain.value = 0.32; lp.connect(out); lp.connect(dl); dl.connect(fb).connect(dl); dl.connect(out); out.connect(ctx.destination); return { ctx, out, bus: lp }; })();
+      const { ctx, out, bus } = MX; if (ctx.state === 'suspended') ctx.resume();
+      out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(0.16, ctx.currentTime, 0.8);
+      if (!seq) {
+        let bar = 0;
+        const play = () => {
+          const t0 = ctx.currentTime + 0.05, ch = CH[bar % 4];
+          ch.forEach((m, i) => { const o = ctx.createOscillator(), gg = ctx.createGain(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = hz(m); gg.gain.setValueAtTime(0, t0); gg.gain.linearRampToValueAtTime(0.09, t0 + 1.2); gg.gain.linearRampToValueAtTime(0, t0 + 4.2); o.connect(gg).connect(bus); o.start(t0); o.stop(t0 + 4.3); });
+          [0, 2, 1, 3, 2, 1, 3, 2].forEach((n, s) => { const ts = t0 + s * 0.5, o = ctx.createOscillator(), gg = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz(ch[n] + 12); gg.gain.setValueAtTime(0, ts); gg.gain.linearRampToValueAtTime(0.07, ts + 0.02); gg.gain.exponentialRampToValueAtTime(0.0001, ts + 0.9); o.connect(gg).connect(bus); o.start(ts); o.stop(ts + 1); });
+          bar++;
+        };
+        play(); seq = setInterval(play, 4000);
+      }
+      playing = true; np.hidden = false; np.classList.add('on'); np.setAttribute('aria-label', 'Pause music'); musicDot();
+    } catch (e) {}
+  }
+  function musicStop(user) {
+    if (user) wantMusic = false;
+    if (MX) MX.out.gain.setTargetAtTime(0, MX.ctx.currentTime, 0.35);
+    clearInterval(seq); seq = null; playing = false; np.classList.remove('on'); np.setAttribute('aria-label', 'Play music'); musicDot();
+  }
+  const musicToggle = () => { if (playing) musicStop(true); else { wantMusic = true; musicStart(); } };
+  function musicDot() { const m = root.querySelector('.sc-dk[data-k="5"]'); if (m) m.classList.toggle('run', playing); }
+  np.addEventListener('click', e => { e.stopPropagation(); musicToggle(); });
+  // browsers only allow sound after a tap or key press: start on the first one while the desktop is on screen
+  const kick = () => { if (inView && wantMusic && !playing) musicStart(); };
+  ['pointerdown', 'keydown'].forEach(ev => D.addEventListener(ev, kick, { passive: true }));
+  if ('IntersectionObserver' in W) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) { tickClock(); np.hidden = false; kick(); } else if (playing) musicStop(false); }), { threshold: .3 }).observe(root.querySelector('.sc-mac'));
+
+  /* ---------------- dock: every icon does something real ---------------- */
+  const go = href => setTimeout(() => { location.href = href; }, 140);
+  const idx = id => C.findIndex(c => c.id === id);
+  root.querySelector('.sc-dock').addEventListener('click', e => {
+    const b = e.target.closest('.sc-dk'); if (!b) return;
+    b.classList.remove('bounce'); void b.offsetWidth; b.classList.add('bounce');
+    const k = +b.dataset.k, small = W.innerWidth < 820;
+    const folder = id => { const i = idx(id); if (i < 0) return; if (id === 'cases' && small) return go('/case-studies/'); small ? openGal(i, 0, b) : openFolder(i, b); };
+    if (k === 0) return finder.classList.contains('min') ? restoreFolder() : (finder.classList.contains('on') ? minFolder() : folder(C[0].id));
+    if (k === 1) return folder('web');
+    if (k === 2) return go('/contact/');
+    if (k === 3) return go('mailto:hello@cognexadigital.com');
+    if (k === 4) { const i = idx('ads'); return i >= 0 && openGal(i, 0, b); }
+    if (k === 5) return musicToggle();
+    if (k === 6) return go('/contact/');
+    if (k === 7) return go('/thinking/');
+    if (k === 8) return go('/about/');
+    if (k === 9) return folder('cases');
+    if (k === 10) { if (gal.classList.contains('on')) closeGal(); return closeFolder(); }
+  });
 })();
