@@ -256,6 +256,24 @@
   D.addEventListener('pointerdown', e => { if (!e.target.closest('.sc-ctx')) hideCtx(); });
   D.addEventListener('keydown', e => { if (e.key === 'Escape') hideCtx(); });
 
+  /* ---------------- engine rev as the race car comes into view (once per visit, after sound is unlocked, muted by the music pause) ---------------- */
+  let revved = false;
+  const rev = () => {
+    if (revved || !unlocked || !wantMusic || reduce) return; revved = true;
+    try {
+      const ctx = AC || (AC = new (W.AudioContext || W.webkitAudioContext)()); if (ctx.state === 'suspended') ctx.resume();
+      const t0 = ctx.currentTime + 0.05, out = ctx.createGain(), lp = ctx.createBiquadFilter(), ws = ctx.createWaveShaper();
+      const curve = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; curve[i] = Math.tanh(x * 3.2); } ws.curve = curve;
+      lp.type = 'lowpass'; lp.Q.value = 6; lp.frequency.setValueAtTime(500, t0); lp.frequency.exponentialRampToValueAtTime(2600, t0 + 0.75); lp.frequency.exponentialRampToValueAtTime(700, t0 + 1.6);
+      out.gain.setValueAtTime(0.0001, t0); out.gain.exponentialRampToValueAtTime(0.2, t0 + 0.12); out.gain.setValueAtTime(0.2, t0 + 0.8); out.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.7);
+      ws.connect(lp).connect(out).connect(ctx.destination);
+      [0, 7, -12].forEach((det, i) => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.detune.value = det * 10; o.frequency.setValueAtTime(58, t0); o.frequency.exponentialRampToValueAtTime(190, t0 + 0.75); o.frequency.exponentialRampToValueAtTime(96, t0 + 1.6); const g = ctx.createGain(); g.gain.value = i === 2 ? 0.5 : 0.35; o.connect(g).connect(ws); o.start(t0); o.stop(t0 + 1.75); });
+      if (MX) { MX.out.gain.setTargetAtTime(0.05, ctx.currentTime, 0.1); MX.out.gain.setTargetAtTime(playing ? 0.16 : 0, ctx.currentTime + 1.6, 0.6); }
+    } catch (e) {}
+  };
+  const arx = D.querySelector('.arx');
+  if (arx && 'IntersectionObserver' in W) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rev(); }), { threshold: .45 }).observe(arx);
+
   /* ---------------- dock magnification ---------------- */
   const dock = root.querySelector('.sc-dock');
   if (W.matchMedia('(hover: hover)').matches && !reduce) {

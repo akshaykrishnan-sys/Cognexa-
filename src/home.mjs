@@ -16,6 +16,10 @@ const briefs = [
 const CL = readJSON('settings/clients.json');
 const clients = CL.logos.filter(l => !['Challenger Gold', 'HotCar'].includes(l.name)).map(l => [l.logo, l.name, l.context]);
 const PT = CL.partner;
+// logo grid: case-study clients first, then everyone else; Longeny has no logo file, so it is set as a wordmark
+const LG_CS = { 'TVS': 'tvs-hlx', 'OptioRx': 'optiorx', 'BraveLabs': 'bravelabs' };
+const LG = [...clients.filter(c => LG_CS[c[1]]).map(c => [c[0], c[1], LG_CS[c[1]]]), [null, 'Longeny', 'longeny'], ...clients.filter(c => !LG_CS[c[1]]).map(c => [c[0], c[1], ''])];
+const logoBox = id => { const [w, h] = dims(id) || [3, 1], ar = w / h; let lw = Math.sqrt(5200 * ar), lh = lw / ar; if (lw > 150) { lw = 150; lh = lw / ar; } if (lh > 54) { lh = 54; lw = lh * ar; } return [Math.round(lw), Math.round(lh)]; };
 const HW = ['tvs-hlx', 'optiorx', 'longeny'].map(k => collection('cases').find(c => c.slug === k)).filter(Boolean);
 // every logo gets the same optical area, whatever its shape
 const logoTile = ([id, n], dup) => {
@@ -150,13 +154,10 @@ function homeBody() {
 </section>
 
 <!-- CLIENTS -->
-<section class="clients" aria-labelledby="cl-h">
-  <div class="wrap">
-    <p class="mono c-muted rv">Clients</p>
-    <h2 id="cl-h" class="rv" style="--d:1">Brands we have <span style="color:var(--muted-2)">worked with.</span></h2>
-  </div>
-  <div class="lw rv" style="--d:2">
-    ${[0, 1].map(r => { const row = clients.filter((_, i) => i % 2 === r); return `<div class="lw-row" style="--n:${row.length}"><ul class="lw-track">${[0, 1].map(k => row.map(c => logoTile(c, k)).join('')).join('')}</ul></div>`; }).join('\n    ')}
+<section class="lg" aria-labelledby="lg-h">
+  <div class="lg-in">
+    <h2 id="lg-h" class="lg-h">Brands we have worked with</h2>
+    <ul class="lg-grid">${LG.map(([id, n, cs]) => `<li class="lg-c">${cs ? `<a class="lg-a" href="/case-studies/${cs}/" aria-label="${esc(n)}: read the case study">` : '<div class="lg-a">'}${id ? `<img src="${img(id)}" alt="${cs ? '' : esc(n) + ' logo'}" loading="lazy" style="--w:${logoBox(id)[0]}px;--h:${logoBox(id)[1]}px">` : `<span class="lg-word">${esc(n)}</span>`}${cs ? '<span class="lg-cs">Case study</span></a>' : '</div>'}</li>`).join('')}</ul>
   </div>
 </section>
 
@@ -177,7 +178,7 @@ function homeBody() {
             <h3>${esc(b.q)}</h3>
             <div class="vc-opts">${b.opts.map(o => `<button type="button" class="vc-o" aria-pressed="false">${esc(o)}</button>`).join('')}</div>
             <p class="vc-find">${b.a ? `<span>${esc(b.a)}</span> ` : ''}${esc(b.b)}</p>
-            <a class="vc-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Discuss this in a 15-min call ${arr}</a>
+            <a class="vc-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Book a call ${arr}</a>
           </div>
         </li>`).join('')}
       </ul>
@@ -265,7 +266,7 @@ function homeBody() {
   <noscript><p class="wrap" style="color:#aaa;padding:24px 0">Turn on JavaScript to browse the work.</p></noscript>
   <script type="application/json" id="sc-data">${JSON.stringify(SC_DATA).replace(/</g, '\\u003c')}</script>
 </section>
-<script defer src="/assets/js/showcase.js?v=8"></script>
+<script defer src="/assets/js/showcase.js?v=9"></script>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
 <section class="bf" aria-labelledby="bf-h" data-bf>
@@ -375,6 +376,7 @@ function homeBody() {
 <!-- AI RACE -->
 <section class="arx" aria-labelledby="arx-h">
 ${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The winners change behaviour.", { full: true, href: '/ai-adoption-race/', cta: 'Read the race', h: 'arx-h' })}
+<script>(function(){var p=document.querySelector('.arx .rc-pin');if(!p)return;var fx=document.createElement('div');fx.className='rc-fx';fx.setAttribute('aria-hidden','true');var h='<span class="glow"></span>',S=[[30,66,38,4,1.7,0],[34,71,30,3,1.5,.4],[26,62,44,2,1.9,.8],[38,75,26,3,1.4,1.1],[22,69,40,2,2.1,.2],[42,64,22,2,1.6,1.4]];S.forEach(function(s){h+='<span class="st" style="--x:'+s[0]+'%;--y:'+s[1]+'%;--l:'+s[2]+'vw;--t:'+s[3]+'px;--d:'+s[4]+'s;--dl:'+s[5]+'s"></span>'});fx.innerHTML=h;var sh=p.querySelector('.rc-shade');p.insertBefore(fx,sh?sh.nextSibling:null);})();</script>
 </section>
 <!-- 12 FINAL CTA -->
 <section class="fcta io" aria-labelledby="fc-h">
