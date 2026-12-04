@@ -157,7 +157,7 @@ function homeBody() {
     <div class="vc-view">
       <ul class="vc-track">
         ${briefs.map((b, i) => `<li class="vc-s${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${briefs.length}">
-          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-${b.v}.webp" data-src="/assets/video/brief-${b.v}.mp4" data-src-sm="/assets/video/brief-${b.v}-sm.mp4" aria-hidden="true"></video>
+          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-${b.v}.webp?v=2" data-src="/assets/video/brief-${b.v}.mp4?v=2" data-src-sm="/assets/video/brief-${b.v}-sm.mp4?v=2" aria-hidden="true"></video>
           <div class="vc-shade" aria-hidden="true"></div>
           <div class="vc-body">
             <h3 class="vc-t">${esc(b.tab)}</h3>
