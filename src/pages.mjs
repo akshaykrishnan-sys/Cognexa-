@@ -446,55 +446,60 @@ export function notFound() {
 
 /* The AI adoption race: a story page told in three laps */
 export function aiRace() {
-  const step = (n, t, d) => `<li class="ar-step rv"><span class="ar-n">${n}</span><h3>${t}</h3><p>${d}</p></li>`;
+  const plan = (p, t, d) => `<li class="ar2-card rv"><div class="ar2-lap" aria-hidden="true"><i style="--p:${p}%"></i></div><h3>${t}</h3><p>${d}</p></li>`;
+  const svc = (t, d, href, l) => `<li class="ar2-card ar2-svc rv"><h3>${t}</h3><p>${d}</p><a class="ar2-pill ar2-pill-d" href="${href}">${l}<span aria-hidden="true">›</span></a></li>`;
   const body = `<section class="hx hxc ar-hx" data-under aria-labelledby="ar-h1">
   <div class="hxc-bg" aria-hidden="true"><video poster="/assets/img/race/ai-race-hero.webp" autoplay muted loop playsinline preload="auto"><source src="/assets/video/race/ai-race-hero-960.mp4" type="video/mp4" media="(max-width: 760px)"><source src="/assets/video/race/ai-race-hero.mp4" type="video/mp4"></video></div>
   <div class="wrap hxc-in">
+    <p class="ar2-k ar2-k-hx">The AI adoption race</p>
     <h1 id="ar-h1">Everyone has the same AI. The winners change behaviour.</h1>
     <p class="ar-hx-sub">The tools are the same for everyone. Adoption is a behaviour, and we design it.</p>
-    <a class="btn hxc-cta" href="/contact/">Book a call <span class="arr" aria-hidden="true">→</span></a>
+    <div class="ar2-ctas"><a class="btn hxc-cta" href="/contact/">Book a call <span class="arr" aria-hidden="true">→</span></a><a class="ar2-chk" href="/check/">Take the 2-minute hesitation check<span aria-hidden="true">›</span></a></div>
   </div>
+  <div class="ar2-flag" aria-hidden="true"></div>
 </section>
 
 ${raceLap(1, 'start', 'The grid', 'Lights out. Everyone starts together.', { full: true })}
-<section class="ar-ch bg-ink"><div class="wrap ar-cols">
-  <h2 class="rv">The tools are the same for everyone.</h2>
-  <div class="rv" style="--d:1"><p>Your competitors have access to the same AI you do, often from the same vendor and on the same day. Buying it puts you on the grid. It does not move you forward.</p><p>What separates teams is adoption: how many people use it, for which tasks, and whether it changes a number the business cares about.</p></div>
+<section class="ar2"><div class="wrap ar2-split">
+  <div><p class="ar2-k rv">The grid</p><h2 class="ar2-h rv" style="--d:1">The tools are the same for everyone.</h2></div>
+  <div class="ar2-glass ar2-copy rv" style="--d:2"><p>Your competitors have access to the same AI you do, often from the same vendor and on the same day. Buying it puts you on the grid. It does not move you forward.</p><p>What separates teams is adoption: how many people use it, for which tasks, and whether it changes a number the business cares about.</p></div>
 </div></section>
 
 ${raceLap(2, 'smoke', 'Wheelspin', 'Lots of noise. Very little traction.', { full: true })}
-<section class="ar-ch bg-ink"><div class="wrap ar-cols">
-  <h2 class="rv">Most AI programmes spin their wheels.</h2>
-  <div class="rv" style="--d:1"><p>Licences go unused after the first month. Pilots never leave the pilot. People try a tool once, feel slower, and go back to the old way.</p><p>This is rarely a technology problem. It is a behaviour problem: the first use takes too much effort, nobody trusts the output, the win is invisible, and nobody wants to be the person whose AI mistake gets noticed.</p></div>
+<section class="ar2"><div class="wrap ar2-split">
+  <div><p class="ar2-k rv">Wheelspin</p><h2 class="ar2-h rv" style="--d:1">Most AI programmes spin their wheels.</h2></div>
+  <div class="ar2-glass ar2-copy rv" style="--d:2"><p>Licences go unused after the first month. Pilots never leave the pilot. People try a tool once, feel slower, and go back to the old way.</p><p>This is rarely a technology problem. It is a behaviour problem: the first use takes too much effort, nobody trusts the output, the win is invisible, and nobody wants to be the person whose AI mistake gets noticed.</p></div>
 </div></section>
 
 ${raceLap(3, 'front', 'The finish', 'Brake late. Land the decision.', { full: true })}
-<section class="ar-ch bg-ink"><div class="wrap">
-  <h2 class="rv">How we help you win the race</h2>
-  <p class="ar-sub rv" style="--d:1">We use behavioural science to decide where AI should speed things up, then build the tools, workflows and content that make the new way the easy way.</p>
-  <ol class="ar-steps">
-    ${step('01', 'Find', 'We map where time, effort and decisions go today, and separate the work AI should speed up from the work where a person must stay in charge.')}
-    ${step('02', 'Frame', 'We pick one behaviour to change first, such as weekly active use in one team or time saved on one task, and agree the baseline.')}
-    ${step('03', 'Make', 'We design the first use to be effortless: the workflow, the tool, the prompts, the training film. We build the software when it needs building.')}
-    ${step('04', 'Move', 'We measure adoption every week, remove the friction we find, and scale what works to the next team.')}
+<section class="ar2"><div class="wrap">
+  <div class="ar2-head"><div><p class="ar2-k rv">Race plan</p><h2 class="ar2-h rv" style="--d:1">How we help you win the race</h2></div><a class="ar2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
+  <p class="ar2-sub rv">We use behavioural science to decide where AI should speed things up, then build the tools, workflows and content that make the new way the easy way.</p>
+  <ol class="ar2-grid">
+    ${plan(25, 'Find', 'We map where time, effort and decisions go today, and separate the work AI should speed up from the work where a person must stay in charge.')}
+    ${plan(50, 'Frame', 'We pick one behaviour to change first, such as weekly active use in one team or time saved on one task, and agree the baseline.')}
+    ${plan(75, 'Make', 'We design the first use to be effortless: the workflow, the tool, the prompts, the training film. We build the software when it needs building.')}
+    ${plan(100, 'Move', 'We measure adoption every week, remove the friction we find, and scale what works to the next team.')}
   </ol>
 </div></section>
 
-<section class="ar-ch bg-ink"><div class="wrap">
-  <h2 class="rv">What we do for you</h2>
-  <ol class="ar-steps ar-crew2">
-    ${step('A', 'AI adoption audit', 'Where AI fits, where it does not, and what stops your people using it. <a href="/services/consulting/">Consulting</a>')}
-    ${step('B', 'Workflow and tool build', 'Internal tools, assistants and automations built around how your teams already work. <a href="/services/software-development/">Software development</a>')}
-    ${step('C', 'Enablement content', 'Short films, guides and launch campaigns that make the first use feel safe and worth it. <a href="/services/video-creation/">Video creation</a>')}
-    ${step('D', 'Adoption measurement', 'A weekly view of who uses what, and which numbers moved because of it. <a href="/contact/">Talk to us</a>')}
-  </ol>
-  <ul class="ar-read rv"><li><a href="/thinking/adoption-is-a-behaviour-problem/">Adoption is a behaviour problem</a></li><li><a href="/thinking/what-should-ai-speed-up/">What should AI speed up?</a></li><li><a href="/thinking/ai-scales-content-behaviour-creates-trust/">AI can scale content. Only behaviour creates trust.</a></li></ul>
+<section class="ar2"><div class="wrap">
+  <div class="ar2-head"><div><p class="ar2-k rv">Pit crew</p><h2 class="ar2-h rv" style="--d:1">What we do for you</h2></div></div>
+  <ul class="ar2-grid">
+    ${svc('AI adoption audit', 'Where AI fits, where it does not, and what stops your people using it.', '/services/consulting/', 'Consulting')}
+    ${svc('Workflow and tool build', 'Internal tools, assistants and automations built around how your teams already work.', '/services/software-development/', 'Software development')}
+    ${svc('Enablement content', 'Short films, guides and launch campaigns that make the first use feel safe and worth it.', '/services/video-creation/', 'Video creation')}
+    ${svc('Adoption measurement', 'A weekly view of who uses what, and which numbers moved because of it.', '/contact/', 'Talk to us')}
+  </ul>
+  <div class="ar2-read rv"><p class="ar2-k">Further reading</p><div><a class="ar2-pill ar2-pill-d" href="/thinking/adoption-is-a-behaviour-problem/">Adoption is a behaviour problem<span aria-hidden="true">›</span></a><a class="ar2-pill ar2-pill-d" href="/thinking/what-should-ai-speed-up/">What should AI speed up?<span aria-hidden="true">›</span></a><a class="ar2-pill ar2-pill-d" href="/thinking/ai-scales-content-behaviour-creates-trust/">AI can scale content. Only behaviour creates trust.<span aria-hidden="true">›</span></a></div></div>
 </div></section>
 
-<section class="ar-end bg-ink"><div class="wrap">
-  <h2 class="rv">Where are you on the grid?</h2>
-  <p class="rv" style="--d:1">Tell us which tools you have, who is meant to use them and what should have changed by now. We will tell you where the race is being lost.</p>
-  <div class="ar-btns rv" style="--d:2"><a class="btn" href="/contact/">Book a call <span aria-hidden="true">→</span></a><a class="ar-link" href="/check/">Take the 2-minute hesitation check <span aria-hidden="true">→</span></a></div>
-</div></section>`;
+<section class="ar2 ar2-end"><div class="ar2-flag" aria-hidden="true"></div><div class="wrap">
+  <div class="ar2-lights rv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <h2 class="ar2-eh rv" style="--d:1">Where are you on the grid?</h2>
+  <p class="ar2-es rv" style="--d:2">Tell us which tools you have, who is meant to use them and what should have changed by now. We will tell you where the race is being lost.</p>
+  <div class="ar2-ctas ar2-ctas-c rv" style="--d:3"><a class="btn" href="/contact/">Book a call <span aria-hidden="true">→</span></a><a class="ar2-chk" href="/check/">Take the 2-minute hesitation check<span aria-hidden="true">›</span></a></div>
+</div></section>
+<div class="rails" aria-hidden="true"></div>`;
   return page({ title: 'The AI adoption race', desc: 'Every company can buy the same AI. The winners change behaviour. How Cognexa helps teams adopt AI: find, frame, make and move.', path: '/ai-adoption-race/', active: 'race', body, crumbs: [['The AI adoption race', '/ai-adoption-race/']] });
 }

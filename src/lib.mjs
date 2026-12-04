@@ -57,7 +57,7 @@ function header(active, home = false) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr${home ? ' is-float on-hero' : ''}">
   <div class="wrap hdr-in">
-    <a class="logo" href="/" aria-label="Cognexa — home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62">${home ? '<img class="logo-l" src="/assets/img/logo-light.webp" alt="" aria-hidden="true" width="276" height="62">' : ''}</a>
+    <a class="logo" href="/" aria-label="Cognexa home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62">${home ? '<img class="logo-l" src="/assets/img/logo-light.webp" alt="" aria-hidden="true" width="276" height="62">' : ''}</a>
     <nav class="nav" aria-label="Primary">
       <a href="/services/"${cur('services')}>Services</a>
       <a href="/ai-adoption-race/"${cur('race')}>AI race</a>
