@@ -4285,3 +4285,10 @@ body:is(:has(.hx2),:has(.ab-page),:has(.ar-hx),:has(.sv-hx),:has(.ct-hx)):not(.m
 .rc-name{letter-spacing:0!important;text-transform:none!important;font-weight:500}
 .vc-cta{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;border-radius:999px}
 .rc-cta{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;border-radius:999px!important}
+/* Hero never runs under the menu: heroes grow to fit their content on short windows */
+body:has(.hx2) .is-under .sh-stage,body:has(.hx2) .sh .sh-stage{min-height:760px!important;max-height:none!important}
+body:has(.hx2) .sh .hx.hx2{padding-top:calc(var(--hh,88px) + 40px)!important;justify-content:flex-end!important}
+body:has(.ar-hx) .hx.hxc.ar-hx{height:auto!important;max-height:none!important;min-height:max(100svh,720px)!important;padding-top:calc(var(--hh,88px) + 48px)!important}
+.sv-hx{min-height:max(100svh,720px)}
+.ct-hx{min-height:max(min(100svh,920px),640px)}
+body:is(:has(.hx2),:has(.ab-page),:has(.ar-hx),:has(.sv-hx),:has(.ct-hx)):not(.menu-open) .hdr.on-hero.is-scrolled:not(.dd-open){background:rgba(8,10,14,.86)!important}
