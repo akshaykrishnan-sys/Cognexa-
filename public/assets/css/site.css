@@ -4038,7 +4038,7 @@ body:has(.ab-page) .cb-film::before{display:none}
 body:has(.ab-page) .cb-film>.wrap{max-width:none;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
 body:has(.ab-page) .lg{background:#fafafa}
 /* Hero runs to the top: no tint or line under the menu while it sits on the hero; frame lines start at the top */
-body:is(:has(.hx2),:has(.ab-page),:has(.ar-hx),:has(.sv-hx),:has(.ct-hx)):not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important}
+body:is(:has(.hx2),:has(.ab-page),:has(.ar-hx),:has(.sv-hx),:has(.ct-hx)):not(.menu-open) .hdr.on-hero:not(.dd-open):not(.is-scrolled){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important}
 body:has(.hx2) .rails{top:calc(-1 * var(--hh,88px))}
 /* About founders: quieter glass panel */
 .ab2-glass{padding:16px 18px}
@@ -4276,3 +4276,12 @@ body:has(.ct-hx) .rails{top:calc(-1 * var(--hh,88px))}
 .ct-next .nsteps>div{border-top:0}
 @media (max-width:900px){.ct-in{grid-template-columns:1fr}.ct-hx{min-height:0}}
 @media (max-width:760px){.ct-hx .ct-cta{width:100%;justify-content:center}}
+
+/* Slop pass: frosted menu once scrolled over a hero, no glows, no spaced capitals */
+body:is(:has(.hx2),:has(.ab-page),:has(.ar-hx),:has(.sv-hx),:has(.ct-hx)):not(.menu-open) .hdr.on-hero.is-scrolled:not(.dd-open){background:rgba(8,10,14,.5)!important;-webkit-backdrop-filter:saturate(1.6) blur(22px)!important;backdrop-filter:saturate(1.6) blur(22px)!important;box-shadow:none!important;border-color:transparent!important}
+.ar2-lap i{box-shadow:none!important}
+.sv-sp.on{box-shadow:none!important}
+.rc-fx .st{box-shadow:none!important}
+.rc-name{letter-spacing:0!important;text-transform:none!important;font-weight:500}
+.vc-cta{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;border-radius:999px}
+.rc-cta{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;border-radius:999px!important}

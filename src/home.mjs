@@ -403,7 +403,7 @@ export function homeMoved(keys) { const B = blocks(); return keys.map(k => { if 
 
 export function raceLap(n, k, name, line, o = {}) {
   const num = String(n).padStart(2, '0');
-  const lap = o.lap === false ? '' : `<span class="rc-lap">${o.lapLabel || `Lap ${num} / 03`}</span><span class="rc-num">${num}</span>`;
+  const lap = '';
   const head = o.h ? `<h2 id="${o.h}" class="rc-line">${line}</h2>` : `<span class="rc-line">${line}</span>`;
   const cta = (o.href ? `<a class="btn rc-cta" href="${o.href}">${o.cta} <span aria-hidden="true">→</span></a>` : '') + (o.sound ? `<button type="button" class="rc-hear" aria-label="Hear the engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11 5.5c1 .7 1.5 1.6 1.5 2.5s-.5 1.8-1.5 2.5M12.8 3.6c1.6 1.2 2.4 2.7 2.4 4.4s-.8 3.2-2.4 4.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Hear the engine</span></button>` : '');
   return `<div class="rc rc-${k}${o.full ? ' rc-full' : ''}" data-rc="${k}"${o.h ? '' : ' aria-hidden="true"'}><div class="rc-pin">

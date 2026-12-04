@@ -55,7 +55,7 @@ export function hub() {
 </section>`;
 
   const framing = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
-  <div class="ab2-head"><div><p class="ab2-k rv">Start from your problem</p><h2 class="ab2-h rv" style="--d:1">Behaviour is the diagnosis.<br>The services are the intervention.</h2></div><a class="ab2-pill rv" href="/check/">Take the 2-minute check${chev}</a></div>
+  <div class="ab2-head"><div><p class="ab2-k rv">Start from your problem</p><h2 class="ab2-h rv" style="--d:1">We diagnose the behaviour first,<br>then choose the service.</h2></div><a class="ab2-pill rv" href="/check/">Take the 2-minute check${chev}</a></div>
   <div class="sv-probs">${[['People arrive but do not buy or sign up', 'ux-design', 'Web Design and UX'], ['Ad spend rises, results do not', 'paid-media', 'Paid Media'], ['Nobody is sure what to fix first', 'consulting', 'Consulting'], ['A new tool or system is not being adopted', 'software-development', 'Software Development'], ['People do not understand or remember us', 'video-creation', 'Video Creation']].map(([t, sl, n], i) => `<a class="sv-prob rv" style="--d:${i}" href="/services/${sl}/"><span class="sv-pt">${t}</span><span class="sv-ps">${n}${chev}</span></a>`).join('')}</div>
 </div></section>`;
 
@@ -77,7 +77,7 @@ export function hub() {
   const short = ['Digital Marketing', 'Paid Media', 'Video', 'Web Design and UX', 'Web Development', 'Corporate Films', 'Consulting', 'Software'];
   const rows = [['One service', [4]], ['Three services', [1, 2, 6]], ['After the diagnosis', []]];
   const scale = `<section class="ar2 sv-dark"><div class="wrap ar2-split">
-  <div><p class="ar2-k rv">Scope</p><h2 class="ar2-h rv" style="--d:1">Some briefs need one service. Some need three. We’ll tell you which.</h2></div>
+  <div><p class="ar2-k rv">Scope</p><h2 class="ar2-h rv" style="--d:1">We will tell you whether your brief needs one service or three.</h2></div>
   <div class="ar2-glass sv-scope rv" style="--d:2" aria-label="Scope: one service, three services, or decided after the diagnosis">
     ${rows.map(([l, on], r) => `<div class="sv-srow"><p class="sv-sl">${l}</p><div>${short.map((n, i) => `<span class="sv-sp${on.includes(i + 1) ? ' on' : ''}${r === 2 ? ' q' : ''}">${r === 2 ? '?' : n}</span>`).join('')}</div></div>`).join('')}
   </div>
@@ -90,7 +90,7 @@ export function hub() {
 </div></section>`;
 
   const cases = `<section class="ar2 sv-dark" id="cases"><div class="wrap">
-  <div class="ar2-head"><div><p class="ar2-k rv">Deliverables</p><h2 class="ar2-h rv" style="--d:1">What you receive. How it is measured.</h2></div><a class="ar2-pill rv" href="/case-studies/">See our work${chev}</a></div>
+  <div class="ar2-head"><div><p class="ar2-k rv">Deliverables</p><h2 class="ar2-h rv" style="--d:1">What you receive and how it is measured</h2></div><a class="ar2-pill rv" href="/case-studies/">See our work${chev}</a></div>
   <div class="ar2-split sv-dv">
     <ul class="sv-dl rv">${['Behavioural audit', 'Journey and friction map', 'Prioritised roadmap', 'Messaging and page structure', 'Design system and prototypes', 'Build and quality assurance', 'Campaign and media plan', 'Measurement dashboard'].map(t => `<li class="ar2-glass">${t}</li>`).join('')}</ul>
     <div class="ar2-glass ar2-copy rv" style="--d:1"><p class="ar2-k">How it is measured</p><p>One behaviour and its baseline are agreed before work starts, so you can see what moved.</p></div>
@@ -204,7 +204,7 @@ export function about() {
         <p>One team does the research, the message and the build, so nothing is lost between them.</p>
       </div>
       <div class="g3-panel" id="g3-p4">
-        <h2>Technology does half the work. People decide the rest.</h2>
+        <h2>Technology can do half the work, but people still make the decision.</h2>
         <p>600+ clients around the world since 2020.</p>
         <div class="g3-book"><a class="g3-cta" href="/contact/">Book a call <span aria-hidden="true">→</span></a></div>
       </div>
@@ -285,7 +285,7 @@ export function contact() {
 <script defer src="/assets/js/aurora.js?v=2"></script>
 
 <section class="ab2 ab2-light ct-book" id="book" style="scroll-margin-top:80px"><div class="wrap">
-  <div class="ab2-head"><div><p class="ab2-k rv">Book</p><h2 class="ab2-h rv" style="--d:1">Pick a time. Tell us the brief.</h2></div></div>
+  <div class="ab2-head"><div><p class="ab2-k rv">Book</p><h2 class="ab2-h rv" style="--d:1">Pick a time and tell us the brief</h2></div></div>
   <div class="bcols">
     <div class="bcard rv">
       <p class="ab2-k">Choose a time</p>${SETTINGS.bookingUrl ? `<a class="live-cal" href="${esc(SETTINGS.bookingUrl)}" target="_blank" rel="noopener">See live availability and book instantly ${arr}</a>` : ''}
@@ -325,7 +325,7 @@ export function contact() {
 </div></section>
 
 <section class="ar2 sv-dark ct-off"><div class="wrap">
-  <div class="ar2-head"><div><p class="ar2-k rv">Offices</p><h2 class="ar2-h rv" style="--d:1">Two cities. One conversation.</h2></div></div>
+  <div class="ar2-head"><div><p class="ar2-k rv">Offices</p><h2 class="ar2-h rv" style="--d:1">Offices in London and Bangalore</h2></div></div>
   <div class="ocards">
     <div class="ocard ar2-glass rv"><small>London, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a><small>UK time (GMT)</small></div>
     <div class="ocard ar2-glass rv" style="--d:1"><small>Bangalore, India</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a><small>India time (IST)</small></div>
