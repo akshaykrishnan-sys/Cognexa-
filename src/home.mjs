@@ -96,9 +96,9 @@ function homeBody() {
   <div class="hxc-bg" aria-hidden="true"><canvas class="aur aur-bg" data-aurora data-base=".5" aria-hidden="true"></canvas><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
   <div class="wrap hxc-in hx2-in">
     <p class="hx2-k">Behavioural science consultancy</p>
-    <h1 id="h1" class="hx2-h">We find out why customers hesitate. Then we fix it.</h1>
+    <h1 id="h1" class="hx2-h">We find out why customers hesitate. <span class="hx2-fix">Then we fix it.</span></h1>
     <p class="hx2-sub">Research, strategy, design and build in one team.</p>
-    <div class="hx2-ctas"><a class="btn hx2-cta" href="/contact/">${CTA} ${arr}</a><a class="hx2-chk" href="/check/">Take the 2-minute hesitation check</a></div>
+    <div class="hx2-ctas"><a class="btn hx2-cta" href="/contact/">${CTA} ${arr}</a><a class="hx2-chk" href="/check/">Take the 2-minute hesitation check<span class="hx2-chev" aria-hidden="true">›</span></a></div>
     <p class="hx2-proof">600+ clients since 2020 <span aria-hidden="true">·</span> London and Bangalore</p>
   </div>
 </section>
