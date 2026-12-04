@@ -42,7 +42,7 @@ const stages = [
 ];
 
 const systems = [
-  ['25:49', 'Growth', 'Turn attention into commercial movement.', ['Marketing Strategy', 'Behavioural Marketing', 'Campaigns', 'MarTech', 'Conversion', 'Customer Decision Journeys'], '/services/#growth'],
+  ['25:49', 'Growth', 'Turn attention into commercial movement.', ['Marketing Strategy', 'Behavioural Marketing', 'Campaigns', 'MarTech', 'Conversion', 'Customer Decision Mapping'], '/services/#growth'],
   ['25:54', 'Experience', 'Design around how people understand, navigate, evaluate and decide.', ['UX / CX', 'Web & Digital Experience', 'Customer Journeys', 'Product Experience', 'Behavioural Design', 'User Journey Mapping'], '/services/#experience'],
   ['25:59', 'Transformation', 'Apply technology where it creates business advantage.', ['AI', 'Automation', 'Digital Systems', 'Process Redesign', 'Technology Adoption', 'Transformation Strategy'], '/services/#transformation'],
 ];
@@ -50,7 +50,7 @@ const systems = [
 const pairs = [
   ['“How do we increase conversion?”', 'Where is confidence being lost?'],
   ['“How do we improve adoption?”', 'What is the existing behaviour accomplishing that the new system isn’t?'],
-  ['“How should we redesign the journey?”', 'Which decision should become easier because of the redesign?'],
+  ['“How should we redesign the experience?”', 'Which decision should become easier because of the redesign?'],
   ['“How do we automate the process?”', 'Which parts benefit from automation, and which still depend on judgement?'],
   ['“How should we communicate this?”', 'What must someone understand, believe or feel confident about before they act?'],
 ];

@@ -9,15 +9,15 @@
  "topic": "Customer Experience",
  "title": "A behavioural UX audit checklist for conversion",
  "lede": "A step-by-step checklist for auditing a website or app through the lens of how people decide: first impressions, understanding, trust, choice, effort and commitment.",
- "desc": "A behavioural UX audit checklist for conversion rate optimisation: how to review each step of a journey for attention, trust, choice and effort, and how to prioritise fixes.",
+ "desc": "A behavioural UX audit checklist for conversion rate optimisation: how to review each step of a purchase path for attention, trust, choice and effort, and how to prioritise fixes.",
  "keywords": "UX audit checklist, behavioural UX audit, CRO audit checklist, conversion rate optimisation checklist, website UX review, checkout UX audit",
  "image": "/assets/img/ig-audit.webp",
  "imageAlt": "Diagram: the six stages of a behavioural UX audit, from first impression to commitment, with a check at each",
- "intro": "A behavioural UX audit reviews a website or app against how people actually notice, understand, trust, choose and act, rather than only against design conventions. It looks for the moments where a visitor who intends to act hesitates, and names the likely reason: unclear value, missing reassurance, too many options, too much effort or an unexpected cost. The checklist below follows a typical conversion journey. Use it with real evidence from analytics and user sessions, not as a substitute for them.",
+ "intro": "A behavioural UX audit reviews a website or app against how people actually notice, understand, trust, choose and act. Design conventions are only part of the picture. It looks for the moments where a visitor who intends to act hesitates, and names the likely reason: unclear value, missing reassurance, too many options, too much effort or an unexpected cost. The checklist below follows a typical path from landing page to purchase. Use it with real evidence from analytics and user sessions, not as a substitute for them.",
  "s": [
   {
    "heading": "Before you start: define the behaviour and gather evidence",
-   "text": "An audit without a target behaviour turns into a list of opinions. Before reviewing any page:\n\n- Name the one behaviour that matters most, such as completing checkout, booking a demo or finishing onboarding.\n- Pull the funnel from analytics to see where people drop out, by device and by traffic source.\n- Watch a sample of session recordings, or run a handful of short usability tests with people who match your customers.\n- Collect what customers already tell you: support questions, reviews, sales call notes.\n\nThen walk the journey on a phone and on a desktop, as a first-time visitor would, with the checklist below."
+   "text": "An audit without a target behaviour turns into a list of opinions. Before reviewing any page:\n\n- Name the one behaviour that matters most, such as completing checkout, booking a demo or finishing onboarding.\n- Pull the funnel from analytics to see where people drop out, by device and by traffic source.\n- Watch a sample of session recordings, or run a handful of short usability tests with people who match your customers.\n- Collect what customers already tell you: support questions, reviews, sales call notes.\n\nThen walk the path yourself on a phone and on a desktop, as a first-time visitor would, with the checklist below."
   },
   {
    "heading": "First impression and understanding",
@@ -29,11 +29,11 @@
   },
   {
    "heading": "Effort and commitment",
-   "text": "### Effort\n\n- Does every form field earn its place? Remove or defer anything not needed now.\n- Are errors explained in plain language, next to the field, without clearing what was typed?\n- Can people pay or sign up the way they expect in their market, such as cards, wallets, UPI in India or invoices for B2B?\n- Does the journey work well on a phone with one thumb?\n\n### Commitment\n\n- Does the final step repeat what the customer is agreeing to and what happens next?\n- Is there reassurance at the moment of highest doubt, such as secure payment, easy returns or a named contact?\n- After the action, does a confirmation page set expectations and offer a useful next step?"
+   "text": "### Effort\n\n- Does every form field earn its place? Remove or defer anything not needed now.\n- Are errors explained in plain language, next to the field, without clearing what was typed?\n- Can people pay or sign up the way they expect in their market, such as cards, wallets, UPI in India or invoices for B2B?\n- Does every step work well on a phone with one thumb?\n\n### Commitment\n\n- Does the final step repeat what the customer is agreeing to and what happens next?\n- Is there reassurance at the moment of highest doubt, such as secure payment, easy returns or a named contact?\n- After the action, does a confirmation page set expectations and offer a useful next step?"
   },
   {
    "heading": "Turning findings into a prioritised plan",
-   "text": "Most audits find more problems than a team can fix at once. Rank each finding on three questions:\n\n- Impact: how many people reach this step, and how close is it to the money?\n- Confidence: how strong is the evidence that this is a real barrier, from analytics, recordings and interviews?\n- Effort: how much design and development time would a fix take?\n\nStart with high-impact, high-confidence, low-effort fixes. Test larger changes before rolling them out where traffic allows, and measure the behaviour you defined at the start, not just clicks.\n\nRepeat the audit after significant changes, and at least once a year. Customer expectations, competitors and your own product all move."
+   "text": "Most audits find more problems than a team can fix at once. Rank each finding on three questions:\n\n- Impact: how many people reach this step, and how close is it to the money?\n- Confidence: how strong is the evidence that this is a real barrier, from analytics, recordings and interviews?\n- Effort: how much design and development time would a fix take?\n\nStart with high-impact, high-confidence, low-effort fixes. Test larger changes before rolling them out where traffic allows, and measure the behaviour you defined at the start. Clicks alone can mislead.\n\nRepeat the audit after significant changes, and at least once a year. Customer expectations, competitors and your own product all move."
   }
  ],
  "quote": "Find the moment a visitor who intends to act hesitates, and name the reason.",
@@ -62,11 +62,11 @@
   },
   {
    "question": "What should a CRO audit include?",
-   "answer": "A conversion rate optimisation audit should include funnel analytics, session recordings or usability tests, a review of each journey step for clarity, trust, choice and effort, and a prioritised list of changes to test."
+   "answer": "A conversion rate optimisation audit should include funnel analytics, session recordings or usability tests, a review of each step for clarity, trust, choice and effort, and a prioritised list of changes to test."
   },
   {
    "question": "How long does a UX audit take?",
-   "answer": "A focused audit of one journey can take a few weeks, depending on how much analytics, user research and testing is included. A quick expert review takes less time but produces less reliable findings."
+   "answer": "A focused audit of one flow can take a few weeks, depending on how much analytics, user research and testing is included. A quick expert review takes less time but produces less reliable findings."
   },
   {
    "question": "Can I do a UX audit myself?",
@@ -74,7 +74,7 @@
   },
   {
    "question": "How often should a website have a UX audit?",
-   "answer": "After any major redesign or change in product, and at least once a year. Ongoing measurement of key journeys helps spot problems between audits."
+   "answer": "After any major redesign or change in product, and at least once a year. Ongoing measurement of key flows helps spot problems between audits."
   }
  ],
  "refs": [

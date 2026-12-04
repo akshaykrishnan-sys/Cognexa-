@@ -49,7 +49,7 @@ const HELP_LINKS = {
   marketing: ['/services/digital-marketing/', 'Performance and digital marketing', 'search, social, email and landing pages aligned to the decision customers face'],
   paid: ['/services/paid-media/', 'Paid media and paid social', 'Meta ads, PPC and message match from ad to landing page'],
   web: ['/services/web-development/', 'Web development and landing pages', 'fast sites built around what visitors need to believe before they act'],
-  software: ['/services/software-development/', 'Custom software and AI tools', 'tools and automations designed to be adopted, not just shipped'],
+  software: ['/services/software-development/', 'Custom software and AI tools', 'tools and automations designed to be adopted after launch'],
   video: ['/services/video-creation/', 'Explainer video production', 'short films that answer the question a viewer already has'],
   films: ['/services/corporate-films/', 'Corporate film production', 'brand films and interviews that build trust over time'],
   ai: ['/ai-adoption-race/', 'AI adoption consulting', 'helping teams turn AI tools into daily habits'],

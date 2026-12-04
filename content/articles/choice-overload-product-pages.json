@@ -17,7 +17,7 @@
  "s": [
   {
    "heading": "What choice overload is",
-   "text": "A choice feels hard when a person has to compare many options on several dimensions without a clear sense of what they want. The effort of comparing grows faster than the number of options, and the fear of picking wrongly grows with it. The result is often a postponed decision rather than a different one.\n\nOn a website this rarely looks like someone staring at a screen. It looks like long sessions with no add to cart, repeated visits to the same category, heavy use of comparison features, or visitors bouncing between plan tiers on a pricing page and leaving."
+   "text": "A choice feels hard when a person has to compare many options on several dimensions without a clear sense of what they want. The effort of comparing grows faster than the number of options, and the fear of picking wrongly grows with it. The result is often a postponed decision, not a different one.\n\nOn a website this rarely looks like someone staring at a screen. It looks like long sessions with no add to cart, repeated visits to the same category, heavy use of comparison features, or visitors bouncing between plan tiers on a pricing page and leaving."
   },
   {
    "heading": "The jam study, and what came after",
@@ -33,7 +33,7 @@
   },
   {
    "heading": "Fixing choice overload on pricing pages",
-   "text": "Pricing pages concentrate every condition that makes overload likely: unfamiliar features, abstract limits and a fear of overpaying. A few changes help consistently:\n\n- Keep the number of tiers small enough to compare at a glance, and name each tier after who it is for.\n- Mark one tier as the recommended starting point and say why in one line.\n- Lead each tier with the outcome it protects, then list features.\n- Remove features that appear in every tier from the comparison, because they add reading without adding a difference.\n- Make upgrading and downgrading easy and visible, so the first choice is not final.\n\nAs with any behavioural change, measure it. Track tier selection, completion and early cancellations, not just clicks on the sign-up button."
+   "text": "Pricing pages concentrate every condition that makes overload likely: unfamiliar features, abstract limits and a fear of overpaying. A few changes help consistently:\n\n- Keep the number of tiers small enough to compare at a glance, and name each tier after who it is for.\n- Mark one tier as the recommended starting point and say why in one line.\n- Lead each tier with the outcome it protects, then list features.\n- Remove features that appear in every tier from the comparison, because they add reading without adding a difference.\n- Make upgrading and downgrading easy and visible, so the first choice is not final.\n\nAs with any behavioural change, measure it. Track tier selection, completion and early cancellations as well as clicks on the sign-up button."
   }
  ],
  "quote": "The question is not how many options you have, but whether your customers can tell them apart.",

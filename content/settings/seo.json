@@ -28,12 +28,12 @@
     {
       "path": "/industries/healthcare/",
       "title": "Healthcare Marketing Agency, Behaviour-Led | Cognexa",
-      "description": "Healthcare marketing agency using behavioural science: how patients decide to seek care, where they hesitate, and the journeys that build certainty."
+      "description": "Healthcare marketing agency using behavioural science: how patients decide to seek care, where they hesitate, and the booking steps that build certainty."
     },
     {
       "path": "/industries/education/",
       "title": "EdTech & Education Marketing Agency | Cognexa",
-      "description": "Education and edtech marketing agency: how learners and parents decide, where enquiries stall, and the journeys that turn interest into applications."
+      "description": "Education and edtech marketing agency: how learners and parents decide, where enquiries stall, and the steps that turn interest into applications."
     },
     {
       "path": "/industries/fintech/",
@@ -233,7 +233,7 @@
     {
       "path": "/services/behavioural-diagnosis/",
       "title": "Behavioural Diagnosis: Find Why Customers Hesitate | Cognexa",
-      "description": "A fixed-scope behavioural diagnosis of one journey, product or process: where customers stall, why, and a prioritised plan to fix it."
+      "description": "A fixed-scope behavioural diagnosis of one purchase path, product or process: where customers stall, why, and a prioritised plan to fix it."
     },
     {
       "path": "/method/",

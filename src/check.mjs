@@ -14,9 +14,9 @@ const LEVERS = {
   choice: ['Choice overload', 'Too many options, plans or messages. People delay rather than risk the wrong pick.', ['Offer one clear default and explain why', 'Cut or group options until the first choice is easy', 'Show who each option is for, in plain words'], ['ux-design', 'Web Design and UX'], ['consulting', 'Consulting']],
   effort: ['Too much effort', 'Each step asks a little too much. The total feels bigger than the reward.', ['Remove or delay every field and step that is not needed now', 'Show progress and what comes next', 'Make the first win happen in the first session'], ['web-development', 'Web Development'], ['software-development', 'Software Development']],
   loss: ['Fear of loss', 'Costs, risks or commitments feel bigger than the gain at the moment of decision.', ['Show the full cost early, with no late surprises', 'Make the first commitment small and reversible', 'Frame the decision around what people keep, not what they give up'], ['ux-design', 'Web Design and UX'], ['digital-marketing', 'Digital Marketing']],
-  habit: ['The pull of habit', 'Your real competitor is what people already do. Switching or returning feels like work.', ['Make the new behaviour easier than the old one', 'Prompt at the moment the habit usually happens', 'Celebrate the first repeat, not just the first visit'], ['digital-marketing', 'Digital Marketing'], ['software-development', 'Software Development']],
+  habit: ['The pull of habit', 'Your real competitor is what people already do. Switching or returning feels like work.', ['Make the new behaviour easier than the old one', 'Prompt at the moment the habit usually happens', 'Celebrate the first repeat as much as the first visit'], ['digital-marketing', 'Digital Marketing'], ['software-development', 'Software Development']],
 };
-const PACE = { sprint: 'Start with a 4 to 6 week insight sprint focused on one behaviour.', audit: 'Start with a behavioural audit of the journey, then a phased plan.', read: 'Start with a reading of where your journey loses people, then decide together.' };
+const PACE = { sprint: 'Start with a 4 to 6 week insight sprint focused on one behaviour.', audit: 'Start with a behavioural audit of each step, then a phased plan.', read: 'Start with a reading of where you lose people, then decide together.' };
 
 export function check() {
   const body = `

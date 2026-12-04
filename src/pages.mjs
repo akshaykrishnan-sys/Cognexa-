@@ -114,14 +114,14 @@ export function hub() {
 
 /* ======================= BEHAVIOURAL DIAGNOSIS (entry offer) ======================= */
 export function diagnosis() {
-  const recv = ['A hesitation map: every point in the journey where people stall, with the evidence for each.', 'A behavioural diagnosis: the doubt, effort, risk or habit behind each pause, tested against your data.', 'A prioritised plan: the changes worth making, ranked by likely impact and effort.', 'A measurement plan: the one behaviour to move, its baseline and how to read the result.', 'A readout with your team, and the full report to keep.'];
+  const recv = ['A hesitation map: every point where people stall, with the evidence for each.', 'A behavioural diagnosis: the doubt, effort, risk or habit behind each pause, tested against your data.', 'A prioritised plan: the changes worth making, ranked by likely impact and effort.', 'A measurement plan: the one behaviour to move, its baseline and how to read the result.', 'A readout with your team, and the full report to keep.'];
   const forWho = ['Traffic and spend look fine, but conversion is flat.', 'A new product, feature or tool is not being adopted.', 'A launch or campaign underperformed and nobody agrees why.', 'A redesign is planned and you want evidence before you commit.'];
-  const faqs = [['How long does it take?', 'Usually two to three weeks for one journey, product or process, depending on the data available.'], ['What do you need from us?', 'Access to your analytics and any research you already have, and time with the people closest to the journey. We arrange customer interviews with you.'], ['What does it cost?', 'The price depends on scope and is agreed in writing before work starts. Ask on your fit call and we will give you a fixed figure.'], ['What happens afterwards?', 'You keep the diagnosis and the plan. Act on it with your own team, or ask us to make the change and measure it.']];
+  const faqs = [['How long does it take?', 'Usually two to three weeks for one purchase path, product or process, depending on the data available.'], ['What do you need from us?', 'Access to your analytics and any research you already have, and time with the people closest to the customer. We arrange customer interviews with you.'], ['What does it cost?', 'The price depends on scope and is agreed in writing before work starts. Ask on your fit call and we will give you a fixed figure.'], ['What happens afterwards?', 'You keep the diagnosis and the plan. Act on it with your own team, or ask us to make the change and measure it.']];
   const body = `
 <section class="sv-hero bg-paper"><div class="wrap">
   <p class="mono c-muted rv"><a href="/services/">Services</a> / Behavioural Diagnosis</p>
   <h1 class="t-display rv" style="--d:1">Find out why customers hesitate, before you change anything.</h1>
-  <div class="sv-sub"><p class="cw-lede rv" style="--d:2">A fixed-scope study of one journey, product or process. We find where people stall and why, and hand you a prioritised plan. It is where most work with Cognexa begins.</p>
+  <div class="sv-sub"><p class="cw-lede rv" style="--d:2">A fixed-scope study of one purchase path, product or process. We find where people stall and why, and hand you a prioritised plan. It is where most work with Cognexa begins.</p>
   <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/?service=${encodeURIComponent('Behavioural Diagnosis')}">Book a call about a diagnosis ${arr}</a><a class="link" href="/check/">Try the 2-minute hesitation check first</a></div></div>
 </div></section>
 <section class="cw-sec"><div class="wrap cw-g"><h2 class="wk-l rv">Who it is for</h2><ul class="dg-list rv" style="--d:1">${forWho.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
@@ -138,10 +138,10 @@ export function diagnosis() {
   <div class="sv-price-h"><p class="mono c-muted rv">Questions</p><h2 class="h-sec-s rv" style="--d:1">Before you book.</h2></div>
   <div class="faq">${faqs.map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
 </div></section>
-${calmCta('Start with the evidence.', 'A 15-minute fit call to agree the journey, the question and the scope of your diagnosis.', `/contact/?service=${encodeURIComponent('Behavioural Diagnosis')}`)}`;
+${calmCta('Start with the evidence.', 'A 15-minute fit call to agree the focus, the question and the scope of your diagnosis.', `/contact/?service=${encodeURIComponent('Behavioural Diagnosis')}`)}`;
   const url = SITE.url + '/services/behavioural-diagnosis/';
   return page({ title: 'Behavioural Diagnosis', desc: '', path: '/services/behavioural-diagnosis/', active: 'services', body, crumbs: [['Services', '/services/'], ['Behavioural Diagnosis', '/services/behavioural-diagnosis/']],
-    schema: [{ '@type': 'Service', '@id': url + '#service', name: 'Behavioural Diagnosis', serviceType: 'Behavioural science consulting', description: 'A fixed-scope study of one journey, product or process that finds where and why customers hesitate, with a prioritised plan and measurement plan.', provider: { '@id': SITE.url + '/#org' }, areaServed: ['United Kingdom', 'United States', 'India'], url },
+    schema: [{ '@type': 'Service', '@id': url + '#service', name: 'Behavioural Diagnosis', serviceType: 'Behavioural science consulting', description: 'A fixed-scope study of one purchase path, product or process that finds where and why customers hesitate, with a prioritised plan and measurement plan.', provider: { '@id': SITE.url + '/#org' }, areaServed: ['United Kingdom', 'United States', 'India'], url },
       { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] });
 }
 

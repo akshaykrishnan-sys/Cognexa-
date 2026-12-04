@@ -13,7 +13,7 @@
  "keywords": "behavioural science in marketing, behavioral science marketing, marketing psychology, behavioural economics, choice architecture, consumer behaviour",
  "image": "/assets/img/ig-besci.webp",
  "imageAlt": "Diagram: the path from noticing to acting, with effort, doubt and timing as the barriers along the way",
- "intro": "Behavioural science in marketing is the practice of designing messages, offers and journeys around how people actually decide, rather than how a brief assumes they decide. It draws on psychology and behavioural economics to find the moment someone hesitates, explain why, and change the conditions around that moment. Done well, it is less about clever tricks and more about removing reasons not to act.",
+ "intro": "Behavioural science in marketing is the practice of designing messages, offers and purchase steps around how people actually decide. A brief often assumes something else. It draws on psychology and behavioural economics to find the moment someone hesitates, explain why, and change the conditions around that moment. Done well, it is less about clever tricks and more about removing reasons not to act.",
  "s": [
   {
    "heading": "What behavioural science means for a marketer",
@@ -25,7 +25,7 @@
   },
   {
    "heading": "How to apply it without guesswork",
-   "text": "Teams that get value from behavioural science follow a disciplined sequence rather than borrowing tactics from case studies.\n\n### Define one behaviour\n\nPick a single, observable action: complete checkout, book a demo, finish onboarding, renew. A vague goal such as improving engagement cannot be designed for or measured.\n\n### Find the moment people hesitate\n\nUse analytics to see where people drop out, then use interviews, session recordings and usability tests to learn why. The answer is often a doubt, not a lack of interest: an unexpected cost, an unclear commitment, a missing reassurance.\n\n### Design a change for that moment\n\nMatch the intervention to the barrier. A trust gap needs proof, not urgency. Too many options need structure, not more persuasion. Effort needs removing, not explaining.\n\n### Test it against a baseline\n\nMeasure the behaviour before you change anything, then run a controlled test where traffic allows. Where it does not, compare carefully over time and be honest about what the data can and cannot show."
+   "text": "Teams that get value from behavioural science follow a disciplined sequence. Borrowed tactics from case studies rarely travel.\n\n### Define one behaviour\n\nPick a single, observable action: complete checkout, book a demo, finish onboarding, renew. A vague goal such as improving engagement cannot be designed for or measured.\n\n### Find the moment people hesitate\n\nUse analytics to see where people drop out, then use interviews, session recordings and usability tests to learn why. The answer is often a doubt, not a lack of interest: an unexpected cost, an unclear commitment, a missing reassurance.\n\n### Design a change for that moment\n\nMatch the intervention to the barrier. A trust gap needs proof, not urgency. Too many options need structure, not more persuasion. Effort needs removing, not explaining.\n\n### Test it against a baseline\n\nMeasure the behaviour before you change anything, then run a controlled test where traffic allows. Where it does not, compare carefully over time and be honest about what the data can and cannot show."
   },
   {
    "heading": "Where behavioural marketing goes wrong",
@@ -55,7 +55,7 @@
  "faq": [
   {
    "question": "What is behavioural science in marketing?",
-   "answer": "It is the use of research from psychology and behavioural economics to design marketing around how people actually make decisions. In practice it means finding where customers hesitate, understanding why, and changing the message, offer or journey at that moment."
+   "answer": "It is the use of research from psychology and behavioural economics to design marketing around how people actually make decisions. In practice it means finding where customers hesitate, understanding why, and changing the message, offer or step at that moment."
   },
   {
    "question": "Is behavioural science the same as behavioural economics?",
@@ -63,7 +63,7 @@
   },
   {
    "question": "Which behavioural principles are most useful for marketers?",
-   "answer": "Loss aversion and framing, defaults, social proof, choice overload, friction and timing explain a large share of real-world marketing problems. Their effects depend on context, so they should be tested with your own customers rather than assumed."
+   "answer": "Loss aversion and framing, defaults, social proof, choice overload, friction and timing explain a large share of real-world marketing problems. Their effects depend on context, so test them with your own customers before relying on them."
   },
   {
    "question": "Is using behavioural science in marketing manipulative?",
@@ -71,7 +71,7 @@
   },
   {
    "question": "How do you measure whether a behavioural change worked?",
-   "answer": "Define one behaviour, record a baseline, change one thing at a time and compare results, ideally with a controlled test. Track side effects such as refunds or cancellations, not only the headline metric."
+   "answer": "Define one behaviour, record a baseline, change one thing at a time and compare results, ideally with a controlled test. Track side effects such as refunds or cancellations alongside the headline metric."
   }
  ],
  "refs": [
