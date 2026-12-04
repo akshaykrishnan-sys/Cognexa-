@@ -4414,7 +4414,7 @@ body:has(.hx2) .fx{min-height:100svh!important;box-sizing:border-box}
  body:has(.hx2) .vcs .vc-desc{margin-top:10px}
  body:has(.hx2) .vcs .vc-cta{margin-top:14px!important}
 }
-body:has(.hx2) .sc-mac{width:min(1060px,calc(100% - 48px),calc((100svh - var(--hh,88px) - 18px - 12svh - 190px) * 1.506))!important}
+body:has(.hx2) .sc-mac{width:min(1060px,calc(100% - 48px),calc((100svh - var(--hh,88px) - 18px - 12svh - 210px) * 1.506))!important}
 @media (max-width:760px) and (max-height:780px){
  body:has(.hx2) .vc-head p{display:none}
  body:has(.hx2) .vcs .vc-s{padding:18px!important;gap:12px!important}
@@ -4422,3 +4422,4 @@ body:has(.hx2) .sc-mac{width:min(1060px,calc(100% - 48px),calc((100svh - var(--h
  body:has(.hx2) .vcs .vc-float{padding:12px 14px!important}
  body:has(.hx2) .vcs .vc-float .vc-opts{margin-top:10px!important}
 }
+body:has(.hx2) .sc-mac{width:min(980px,calc((100% - 48px) / 1.21),calc((100svh - var(--hh,88px) - 18px - 12svh - 210px) * 1.506))!important}

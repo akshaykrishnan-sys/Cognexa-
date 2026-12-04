@@ -323,3 +323,56 @@
 .sc.music-on .sc-st .eq rect:nth-child(2){animation-delay:-.3s}.sc.music-on .sc-st .eq rect:nth-child(3){animation-delay:-.6s}.sc.music-on .sc-st .eq rect:nth-child(4){animation-delay:-.15s}.sc.music-on .sc-st .eq rect:nth-child(5){animation-delay:-.45s}
 @keyframes scEq{50%{transform:scaleY(.45)}}
 .sc-clock{display:flex;gap:1cqw;margin-left:1.6cqw;font-weight:500}
+/* ===== Hardware realism pass: aluminium rim, glass bezel, hinge, machined base, contact shadow, glare ===== */
+.sc-mac{--rim:#c9cbd0}
+.sc-lid{background:#050506!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 70px 110px -50px rgba(0,0,0,.9)!important;padding:1.15% 1.15% 2.4%!important}
+.sc-lid::before{content:"";position:absolute;inset:-2.5px;border-radius:inherit;padding:2.5px;pointer-events:none;z-index:1;background:linear-gradient(180deg,#f2f3f5 0%,#c4c6cb 6%,#8f9298 30%,#7b7e84 70%,#a3a6ab 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.sc-lid::after{content:"";position:absolute;inset:.35%;border-radius:inherit;pointer-events:none;z-index:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 1px rgba(255,255,255,.08)}
+.sc-screen{box-shadow:0 0 0 1px rgba(0,0,0,.9),0 0 0 2px rgba(255,255,255,.025)}
+.sc-screen::after{background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 18%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 72%,rgba(255,255,255,.035) 100%),radial-gradient(120% 90% at 50% 50%,transparent 62%,rgba(0,0,0,.18) 100%)!important}
+.sc-base{position:relative;height:auto!important;aspect-ratio:100/2.05;margin:0 -6.2% !important;clip-path:none!important;border-radius:0 0 12% 12%/0 0 100% 100%!important;
+  background:linear-gradient(180deg,#f6f7f9 0%,#dfe1e5 9%,#c3c6cb 26%,#a9acb2 58%,#8a8d93 82%,#6c6f75 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(0,0,0,.25),inset 3px 0 4px -2px rgba(0,0,0,.18),inset -3px 0 4px -2px rgba(0,0,0,.18)!important}
+.sc-base::before{content:""!important;position:absolute!important;left:50%!important;top:0!important;width:13.5%!important;height:46%!important;transform:translateX(-50%)!important;border-radius:0 0 999px 999px!important;
+  background:linear-gradient(180deg,#7d8086 0%,#a4a7ad 55%,#c9cbd0 100%)!important;box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.5)!important}
+.sc-base::after{content:"";position:absolute;left:5.8%;right:5.8%;top:-3px;height:3px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#2a2b2f,#121315);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.sc-floor{left:-4%!important;right:-4%!important;bottom:-26px!important;height:44px!important;z-index:-1!important;
+  background:radial-gradient(50% 18% at 50% 18%,rgba(0,0,0,.95),rgba(0,0,0,0) 100%),radial-gradient(58% 60% at 50% 30%,rgba(0,0,0,.55),rgba(0,0,0,0) 100%),linear-gradient(180deg,rgba(150,152,158,.10),rgba(150,152,158,0) 70%)!important;filter:blur(1px)}
+.sc-base{border-radius:0 0 1.6% 1.6%/0 0 55% 55%!important;aspect-ratio:100/1.9!important}
+/* Proportions matched to Apple's MacBook Pro 14 silver front view */
+.sc-lid::before{background:linear-gradient(180deg,#e9eaed 0%,#d3d5d9 40%,#c2c4c9 100%)!important;inset:-3px!important;padding:3px!important}
+.sc-base{margin:0 -10.5% !important;aspect-ratio:100/3.3!important;border-radius:.5% .5% 2.6% 2.6%/12% 12% 75% 75%!important;
+  background:linear-gradient(180deg,#f7f8fa 0%,#e6e8eb 18%,#d4d6da 45%,#c3c6cb 75%,#aeb1b7 100%)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 2px rgba(0,0,0,.12),inset 6px 0 6px -5px rgba(0,0,0,.16),inset -6px 0 6px -5px rgba(0,0,0,.16)!important}
+.sc-base::before{width:17%!important;height:30%!important;border-radius:0 0 14px 14px/0 0 100% 100%!important;background:linear-gradient(180deg,#b9bcc1 0%,#d9dbdf 70%,#eceef0 100%)!important;box-shadow:inset 0 2px 2px rgba(0,0,0,.22)!important}
+.sc-base::after{left:2%!important;right:2%!important;top:-2px!important;height:2px!important;background:linear-gradient(180deg,#3a3c40,#1b1c1f)!important}
+.sc-floor{left:-12%!important;right:-12%!important;bottom:-12px!important;height:16px!important;filter:none!important;
+  background:radial-gradient(3.4% 32% at 6.2% 26%,#1d1e21 0,#1d1e21 70%,transparent 100%),radial-gradient(3.4% 32% at 93.8% 26%,#1d1e21 0,#1d1e21 70%,transparent 100%),radial-gradient(48% 70% at 50% 10%,rgba(0,0,0,.65),rgba(0,0,0,0) 100%)!important}
+@media (max-width:760px){.sc-mac{width:calc((100% - 24px) / 1.21)!important}}
+/* 1:1 pass against Apple's MacBook Pro 14 silver front view */
+.sc-base{clip-path:none!important;margin:0 -10.7%!important;aspect-ratio:100/3.45!important;border-radius:3px 3px 1.1% 1.1%/3px 3px 30% 30%!important;background:linear-gradient(180deg,#f1f2f4 0%,#dcdde0 9%,#d3d4d7 50%,#c6c8cb 78%,#a9abaf 92%,#8f9196 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 3px 0 3px -2px rgba(0,0,0,.18),inset -3px 0 3px -2px rgba(0,0,0,.18)!important}
+.sc-base::before{width:17.3%!important;height:28%!important;border-radius:0 0 6px 6px!important;background:linear-gradient(180deg,#b4b6ba 0%,#dfe0e3 45%,#ebecee 100%)!important;box-shadow:inset 0 1px 1px rgba(0,0,0,.25)!important}
+.sc-base::after{left:.4%!important;right:.4%!important;top:-1px!important;height:1px!important;background:#2a2b2e!important}
+.sc-floor{left:-12%!important;right:-12%!important;top:100%!important;bottom:auto!important;height:max(3px,.8%)!important;aspect-ratio:auto!important;z-index:0!important;filter:none!important;background:linear-gradient(#34353a,#24252a) 6.6% 0/5.3% 100% no-repeat,linear-gradient(#34353a,#24252a) 93.4% 0/5.3% 100% no-repeat!important;border-radius:0!important}
+.sc-lid::before{background:linear-gradient(180deg,#e4e5e8 0%,#cfd1d5 50%,#bfc1c6 100%)!important}
+@media (max-width:760px){.sc-lid::before{inset:-1.5px!important;padding:1.5px!important}}
+.sc-lid::before{inset:-2px!important;padding:2px!important;background:linear-gradient(180deg,#d6d7da 0%,#b9bbbf 100%)!important}
+.sc-base{background:linear-gradient(90deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,0) 3%,rgba(0,0,0,0) 97%,rgba(0,0,0,.22) 100%),linear-gradient(180deg,#f4f5f6 0%,#e2e3e5 12%,#d5d6d9 48%,#c3c5c8 74%,#9c9ea3 90%,#7d7f84 100%)!important}
+.sc-base::before{height:34%!important;background:linear-gradient(180deg,#9fa1a6 0%,#d2d3d6 40%,#eeeff0 100%)!important;box-shadow:inset 0 2px 2px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.7)!important}
+/* Base tones sampled pixel by pixel from Apple's photo */
+.sc-base{margin:0 -10.55%!important;aspect-ratio:1211/44!important;border-radius:2px 2px .6% .6%/2px 2px 16% 16%!important;background:linear-gradient(90deg,rgba(40,42,46,.28) 0%,rgba(40,42,46,0) 22%,rgba(40,42,46,0) 78%,rgba(40,42,46,.28) 100%),linear-gradient(180deg,#b3b5b6 0%,#d4d9d7 4%,#d2d7d5 12%,#cfd1d3 22%,#cbcdcf 33%,#c4c6c8 40%,#bcbec0 48%,#a5a7a8 55%,#8e9091 62%,#848687 69%,#8b8d8f 76%,#a4a6a7 83%,#c6c8c9 88%,#c7c9ca 95%,#94969a 100%)!important;box-shadow:none!important}
+.sc-base::before{width:17.3%!important;height:36%!important;border-radius:0 0 3px 3px!important;background:linear-gradient(180deg,#e3e5e4 0%,#eaecee 50%,#eef0f2 100%)!important;box-shadow:inset 0 1px 0 rgba(0,0,0,.12)!important}
+.sc-base::after{display:none!important}
+.sc-floor{height:max(3px,.5%)!important;background:linear-gradient(#3f3f40,#3f3f40) 6.9% 0/5.3% 100% no-repeat,linear-gradient(#3f3f40,#3f3f40) 93.1% 0/5.3% 100% no-repeat!important}
+.sc-base{border-radius:3px 3px 2.4% 2.4%/3px 3px 70% 70%!important}
+.sc-base::before{border-radius:0 0 10px 10px/0 0 9px 9px!important;box-shadow:inset 0 1px 1px rgba(0,0,0,.28),inset 1px 0 1px rgba(0,0,0,.12),inset -1px 0 1px rgba(0,0,0,.12)!important}
+.sc-lid::before{inset:-3.5px!important;padding:3.5px!important;background:linear-gradient(180deg,#b7b9bd 0%,#a6a8ad 50%,#9c9ea3 100%)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.45)!important}
+@media (max-width:760px){.sc-lid::before{inset:-1.5px!important;padding:1.5px!important}}
+/* Detail pass from the owner's MacBook Pro reference: graphite rim, deeper chin, outlined notch */
+.sc-lid{padding:1.15% 1.15% 3.8%!important;box-shadow:0 0 0 1px rgba(170,172,177,.75),0 70px 110px -50px rgba(0,0,0,.9)!important}
+.sc-lid::before{inset:0!important;padding:.45%!important;background:linear-gradient(180deg,#3a3b3f 0%,#2a2b2e 50%,#232427 100%)!important;box-shadow:none!important}
+.sc-lid::after{inset:auto 0 0 0!important;height:3.2%!important;border-radius:0 0 inherit inherit!important;background:linear-gradient(180deg,#000 0%,#000 22%,#141416 26%,#0b0b0c 70%,#030303 100%)!important;box-shadow:none!important;z-index:0!important}
+.sc-base{aspect-ratio:1716/62!important;border-radius:2px 2px 1.1% 1.1%/2px 2px 22% 22%!important;background:linear-gradient(90deg,rgba(60,62,66,.3) 0%,rgba(60,62,66,0) 18%,rgba(60,62,66,0) 82%,rgba(60,62,66,.3) 100%),linear-gradient(180deg,#9c9ea2 0%,#d6d8d7 3%,#d4d6d5 22%,#cfd1d1 38%,#c6c8c9 48%,#b0b2b4 58%,#9a9c9e 66%,#858789 72%,#8a8c8e 78%,#a0a2a4 84%,#d3d4d5 91%,#b9bbbc 95%,#8f9195 100%)!important}
+.sc-base::before{width:16.7%!important;height:35%!important;border-radius:0 0 3.2% 3.2%/0 0 70% 70%!important;background:linear-gradient(180deg,#e4e6e8 0%,#eceef0 60%,#f2f3f4 100%)!important;box-shadow:inset 2px 0 1px -1px rgba(40,40,44,.75),inset -2px 0 1px -1px rgba(40,40,44,.75),inset 0 -1px 1px rgba(60,60,64,.45)!important}
+.sc-floor{height:max(3px,.35%)!important;background:linear-gradient(#4a4b4e,#3a3b3d) 6.9% 0/5.5% 100% no-repeat,linear-gradient(#4a4b4e,#3a3b3d) 93.1% 0/5.5% 100% no-repeat!important}
+@media (max-width:760px){.sc-lid::before{padding:.6%!important}}
