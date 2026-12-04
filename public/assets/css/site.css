@@ -4037,3 +4037,31 @@ body:has(.ab-page) .cb-film{width:var(--max);margin:0 auto clamp(72px,9vw,128px)
 body:has(.ab-page) .cb-film::before{display:none}
 body:has(.ab-page) .cb-film>.wrap{max-width:none;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
 body:has(.ab-page) .lg{background:#fafafa}
+/* Hero runs to the top: no tint or line under the menu while it sits on the hero; frame lines start at the top */
+body:is(:has(.hx2),:has(.ab-page)):not(.menu-open) .hdr.on-hero:not(.dd-open){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important}
+body:has(.hx2) .rails{top:calc(-1 * var(--hh,88px))}
+/* About founders: quieter glass panel */
+.ab2-glass{padding:16px 18px}
+.ab2-glass h3{font-size:20px}
+.ab2-role{font-size:13px;color:rgba(255,255,255,.62)}
+.ab2-bio{margin-top:10px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.82)}
+.ab2-li{margin-top:12px}
+.ab2-li.is-ph{opacity:.4;cursor:default}
+/* About brand film: Atomik wide card, Liquid Glass controls */
+.ab2-film{padding-top:0}
+.ab2-film::before{display:none}
+.ab2-vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b0c0f;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 48px rgba(0,0,0,.1)}
+.ab2-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ab2-vf{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;cursor:pointer;color:#fff;transition:opacity .4s}
+.ab2-vid.playing .ab2-vf{opacity:0;pointer-events:none}
+.ab2-vcap{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:14px;max-width:calc(100% - 120px);padding:10px 20px 10px 10px;border-radius:999px;text-align:left;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 32px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);transition:transform .3s cubic-bezier(.2,.9,.3,1.3)}
+.ab2-vplay{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#fff,#e8e8ed);color:#000;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(0,0,0,.3)}
+.ab2-vplay svg{margin-left:2px}
+.ab2-vf:hover .ab2-vcap{transform:translateY(-2px)}
+.ab2-vt{display:flex;flex-direction:column;gap:2px}
+.ab2-vt b{font:500 16px/1.2 var(--sans);letter-spacing:-.01em}
+.ab2-vt span{font:400 13px/1.35 var(--sans);color:rgba(255,255,255,.7)}
+.ab2-vdur{position:absolute;right:16px;bottom:16px;padding:6px 12px;border-radius:999px;font:500 13px/1 var(--sans);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+@media (max-width:640px){.ab2-vcap{left:10px;bottom:10px;padding:6px;gap:0}.ab2-vt{display:none}.ab2-vplay{width:40px;height:40px}.ab2-vdur{right:10px;bottom:14px}}
+@media (min-width:901px){.ab2-bio{min-height:calc(1.45em * 4)}}
+@media (min-width:1200px){.ab2-bio{min-height:calc(1.45em * 3)}}

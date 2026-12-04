@@ -231,9 +231,9 @@ export function about() {
 <section class="ab2 ab2-light" id="founders" aria-labelledby="ab2-fh"><div class="wrap">
   <div class="ab2-head"><div><p class="ab2-k rv">The founders</p><h2 id="ab2-fh" class="ab2-h rv" style="--d:1">A psychologist, a storyteller<br>and an engineer.</h2></div><a class="ab2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
   <div class="ab2-fg">
-    ${[['238:41', 'Hari Bala Krishnan P', 'Behaviour', 'Behavioural strategy and experience', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', 'https://www.linkedin.com/in/haricv/'],
-       ['238:54', 'Akshay Krishnan', 'Narrative', 'Narrative, content and growth', 'Leads narrative, content and growth: brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
-       ['238:67', 'Hari Krishnan', 'Technology', 'Technology and digital systems', 'Leads technology and digital systems: web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, t, r, p, li], i) => `<article class="ab2-fc rv" style="--d:${i}"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ab2-glass"><p class="ab2-tag">${t}</p><h3>${esc(n)}</h3><p class="ab2-role">${esc(r)}</p><p class="ab2-bio">${esc(p)}</p>${li ? `<a class="ab2-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">LinkedIn<span aria-hidden="true">›</span></a>` : ''}</div></article>`).join('')}
+    ${[['238:41', 'Hari Bala Krishnan P', 'Behavioural strategy and experience', 'Psychologist and behavioural strategist. Behaviour-led work for brands across Europe and the United States.', 'https://www.linkedin.com/in/haricv/'],
+       ['238:54', 'Akshay Krishnan', 'Narrative, content and growth', 'Brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
+       ['238:67', 'Hari Krishnan', 'Technology and digital systems', 'Web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, r, p, li], i) => `<article class="ab2-fc rv" style="--d:${i}"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ab2-glass"><h3>${esc(n)}</h3><p class="ab2-role">${esc(r)}</p><p class="ab2-bio">${esc(p)}</p>${li ? `<a class="ab2-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">LinkedIn<span aria-hidden="true">›</span></a>` : `<span class="ab2-li is-ph" aria-hidden="true">LinkedIn<span>›</span></span>`}</div></article>`).join('')}
   </div>
   ${videoBlock(SETTINGS.foundersVideo, { label: 'Meet the founders' })}
 </div></section>
@@ -250,7 +250,16 @@ export function about() {
 </div></section>
 
 ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="cl-h" class="rv" style="--d:1">Brands we have worked with.</h2>')}
-${homeMoved(['COLOUR-BLOCK FILM'])}
+<section class="ab2 ab2-light ab2-film" aria-labelledby="cbf-h"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">Brand film</p><h2 id="cbf-h" class="ab2-h rv" style="--d:1">Where people pause.</h2></div></div>
+  <div class="ab2-vid rv" style="--d:2" data-cbf>
+    <video preload="none" playsinline poster="/assets/video/remove-it-thumb.webp" src="/assets/video/cognexa-colour-block.mp4" aria-label="Brand film: Where people pause"></video>
+    <button class="cbf-facade ab2-vf" type="button" aria-label="Play the brand film, Where people pause, 27 seconds, with sound">
+      <span class="ab2-vcap"><span class="ab2-vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="ab2-vt"><b>Nine moments of doubt</b><span>And how we help people move past them. Sound on.</span></span></span>
+      <span class="ab2-vdur">0:27</span>
+    </button>
+  </div>
+</div></section>
 <section class="ab2 ab2-light ab2-faq" aria-labelledby="abfaq-h"><div class="wrap">
   <p class="ab2-k rv">Questions</p><h2 id="abfaq-h" class="ab2-h rv" style="--d:1">Cognexa, in plain answers</h2>
   <div class="faq">${ABOUT_FAQ.map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
@@ -487,5 +496,5 @@ ${raceLap(3, 'front', 'The finish', 'Brake late. Land the decision.', { full: tr
   <p class="rv" style="--d:1">Tell us which tools you have, who is meant to use them and what should have changed by now. We will tell you where the race is being lost.</p>
   <div class="ar-btns rv" style="--d:2"><a class="btn" href="/contact/">Book a call <span aria-hidden="true">→</span></a><a class="ar-link" href="/check/">Take the 2-minute hesitation check <span aria-hidden="true">→</span></a></div>
 </div></section>`;
-  return page({ title: 'The AI adoption race', desc: 'Every company can buy the same AI. The winners change behaviour. How Cognexa helps teams adopt AI: find, frame, make and move.', path: '/ai-adoption-race/', body, crumbs: [['The AI adoption race', '/ai-adoption-race/']] });
+  return page({ title: 'The AI adoption race', desc: 'Every company can buy the same AI. The winners change behaviour. How Cognexa helps teams adopt AI: find, frame, make and move.', path: '/ai-adoption-race/', active: 'race', body, crumbs: [['The AI adoption race', '/ai-adoption-race/']] });
 }
