@@ -181,10 +181,10 @@ ${noindex ? '' : `<link rel="canonical" href="${SITE.url}${path}">`}
 <meta name="twitter:image" content="${OGI}">
 <meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
 ${ldTag}<meta name="theme-color" content="#f3eee6">
-<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
-<link rel="icon" href="/favicon-96x96.png?v=5" type="image/png" sizes="96x96">
-<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<link rel="icon" href="/favicon.ico?v=6" sizes="48x48">
+<link rel="icon" href="/favicon-96x96.png?v=6" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.svg?v=6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-tight-latin.woff2" crossorigin>
 ${path === '/' ? '<link rel="preload" as="image" href="/assets/img/hero-premium.webp" fetchpriority="high">\n' : ''}<link rel="stylesheet" href="/assets/css/site.css?v=${V_CSS}">
