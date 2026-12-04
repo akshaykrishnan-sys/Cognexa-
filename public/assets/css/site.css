@@ -4479,3 +4479,10 @@ body:has(.bl-ah) .bg-paper{background:#fafafa}
 .bl-rel{padding:96px 0 24px;border-top:1px dashed rgba(0,0,0,.15)}
 .bl-rel .bl-grid{margin-top:40px;padding-bottom:72px}
 .bl-h1 .g{color:rgba(0,0,0,.3)!important}.bl-relh{font-size:32px!important;line-height:1.1!important;font-weight:600!important;letter-spacing:0!important}
+/* Headings site-wide in Switzer (Atomik's heading face); body text stays Inter Tight */
+:is(h1,h2,h3,h4):not(.sc-mac *),:is(h1,h2,h3,h4):not(.sc-mac *) :not(code){font-family:Switzer,"Inter Tight",system-ui,sans-serif!important;font-style:normal!important}
+:is(h1,h2):not(.sc-mac *){font-weight:600!important;letter-spacing:-.03em!important}
+:is(h3,h4):not(.sc-mac *){font-weight:600!important;letter-spacing:-.01em!important}
+.bl-t,.bl-h1,.bl-relh{letter-spacing:-.005em!important}
+:is(h1,h2,h3,h4):not(.sc-mac *){font-size-adjust:.49}
+.vcs .vc-head h2{max-width:16em!important}
