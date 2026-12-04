@@ -94,7 +94,7 @@ export function articlePage(a) {
 </div></header>
 <div class="bg-paper" style="padding:0 0 64px"><div class="wrap"><div class="acover rv-img"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}" fetchpriority="high"></div></div></div>
 <div class="bg-paper" style="padding:0 0 96px"><div class="wrap abody">
-  <nav class="toc" aria-label="In this article"><p class="mono-s" style="color:#595957">In this article</p>${a.s.map(([h], i) => `<a href="#${ids[i]}"${i ? '' : ' class="on"'}>${String(i + 1).padStart(2, '0')}&nbsp;&nbsp; ${esc(h)}</a>`).join('')}${faq.length ? `<a href="#faq">${String(a.s.length + 1).padStart(2, '0')}&nbsp;&nbsp; Questions</a>` : ''}</nav>
+  <nav class="toc" aria-label="In this article"><p class="mono-s" style="color:#595957">In this article</p>${a.s.map(([h], i) => `<a href="#${ids[i]}"${i ? '' : ' class="on"'}>${esc(h)}</a>`).join('')}${faq.length ? `<a href="#faq">${String(a.s.length + 1).padStart(2, '0')}&nbsp;&nbsp; Questions</a>` : ''}</nav>
   <div class="prose">
     <p class="rv">${esc(a.intro)}</p>
     ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}`).join('\n    ')}

@@ -4292,3 +4292,33 @@ body:has(.ar-hx) .hx.hxc.ar-hx{height:auto!important;max-height:none!important;m
 .sv-hx{min-height:max(100svh,720px)}
 .ct-hx{min-height:max(min(100svh,920px),640px)}
 body:is(:has(.hx2),:has(.ab-page),:has(.ar-hx),:has(.sv-hx),:has(.ct-hx)):not(.menu-open) .hdr.on-hero.is-scrolled:not(.dd-open){background:rgba(8,10,14,.86)!important}
+/* ===== Design tonality for every remaining page (body.tn) ===== */
+body.tn{--max:calc(100vw - 24px);--pad:12px;--rail-c:rgba(150,150,156,.4)}
+@media (min-width:640px){body.tn{--max:calc(100vw - 64px);--pad:32px}}
+@media (min-width:1280px){body.tn{--max:min(1200px,calc(100vw - 240px))}}
+body.tn main{text-transform:none}
+body.tn main :is(.mono,.mono-s,.secl,.k,.crumb,.cw-crumb,.tg,.schip,.lbl,.foot,.chip,.hw-k,.draft,.n,.cnt,th,small,.tag,.lb,.rl,.anno,.note,.legend,.legend span){text-transform:none!important;letter-spacing:0!important;font-family:var(--sans)!important}
+body.tn main :is(.mono,.secl,.crumb,.cw-crumb,.k,.lbl,.foot){font-size:14px!important;font-weight:400!important}
+body.tn main :is(.mono-s,.tg,.schip,.chip,.n,.cnt,th,.tag,.lb){font-size:13px!important}
+body.tn main *:not(svg):not(svg *){text-transform:none!important}
+body.tn main [class*="mono"]{letter-spacing:0!important}
+/* buttons and links as pills */
+body.tn .btn,.mcta,.hdr .hdr-cta{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important}
+body.tn main .btn{font:500 16px/1 var(--sans)!important;padding:15px 24px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.12)}
+.mcta{font:500 15px/1 var(--sans)!important}
+/* rounded, glass-light cards */
+body.tn main :is(.pain,.view,.svc,.price,.icard,.mod,.ind-card,.cw2-card,.cw-jr,.fig,.ahelp,.chk,.hw-card,.angle,.disc,.bcard,.ocard,.c15,.tcard,.acard,.art-card,.cw-card){border-radius:16px!important;overflow:hidden}
+body.tn main :is(.pain,.view,.svc,.price,.icard,.mod,.ind-card,.ahelp){box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.04),0 16px 40px rgba(0,0,0,.05)}
+body.tn main :is(.im,.ophoto,.hw-im,.crop,.ph,figure){border-radius:16px;overflow:hidden}
+body.tn main :is(.ophoto) img,body.tn main .im img{border-radius:0}
+body.tn main :is(input,textarea,select){border-radius:12px}
+body.tn main .faq details{border-radius:12px}
+body.tn main :is(.cw-logo){border-radius:12px}
+/* dashed section dividers, like the homepage frame */
+body.tn main>section+section{border-top:1px dashed var(--rail-c)}
+body.tn main>section.bg-ink,body.tn main>section.bg-black{background-color:#0b0c0f}
+body.tn{--card:#ffffff;--card-2:#ffffff}
+body.tn main .lensbar{background:#0b0c0f!important;color:#fff!important;border-radius:16px}
+body.tn main .lensbar *{color:inherit}
+body.tn main .lensbar .mono{color:rgba(255,255,255,.6)!important}
+body.tn main .chk{background:#fff}

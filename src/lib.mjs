@@ -105,6 +105,39 @@ export function footer({ fit = false } = {}) {
 </footer>`;
 }
 
+
+/* Design tonality for every page not yet rebuilt by hand: sentence-case labels, no 01/02 numbering */
+const TN_DONE = new Set(['/', '/about/', '/ai-adoption-race/', '/services/', '/contact/']);
+const ACR = { AI: 'AI', UX: 'UX', UI: 'UI', SEO: 'SEO', GEO: 'GEO', AEO: 'AEO', CRO: 'CRO', TVS: 'TVS', HLX: 'HLX', B2B: 'B2B', B2C: 'B2C', SAAS: 'SaaS', ML: 'ML', IT: 'IT', UK: 'UK', US: 'US', USA: 'USA', GMT: 'GMT', IST: 'IST', FAQ: 'FAQ', FAQS: 'FAQs', CTA: 'CTA', D2C: 'D2C', DTC: 'DTC', AOG: 'AOG', EAST: 'EAST', MINDSPACE: 'MINDSPACE', NDA: 'NDA', ROI: 'ROI', KPI: 'KPI', KPIS: 'KPIs', CMS: 'CMS', API: 'API', PPC: 'PPC', CX: 'CX', EU: 'EU', GDPR: 'GDPR', PDF: 'PDF', QA: 'QA', RTR: 'RTR', CEO: 'CEO', CMO: 'CMO', TV: 'TV', PR: 'PR', SKU: 'SKU', COGNEXA: 'Cognexa', OPTIORX: 'OptioRx', LONGENY: 'Longeny', BRAVELABS: 'BraveLabs', INDIA: 'India', BANGALORE: 'Bangalore', LONDON: 'London', BENGALURU: 'Bengaluru', GOOGLE: 'Google', YOUTUBE: 'YouTube', META: 'Meta', LINKEDIN: 'LinkedIn', ML_: 'ML' };
+function sentence(t) {
+  let first = true;
+  return t.replace(/[A-Za-z][A-Za-z0-9&’']*/g, (w) => {
+    const k = w.toUpperCase().replace(/[’']S$/, '');
+    let out;
+    if (ACR[k]) out = ACR[k] + w.slice(k.length).toLowerCase();
+    else if (/\d/.test(w)) out = w;
+    else out = w.toLowerCase();
+    if (first) { out = out.charAt(0).toUpperCase() + out.slice(1); first = false; }
+    return out;
+  }).replace(/([.!?:]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+}
+function tidyText(t) {
+  const N = '(?:\\s|&nbsp;)';
+  let x = t;
+  if (new RegExp(`^${N}*0\\d${N}*$`).test(x)) return '';
+  x = x.replace(new RegExp(`^(${N}*)0\\d${N}*(?:\\/|-|·|\\.|:)?${N}*(?=[A-Za-z])`), '$1');
+  x = x.replace(new RegExp(`(\\b[A-Za-z]{3,})${N}+0\\d(${N}*)$`), '$1$2');
+  const letters = x.replace(/&[a-z]+;/g, '').replace(/[^A-Za-z]/g, '');
+  if (letters.length >= 3 && letters === letters.toUpperCase() && /[A-Z]{2}/.test(letters)) {
+    const words = x.replace(/&[a-z]+;/g, ' ').match(/[A-Za-z][A-Za-z0-9&’']*/g) || [];
+    if (words.length === 1 && ACR[words[0].toUpperCase()]) x = x.replace(words[0], ACR[words[0].toUpperCase()]); else x = sentence(x);
+  }
+  return x;
+}
+export function tonality(html) {
+  return html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/).map((part) => (part.startsWith('<') ? part : (part.trim() ? tidyText(part) : part))).join('');
+}
+
 export function page({ title, desc, path, active = '', body, fitFooter = false, schema = [], crumbs = null, noindex = false, ogImage = null, ogType = 'website', published = null, modified = null }) {
   const seo = SEO[path];
   const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : `${title} - Cognexa`);
@@ -158,10 +191,10 @@ ${path === '/' ? '<link rel="preload" as="image" href="/assets/img/hero-premium.
 <script defer src="/assets/js/site.js?v=${V_JS}"></script>
 ${S.analytics?.plausibleDomain ? `<script defer data-domain="${esc(S.analytics.plausibleDomain)}" src="https://plausible.io/js/script.outbound-links.js"></script>` : ''}${S.analytics?.ga4Id ? `<script>/* Google Analytics loads after the page has finished loading, so it never competes with the first paint */addEventListener('load',function(){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${esc(S.analytics.ga4Id)}';document.head.appendChild(g);});window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(S.analytics.ga4Id)}',{anonymize_ip:true});</script>` : ''}
 </head>
-<body>
+<body${TN_DONE.has(path) ? '' : ' class="tn"'}>
 ${header(active, path === '/')}
 <main id="main">
-${body}
+${TN_DONE.has(path) ? body : tonality(body) + '\n<div class="rails" aria-hidden="true"></div>'}
 </main>
 ${footer({ fit: fitFooter })}
 ${path === '/contact/' || /^\/thinking\/.+/.test(path) ? '' : `<a class="mcta" href="/contact/">${esc(S.cta)} ${arr}</a>`}

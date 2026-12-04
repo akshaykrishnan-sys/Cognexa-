@@ -412,7 +412,7 @@ export function editorial() {
 </div></section>
 <section class="bg-paper" style="padding:96px 0"><div class="wrap">
   <div class="pcols">
-    <nav class="ptoc" aria-label="Contents"><p class="mono-s c-muted">Contents</p>${S.map(([h], i) => `<a href="#es${i + 1}">${pad2(i + 1)}&nbsp;&nbsp; ${esc(h)}</a>`).join('')}</nav>
+    <nav class="ptoc" aria-label="Contents"><p class="mono-s c-muted">Contents</p>${S.map(([h], i) => `<a href="#es${i + 1}">${esc(h)}</a>`).join('')}</nav>
     <div>${S.map(([h, p], i) => `<section class="psec" id="es${i + 1}"><p class="mono-s c-muted">${pad2(i + 1)}</p><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('')}</div>
   </div>
 </div></section>
@@ -435,7 +435,7 @@ export function privacy() {
 <section class="bg-paper" style="padding:96px 0"><div class="wrap">
   ${PV.draftNotice ? `<p class="draft">${esc(PV.draftNotice)}</p>` : ''}
   <div class="pcols">
-    <nav class="ptoc" aria-label="Contents"><p class="mono-s c-muted">Contents</p>${S.map(([h], i) => `<a href="#pp${i + 1}">${pad2(i + 1)}&nbsp;&nbsp; ${h}</a>`).join('')}</nav>
+    <nav class="ptoc" aria-label="Contents"><p class="mono-s c-muted">Contents</p>${S.map(([h], i) => `<a href="#pp${i + 1}">${h}</a>`).join('')}</nav>
     <div>${S.map(([h, p], i) => `<section class="psec" id="pp${i + 1}"><p class="mono-s c-muted">${pad2(i + 1)}</p><h2>${h}</h2><p>${p}</p></section>`).join('')}</div>
   </div>
 </div></section>
