@@ -374,6 +374,7 @@ ${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The win
     <div class="fx-ctas rv" style="--d:3"><a class="btn fx-btn" href="/contact/">${CTA} ${arr}</a></div>
   </div>
 </section>
+<div class="rails" aria-hidden="true"></div>
 <script defer src="/assets/js/aurora.js?v=2"></script>
 `;
   return body;

@@ -3946,3 +3946,24 @@ body:has(.hx2) .hdr.on-hero .hdr-cta{background:linear-gradient(180deg,rgba(255,
 /* header call to action matches the hero: sentence case */
 .hdr .hdr-cta{text-transform:none!important;letter-spacing:-.01em!important;font-size:15px!important}
 .hx.hx2 .hx2-h .hx2-fix{color:transparent!important;-webkit-text-fill-color:transparent!important}
+/* Frame (homepage), Atomik proportions: 1200px frame, 120px sides on desktop, 32px tablet, 12px phone; content 32px inside the lines */
+body:has(.hx2){--max:calc(100vw - 24px);--pad:12px;--rail-c:rgba(140,140,146,.34)}
+@media (min-width:640px){body:has(.hx2){--max:calc(100vw - 64px);--pad:32px}}
+@media (min-width:1280px){body:has(.hx2){--max:min(1200px,calc(100vw - 240px))}}
+body:has(.hx2) .hx.hx2 .hx2-in{padding-left:calc((100vw - var(--max)) / 2 + var(--pad))!important;padding-right:calc((100vw - var(--max)) / 2 + var(--pad))!important}
+#main{position:relative}
+body:has(.hx2) .sh{z-index:6}
+.rails{position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;z-index:5}
+.rails::before,.rails::after,body:has(.hx2) .ftr .wrap::before,body:has(.hx2) .ftr .wrap::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:repeating-linear-gradient(to bottom,var(--rail-c) 0 6px,transparent 6px 11px)}
+.rails::before{left:calc((100vw - var(--max)) / 2)}.rails::after{right:calc((100vw - var(--max)) / 2)}
+body:has(.hx2) .lg-in{max-width:var(--max);padding-left:0;padding-right:0}
+.lg-in::before,.lg-in::after{display:none}
+body:has(.hx2) .lg-h{font-size:14px;color:#86868b;margin-bottom:clamp(32px,3.4vw,48px)}
+body:has(.hx2) .lg-a img{width:calc(var(--w) * .78);height:calc(var(--h) * .78);opacity:.92}
+body:has(.hx2) .lg-word{font-size:clamp(17px,1.4vw,21px)}
+body:has(.hx2) :is(.vcs,.sc,.fx){position:relative}
+body:has(.hx2) .arx{position:relative;z-index:6}
+.vcs::before,.sc::before,.fx::before,body:has(.hx2) .ftr::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:5;pointer-events:none;background:repeating-linear-gradient(to right,var(--rail-c) 0 6px,transparent 6px 11px)}
+body:has(.hx2) .ftr{position:relative;border-top:0}
+body:has(.hx2) .ftr .wrap{position:relative}
+body:has(.hx2) .ftr .wrap::before{left:0}body:has(.hx2) .ftr .wrap::after{right:0}
