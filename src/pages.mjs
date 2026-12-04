@@ -228,50 +228,48 @@ export function about() {
 <script defer src="/assets/js/vendor/three.min.js?v=r128"></script>
 <script defer src="/assets/js/hero3d.js?v=11"></script>
 
-<section class="sec bg-black" id="founders"><div class="wrap">
-  <p class="secl c-grey rv">THE FOUNDERS</p>
-  <h2 class="h-sec rv" style="--d:1;margin-top:20px;font-size:clamp(52px,6.1vw,88px)">A psychologist, a storyteller<br>and an engineer.</h2>
-  <div class="founders" style="margin-top:72px">
-    ${[['238:41', 'Hari Bala Krishnan P', '01  /  BEHAVIOUR', 'BEHAVIOURAL STRATEGY & EXPERIENCE', 'tag-amber', 'c-amber', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', 'https://www.linkedin.com/in/haricv/'],
-       ['238:54', 'Akshay Krishnan', '02  /  NARRATIVE', 'NARRATIVE, CONTENT & GROWTH', 'tag-paper', 'c-paper', 'Leads narrative, content and growth: brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
-       ['238:67', 'Hari Krishnan', '03  /  TECHNOLOGY', 'TECHNOLOGY & DIGITAL SYSTEMS', 'tag-grey', 'c-grey', 'Leads technology and digital systems: web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, t, r, tc, rc, p, li], i) => `<article class="founder rv" style="--d:${i}"><div class="pt"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ov"><span class="tag ${tc}" style="font-size:11px">${t}</span><h3>${esc(n)}</h3><p class="r ${rc}">${esc(r)}</p></div></div><p>${esc(p)}</p>${li ? `<a class="founder-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">in</a>` : ''}</article>`).join('')}
+<section class="ab2 ab2-light" id="founders" aria-labelledby="ab2-fh"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">The founders</p><h2 id="ab2-fh" class="ab2-h rv" style="--d:1">A psychologist, a storyteller<br>and an engineer.</h2></div><a class="ab2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
+  <div class="ab2-fg">
+    ${[['238:41', 'Hari Bala Krishnan P', 'Behaviour', 'Behavioural strategy and experience', 'A psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', 'https://www.linkedin.com/in/haricv/'],
+       ['238:54', 'Akshay Krishnan', 'Narrative', 'Narrative, content and growth', 'Leads narrative, content and growth: brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
+       ['238:67', 'Hari Krishnan', 'Technology', 'Technology and digital systems', 'Leads technology and digital systems: web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, t, r, p, li], i) => `<article class="ab2-fc rv" style="--d:${i}"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ab2-glass"><p class="ab2-tag">${t}</p><h3>${esc(n)}</h3><p class="ab2-role">${esc(r)}</p><p class="ab2-bio">${esc(p)}</p>${li ? `<a class="ab2-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">LinkedIn<span aria-hidden="true">›</span></a>` : ''}</div></article>`).join('')}
   </div>
   ${videoBlock(SETTINGS.foundersVideo, { label: 'Meet the founders' })}
-  
 </div></section>
 
-<section class="sec-m bg-black ab-brief" aria-labelledby="ab-bh"><div class="wrap">
-  <h2 id="ab-bh" class="ab-bh rv">The request is rarely the real problem.</h2>
-  <div class="ab-bl">${[['“We need more leads.”', 'Often a trust problem.'], ['“We need a better digital experience.”', 'Often a clarity problem.'], ['“We need AI automation.”', 'Often an adoption problem.']].map(([q, r], i) => `<div class="ab-br rv" style="--d:${i}"><p class="ab-bq">${q}</p><p class="ab-ba">${r}</p></div>`).join('')}</div>
-  <a class="ab-bm rv" href="/services/">See what we do ${arr}</a>
+<section class="ab2 ab2-light ab2-brief" aria-labelledby="ab-bh"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">What we hear</p><h2 id="ab-bh" class="ab2-h rv" style="--d:1">The request is rarely<br>the real problem.</h2></div><a class="ab2-pill rv" href="/services/">See what we do<span aria-hidden="true">›</span></a></div>
+  <div class="ab2-bg">${[['“We need more leads.”', 'Often a trust problem.'], ['“We need a better digital experience.”', 'Often a clarity problem.'], ['“We need AI automation.”', 'Often an adoption problem.']].map(([q, r], i) => `<div class="ab2-bc rv" style="--d:${i}"><p class="ab2-bq">${q}</p><p class="ab2-ba">${r}</p></div>`).join('')}</div>
 </div></section>
 
-<section class="sec-m bg-paper"><div class="wrap">
-  <p class="secl c-muted rv">FOUNDER PERSPECTIVE</p><h2 class="h-sec-s rv" style="--d:1;margin-top:18px">On AI and human behaviour</h2>
-  <blockquote class="quote rv" style="margin-top:56px"><p>“If anything, those questions become more important when technology moves faster than behaviour.”</p><cite>HARI BALA KRISHNAN P&nbsp;&nbsp;/&nbsp;&nbsp;CO-FOUNDER</cite></blockquote>
-  <p class="rv" style="font-size:18px;line-height:28px;color:var(--muted-2);margin-top:56px">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p>
+<section class="ab2 ab2-light ab2-pv" aria-labelledby="ab2-ph"><div class="wrap">
+  <div class="ab2-quote rv"><p class="ab2-k">Founder perspective</p><h2 id="ab2-ph" class="ab2-qh">On AI and human behaviour</h2>
+  <blockquote><p>“If anything, those questions become more important when technology moves faster than behaviour.”</p><cite>Hari Bala Krishnan P, co-founder</cite></blockquote>
+  <p class="ab2-qn">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p></div>
 </div></section>
 
 ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="cl-h" class="rv" style="--d:1">Brands we have worked with.</h2>')}
 ${homeMoved(['COLOUR-BLOCK FILM'])}
-<section class="sec-m bg-paper" aria-labelledby="abfaq-h"><div class="wrap">
-  <p class="secl c-muted rv">Questions</p><h2 id="abfaq-h" class="h-sec-s rv" style="--d:1;margin-top:18px">Cognexa, in plain answers</h2>
-  <div class="faq" style="margin-top:48px">${ABOUT_FAQ.map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
+<section class="ab2 ab2-light ab2-faq" aria-labelledby="abfaq-h"><div class="wrap">
+  <p class="ab2-k rv">Questions</p><h2 id="abfaq-h" class="ab2-h rv" style="--d:1">Cognexa, in plain answers</h2>
+  <div class="faq">${ABOUT_FAQ.map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
 </div></section>
-<section class="sec-m bg-ink" id="contact"><div class="wrap">
-  <h2 class="rv t-display" style="font-size:clamp(44px,5vw,72px);line-height:1.05">Tell us what you are trying to change.</h2>
-  <p class="rv" style="font-size:20px;margin-top:20px;color:var(--grey)">A founder reads every message and replies within one working day.</p>
-  <form class="aform rv" style="margin-top:24px" name="about-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
+<section class="ab2 ab2-ct" id="contact"><div class="wrap">
+  <h2 class="ab2-ch rv">Tell us what you are trying to change.</h2>
+  <p class="ab2-cs rv">A founder reads every message and replies within one working day.</p>
+  <form class="aform rv" name="about-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
     <input type="hidden" name="form-name" value="about-contact"><input type="hidden" name="referrer" value=""><p hidden><label>Don’t fill this out: <input name="bot-field"></label></p>
     <label class="sr-only" for="a-n">Name</label><input id="a-n" name="name" placeholder="Name" required autocomplete="name">
     <label class="sr-only" for="a-e">Email</label><input id="a-e" name="email" type="email" placeholder="Email" required autocomplete="email">
     <label class="sr-only" for="a-o">Organisation</label><input id="a-o" name="organisation" placeholder="Organisation (optional)" autocomplete="organization">
     <label class="sr-only" for="a-p">What problem are we solving?</label><input id="a-p" name="problem" placeholder="What problem are we solving?" required>
-    <button class="btn" type="submit" style="grid-column:1/-1;justify-self:start;margin-top:12px">Send my brief ${arr}</button>
+    <button class="btn ab2-send" type="submit">Send my brief ${arr}</button>
   </form>
   <div class="form-ok" role="status">Thank you. We have your note and will be in touch within one working day.</div>
-  <div class="offices rv" style="margin-top:24px"><div><small>LONDON, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>ONLINE</small><a href="/contact/">cognexadigital.com</a></div></div>
-</div></section>`;
+  <div class="offices rv"><div><small>London, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>Bangalore, India</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>Online</small><a href="/contact/">cognexadigital.com</a></div></div>
+</div></section>
+<div class="rails" aria-hidden="true"></div>`;
   return page({ title: 'About', desc: 'Cognexa Digital: strategy, design, growth and technology shaped by applied behavioural science. Meet the founders.', path: '/about/', active: 'about', body, schema: [
     { '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Digital', url: SITE.url, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'], foundingDate: '2020', description: 'One of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. Six years, 600+ clients.', founder: [{ '@id': SITE.url + '/about/#hari-bala-krishnan' }, { '@id': SITE.url + '/about/#akshay-krishnan' }, { '@id': SITE.url + '/about/#hari-krishnan' }] },
     { '@type': 'Person', '@id': SITE.url + '/about/#hari-bala-krishnan', name: 'Hari Bala Krishnan P', jobTitle: 'Co-founder, Behavioural Strategy and Experience', description: 'Psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', url: SITE.url + '/about/', knowsAbout: ['Psychology', 'Behavioural science', 'Consumer behaviour', 'Behavioural strategy', 'Customer experience'], worksFor: { '@id': SITE.url + '/#org' }, sameAs: ['https://www.linkedin.com/in/haricv/'] },
