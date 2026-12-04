@@ -4131,3 +4131,4 @@ body:has(.ar-hx) .ar-hx{--signal:#ff2a2a}
 body:has(.ar-hx) .ar-hx .hxc-in,body:has(.ar-hx) .ar-hx .hxc-in>*{text-align:left!important;align-items:flex-start!important;margin-left:0!important}body:has(.ar-hx) .ar-hx .ar2-k-hx{justify-content:flex-start}
 .ar2-k-hx::before{display:none}
 .ar2 .ar2-k,.ar2-k-hx{color:#ff4b4b}
+body:has(.ar-hx) .ar-hx .ar2-ctas{align-items:center!important}
