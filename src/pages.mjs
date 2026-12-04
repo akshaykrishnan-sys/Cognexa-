@@ -40,91 +40,77 @@ const methodStrip = (dark) => `<ol class="ms${dark ? ' on-dark' : ''}">${METHOD.
 const PRICE_ROWS = [['Sprint', '$8k to $20k', 'Audit and roadmap in 2 to 3 weeks.'], ['Project', '$25k to $120k', 'Build and launch in 2 to 4 months.'], ['Retainer', '$6k to $20k a month', 'Ongoing work with monthly reviews.']];
 
 export function hub() {
-  let disc = 0;
-  const hero = `<section class="ohero hub-hero" aria-labelledby="hh">
-  <div class="wrap">
-    <p class="crumb mono">SERVICES</p>
-    <p class="mono c-grey" style="position:absolute;top:48px;right:var(--pad)">HOW A DECISION GETS MADE</p>
-    <div class="copy">
-      <h1 id="hh"><span class="k rv" style="display:block">The service comes second.</span><span class="t rv" style="--d:1"><span>We start with the</span><span class="c-amber">behaviour.</span></span></h1>
-      <p class="s rv" style="--d:2">Strategy, design, technology and film, each shaped by how people actually decide.</p>
-      <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="link" href="/services/behavioural-diagnosis/">Start with a Behavioural Diagnosis</a></div>
-      <nav class="svc-jump rv" style="--d:4" aria-label="Our services"><p>Our services</p><div>${DISC.flatMap(d => d.items).map(([sl, , n]) => `<a href="/services/${sl}/">${n}</a>`).join('')}</div></nav>
-    </div>
-    <div class="ophoto io">
-      <img class="par" data-par="0.05" src="/assets/img/svc-hero.webp" style="${fpos('/assets/img/svc-hero.webp')}" alt="A man in a café weighing up the menu before ordering" fetchpriority="high">
-      ${mark('/assets/img/svc-hero.webp', 'Which one? the menu', 'tag-amber')}
-    </div>
-    <div class="opath io" style="--n:5;--pw:640px">
-      <div class="track">${[['01  /  TRIGGER', 'what prompts the moment'], ['02  /  CONTEXT', 'where & who with'], ['03  /  BIAS', 'what tips the weight'], ['04  /  FRICTION', 'what slows it'], ['05  /  CHOICE', 'what they do']].map(([b, s], i) => `<div class="node${i === 4 ? ' end' : ''}" style="--i:${i}"><b>${b}</b><small>${s}</small></div>`).join('')}</div>
-      <p class="foot">SAME DECISION. DIFFERENT CONTEXT.</p>
-      <div class="legend"><span><i class="d"></i>DECISION OBSERVED</span><span><i class="l"></i>SIGNAL</span><span><i class="r"></i>CONTEXT SHAPES IT</span></div>
-    </div>
+  const chev = '<span aria-hidden="true">›</span>';
+  const SYSN = { growth: 'Growth', experience: 'Experience', transformation: 'Transformation' };
+  const ALL = DISC.flatMap(d => d.items);
+  const hero = `<section class="sv-hx" data-under aria-labelledby="hh">
+  <img class="sv-hx-bg" src="/assets/img/svc-hero.webp" style="${fpos('/assets/img/svc-hero.webp')}" alt="" fetchpriority="high">
+  <div class="wrap sv-hx-in">
+    <p class="ar2-k sv-k">Services</p>
+    <h1 id="hh"><span class="sv-h1a">The service comes second.</span> <span class="sv-h1b">We start with the behaviour.</span></h1>
+    <p class="sv-sub">Strategy, design, technology and film, each shaped by how people actually decide.</p>
+    <div class="ar2-ctas"><a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a><a class="ar2-chk" href="/services/behavioural-diagnosis/">Start with a Behavioural Diagnosis${chev}</a></div>
+    <nav class="sv-jump" aria-label="Our services">${ALL.map(([sl, , n]) => `<a class="sv-chip" href="/services/${sl}/">${n}</a>`).join('')}</nav>
   </div>
 </section>`;
 
-  const framing = `<section class="sec bg-ink"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,656px) minmax(0,560px);justify-content:space-between;gap:56px 96px" data-grid="framing">
-  <div><p class="rv" style="font-size:clamp(34px,3.6vw,52px);line-height:1.1;color:var(--grey)">Behaviour is the diagnosis.</p><h2 class="rv t-display" style="--d:1;font-size:clamp(60px,7.5vw,108px);margin-top:10px">The services are <span class="c-bluel">the intervention.</span></h2></div>
-  <div class="io">
-    
-    <div class="probsel"><p class="mono-s c-grey">Start from your problem</p>${[['People arrive but do not buy or sign up', 'ux-design', 'Web Design and UX'], ['Ad spend rises, results do not', 'paid-media', 'Paid Media'], ['Nobody is sure what to fix first', 'consulting', 'Consulting'], ['A new tool or system is not being adopted', 'software-development', 'Software Development'], ['People do not understand or remember us', 'video-creation', 'Video Creation']].map(([t, sl, n]) => `<a href="/services/${sl}/"><span>${t}</span><b>${n} ${arr}</b></a>`).join('')}<a href="/check/" class="alt"><span>Not sure? Take the 2-minute hesitation check</span><b>${arr}</b></a></div>
-  </div>
+  const framing = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">Start from your problem</p><h2 class="ab2-h rv" style="--d:1">Behaviour is the diagnosis.<br>The services are the intervention.</h2></div><a class="ab2-pill rv" href="/check/">Take the 2-minute check${chev}</a></div>
+  <div class="sv-probs">${[['People arrive but do not buy or sign up', 'ux-design', 'Web Design and UX'], ['Ad spend rises, results do not', 'paid-media', 'Paid Media'], ['Nobody is sure what to fix first', 'consulting', 'Consulting'], ['A new tool or system is not being adopted', 'software-development', 'Software Development'], ['People do not understand or remember us', 'video-creation', 'Video Creation']].map(([t, sl, n], i) => `<a class="sv-prob rv" style="--d:${i}" href="/services/${sl}/"><span class="sv-pt">${t}</span><span class="sv-ps">${n}${chev}</span></a>`).join('')}</div>
 </div></section>`;
 
-  const systems = DISC.map(S => `<section class="sec-m ${S.bg}" id="${S.sys}" style="scroll-margin-top:80px"><div class="wrap">
-  <div class="sys-h"><div><p class="lbl rv"><i></i>${S.label}</p><h2 class="rv" style="--d:1">${esc(S.title)}</h2></div><span class="ghost" aria-hidden="true">${S.n}</span></div>
-  <div class="discs">${S.items.map(([slug, im, n, d, q, tags], i) => { disc++; return `<article class="disc${S.alt ? ' alt' : ''} rv" style="--d:${i}">
-    <div class="ph"><img src="${img(im)}" alt="" loading="lazy"><span class="cnt">08 SERVICES</span></div>
-    <div class="bd"><p class="k">DISCIPLINE ${pad2(disc)}</p><h3>${esc(n)}</h3><p>${esc(d)}</p><hr><div><span class="chip">We also ask:</span><p class="aq">${esc(q)}</p></div>
-    <div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}<span class="more">+5</span></div>
-    <a class="link" href="/services/${slug}/">Explore ${esc(n)} ${arr}</a></div></article>`; }).join('')}
-    ${S.sys === 'transformation' ? `<aside class="lnote rv" style="--d:2"><div><i></i><p class="k">ONE LAYER, EVERY SERVICE</p><p>Behavioural science runs across all three as an additional way of seeing the problem.</p></div></aside>` : ''}
+  const systems = DISC.map(S => `<section class="ab2 ab2-light sv-sec" id="${S.sys}" style="scroll-margin-top:80px"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">${SYSN[S.sys]}</p><h2 class="ab2-h rv" style="--d:1">${esc(S.title)}</h2></div></div>
+  <div class="sv-grid">${S.items.map(([slug, im, n, d, q, tags], i) => `<article class="sv-card rv" style="--d:${i}">
+    <img src="${img(im)}" alt="" loading="lazy">
+    <div class="ab2-glass sv-glass"><h3>${esc(n)}</h3><p class="sv-d">${esc(d)}</p><p class="sv-q"><span>We also ask</span>${esc(q)}</p><div class="sv-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div><a class="ab2-li sv-go" href="/services/${slug}/">Explore ${esc(n)}${chev}</a></div></article>`).join('')}
+    ${S.sys === 'transformation' ? `<aside class="sv-note rv" style="--d:2"><p class="ab2-k">One layer, every service</p><p class="sv-nt">Behavioural science runs across all three as an additional way of seeing the problem.</p><a class="ab2-pill" href="/services/behavioural-diagnosis/">Behavioural Diagnosis${chev}</a></aside>` : ''}
   </div>
 </div></section>`).join('\n');
 
-  const fq = [['140:46', 'SIGNAL', 'What changed, or isn’t changing?'], ['140:58', 'SYSTEM', 'Where is it happening?'], ['140:70', 'BEHAVIOUR', 'What are people actually doing?', 1], ['140:83', 'CONTEXT', 'What is shaping that behaviour?'], ['140:102', 'EVIDENCE', 'What supports the hypothesis?']];
-  const questions = `<section class="sec bg-black" id="questions"><div class="wrap">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap"><h2><span class="rv" style="display:block;font-size:clamp(36px,3.9vw,56px);line-height:1.1">Different services.</span><span class="rv t-display c-bluel" style="--d:1;display:block;font-size:clamp(56px,7.2vw,104px);line-height:1">The same first questions.</span></h2></div>
-  <div class="fq" style="margin-top:80px">${fq.map(([im, k, h, on], i) => `<div class="rv" style="--d:${i}"><div class="tl"><i${on ? ' class="on"' : ''}></i><s></s></div><div class="crop rv-img"><img src="${img(im)}" alt="" loading="lazy"></div><span class="lb${on ? ' on' : ''}">${pad2(i + 1)}  /  ${k}</span><h3>${esc(h)}</h3></div>`).join('')}</div>
+  const fq = [['140:46', 'Signal', 'What changed, or isn’t changing?'], ['140:58', 'System', 'Where is it happening?'], ['140:70', 'Behaviour', 'What are people actually doing?'], ['140:83', 'Context', 'What is shaping that behaviour?'], ['140:102', 'Evidence', 'What supports the hypothesis?']];
+  const questions = `<section class="ar2 sv-dark" id="questions"><div class="wrap">
+  <div class="ar2-head"><div><p class="ar2-k rv">Different services</p><h2 class="ar2-h rv" style="--d:1">The same first questions.</h2></div></div>
+  <ol class="sv-fq">${fq.map(([im, k, h], i) => `<li class="ar2-card sv-fqc rv" style="--d:${i}"><div class="ar2-lap" aria-hidden="true"><i style="--p:${(i + 1) * 20}%"></i></div><span class="sv-fqi"><img src="${img(im)}" alt="" loading="lazy"></span><p class="sv-fqk">${k}</p><h3>${esc(h)}</h3></li>`).join('')}</ol>
 </div></section>`;
 
-  const rows = [['ONE', [4]], ['THREE', [1, 2, 6]]];
-  const scale = `<section class="sec bg-ink"><div class="wrap" style="display:grid;grid-template-columns:minmax(0,676px) minmax(0,540px);justify-content:space-between;gap:56px 96px;align-items:center" data-grid="scale">
-  <h2 class="t-display rv" style="font-size:clamp(52px,6.4vw,92px)">Some briefs need<br>one service.<br>Some need three.<br><span class="c-amberl">We’ll tell you which.</span></h2>
-  <div class="scope-sel io" aria-label="Scope: one discipline, three disciplines, or decided after the diagnosis">
-    ${rows.map(([l, on]) => `<div class="srow"><span class="rl">${l}</span>${Array.from({ length: 8 }, (_, i) => `<b class="${on.includes(i + 1) ? 'on' : ''}" style="--i:${i}">${pad2(i + 1)}</b>`).join('')}</div>`).join('')}
-    <div class="srow"><span class="rl">AFTER THE DIAGNOSIS</span>${Array.from({ length: 8 }, (_, i) => `<b class="q">?</b>`).join('')}</div>
+  const short = ['Digital Marketing', 'Paid Media', 'Video', 'Web Design and UX', 'Web Development', 'Corporate Films', 'Consulting', 'Software'];
+  const rows = [['One service', [4]], ['Three services', [1, 2, 6]], ['After the diagnosis', []]];
+  const scale = `<section class="ar2 sv-dark"><div class="wrap ar2-split">
+  <div><p class="ar2-k rv">Scope</p><h2 class="ar2-h rv" style="--d:1">Some briefs need one service. Some need three. We’ll tell you which.</h2></div>
+  <div class="ar2-glass sv-scope rv" style="--d:2" aria-label="Scope: one service, three services, or decided after the diagnosis">
+    ${rows.map(([l, on], r) => `<div class="sv-srow"><p class="sv-sl">${l}</p><div>${short.map((n, i) => `<span class="sv-sp${on.includes(i + 1) ? ' on' : ''}${r === 2 ? ' q' : ''}">${r === 2 ? '?' : n}</span>`).join('')}</div></div>`).join('')}
   </div>
 </div></section>`;
 
-  const angles = `<section class="sec-m bg-paper"><div class="wrap">
-  <p class="mono c-muted rv">Behavioural angles</p><h2 class="h-sec rv" style="--d:1;margin-top:16px;font-size:clamp(44px,5.3vw,76px)">Two ways to read<br><span style="color:var(--muted-2)">the same problem.</span></h2>
-  <div class="angles" style="margin-top:56px">
-    ${[['273:40', 'The data view', 'What the numbers show.', ['Where people hesitate, drop off or come back.', 'Which step carries the most friction.', 'What the behaviour says.']], ['273:54', 'The brand view', 'What the brand signals.', ['How it looks, sounds and feels at the moment of choice.', 'Whether trust is built or lost on the page.', 'What the message promises against what the page delivers.']]].map(([im, h, s, li], i) => `<article class="angle rv" style="--d:${i}"><div class="im"><img src="${img(im)}" alt="" loading="lazy"></div><h3>${h}</h3><p class="sub">${s}</p><ul>${li.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}
-  </div>
-  <p class="serif rv" style="font-size:40px;line-height:46px;margin-top:56px">We read both before we recommend anything.</p>
+  const angles = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">Behavioural angles</p><h2 class="ab2-h rv" style="--d:1">Two ways to read the same problem.</h2></div></div>
+  <div class="sv-ang">${[['273:40', 'The data view', 'What the numbers show.', ['Where people hesitate, drop off or come back.', 'Which step carries the most friction.', 'What the behaviour says.']], ['273:54', 'The brand view', 'What the brand signals.', ['How it looks, sounds and feels at the moment of choice.', 'Whether trust is built or lost on the page.', 'What the message promises against what the page delivers.']]].map(([im, h, sb, li], i) => `<article class="sv-card sv-angc rv" style="--d:${i}"><img src="${img(im)}" alt="" loading="lazy"><div class="ab2-glass sv-glass"><h3>${h}</h3><p class="sv-d">${sb}</p><ul class="sv-ul">${li.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('')}</div>
+  <p class="sv-close rv">We read both before we recommend anything.</p>
 </div></section>`;
 
-  const chips = ['All', 'Digital Marketing', 'Consulting', 'Web Development', 'Software', 'Web Design and UX', 'Video', 'Ads', 'Corporate Films'];
-  const pcases = [['273:122', 'D2C RETAIL  /  DIGITAL MARKETING', 'Intent-led search rebuilt', '+41%', 'organic leads', 'Digital Marketing|Ads'], ['273:130', 'SAAS  /  WEB DESIGN AND UX', 'Sign-up flow redesigned', '+21%', 'sign-up completion', 'Web Design and UX|Web Development'], ['273:138', 'FINTECH  /  SOFTWARE DEVELOPMENT', 'Onboarding steps halved', '+26%', 'completion rate', 'Software|Consulting']];
-  const cases = `<section class="sec-m bg-ink" id="cases"><div class="wrap">
-  <p class="mono c-grey2 rv">Deliverables</p><h2 class="h-sec rv" style="--d:1;margin-top:16px;font-size:clamp(44px,5.3vw,76px)">What you receive.<br><span class="c-grey2">How it is measured.</span></h2>
-  
-  <div class="dv">
-    <div class="rv"><p class="k">WHAT YOU RECEIVE</p><ul class="rlist">${['Behavioural audit', 'Journey and friction map', 'Prioritised roadmap', 'Messaging and page structure', 'Design system and prototypes', 'Build and quality assurance', 'Campaign and media plan', 'Measurement dashboard'].map((t, i) => `<li><small>${pad2(i + 1)}</small>${t}</li>`).join('')}</ul></div>
-    <div class="rv" style="--d:1"><p class="k">HOW IT IS MEASURED</p><p style="font-size:20px;line-height:1.5;color:var(--paper);margin-top:16px">One behaviour and its baseline are agreed before work starts, so you can see what moved. <a href="/case-studies/" style="color:inherit">See our work ${arr}</a></p></div>
+  const cases = `<section class="ar2 sv-dark" id="cases"><div class="wrap">
+  <div class="ar2-head"><div><p class="ar2-k rv">Deliverables</p><h2 class="ar2-h rv" style="--d:1">What you receive. How it is measured.</h2></div><a class="ar2-pill rv" href="/case-studies/">See our work${chev}</a></div>
+  <div class="ar2-split sv-dv">
+    <ul class="sv-dl rv">${['Behavioural audit', 'Journey and friction map', 'Prioritised roadmap', 'Messaging and page structure', 'Design system and prototypes', 'Build and quality assurance', 'Campaign and media plan', 'Measurement dashboard'].map(t => `<li class="ar2-glass">${t}</li>`).join('')}</ul>
+    <div class="ar2-glass ar2-copy rv" style="--d:1"><p class="ar2-k">How it is measured</p><p>One behaviour and its baseline are agreed before work starts, so you can see what moved.</p></div>
   </div>
 </div></section>`;
 
-  const pricing = `<section class="sec-m bg-paper3"><div class="wrap">
-  <p class="mono c-muted rv">Pricing and questions</p><h2 class="h-sec rv" style="--d:1;margin-top:16px;font-size:clamp(44px,5.3vw,76px)">Know the range<br><span style="color:var(--muted-2)">before the call.</span></h2>
-  <div class="prices" style="margin-top:56px">${[['SPRINT', '$8k to $20k', 'Audit and roadmap in 2 to 3 weeks.'], ['PROJECT', '$25k to $120k', 'Build and launch in 2 to 4 months.'], ['RETAINER', '$6k to $20k a month', 'Ongoing work with monthly reviews.']].map(([k, b, p], i) => `<div class="price rv${i === 1 ? ' feat' : ''}" style="--d:${i}"><p class="k">${k}</p><b>${b}</b><p>${p}</p></div>`).join('')}</div>
-  <div class="faq">${[['How soon will we see movement?', 'Early signals show in 4 to 8 weeks. Compounding gains follow.'], ['Can you work with our team and tools?', 'Yes. We fit into your stack and reporting rhythm.'], ['What does scope look like?', 'One clear behaviour per phase, with outcomes agreed before we start.'], ['How do you handle security and privacy?', 'We sign an NDA before any data is shared and work within your security and privacy policies.']].map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${q}<i aria-hidden="true">+</i></summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div>
-  <p class="note" style="color:var(--muted-2)">Indicative ranges. Scope and price are confirmed in writing after the fit call.</p>
+  const pricing = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">Pricing and questions</p><h2 class="ab2-h rv" style="--d:1">Know the range before the call.</h2></div><a class="ab2-pill rv" href="/contact/">${CTA}${chev}</a></div>
+  <div class="sv-prices">${[['Sprint', '$8k to $20k', 'Audit and roadmap in 2 to 3 weeks.'], ['Project', '$25k to $120k', 'Build and launch in 2 to 4 months.'], ['Retainer', '$6k to $20k a month', 'Ongoing work with monthly reviews.']].map(([k, b, p], i) => `<div class="sv-price${i === 1 ? ' feat' : ''} rv" style="--d:${i}"><p class="ab2-k">${k}</p><b>${b}</b><p>${p}</p></div>`).join('')}</div>
+  <p class="sv-pnote rv">Indicative ranges. Scope and price are confirmed in writing after the fit call.</p>
+  <div class="ab2-faq sv-faq"><div class="faq">${[['How soon will we see movement?', 'Early signals show in 4 to 8 weeks. Compounding gains follow.'], ['Can you work with our team and tools?', 'Yes. We fit into your stack and reporting rhythm.'], ['What does scope look like?', 'One clear behaviour per phase, with outcomes agreed before we start.'], ['How do you handle security and privacy?', 'We sign an NDA before any data is shared and work within your security and privacy policies.']].map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${q}<i aria-hidden="true">+</i></summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div></div>
 </div></section>`;
 
-  const cta = `<section class="empty-cta"><img class="par" data-par="0.06" src="${img('140:172')}" alt="" loading="lazy"><span class="anno">Where do we start?</span>
-  <div class="wrap in"><p class="mono c-grey rv">Begin here</p><h2 class="rv" style="--d:1">Not sure what<br><span class="c-bluel">you need?</span></h2><p class="s1 rv" style="--d:2">Good. That usually means the brief needs a second look.</p><p class="s2 rv" style="--d:3">Bring us the problem as you see it. We’ll start with the questions it may have missed.</p><a class="btn rv" style="--d:4" href="/contact/">${CTA} ${arr}</a></div></section>`;
+  const cta = `<section class="ar2 ar2-end sv-end"><img class="sv-end-bg" src="${img('140:172')}" alt="" loading="lazy"><div class="wrap">
+  <p class="ar2-k rv">Begin here</p>
+  <h2 class="ar2-eh rv" style="--d:1">Not sure what you need?</h2>
+  <p class="ar2-es rv" style="--d:2">Good. That usually means the brief needs a second look. Bring us the problem as you see it. We’ll start with the questions it may have missed.</p>
+  <div class="ar2-ctas ar2-ctas-c rv" style="--d:3"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="ar2-chk" href="/check/">Take the 2-minute hesitation check${chev}</a></div>
+</div></section>
+<div class="rails" aria-hidden="true"></div>`;
 
   return page({ title: 'Services', desc: 'Strategy, design, technology and film, each shaped by how people actually decide. Start with a Behavioural Diagnosis.', path: '/services/', active: 'services', body: [hero, framing, systems, questions, scale, angles, cases, pricing, cta].join('\n') });
 }
