@@ -160,11 +160,17 @@ function homeBody() {
           <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-${b.v}.webp" data-src="/assets/video/brief-${b.v}.mp4" data-src-sm="/assets/video/brief-${b.v}-sm.mp4" aria-hidden="true"></video>
           <div class="vc-shade" aria-hidden="true"></div>
           <div class="vc-body">
-            <p class="vc-t">${esc(b.tab)}</p>
-            <h3>${esc(b.q)}</h3>
-            <div class="vc-opts">${b.opts.map(o => `<button type="button" class="vc-o" aria-pressed="false">${esc(o)}</button>`).join('')}</div>
-            <p class="vc-find">${b.a ? `<span>${esc(b.a)}</span> ` : ''}${esc(b.b)}</p>
-            <a class="vc-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Book a call ${arr}</a>
+            <h3 class="vc-t">${esc(b.tab)}</h3>
+            <p class="vc-desc">${b.a ? esc(b.a) + ' ' : ''}${esc(b.b)}</p>
+            <a class="vc-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Book a call<span aria-hidden="true">›</span></a>
+          </div>
+          <div class="vc-dev">
+            <div class="vc-phone" aria-hidden="true"><span class="vc-island"></span><span class="vc-block"></span></div>
+            <div class="vc-float">
+              <p class="vc-chip"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 6.3a1.9 1.9 0 0 1 3.6.6c0 1.2-1.8 1.5-1.8 2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></svg>${esc(b.q)}</p>
+              <div class="vc-opts" role="group" aria-label="${esc(b.q)}">${b.opts.map(o => `<button type="button" class="vc-o" aria-pressed="false">${esc(o)}</button>`).join('')}</div>
+            </div>
+            <div class="vc-dots" aria-hidden="true">${briefs.map((x, k) => `<i${k === i ? ' class="on"' : ''}></i>`).join('')}</div>
           </div>
         </li>`).join('')}
       </ul>
