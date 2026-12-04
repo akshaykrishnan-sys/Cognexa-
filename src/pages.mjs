@@ -277,28 +277,30 @@ ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="c
 /* ======================= CONTACT ======================= */
 export function contact() {
   const body = `
-<section class="sec-m bg-ink"><div class="wrap chero">
-  <div><p class="mono c-amber rv">Book a conversation</p><h1 class="rv" style="--d:1;margin-top:28px"><span>Bring us the problem.</span><span class="c-amber">Bring us the brief too.</span></h1><p class="s rv" style="--d:2">Fifteen minutes. We may agree with the brief, take it apart, or find the real opportunity somewhere else. You leave with a clear next step either way.</p></div>
-  <div class="c15 rv" style="--d:2"><p class="mono-s" style="color:#9ea1ad">In 15 minutes</p><ul>${['Your brief, as you see it.', 'Our first read of what may sit behind it.', 'A plain next step, even if it is not us.'].map((t, i) => `<li><b>${pad2(i + 1)}</b>${t}</li>`).join('')}</ul></div>
+<section class="ct-hx" data-under aria-labelledby="ct-h1"><canvas class="aur aur-bg" data-aurora data-base=".46" aria-hidden="true"></canvas><div class="wrap ct-in">
+  <div><p class="ar2-k ct-k rv">Book a conversation</p><h1 id="ct-h1" class="rv" style="--d:1"><span class="ct-a">Bring us the problem.</span> <span class="ct-b">Bring us the brief too.</span></h1><p class="ct-s rv" style="--d:2">Fifteen minutes. We may agree with the brief, take it apart, or find the real opportunity somewhere else. You leave with a clear next step either way.</p>
+  <div class="ar2-ctas rv" style="--d:3"><a class="btn ct-cta" href="#book">Pick a time ${arr}</a><a class="ar2-chk" href="mailto:hello@cognexadigital.com">hello@cognexadigital.com<span aria-hidden="true">›</span></a></div></div>
+  <div class="ar2-glass ct-15 rv" style="--d:2"><p class="ar2-k">In 15 minutes</p><ul>${['Your brief, as you see it.', 'Our first read of what may sit behind it.', 'A plain next step, even if it is not us.'].map((t, i) => `<li><div class="ar2-lap" aria-hidden="true"><i style="--p:${(i + 1) * 33.4}%"></i></div>${t}</li>`).join('')}</ul></div>
 </div></section>
+<script defer src="/assets/js/aurora.js?v=2"></script>
 
-<section class="sec-m bg-paper" id="book"><div class="wrap">
-  <p class="secl rv" style="color:#595957">01&nbsp;&nbsp;/&nbsp;&nbsp;BOOK</p><h2 class="h-sec-s rv" style="--d:1;margin-top:12px">Pick a time. Tell us the brief.</h2>
-  <div class="bcols" style="margin-top:48px">
+<section class="ab2 ab2-light ct-book" id="book" style="scroll-margin-top:80px"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">Book</p><h2 class="ab2-h rv" style="--d:1">Pick a time. Tell us the brief.</h2></div></div>
+  <div class="bcols">
     <div class="bcard rv">
-      <p class="k">STEP 1&nbsp;&nbsp;/&nbsp;&nbsp;CHOOSE A TIME</p>${SETTINGS.bookingUrl ? `<a class="live-cal" href="${esc(SETTINGS.bookingUrl)}" target="_blank" rel="noopener">See live availability and book instantly ${arr}</a>` : ''}
+      <p class="ab2-k">Choose a time</p>${SETTINGS.bookingUrl ? `<a class="live-cal" href="${esc(SETTINGS.bookingUrl)}" target="_blank" rel="noopener">See live availability and book instantly ${arr}</a>` : ''}
       <div class="tgl" data-group data-target="#f-office" data-tz="#tz" role="group" aria-label="Office">
         <button aria-pressed="true" data-value="London, UK" data-tz="Times shown in UK time (GMT)">London, UK</button>
         <button aria-pressed="false" data-value="Bangalore, India" data-tz="Times shown in India time (IST)">Bangalore, India</button>
       </div>
       <p class="tz" id="tz">Times shown in UK time (GMT)</p>
       <div class="days" id="days" data-group data-target="#f-day" role="group" aria-label="Day"></div>
-      <div class="slots" data-group data-target="#f-time" role="group" aria-label="Time">${['10:00', '11:30', '13:00', '14:30', '16:00', '17:30'].map((t, i) => `<button aria-pressed="${i === 1}">${t}</button>`).join('')}</div>
+      <div class="slots" data-group data-target="#f-time" role="group" aria-label="Time">${['10:00', '11:30', '13:00', '14:30', '16:00', '17:30'].map((t, i) => `<button aria-pressed="${i === 1}" data-value="${t}">${t}</button>`).join('')}</div>
       <p class="tz" id="tz-local"></p>
       <p class="tz">Pick a preferred time. We confirm the slot by email within one working day.</p>
     </div>
     <div class="bcard rv" style="--d:1">
-      <p class="k">STEP 2&nbsp;&nbsp;/&nbsp;&nbsp;TELL US THE BRIEF</p>
+      <p class="ab2-k">Tell us the brief</p>
       <form class="bform" name="fit-call" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
         <input type="hidden" name="form-name" value="fit-call">
         <input type="hidden" name="referrer" value="">
@@ -311,8 +313,8 @@ export function contact() {
         <div class="two"><label>Name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label></div>
         <label>Organisation (optional)<input name="organisation" autocomplete="organization"></label>
         <label>The brief, as you see it <span style="font-weight:400;opacity:.7">(optional)</span><textarea name="brief" placeholder="What is happening, what you have tried, and what would count as a win."></textarea></label>
-        <div class="bprompts" aria-label="Start from an example"><span class="mono-s">Start from an example</span>${['Traffic is steady but checkout completion is flat.', 'Demos happen, but deals stall at the committee.', 'We launched a new tool and teams are not using it.'].map(t => `<button type="button" data-prompt="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-        <div><span class="mono-s" style="color:#595957">Which area is closest?</span><div class="achips" data-group data-target="#f-area" role="group" aria-label="Area">${['Growth', 'Experience', 'Transformation', 'Not sure'].map(t => `<button type="button" aria-pressed="${t === 'Not sure'}">${t}</button>`).join('')}</div></div>
+        <div class="bprompts" aria-label="Start from an example"><span class="ct-l">Start from an example</span>${['Traffic is steady but checkout completion is flat.', 'Demos happen, but deals stall at the committee.', 'We launched a new tool and teams are not using it.'].map(t => `<button type="button" data-prompt="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        <div><span class="ct-l">Which area is closest?</span><div class="achips" data-group data-target="#f-area" role="group" aria-label="Area">${['Growth', 'Experience', 'Transformation', 'Not sure'].map(t => `<button type="button" aria-pressed="${t === 'Not sure'}">${t}</button>`).join('')}</div></div>
         <p class="fn">By booking, you agree to us contacting you about this call. See our <a href="/privacy/">privacy policy</a>.</p>
         <button class="btn" type="submit">Confirm my 15-min fit call ${arr}</button>
         <div class="who"><span class="faces">${[['238:41', 'Hari Bala Krishnan P'], ['238:54', 'Akshay Krishnan'], ['238:67', 'Hari Krishnan']].map(([id, n]) => `<img src="${img(id)}" alt="${n}" width="40" height="40" loading="lazy">`).join('')}</span><p><b>You speak with one of the three founders.</b> ${CTA_SUB.split('. ')[0]}. No pitch deck, no obligation.</p></div>
@@ -322,23 +324,24 @@ export function contact() {
   </div>
 </div></section>
 
-<section class="sec-m bg-ink"><div class="wrap">
-  <p class="secl rv" style="color:#9ea1ad">02&nbsp;&nbsp;/&nbsp;&nbsp;OFFICES</p><h2 class="h-sec rv" style="--d:1;margin-top:12px;font-size:clamp(48px,5.5vw,80px)">Two cities. One conversation.</h2>
-  <div class="ocards" style="margin-top:48px">
-    <div class="ocard rv"><small>LONDON, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a><small>UK time (GMT)</small></div>
-    <div class="ocard rv" style="--d:1"><small>BANGALORE, INDIA</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a><small>India time (IST)</small></div>
-    <div class="ocard rv" style="--d:2"><small>ONLINE</small><a href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a><small>Or send the brief through the form above</small></div>
+<section class="ar2 sv-dark ct-off"><div class="wrap">
+  <div class="ar2-head"><div><p class="ar2-k rv">Offices</p><h2 class="ar2-h rv" style="--d:1">Two cities. One conversation.</h2></div></div>
+  <div class="ocards">
+    <div class="ocard ar2-glass rv"><small>London, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a><small>UK time (GMT)</small></div>
+    <div class="ocard ar2-glass rv" style="--d:1"><small>Bangalore, India</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a><small>India time (IST)</small></div>
+    <div class="ocard ar2-glass rv" style="--d:2"><small>Online</small><a href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a><small>Or send the brief through the form above</small></div>
   </div>
 </div></section>
 
-<section class="sec-m bg-paper"><div class="wrap">
-  <p class="secl rv" style="color:#595957">03&nbsp;&nbsp;/&nbsp;&nbsp;AFTER YOU BOOK</p><h2 class="h-sec rv" style="--d:1;margin-top:12px;font-size:clamp(48px,5.5vw,80px)">What happens next.</h2>
-  <div class="nsteps" style="margin-top:48px">${[['We read your brief', 'Before the call, we read what you send and note what the brief may be hiding.'], ['Fifteen minutes', 'We tell you whether behavioural work is the right next step for you.'], ['A clear next step', 'You leave knowing what to look at first, even if the answer is not us.']].map(([h, p], i) => `<div class="rv" style="--d:${i}"><p class="mono-s" style="color:#595957">${pad2(i + 1)}</p><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+<section class="ab2 ab2-light ct-next"><div class="wrap">
+  <div class="ab2-head"><div><p class="ab2-k rv">After you book</p><h2 class="ab2-h rv" style="--d:1">What happens next.</h2></div></div>
+  <div class="nsteps">${[['We read your brief', 'Before the call, we read what you send and note what the brief may be hiding.'], ['Fifteen minutes', 'We tell you whether behavioural work is the right next step for you.'], ['A clear next step', 'You leave knowing what to look at first, even if the answer is not us.']].map(([h, p], i) => `<div class="ar2-card ct-step rv" style="--d:${i}"><div class="ar2-lap" aria-hidden="true"><i style="--p:${(i + 1) * 33.4}%"></i></div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
 </div></section>
+<div class="rails" aria-hidden="true"></div>
 <script>
 (function(){var d=document.getElementById('days');if(!d)return;var n=new Date(),out=[],t=new Date(n);t.setDate(t.getDate()+1);
 while(out.length<5){var w=t.getDay();if(w>0&&w<6)out.push(new Date(t));t.setDate(t.getDate()+1);}
-var D=['SUN','MON','TUE','WED','THU','FRI','SAT'];d.innerHTML=out.map(function(x,i){return '<button type="button" aria-pressed="'+(i===1)+'" data-value="'+x.toDateString()+'"><small>'+D[x.getDay()]+'</small><b>'+x.getDate()+'</b></button>'}).join('');
+var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];d.innerHTML=out.map(function(x,i){return '<button type="button" aria-pressed="'+(i===1)+'" data-value="'+x.toDateString()+'"><small>'+D[x.getDay()]+'</small><b>'+x.getDate()+'</b></button>'}).join('');
 document.getElementById('f-day').value=out[1].toDateString();
 var q=new URLSearchParams(location.search),ta=document.querySelector('textarea[name=brief]'),s=q.get('service');if(s){document.getElementById('f-service').value=s;ta.placeholder='About '+s+'…';}
 var sy=q.getAll('s'),b=q.get('brief'),lines=[];if(b)lines.push(b);if(sy.length)lines.push('What we are seeing:\\n- '+sy.join('\\n- '));if(lines.length)ta.value=lines.join('\\n\\n')+'\\n\\n';
