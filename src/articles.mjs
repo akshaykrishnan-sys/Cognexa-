@@ -7,9 +7,10 @@ export const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
 export const artHref = (slug) => `/thinking/${slug}/`;
 
 export function relatedCards(slugs) {
-  return `<section class="bg-paper3" style="padding:80px 0"><div class="wrap">
-  <p class="mono" style="font-size:12px;color:#595957">Keep reading</p>
-  <div class="related">${slugs.map((sl, i) => { const a = bySlug[sl]; if (!a) return ''; return `<a class="art rv" style="--d:${i}" href="${artHref(sl)}"><div class="im"><img src="${a.image}" alt="" loading="lazy"></div><p class="k">${a.topic.toUpperCase()}</p><h3>${esc(a.title)}</h3></a>`; }).join('')}</div>
+  const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep') : '';
+  return `<section class="bl-page bl-rel"><div class="wrap">
+  <h2 class="bl-h1 bl-relh"><span>Keep reading</span><span class="g">More from Thinking</span></h2>
+  <div class="bl-grid">${slugs.map(sl => { const a = bySlug[sl]; if (!a) return ''; return `<div class="bl-card"><article><a class="bl-a" href="${artHref(sl)}"><div class="bl-im"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}" loading="lazy"></div><div class="bl-tx"><div class="bl-m"><span>${esc(a.topic)}</span>${a.date ? `<i aria-hidden="true"></i><time datetime="${a.date}">${fmt(a.date)}</time>` : ''}<i aria-hidden="true"></i><span>${a.read} min read</span></div><h3 class="bl-t">${esc(a.title)}</h3><p class="bl-p">${esc(a.lede)}</p></div></a></article><span class="vl" aria-hidden="true"></span></div>`; }).join('')}</div>
 </div></section>`;
 }
 
@@ -88,7 +89,7 @@ export function articlePage(a) {
 <article>
 <header class="bg-paper" style="padding:80px 0 48px"><div class="wrap ahead">
   <p class="mono rv" style="color:#595957"><a href="/thinking/" style="text-decoration:none">Thinking</a>&nbsp;&nbsp;/&nbsp;&nbsp;${esc(a.topic)}</p>
-  <h1 class="rv" style="--d:1">${esc(a.title)}</h1>
+  <h1 class="bl-ah rv" style="--d:1">${esc(a.title)}</h1>
   <p class="s rv" style="--d:2">${esc(a.lede)}</p>
   <p class="mono rv" style="--d:3;font-size:12px;color:#595957;margin-top:26px">${esc(a.author || 'Cognexa team')}&nbsp;&nbsp;/&nbsp;&nbsp;${a.read} min read${a.date ? `&nbsp;&nbsp;/&nbsp;&nbsp;${new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}${a.updated && a.updated !== a.date ? `&nbsp;&nbsp;/&nbsp;&nbsp;Updated ${new Date(a.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}</p>
 </div></header>
@@ -97,8 +98,8 @@ export function articlePage(a) {
   <nav class="toc" aria-label="In this article"><p class="mono-s" style="color:#595957">In this article</p>${a.s.map(([h], i) => `<a href="#${ids[i]}"${i ? '' : ' class="on"'}>${esc(h)}</a>`).join('')}${faq.length ? `<a href="#faq">${String(a.s.length + 1).padStart(2, '0')}&nbsp;&nbsp; Questions</a>` : ''}</nav>
   <div class="prose">
     <p class="rv">${esc(a.intro)}</p>
-    ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}`).join('\n    ')}
-    ${faq.length ? `<h2 id="faq" class="rv">Questions people ask</h2><div class="faq">${faq.map(([q, x], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(x)}</p></div></details>`).join('')}</div>` : ''}
+    ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="bl-ph rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}`).join('\n    ')}
+    ${faq.length ? `<h2 id="faq" class="bl-ph rv">Questions people ask</h2><div class="faq">${faq.map(([q, x], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(x)}</p></div></details>`).join('')}</div>` : ''}
     ${helpBlock(a.slug)}
     ${refs.length ? `<div class="arefs rv"><p class="mono-s" style="color:#595957">References</p><ol>${refs.map(([t, u]) => `<li>${esc(t)}${u ? ` <a href="${esc(u)}" rel="noopener" target="_blank">Source</a>` : ''}</li>`).join('')}</ol></div>` : ''}
     <p class="mono rv" style="font-size:12px;color:#595957;border-top:1px solid var(--line);padding-top:20px;text-transform:none;letter-spacing:.02em">Written by ${esc(a.author || 'the Cognexa team')}.${a.sample ? ' Sample article text, to be replaced.' : ''} How we research and write: <a href="/editorial-standards/">editorial standards</a>.</p>

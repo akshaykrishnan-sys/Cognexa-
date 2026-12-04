@@ -359,28 +359,28 @@ const ART_HREF = '/thinking/why-shoppers-hesitate/';
 
 export function thinking() {
   const PILLARS = { 'Consumer insights and research': ['consumer-insights-vs-market-research', 'what-is-behaviour-led-consumer-insights', 'consumer-research-methods', 'ai-in-consumer-research'], 'Behavioural science in business': ['behavioural-science-in-marketing', 'behavioural-science-frameworks', 'adoption-is-a-behaviour-problem'], 'Consumer psychology and purchasing': ['cognitive-biases-in-purchasing', 'choice-overload-product-pages', 'loss-aversion-pricing-page', 'trust-signals-that-cost-nothing', 'why-shoppers-hesitate'], 'Customer experience and UX': ['behavioural-ux-audit-checklist', 'five-second-rule-homepage'], 'Marketing and AI': ['when-channels-tell-different-stories', 'ai-scales-content-behaviour-creates-trust', 'what-should-ai-speed-up'] };
+  const SHORT = { 'Consumer insights and research': 'Insights', 'Behavioural science in business': 'Behavioural science', 'Consumer psychology and purchasing': 'Psychology', 'Customer experience and UX': 'Experience', 'Marketing and AI': 'Marketing and AI' };
   const pillarOf = (slug, k) => Object.keys(PILLARS).find(p => PILLARS[p].includes(slug)) || k;
-  const filters = ['All', ...Object.keys(PILLARS)];
+  const FEATURED = ['why-shoppers-hesitate', 'behavioural-science-in-marketing', 'what-is-behaviour-led-consumer-insights'];
+  const hes = { slug: 'why-shoppers-hesitate', title: 'Why shoppers hesitate at the last click', topic: 'Consumer decision-making', lede: 'A conversion problem is often a trust problem wearing a different label. Here is how to tell which one you have.', read: 6, image: '/assets/img/ig-checkout.webp', imageAlt: 'Where shoppers pause in a checkout' };
+  const all = [hes, ...ARTICLES];
+  const list = [...FEATURED.map(s => all.find(a => a.slug === s)).filter(Boolean), ...all.filter(a => !FEATURED.includes(a.slug))];
+  const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep') : '';
+  const dot = '<i aria-hidden="true"></i>';
+  const card = (a, i) => { const f = FEATURED.includes(a.slug); const meta = [f ? '<span class="bl-f">Featured</span>' : `<span>${esc(a.topic)}</span>`, a.date ? `<time datetime="${a.date}">${fmt(a.date)}</time>` : '', `<span>${a.read} min read</span>`].filter(Boolean).join(dot);
+    return `<div class="bl-card" data-tags="${esc(pillarOf(a.slug, a.topic))}"><article><a class="bl-a" href="/thinking/${a.slug}/"><div class="bl-im"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}"${i < 3 ? ' fetchpriority="high"' : ' loading="lazy"'}></div><div class="bl-tx"><div class="bl-m">${meta}</div><h2 class="bl-t">${esc(a.title)}</h2><p class="bl-p">${esc(a.lede)}</p></div></a></article><span class="vl" aria-hidden="true"></span></div>`; };
   const body = `
-<section class="bg-paper" style="padding:96px 0 56px"><div class="wrap">
-  <p class="mono rv" style="color:#595957">Thinking</p>
-  <h1 class="t-display rv" style="--d:1;font-size:clamp(60px,7.2vw,104px);line-height:1;margin-top:28px">Behaviour in a digital economy.</h1>
-  <p class="rv" style="--d:2;font-size:22px;line-height:32px;color:#595957;margin-top:28px">Ideas, research and perspectives from the intersection of business, behaviour and technology.</p>
-</div></section>
-<section class="bg-paper" style="padding:24px 0 72px"><div class="wrap">
-  <a class="tfeat rv" href="${ART_HREF}"><div class="im"><img src="/assets/img/ig-checkout.webp" alt="Illustrative chart: where shoppers pause in a checkout — the payment step" fetchpriority="high"></div>
-  <div><p class="mono" style="font-size:12px;color:#595957">Featured&nbsp;&nbsp;/&nbsp;&nbsp;Consumer decision-making</p><h2>Why shoppers hesitate at the last click</h2><p>A conversion problem is often a trust problem wearing a different label. Here is how to tell which one you have.</p><p class="mono" style="font-size:12px;color:#595957;margin-top:20px">Cognexa team&nbsp;&nbsp;/&nbsp;&nbsp;6 min read</p><span class="link" style="display:inline-block;margin-top:20px">Read the article ${arr}</span></div></a>
-</div></section>
-<section class="bg-paper" style="padding:24px 0 40px"><div class="wrap">
-  <p class="mono-s" style="color:#595957">Filter by topic</p>
-  <div class="tfil" data-group data-filter=".art" data-mode="hide" role="group" aria-label="Filter by topic" id="tfil">${filters.map((f, i) => `<button aria-pressed="${i === 0}">${f}</button>`).join('')}</div>
-</div></section>
-<section class="bg-paper" style="padding:24px 0 96px"><div class="wrap">
-  <div class="arts">${ARTICLES.map(({ image: ig, topic: k, title: h, lede: p, read: m, slug }, i) => `<a class="art rv" style="--d:${i % 3}" href="/thinking/${slug}/" data-tags="${esc(pillarOf(slug, k))}"><div class="im"><img src="${ig}" alt="" loading="lazy"></div><p class="k">${k.toUpperCase()}</p><h3>${esc(h)}</h3><p>${esc(p)}</p><p class="m">Cognexa team&nbsp;&nbsp;/&nbsp;&nbsp;${m} min read</p></a>`).join('')}</div>
-</div></section>
+<div class="bl-page"><div class="wrap">
+<section class="bl-hd" aria-labelledby="bl-h"><h1 id="bl-h" class="bl-h1"><span>Thinking</span><span class="g">Behaviour, decoded</span></h1><p class="bl-intro">Ideas and research on how people decide, buy and trust, and what businesses can do about it.</p></section>
+<section aria-label="Articles">
+<nav aria-label="Article topics" class="bl-tabs" data-group data-filter=".bl-card" data-mode="hide" id="tfil"><button type="button" aria-pressed="true" data-value="All">All</button>${Object.keys(PILLARS).map(k => `<button type="button" aria-pressed="false" data-value="${esc(k)}">${SHORT[k]}</button>`).join('')}</nav>
+<div class="bl-grid">${list.map(card).join('')}</div>
+</section>
+</div></div>
 <section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Reading is a start. The brief is the conversation.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a call ${arr}</a></div></section>
 <script>
-(function(){var q=new URLSearchParams(location.search).get('topic');if(!q)return;q=q.replace(/&/g,'and').toLowerCase();var b=[].slice.call(document.querySelectorAll('#tfil button')).find(function(x){return x.textContent.toLowerCase().replace('-',' ')===q.replace('-',' ')||x.textContent.toLowerCase()===q});if(b)setTimeout(function(){b.click()},50);})();
+(function(){var g=document.querySelector('.bl-grid');if(!g)return;function lines(){var c=getComputedStyle(g).gridTemplateColumns.split(' ').length,k=0;[].forEach.call(g.children,function(x){if(x.classList.contains('is-hide'))return;k++;x.classList.toggle('end',k%c===0)})}lines();addEventListener('resize',lines);document.getElementById('tfil').addEventListener('click',function(){setTimeout(lines,0)});})();
+(function(){var q=new URLSearchParams(location.search).get('topic');if(!q)return;var n=function(x){return x.toLowerCase().replace(/&/g,'and').replace(/[-\s]+/g,' ').trim()};q=n(q);var b=[].slice.call(document.querySelectorAll('#tfil button')).find(function(x){return n(x.dataset.value)===q||n(x.textContent)===q});if(b)setTimeout(function(){b.click()},50);})();
 </script>`;
   return page({ title: 'Thinking', desc: 'Ideas, research and perspectives from the intersection of business, behaviour and technology.', path: '/thinking/', active: 'thinking', body });
 }

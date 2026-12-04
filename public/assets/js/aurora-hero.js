@@ -7,7 +7,7 @@
   if (!gl) { cv.remove(); return; }
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float mi;uniform vec2 fc;uniform vec2 fr;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float mi;uniform vec2 fc;uniform vec2 fr;uniform sampler2D vt;uniform vec2 vo;uniform vec2 vs;uniform float vr;uniform float ue;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
@@ -36,10 +36,15 @@ void main(){
     float a=(curtain+edge)*pulse*(fi<2.5?(.62-.1*fi):.38);
     a*=1.+.7*near*mi;
     // colour by altitude above the lower border: green, then teal, then violet and a little red at the top
-    vec3 c=vec3(.22,1.,.55);
-    c=mix(c,vec3(.12,.85,.9),smoothstep(.03,.12,d));
-    c=mix(c,vec3(.62,.35,1.),smoothstep(.10,.28,d));
-    c=mix(c,vec3(.95,.25,.45),smoothstep(.26,.45,d)*.5);
+    // colour: the lower border shifts hue along the sky (green, magenta, cyan, violet, amber) and every curtain turns violet and red higher up
+    float hv=fb3(vec2(fx*.55+fi*2.7,t*.04+fi*1.3))*1.6+fi*.37+.1*sin(t*.11+fi);
+    vec3 p0=vec3(.22,1.,.55),p1=vec3(1.,.32,.72),p2=vec3(.2,.82,1.),p3=vec3(.62,.38,1.),p4=vec3(1.,.72,.3);
+    float hf=fract(hv)*6.;vec3 p5=vec3(.3,1.,.75);
+    vec3 lo=hf<1.?mix(p0,p1,hf):(hf<2.?mix(p1,p5,hf-1.):(hf<3.?mix(p5,p2,hf-2.):(hf<4.?mix(p2,p3,hf-3.):(hf<5.?mix(p3,p4,hf-4.):mix(p4,p0,hf-5.)))));
+    vec3 c=mix(vec3(1.,.35,.75),lo,smoothstep(-.03,.01,d));
+    c=mix(c,mix(lo,vec3(.3,.9,.95),.35),smoothstep(.04,.14,d));
+    c=mix(c,vec3(.62,.33,1.),smoothstep(.12,.30,d));
+    c=mix(c,vec3(1.,.25,.42),smoothstep(.26,.48,d)*.6);
     col+=c*a;glowSum+=a;
   }
   // horizon haze: a soft green glow along the bottom, as the light catches the air low in the sky
@@ -48,9 +53,15 @@ void main(){
   float stars=step(.9972,h(floor(gl_FragCoord.xy/1.5)))*(.5+.5*sin(t*1.7+h(floor(gl_FragCoord.xy))*40.));
   col+=vec3(stars)*.5*smoothstep(.35,.9,uv.y)*(1.-clamp(glowSum,0.,1.));
   // keep the light off the face: soft cut-out around the head and neck
-  vec2 q=(gl_FragCoord.xy-fc)/fr;float face=smoothstep(.92,1.3,length(q));
-  col*=face;
-  col=1.-exp(-col*1.25);
+  vec2 q=(gl_FragCoord.xy-fc)/fr;float face=mix(1.,smoothstep(.92,1.3,length(q)),ue);
+  // and wherever the portrait itself is lit (read from the video), so the light stays behind her on every screen
+  vec2 vu=(gl_FragCoord.xy-vo)/vs;vu.y=1.-vu.y;
+  float lum=0.;
+  for(int j=0;j<5;j++){float fj=float(j);vec2 o=fj<.5?vec2(0.):(fj<1.5?vec2(.04,0.):(fj<2.5?vec2(-.04,0.):(fj<3.5?vec2(0.,.06):vec2(0.,-.06))));
+    vec3 tx=texture2D(vt,clamp(vu+o,0.,1.)).rgb;lum=max(lum,dot(tx,vec3(.3,.59,.11)));}
+  float lit=mix(1.,1.-smoothstep(.035,.13,lum),vr);
+  col*=face*lit;
+  col=1.-exp(-col*2.3);
   gl_FragColor=vec4(col,1.);
 }`;
   const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -59,13 +70,20 @@ void main(){
   gl.useProgram(pr);
   const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = k => gl.getUniformLocation(pr, k); const uR = U('r'), uT = U('t'), uM = U('m'), uMi = U('mi'), uFc = U('fc'), uFr = U('fr');
+  const U = k => gl.getUniformLocation(pr, k); const uR = U('r'), uT = U('t'), uM = U('m'), uMi = U('mi'), uFc = U('fc'), uFr = U('fr'), uVo = U('vo'), uVs = U('vs'), uVr = U('vr'), uUe = U('ue');
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+  [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+  gl.uniform1i(U('vt'), 0);
+  const small = document.createElement('canvas'); small.width = 128; small.height = 72; const sx = small.getContext('2d', { willReadFrequently: false });
+  let vready = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = innerWidth < 761;
-  const scale = phone ? .4 : .5, speed = reduce ? .3 : 1;
+  const scale = phone ? .45 : .5, speed = reduce ? .3 : 1.9;
   const vid = cv.parentElement.querySelector('video');
   /* head and neck of the portrait, in video coordinates (0 to 1): centre and radii */
   const HEAD = { x: .52, y: .52, rx: .25, ry: .62 };
-  let face = [0, 0, 1, 1];
+  let face = [0, 0, 1, 1], vbox = [0, 0, 1, 1];
   const size = () => {
     const W = cv.clientWidth, H = cv.clientHeight, w = Math.max(2, Math.round(W * scale)), hh = Math.max(2, Math.round(H * scale));
     if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; gl.viewport(0, 0, w, hh); }
@@ -76,6 +94,7 @@ void main(){
     const ox = vb.left - cb.left + (vb.width - dw) * (isNaN(op[0]) ? .5 : op[0]), oy = vb.top - cb.top + (vb.height - dh) * (isNaN(op[1]) ? .5 : op[1]);
     const k = cv.width / W;
     face = [(ox + HEAD.x * dw) * k, (H - (oy + HEAD.y * dh)) * k, HEAD.rx * dw * k, HEAD.ry * dh * k];
+    vbox = [ox * k, (H - (oy + dh)) * k, dw * k, dh * k];
   };
   /* pointer, eased so the light drifts rather than snaps */
   let tx = .5, ty = .6, mx = .5, my = .6, ti = 0, mi = 0;
@@ -91,6 +110,8 @@ void main(){
       gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000 * speed + 40);
       gl.uniform2f(uM, mx, my); gl.uniform1f(uMi, reduce ? 0 : mi);
       gl.uniform2f(uFc, face[0], face[1]); gl.uniform2f(uFr, face[2], face[3]);
+      if (vid && vid.readyState >= 2) { try { sx.drawImage(vid, 0, 0, 128, 72); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, small); vready = 1; } catch (e) { vready = 0; } }
+      gl.uniform2f(uVo, vbox[0], vbox[1]); gl.uniform2f(uVs, vbox[2], vbox[3]); gl.uniform1f(uVr, vready); gl.uniform1f(uUe, phone && vready ? 0 : 1);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); cv.classList.add('on');
     }
     raf = requestAnimationFrame(frame);

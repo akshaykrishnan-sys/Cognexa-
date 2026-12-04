@@ -382,7 +382,7 @@ ${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The win
 </section>
 <div class="rails" aria-hidden="true"></div>
 <script defer src="/assets/js/aurora.js?v=2"></script>
-<script defer src="/assets/js/aurora-hero.js?v=2"></script>
+<script defer src="/assets/js/aurora-hero.js?v=5"></script>
 `;
   return body;
 }
