@@ -19,7 +19,7 @@ const DISC = [
     ['web-development', '139:173', 'Web Development', 'Fast, reliable builds that remove friction between intent and action.', 'What is slowing the decision down?', ['Custom Websites', 'E-commerce', 'Performance']],
     ['corporate-films', '139:203', 'Corporate Films', 'Long-form narrative that earns authority and trust.', 'What must someone believe to say yes?', ['Documentaries', 'Interviews', 'Investor Reports']]] },
   { sys: 'transformation', n: '03', title: 'Apply technology where it creates advantage.', label: 'SYSTEM 03  /  TRANSFORMATION', bg: 'bg-paper', alt: false, items: [
-    ['consulting', '139:242', 'Consulting', 'Insight turned into a prioritised plan.', 'What is actually driving the outcome?', ['Growth Strategy', 'Journey Mapping', 'Pricing']],
+    ['consulting', '139:242', 'Consulting', 'Insight turned into a prioritised plan.', 'What is actually driving the outcome?', ['Growth Strategy', 'Decision Mapping', 'Pricing']],
     ['software-development', '139:272', 'Software Development', 'Products and tools built around real decisions.', 'What behaviour will the new system create?', ['Custom SaaS', 'Mobile Apps', 'AI / ML']]] },
 ];
 
@@ -91,7 +91,7 @@ export function hub() {
   const cases = `<section class="ar2 sv-dark" id="cases"><div class="wrap">
   <div class="ar2-head"><div><p class="ar2-k rv">Deliverables</p><h2 class="ar2-h rv" style="--d:1">What you receive and how it is measured</h2></div><a class="ar2-pill rv" href="/case-studies/">See our work${chev}</a></div>
   <div class="ar2-split sv-dv">
-    <ul class="sv-dl rv">${['Behavioural audit', 'Journey and friction map', 'Prioritised roadmap', 'Messaging and page structure', 'Design system and prototypes', 'Build and quality assurance', 'Campaign and media plan', 'Measurement dashboard'].map(t => `<li class="ar2-glass">${t}</li>`).join('')}</ul>
+    <ul class="sv-dl rv">${['Behavioural audit', 'Decision and friction map', 'Prioritised roadmap', 'Messaging and page structure', 'Design system and prototypes', 'Build and quality assurance', 'Campaign and media plan', 'Measurement dashboard'].map(t => `<li class="ar2-glass">${t}</li>`).join('')}</ul>
     <div class="ar2-glass ar2-copy rv" style="--d:1"><p class="ar2-k">How it is measured</p><p>One behaviour and its baseline are agreed before work starts, so you can see what moved.</p></div>
   </div>
 </div></section>`;
@@ -464,7 +464,7 @@ ${raceLap(3, 'front', 'The finish', 'Brake late. Land the decision.', { full: tr
   <ol class="ar2-grid">
     ${plan(25, 'Find', 'We map where time, effort and decisions go today, and separate the work AI should speed up from the work where a person must stay in charge.')}
     ${plan(50, 'Frame', 'We pick one behaviour to change first, such as weekly active use in one team or time saved on one task, and agree the baseline.')}
-    ${plan(75, 'Make', 'We design the first use to be effortless: the workflow, the tool, the prompts, the training film. We build the software when it needs building.')}
+    ${plan(75, 'Make', 'We design the first use to take seconds: the workflow, the tool, the prompts, the training film. We build the software when it needs building.')}
     ${plan(100, 'Move', 'We measure adoption every week, remove the friction we find, and scale what works to the next team.')}
   </ol>
 </div></section>

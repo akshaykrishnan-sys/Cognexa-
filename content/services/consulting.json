@@ -38,7 +38,7 @@
         "text": "GTM"
       },
       {
-        "text": "JOURNEYS"
+        "text": "DECISION PATHS"
       },
       {
         "text": "PRICING"
@@ -121,7 +121,7 @@
       "outcome": "A launch with a clear path."
     },
     {
-      "name": "Journey Mapping",
+      "name": "Decision Mapping",
       "description": "End-to-end friction and moment-of-truth audits",
       "insight": "Drop-off hides in handoffs.",
       "outcome": "Fixes ranked by impact."
@@ -150,7 +150,7 @@
       "text": "Positioning and narrative doc"
     },
     {
-      "text": "Journey and friction map"
+      "text": "Decision and friction map"
     },
     {
       "text": "Pricing and packaging model"
