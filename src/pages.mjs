@@ -44,7 +44,7 @@ export function hub() {
   const SYSN = { growth: 'Growth', experience: 'Experience', transformation: 'Transformation' };
   const ALL = DISC.flatMap(d => d.items);
   const hero = `<section class="sv-hx" data-under aria-labelledby="hh">
-  <img class="sv-hx-bg" src="/assets/img/svc-hero.webp" style="${fpos('/assets/img/svc-hero.webp')}" alt="" fetchpriority="high">
+  <video class="sv-hx-bg" poster="/assets/img/svc-hero-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="/assets/video/svc-hero-960.mp4" type="video/mp4" media="(max-width: 760px)"><source src="/assets/video/svc-hero.mp4" type="video/mp4"></video>
   <div class="wrap sv-hx-in">
     <p class="ar2-k sv-k">Services</p>
     <h1 id="hh"><span class="sv-h1a">The service comes second.</span> <span class="sv-h1b">We start with the behaviour.</span></h1>
