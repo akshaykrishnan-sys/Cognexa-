@@ -372,7 +372,4 @@
 .sc-lid{padding:1.15% 1.15% 3.8%!important;box-shadow:0 0 0 1px rgba(170,172,177,.75),0 70px 110px -50px rgba(0,0,0,.9)!important}
 .sc-lid::before{inset:0!important;padding:.45%!important;background:linear-gradient(180deg,#3a3b3f 0%,#2a2b2e 50%,#232427 100%)!important;box-shadow:none!important}
 .sc-lid::after{inset:auto 0 0 0!important;height:3.2%!important;border-radius:0 0 inherit inherit!important;background:linear-gradient(180deg,#000 0%,#000 22%,#141416 26%,#0b0b0c 70%,#030303 100%)!important;box-shadow:none!important;z-index:0!important}
-.sc-base{aspect-ratio:1716/62!important;border-radius:2px 2px 1.1% 1.1%/2px 2px 22% 22%!important;background:linear-gradient(90deg,rgba(60,62,66,.3) 0%,rgba(60,62,66,0) 18%,rgba(60,62,66,0) 82%,rgba(60,62,66,.3) 100%),linear-gradient(180deg,#9c9ea2 0%,#d6d8d7 3%,#d4d6d5 22%,#cfd1d1 38%,#c6c8c9 48%,#b0b2b4 58%,#9a9c9e 66%,#858789 72%,#8a8c8e 78%,#a0a2a4 84%,#d3d4d5 91%,#b9bbbc 95%,#8f9195 100%)!important}
-.sc-base::before{width:16.7%!important;height:35%!important;border-radius:0 0 3.2% 3.2%/0 0 70% 70%!important;background:linear-gradient(180deg,#e4e6e8 0%,#eceef0 60%,#f2f3f4 100%)!important;box-shadow:inset 2px 0 1px -1px rgba(40,40,44,.75),inset -2px 0 1px -1px rgba(40,40,44,.75),inset 0 -1px 1px rgba(60,60,64,.45)!important}
-.sc-floor{height:max(3px,.35%)!important;background:linear-gradient(#4a4b4e,#3a3b3d) 6.9% 0/5.5% 100% no-repeat,linear-gradient(#4a4b4e,#3a3b3d) 93.1% 0/5.5% 100% no-repeat!important}
 @media (max-width:760px){.sc-lid::before{padding:.6%!important}}
