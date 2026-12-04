@@ -93,7 +93,7 @@ function homeBody() {
 <div class="sh is-under" data-sh data-tone="dark">
 <div class="sh-stage">
 <section class="hx hxc hx2" aria-labelledby="h1">
-  <div class="hxc-bg" aria-hidden="true"><canvas class="aur aur-bg" data-aurora data-base=".5" aria-hidden="true"></canvas><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
+  <div class="hxc-bg" aria-hidden="true"><canvas class="aur-hero" data-aurora-hero aria-hidden="true"></canvas><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
   <div class="wrap hxc-in hx2-in">
     <p class="hx2-k">Behavioural science consultancy</p>
     <h1 id="h1" class="hx2-h">We find out why customers hesitate. <span class="hx2-fix">Then we fix it.</span></h1>
@@ -382,6 +382,7 @@ ${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The win
 </section>
 <div class="rails" aria-hidden="true"></div>
 <script defer src="/assets/js/aurora.js?v=2"></script>
+<script defer src="/assets/js/aurora-hero.js?v=2"></script>
 `;
   return body;
 }
