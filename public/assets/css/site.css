@@ -3947,12 +3947,11 @@ body:has(.hx2) .hdr.on-hero .hdr-cta{background:linear-gradient(180deg,rgba(255,
 .hdr .hdr-cta{text-transform:none!important;letter-spacing:-.01em!important;font-size:15px!important}
 .hx.hx2 .hx2-h .hx2-fix{color:transparent!important;-webkit-text-fill-color:transparent!important}
 /* Frame (homepage), Atomik proportions: 1200px frame, 120px sides on desktop, 32px tablet, 12px phone; content 32px inside the lines */
-body:has(.hx2){--max:calc(100vw - 24px);--pad:12px;--rail-c:rgba(140,140,146,.34)}
+body:has(.hx2){--max:calc(100vw - 24px);--pad:12px;--rail-c:rgba(150,150,156,.4)}
 @media (min-width:640px){body:has(.hx2){--max:calc(100vw - 64px);--pad:32px}}
 @media (min-width:1280px){body:has(.hx2){--max:min(1200px,calc(100vw - 240px))}}
 body:has(.hx2) .hx.hx2 .hx2-in{padding-left:calc((100vw - var(--max)) / 2 + var(--pad))!important;padding-right:calc((100vw - var(--max)) / 2 + var(--pad))!important}
 #main{position:relative}
-body:has(.hx2) .sh{z-index:6}
 .rails{position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;z-index:5}
 .rails::before,.rails::after,body:has(.hx2) .ftr .wrap::before,body:has(.hx2) .ftr .wrap::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:repeating-linear-gradient(to bottom,var(--rail-c) 0 6px,transparent 6px 11px)}
 .rails::before{left:calc((100vw - var(--max)) / 2)}.rails::after{right:calc((100vw - var(--max)) / 2)}
