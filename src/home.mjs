@@ -93,8 +93,7 @@ function homeBody() {
 <div class="sh is-under" data-sh data-tone="dark">
 <div class="sh-stage">
 <section class="hx hxc hx2" aria-labelledby="h1">
-  <div class="hxc-bg" aria-hidden="true"><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
-  <div class="hx2-aura" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+  <div class="hxc-bg" aria-hidden="true"><canvas class="aur aur-bg" data-aurora data-base=".5" aria-hidden="true"></canvas><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
   <div class="wrap hxc-in hx2-in">
     <p class="hx2-k">Behavioural science consultancy</p>
     <h1 id="h1" class="hx2-h">We find out why customers hesitate. Then we fix it.</h1>
@@ -367,7 +366,7 @@ ${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The win
 </section>
 <!-- 12 FINAL CTA -->
 <section class="fx" aria-labelledby="fc-h">
-  <div class="fx-sky" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+  <canvas class="aur aur-bg fx-aur" data-aurora data-base=".42" aria-hidden="true"></canvas>
   <div class="fx-in">
     <p class="fx-k rv">Bring us the brief</p>
     <h2 id="fc-h" class="fx-h rv" style="--d:1">What are you really trying to change?</h2>
@@ -375,6 +374,7 @@ ${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The win
     <div class="fx-ctas rv" style="--d:3"><a class="btn fx-btn" href="/contact/">${CTA} ${arr}</a></div>
   </div>
 </section>
+<script defer src="/assets/js/aurora.js?v=2"></script>
 `;
   return body;
 }
