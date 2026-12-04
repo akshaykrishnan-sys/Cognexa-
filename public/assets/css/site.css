@@ -4370,3 +4370,7 @@ body.tn main .chk{background:#fff}
 .vcs .vc-float,.vcs .vc-phone{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s}
 @media (max-width:900px){.vcs .vc-dev{min-height:420px}.vcs .vc-phone{top:4%;width:min(220px,60%)}.vcs .vc-float{top:16%;transform:translateX(-50%);width:min(340px,96%);min-height:190px}.vcs .vc-dots{top:calc(16% + 210px)}}
 .vcs .vc-body h3.vc-t{margin:0!important;font:600 clamp(26px,2.2vw,32px)/1.15 var(--sans)!important;letter-spacing:-.02em!important;color:#fff!important;font-family:var(--sans)!important}
+/* Dark glass pills: flat and even, no bevel rim (Atomik "Learn more") */
+.vcs .vc-cta,.ar2-pill,.sv-chip,.ab2-note .ab2-pill,.sv-note .ab2-pill{background:rgba(255,255,255,.1)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important}
+.vcs .vc-cta:hover,.ar2-pill:hover,.sv-chip:hover,.sv-note .ab2-pill:hover{background:rgba(255,255,255,.17)!important;transform:none}
+.vcs .vc-s .vc-body{overflow:visible!important}

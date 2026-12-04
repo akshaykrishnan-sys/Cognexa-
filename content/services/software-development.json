@@ -175,17 +175,6 @@
       "lever": "friction"
     }
   ],
-  "prices": [
-    {
-      "text": "$15k to $30k"
-    },
-    {
-      "text": "$60k to $250k"
-    },
-    {
-      "text": "$10k to $30k a month"
-    }
-  ],
   "faq": [
     {
       "question": "What is bespoke software development?",

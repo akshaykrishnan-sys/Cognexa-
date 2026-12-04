@@ -166,8 +166,7 @@ ${(() => { const real = ALL_CASES().filter(c => (c.services || []).includes(s.sl
   ${caseRow(real)}
 </div></section>` : ''; })()}
 <section class="sec-m bg-paper"><div class="wrap">
-  ${secHead('07&nbsp;&nbsp;/&nbsp;&nbsp;PRICING AND QUESTIONS', 'Know the range before the call')}
-  <div class="prices">${['SPRINT', 'PROJECT', 'RETAINER'].map((k, i) => `<div class="price rv${i === 1 ? ' feat' : ''}" style="--d:${i}"><p class="k">${k}</p><b>${esc(s.prices[i])}</b><p>${['Audit and roadmap in 2 to 3 weeks.', 'Build and launch in 2 to 4 months.', 'Ongoing work with monthly reviews.'][i]}</p></div>`).join('')}</div>
+  ${secHead('07&nbsp;&nbsp;/&nbsp;&nbsp;QUESTIONS', 'What clients ask before the call')}
   ${faq(s.faq)}
 </div></section>
 ${readingFor(`/services/${s.slug}/`).length ? relatedCards(readingFor(`/services/${s.slug}/`)) : ''}
@@ -231,10 +230,8 @@ export function serviceDetail(s, i) {
 </div></section>
 
 <section class="sec-m bg-paper3"><div class="wrap">
-  <div class="sech"><p class="secl rv c-muted">05&nbsp;&nbsp;/&nbsp;&nbsp;PRICING AND QUESTIONS</p><h2 class="h-sec-s rv" style="--d:1">Know the range before the call</h2></div>
-  <div class="prices">${['SPRINT', 'PROJECT', 'RETAINER'].map((k, j) => `<div class="price rv${j === 1 ? ' feat' : ''}" style="--d:${j}"><p class="k">${k}</p><b>${esc(s.prices[j])}</b><p>${['Audit and roadmap in 2 to 3 weeks.', 'Build and launch in 2 to 4 months.', 'Ongoing work with monthly reviews.'][j]}</p></div>`).join('')}</div>
+  <div class="sech"><p class="secl rv c-muted">05&nbsp;&nbsp;/&nbsp;&nbsp;QUESTIONS</p><h2 class="h-sec-s rv" style="--d:1">What clients ask before the call</h2></div>
   ${faq(s.faq)}
-  <p class="note" style="color:var(--muted-2)">Indicative ranges for ${esc(s.name)}. Scope and price are confirmed in writing after the fit call.</p>
 </div></section>
 
 <nav class="sd-pn bg-ink" aria-label="More ${esc(s.name)} services"><div class="wrap">

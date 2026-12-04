@@ -37,7 +37,6 @@ export const calmCta = (h, p, href = '/contact/', btn = CTA) => `<section class=
     <p class="mc rv" style="--d:3">${CTA_SUB}</p>
   </div></div></section>`;
 const methodStrip = (dark) => `<ol class="ms${dark ? ' on-dark' : ''}">${METHOD.map((m, i) => `<li class="rv" style="--d:${i}"><p class="hm-k">${m.k}</p><p class="ms-h">${esc(m.h)}</p><p class="ms-d">${esc(m.d)}</p></li>`).join('')}</ol>`;
-const PRICE_ROWS = [['Sprint', '$8k to $20k', 'Audit and roadmap in 2 to 3 weeks.'], ['Project', '$25k to $120k', 'Build and launch in 2 to 4 months.'], ['Retainer', '$6k to $20k a month', 'Ongoing work with monthly reviews.']];
 
 export function hub() {
   const chev = '<span aria-hidden="true">›</span>';
@@ -98,9 +97,7 @@ export function hub() {
 </div></section>`;
 
   const pricing = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
-  <div class="ab2-head"><div><p class="ab2-k rv">Pricing and questions</p><h2 class="ab2-h rv" style="--d:1">Know the range before the call.</h2></div><a class="ab2-pill rv" href="/contact/">${CTA}${chev}</a></div>
-  <div class="sv-prices">${[['Sprint', '$8k to $20k', 'Audit and roadmap in 2 to 3 weeks.'], ['Project', '$25k to $120k', 'Build and launch in 2 to 4 months.'], ['Retainer', '$6k to $20k a month', 'Ongoing work with monthly reviews.']].map(([k, b, p], i) => `<div class="sv-price${i === 1 ? ' feat' : ''} rv" style="--d:${i}"><p class="ab2-k">${k}</p><b>${b}</b><p>${p}</p></div>`).join('')}</div>
-  <p class="sv-pnote rv">Indicative ranges. Scope and price are confirmed in writing after the fit call.</p>
+  <div class="ab2-head"><div><p class="ab2-k rv">Questions</p><h2 class="ab2-h rv" style="--d:1">What clients ask before the call</h2></div><a class="ab2-pill rv" href="/contact/">${CTA}${chev}</a></div>
   <div class="ab2-faq sv-faq"><div class="faq">${[['How soon will we see movement?', 'Early signals show in 4 to 8 weeks. Compounding gains follow.'], ['Can you work with our team and tools?', 'Yes. We fit into your stack and reporting rhythm.'], ['What does scope look like?', 'One clear behaviour per phase, with outcomes agreed before we start.'], ['How do you handle security and privacy?', 'We sign an NDA before any data is shared and work within your security and privacy policies.']].map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${q}<i aria-hidden="true">+</i></summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div></div>
 </div></section>`;
 

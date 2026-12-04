@@ -175,17 +175,6 @@
       "lever": "friction"
     }
   ],
-  "prices": [
-    {
-      "text": "$10k to $25k"
-    },
-    {
-      "text": "$30k to $150k"
-    },
-    {
-      "text": "$8k to $20k a month"
-    }
-  ],
   "faq": [
     {
       "question": "What is corporate video production?",

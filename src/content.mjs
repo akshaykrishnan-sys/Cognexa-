@@ -28,7 +28,7 @@ export const TUPLES = {
 // plain string lists are stored as [{ text }] so the CMS can edit them as lists
 export const STRINGS = {
   industry: ['hero.tags'],
-  service: ['hero.tags', 'hero.path', 'steps', 'views', 'deliv', 'prices'],
+  service: ['hero.tags', 'hero.path', 'steps', 'views', 'deliv'],
   article: ['call', 'rel'],
 };
 

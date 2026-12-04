@@ -175,17 +175,6 @@
       "lever": "friction"
     }
   ],
-  "prices": [
-    {
-      "text": "$15k to $30k"
-    },
-    {
-      "text": "$40k to $120k"
-    },
-    {
-      "text": "$10k to $25k a month"
-    }
-  ],
   "faq": [
     {
       "question": "What does a behavioral science consultancy do?",

@@ -175,17 +175,6 @@
       "lever": "friction"
     }
   ],
-  "prices": [
-    {
-      "text": "$10k to $20k"
-    },
-    {
-      "text": "$40k to $150k"
-    },
-    {
-      "text": "$5k to $12k a month"
-    }
-  ],
   "faq": [
     {
       "question": "Which platforms does your web development agency build on?",

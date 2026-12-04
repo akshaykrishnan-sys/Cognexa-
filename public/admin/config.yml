@@ -190,7 +190,6 @@ collections:
           - { label: 'Result (only shown once approved)', name: number, widget: string, required: false }
           - { label: 'Measured by', name: measure, widget: string }
           - *lever
-      - { label: 'Indicative price ranges (3)', name: prices, widget: list, max: 3, summary: '{{fields.text}}', fields: [ { label: Range, name: text, widget: string, hint: 'e.g. $8k to $15k' } ] }
       - *faq
       - *closing
 

@@ -175,17 +175,6 @@
       "lever": "friction"
     }
   ],
-  "prices": [
-    {
-      "text": "$6k to $15k"
-    },
-    {
-      "text": "$15k to $80k"
-    },
-    {
-      "text": "$5k to $12k a month"
-    }
-  ],
   "faq": [
     {
       "question": "What is explainer video production?",
