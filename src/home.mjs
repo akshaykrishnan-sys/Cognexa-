@@ -263,7 +263,7 @@ function homeBody() {
   <script type="application/json" id="sc-data">${JSON.stringify(SC_DATA).replace(/</g, '\\u003c')}</script>
 </section>
 <script defer src="/assets/js/showcase.js?v=11"></script>
-<script defer src="/assets/js/showcase-lid.js?v=3"></script>
+<script defer src="/assets/js/showcase-lid.js?v=4"></script>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
 <section class="bf" aria-labelledby="bf-h" data-bf>

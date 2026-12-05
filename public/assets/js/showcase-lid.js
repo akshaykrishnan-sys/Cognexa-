@@ -1,10 +1,10 @@
 /* Work showcase: the MacBook lid opens as the section scrolls into place, the screen wakes, then the first folder invites a click.
-   Large screens: the section holds while the lid opens (progress follows scroll). Phones, tablets and reduced motion: the lid opens once when it comes into view. */
+   Every device: the section holds while the lid opens (progress follows scroll). Only very short windows fall back to opening once when it comes into view. */
 (() => {
   const sc = document.querySelector('.sc[data-sc]'); if (!sc) return;
   const scroll = sc.querySelector('.sc-scroll'), pin = sc.querySelector('.sc-pin'), head = sc.querySelector('.sc-head'), screen = sc.querySelector('.sc-screen'), note = sc.querySelector('.sc-note');
   if (!scroll || !pin || !screen) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false; /* the owner wants the lid to open on every device, whatever the motion setting */
   const clamp = v => Math.min(1, Math.max(0, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
 
@@ -31,7 +31,7 @@
   sc.addEventListener('pointerover', e => { if (e.target.closest('.sc-fold')) { sc.dataset.used = '1'; stopHint(); } });
   sc.addEventListener('focusin', e => { if (e.target.closest('.sc-fold')) { sc.dataset.used = '1'; stopHint(); } });
 
-  const wide = () => !reduce && innerWidth >= 1024 && innerHeight >= 620;
+  const wide = () => innerHeight >= 520;
   let mode = '', raf = 0, io = null;
   const onScroll = () => {
     if (raf) return;
