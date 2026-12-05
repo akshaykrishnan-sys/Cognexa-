@@ -28,13 +28,13 @@ function oHero({ crumb, h, pathNodes, legend = true, foot = 'SAME DECISION. DIFF
     <div class="opath io" style="--n:${pathNodes.length};--pw:${pw || (pathNodes.length > 5 ? '1204px' : '640px')}">
       <div class="track">${pathNodes.map((n, i) => `<div class="node${n.cls ? ' ' + n.cls : ''}" style="--i:${i}"><b>${esc(n.b)}</b>${n.s ? `<small>${esc(n.s)}</small>` : ''}</div>`).join('')}</div>
       <p class="foot">${foot}</p>
-      ${legend ? `<div class="legend"><span><i class="d"></i>DECISION OBSERVED</span><span><i class="l"></i>SIGNAL</span><span><i class="r"></i>CONTEXT SHAPES IT</span></div>` : ''}
+      ${legend ? `<div class="legend"><span><i class="d"></i>Decision observed</span><span><i class="l"></i>Signal</span><span><i class="r"></i>Context shapes it</span></div>` : ''}
     </div>
   </div>
 </section>`;
 }
 
-const tcase = (x) => String(x).split(' ').map((w, i) => /^[A-Z&/]{1,3}$/.test(w) ? w : i ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+const tcase = (x) => String(x) === String(x).toUpperCase() ? String(x).split(' ').map((w, i) => /^[A-Z&/]{1,3}$/.test(w) || /\d/.test(w) ? w : i ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase()).join(' ') : String(x);
 const secHead = (label, h, dark) => `<div class="sech"><p class="secl rv ${dark ? 'c-grey' : 'c-muted'}">${label}</p><h2 class="h-sec-s rv" style="--d:1">${esc(h)}</h2></div>`;
 
 function faq(items) {
@@ -251,7 +251,7 @@ export function industriesLanding() {
   const h = { img: '362:24', k: 'Every industry decides in its own way.', t1: 'Find where', t2: 'people pause.', s: 'Behavioural insights for five industries. We study how people decide, then remove what slows them.', cta: 'Bring us the brief', tags: ['Trust? evidence', 'Effort? next step', 'Risk? regret'] };
   const nodes = [['01 - NOTICE', 'what draws them in'], ['02 - WEIGH', 'what they compare'], ['03 - CHECK', 'what they verify'], ['04 - DOUBT', 'what stops them'], ['05 - ACT', 'what finally tips it']].map(([b, sub], i) => ({ b, s: sub, cls: i === 3 ? 'warn' : i === 4 ? 'end' : '' }));
   const cards = [['362:285', 'e-commerce', 'E-COMMERCE', 'Shoppers pause on trust.', 'Reviews, returns and delivery promises settle the sale. We find the doubt that stops the order.', 'E-commerce'],
-    ['362:292', 'b2b-saas', 'B2B AND SAAS', 'Buying committees choose safety.', 'Several people share one decision. We make the safe choice easy to defend.', 'B2B and SaaS'],
+    ['362:292', 'b2b-saas', 'B2B and SaaS', 'Buying committees choose safety.', 'Several people share one decision. We make the safe choice easy to defend.', 'B2B and SaaS'],
     ['362:299', 'healthcare', 'HEALTHCARE', 'Patients act when they feel sure.', 'Clear next steps and calm language bring people back to care.', 'Healthcare'],
     ['362:307', 'education', 'EDUCATION', 'Learners choose where they belong.', 'Belonging, effort and visible outcomes shape which programme feels right.', 'Education'],
     ['362:314', 'fintech', 'FINTECH', 'Money decisions carry regret.', 'Clarity, control and visible safeguards decide who signs up and who stays.', 'Fintech']];

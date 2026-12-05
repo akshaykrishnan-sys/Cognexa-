@@ -4552,3 +4552,9 @@ body:has(.bl-ah) .bg-paper{background:#fafafa}
 }
 .hx.hx2 .hx2-logos{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box;padding-left:calc((100vw - var(--max)) / 2 + var(--pad))!important;padding-right:calc((100vw - var(--max)) / 2 + var(--pad))!important}
 @media (max-height:800px) and (min-width:761px){.hx.hx2 .hx2-h{font-size:min(66px,8.6svh)!important}.hx.hx2 .hx2-sub{margin-top:14px!important}.hx.hx2 .hx2-ctas{margin-top:18px!important}.hx2-logos{padding-bottom:16px}.hx.hx2{padding-top:calc(var(--hh,88px) + 10px)!important}}
+/* industry hero decision path: stays inside the copy column, line ends at the last node */
+@media (min-width:1025px){.opath .track{max-width:min(var(--pw,640px),46%)!important}}
+.opath .track::before{right:calc(100% / var(--n,5) - 8px)!important}
+.opath .node small{font-size:13px!important;line-height:1.35!important;text-wrap:balance}
+/* service and industry heroes: the text column never runs under the photo */
+@media (min-width:1025px){.ohero .copy{max-width:calc(50% - 40px)!important}}
