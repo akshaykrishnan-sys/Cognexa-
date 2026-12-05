@@ -43,8 +43,8 @@
 
   /* ---------------- desktop scene ---------------- */
   const pin = root.querySelector('.sc-pin'), screen = root.querySelector('.sc-screen'), mac = root.querySelector('.sc-mac');
-  // wallpaper: a quiet dusk over the bay
-  root.querySelector('.sc-wall').innerHTML = `<img src="${u('/assets/img/sc-aurora-2000.webp')}" srcset="${u('/assets/img/sc-aurora-1200.webp')} 1200w, ${u('/assets/img/sc-aurora-2000.webp')} 2000w" sizes="(max-width: 900px) 100vw, 80vw" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+  // wallpaper: deep blue and violet curves
+  root.querySelector('.sc-wall').innerHTML = `<img src="${u('/assets/img/sc-wall-blue-2000.webp')}" srcset="${u('/assets/img/sc-wall-blue-1200.webp')} 1200w, ${u('/assets/img/sc-wall-blue-2000.webp')} 2000w" sizes="(max-width: 900px) 100vw, 80vw" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
   // menu bar
   const now = new Date(), days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const hh = now.getHours() % 12 || 12, mm = String(now.getMinutes()).padStart(2, '0');
@@ -93,9 +93,11 @@
 
   // three folders on the desktop. Hovering one makes its work pop up out of it; clicking opens it.
   const folders = root.querySelector('.sc-folders'), finder = root.querySelector('.sc-finder');
-  const fanOf = c => c.items.slice(0, 5);
+  /* the hover pop shows the three strongest pieces from each folder */
+  const PICK = { ads: [1, 2, 14], motion: [1, 3, 4], web: [0, 1, 3], cases: [0, 2, 4] };
+  const fanOf = c => (PICK[c.id] || [0, 1, 2]).map(i => c.items[i]).filter(Boolean).slice(0, 3);
   C.forEach((c, ci) => {
-    const fan = fanOf(c).map((it, k) => `<span class="sc-pk" style="--k:${k - 2}"><img data-src="${thumbOf(c, it)}" alt=""></span>`).join('');
+    const fan = fanOf(c).map((it, k) => `<span class="sc-pk sc-pk-${c.id}" style="--k:${k - 1}"><img data-src="${thumbOf(c, it)}" alt=""></span>`).join('');
     const b = el('button', 'sc-fold', `<span class="sc-ficon"><span class="b"></span><span class="sc-pop" aria-hidden="true">${fan}</span><span class="f"></span></span><span class="sc-fname">${c.short}</span><small>${c.items.length} items</small>`);
     b.type = 'button'; b.setAttribute('aria-label', `Open the ${c.short} folder, ${c.items.length} items`);
     b.addEventListener('click', () => { if (c.id === 'cases' && W.innerWidth < 820) { setTimeout(() => { location.href = '/case-studies/'; }, 120); return; } if (W.innerWidth < 820) openGal(ci, 0, b); else openFolder(ci, b); });
@@ -203,33 +205,27 @@
   stage.addEventListener('touchstart', e => { if (e.target.closest('.sc-bview,video')) return; tx = e.touches[0].clientX; }, { passive: true });
   stage.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
 
-  /* ---------------- music: a soft ambient loop, generated in the browser (no file, no licence) ---------------- */
+  /* ---------------- music: "Opalescent" by Eugenio Mininni (Mixkit Stock Music Free License), loaded only when it plays ---------------- */
   const np = root.querySelector('.sc-np');
-  let MX = null, playing = false, wantMusic = true, inView = false, seq = null;
-  const CH = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 66]]; // Cmaj7, Am7, Fmaj7, G
-  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  let au = null, playing = false, wantMusic = true, inView = false, fade = 0;
+  const VOL = 0.42;
+  const fadeTo = (v, ms, done) => {
+    cancelAnimationFrame(fade); const from = au.volume, t0 = performance.now();
+    const f = now => { const k = Math.min(1, (now - t0) / ms); au.volume = Math.min(1, Math.max(0, from + (v - from) * k)); if (k < 1) fade = requestAnimationFrame(f); else if (done) done(); };
+    fade = requestAnimationFrame(f);
+  };
   function musicStart() {
     try {
-      MX = MX || (() => { const ctx = AC || (AC = new (W.AudioContext || W.webkitAudioContext)()); const out = ctx.createGain(); out.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; const dl = ctx.createDelay(); dl.delayTime.value = 0.38; const fb = ctx.createGain(); fb.gain.value = 0.32; lp.connect(out); lp.connect(dl); dl.connect(fb).connect(dl); dl.connect(out); out.connect(ctx.destination); return { ctx, out, bus: lp }; })();
-      const { ctx, out, bus } = MX; if (ctx.state === 'suspended') ctx.resume();
-      out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(0.16, ctx.currentTime, 0.8);
-      if (!seq) {
-        let bar = 0;
-        const play = () => {
-          const t0 = ctx.currentTime + 0.05, ch = CH[bar % 4];
-          ch.forEach((m, i) => { const o = ctx.createOscillator(), gg = ctx.createGain(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = hz(m); gg.gain.setValueAtTime(0, t0); gg.gain.linearRampToValueAtTime(0.09, t0 + 1.2); gg.gain.linearRampToValueAtTime(0, t0 + 4.2); o.connect(gg).connect(bus); o.start(t0); o.stop(t0 + 4.3); });
-          [0, 2, 1, 3, 2, 1, 3, 2].forEach((n, s) => { const ts = t0 + s * 0.5, o = ctx.createOscillator(), gg = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz(ch[n] + 12); gg.gain.setValueAtTime(0, ts); gg.gain.linearRampToValueAtTime(0.07, ts + 0.02); gg.gain.exponentialRampToValueAtTime(0.0001, ts + 0.9); o.connect(gg).connect(bus); o.start(ts); o.stop(ts + 1); });
-          bar++;
-        };
-        play(); seq = setInterval(play, 4000);
-      }
+      if (!au) { au = new Audio(u('/assets/audio/opalescent.mp3')); au.loop = true; au.preload = 'auto'; au.volume = 0; }
+      const pr = au.play(); if (pr && pr.catch) pr.catch(() => { playing = false; np.classList.remove('on'); root.classList.remove('music-on'); musicDot(); });
+      fadeTo(VOL, 1800);
       playing = true; np.classList.add('on'); root.classList.add('music-on'); np.setAttribute('aria-label', 'Pause music'); musicDot();
     } catch (e) {}
   }
   function musicStop(user) {
     if (user) wantMusic = false;
-    if (MX) MX.out.gain.setTargetAtTime(0, MX.ctx.currentTime, 0.35);
-    clearInterval(seq); seq = null; playing = false; np.classList.remove('on'); root.classList.remove('music-on'); np.setAttribute('aria-label', 'Play music'); musicDot();
+    if (au) fadeTo(0, 600, () => au.pause());
+    playing = false; np.classList.remove('on'); root.classList.remove('music-on'); np.setAttribute('aria-label', 'Play music'); musicDot();
   }
   const musicToggle = () => { if (playing) musicStop(true); else { wantMusic = true; musicStart(); } };
   function musicDot() { const m = root.querySelector('.sc-dk[data-k="5"]'); if (m) m.classList.toggle('run', playing); }
@@ -237,7 +233,7 @@
   // browsers only allow sound after a tap or key press: start on the first one while the desktop is on screen
   let unlocked = false;
   const kick = () => { if (inView && wantMusic && !playing && unlocked) musicStart(); };
-  const unlock = () => { if (!unlocked) { unlocked = true; try { AC = AC || new (W.AudioContext || W.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} } kick(); };
+  const unlock = () => { if (!unlocked) unlocked = true; kick(); };
   ['pointerdown', 'keydown', 'touchend'].forEach(ev => D.addEventListener(ev, unlock, { passive: true }));
   if ('IntersectionObserver' in W) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; if (inView) { tickClock(); kick(); } else if (playing) musicStop(false); }), { threshold: .3 }).observe(root.querySelector('.sc-mac'));
 

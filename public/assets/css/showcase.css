@@ -405,3 +405,37 @@ body:has(.hx2) .sc[data-lid="scroll"] .sc-head{flex:none}
 body:has(.hx2) .sc[data-lid="scroll"] .sc-mac{width:min(980px,calc((100% - 48px) / 1.21),calc((100svh - var(--fold-top,106px) - 12svh - 250px) * 1.506))!important}
 @media (max-width:819px){.sc-fold.sc-nudge .sc-ficon::before{display:none}}
 .sc[data-lid] .sc-lid{opacity:min(1,calc(var(--open) * 25))}
+/* ===== Lid v2: eased scroll, boot screen, more room ===== */
+.sc[data-lid] .sc-lid{transform:rotateX(calc((1 - var(--open)) * -90deg)) translateZ(0)}
+.sc[data-lid] .sc-power{opacity:1;transition:opacity .7s ease;background:#000}
+.sc[data-lid].lid-open .sc-power{opacity:0}
+/* while closed or booting, only the black panel rotates: nothing heavy to repaint */
+.sc[data-lid]:not(.lid-open) .sc-screen>:not(.sc-power):not(.sc-notch){visibility:hidden;opacity:0}
+.sc[data-lid] .sc-screen>:not(.sc-power):not(.sc-notch){transition:opacity .6s ease .15s,visibility 0s}
+.sc[data-lid]:not(.lid-open) .sc-folders,.sc[data-lid]:not(.lid-open) .sc-dock{transform:none}
+.sc-boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5.2cqw;opacity:0;transition:opacity .35s ease}
+.sc-boot img{width:7.2cqw;height:7.2cqw;border-radius:1.4cqw;display:block}
+.sc-bar{display:block;width:16cqw;height:.42cqw;min-height:2px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.sc-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:#fff;transform:scaleX(0);transform-origin:left}
+.sc[data-lid].lid-boot .sc-boot{opacity:1}
+.sc[data-lid].lid-boot .sc-bar i{transition:transform 1.35s cubic-bezier(.45,.05,.3,1) .2s;transform:scaleX(1)}
+.sc[data-lid].lid-open .sc-boot{opacity:0}
+.sc.lid-anim{transition:none}
+/* breathing room between the heading and the MacBook */
+body:has(.hx2) .sc[data-lid="scroll"] .sc-mac{margin-top:clamp(28px,5svh,64px)!important;width:min(940px,calc((100% - 48px) / 1.21),calc((100svh - var(--fold-top,106px) - 12svh - 300px) * 1.506))!important}
+body:has(.hx2) .sc[data-lid="scroll"] .sc-head p{max-width:46ch;margin-left:auto;margin-right:auto}
+/* the menu bar clock never wraps */
+.sc-menu,.sc-menu *{white-space:nowrap}
+.sc-boot,.sc-bar i{will-change:opacity,transform}
+/* ===== Hover pop v2: three curated pieces, clean crop, gentle fan ===== */
+.sc-pk{width:7.4cqw!important;margin-left:-3.7cqw!important;aspect-ratio:4/5!important;border-radius:.6cqw!important;border:.2cqw solid #fff;box-sizing:border-box;background:#fff!important;top:15%!important;transform:translate(calc(var(--k) * .45cqw),16%) rotate(calc(var(--k) * 2deg)) scale(.72);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease!important;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.18)!important}
+.sc-pk:nth-child(2){z-index:2}
+.sc-pk img{object-fit:cover;object-position:50% 35%;border-radius:.4cqw}
+.sc-pk-web img{object-position:50% 0}
+.sc-fold:hover,.sc-fold:focus-visible{z-index:20}
+.sc-fold:hover .sc-pk,.sc-fold:focus-visible .sc-pk{transform:translate(calc(var(--k) * 5.6cqw),calc(-10.6cqw + max(var(--k),calc(var(--k) * -1)) * 1.1cqw)) rotate(calc(var(--k) * 6deg)) scale(1)!important;box-shadow:0 1.4cqw 3cqw -.8cqw rgba(0,0,0,.55),0 0 0 .5px rgba(0,0,0,.1)!important}
+.sc-fold:hover .sc-pk:nth-child(2),.sc-fold:focus-visible .sc-pk:nth-child(2){transform:translate(0,-12cqw) scale(1.04)!important}
+
+.sc-pk{opacity:0;transform:translate(0,4cqw) scale(.6)!important;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .28s ease,box-shadow .6s ease!important}
+.sc-fold:hover .sc-pk,.sc-fold:focus-visible .sc-pk{opacity:1}
+@media (hover:none){.sc-pk{opacity:0!important}}
