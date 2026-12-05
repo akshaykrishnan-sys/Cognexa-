@@ -432,8 +432,10 @@ export function notFound() {
 
 /* The AI adoption race: a story page told in three laps */
 export function aiRace() {
-  const plan = (p, t, d) => `<li class="ar2-card rv"><div class="ar2-lap" aria-hidden="true"><i style="--p:${p}%"></i></div><h3>${t}</h3><p>${d}</p></li>`;
-  const svc = (t, d, href, l) => `<li class="ar2-card ar2-svc rv"><h3>${t}</h3><p>${d}</p><a class="ar2-pill ar2-pill-d" href="${href}">${l}<span aria-hidden="true">›</span></a></li>`;
+  const step = (t, d) => `<li class="ar3-step"><h3>${t}</h3><p>${d}</p></li>`;
+  const row = (t, d, href, l) => `<li class="ar3-row rv"><h3>${t}</h3><p>${d}</p><a class="ar2-pill ar2-pill-d" href="${href}">${l}<span aria-hidden="true">›</span></a></li>`;
+  const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep') : '';
+  const rd = ['adoption-is-a-behaviour-problem', 'what-should-ai-speed-up', 'ai-scales-content-behaviour-creates-trust'].map(sl => ARTICLES.find(x => x.slug === sl)).filter(Boolean);
   const body = `<section class="hx hxc ar-hx" data-under aria-labelledby="ar-h1">
   <div class="hxc-bg" aria-hidden="true"><video poster="/assets/img/race/ai-race-hero.webp" autoplay muted loop playsinline preload="auto"><source src="/assets/video/race/ai-race-hero-960.mp4" type="video/mp4" media="(max-width: 760px)"><source src="/assets/video/race/ai-race-hero.mp4" type="video/mp4"></video></div>
   <div class="wrap hxc-in">
@@ -446,38 +448,44 @@ export function aiRace() {
 </section>
 
 ${raceLap(1, 'start', 'The grid', 'Lights out. Everyone starts together.', { full: true })}
-<section class="ar2"><div class="wrap ar2-split">
+<section class="ar2 ar3-ch"><div class="wrap ar3-split">
   <div><p class="ar2-k rv">The grid</p><h2 class="ar2-h rv" style="--d:1">The tools are the same for everyone.</h2></div>
-  <div class="ar2-glass ar2-copy rv" style="--d:2"><p>Your competitors have access to the same AI you do, often from the same vendor and on the same day. Buying it puts you on the grid. It does not move you forward.</p><p>What separates teams is adoption: how many people use it, for which tasks, and whether it changes a number the business cares about.</p></div>
+  <div class="ar3-copy rv" style="--d:2"><p>Your competitors have access to the same AI you do, often from the same vendor and on the same day. Buying it puts you on the grid. It does not move you forward.</p><p>What separates teams is adoption: how many people use it, for which tasks, and whether it changes a number the business cares about.</p></div>
 </div></section>
 
 ${raceLap(2, 'smoke', 'Wheelspin', 'Lots of noise. Very little traction.', { full: true })}
-<section class="ar2"><div class="wrap ar2-split">
+<section class="ar2 ar3-ch"><div class="wrap ar3-split">
   <div><p class="ar2-k rv">Wheelspin</p><h2 class="ar2-h rv" style="--d:1">Most AI programmes spin their wheels.</h2></div>
-  <div class="ar2-glass ar2-copy rv" style="--d:2"><p>Licences go unused after the first month. Pilots never leave the pilot. People try a tool once, feel slower, and go back to the old way.</p><p>This is rarely a technology problem. It is a behaviour problem: the first use takes too much effort, nobody trusts the output, the win is invisible, and nobody wants to be the person whose AI mistake gets noticed.</p></div>
+  <div class="ar3-copy rv" style="--d:2"><p>Licences go unused after the first month. Pilots never leave the pilot. People try a tool once, feel slower, and go back to the old way.</p><p>The technology is rarely what fails. The first use takes too much effort, nobody trusts the output, the win is invisible, and nobody wants to be the person whose AI mistake gets noticed.</p></div>
 </div></section>
 
 ${raceLap(3, 'front', 'The finish', 'Brake late. Land the decision.', { full: true })}
 <section class="ar2"><div class="wrap">
   <div class="ar2-head"><div><p class="ar2-k rv">Race plan</p><h2 class="ar2-h rv" style="--d:1">How we help you win the race</h2></div><a class="ar2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
-  <p class="ar2-sub rv">We use behavioural science to decide where AI should speed things up, then build the tools, workflows and content that make the new way the easy way.</p>
-  <ol class="ar2-grid">
-    ${plan(25, 'Find', 'We map where time, effort and decisions go today, and separate the work AI should speed up from the work where a person must stay in charge.')}
-    ${plan(50, 'Frame', 'We pick one behaviour to change first, such as weekly active use in one team or time saved on one task, and agree the baseline.')}
-    ${plan(75, 'Make', 'We design the first use to take seconds: the workflow, the tool, the prompts, the training film. We build the software when it needs building.')}
-    ${plan(100, 'Move', 'We measure adoption every week, remove the friction we find, and scale what works to the next team.')}
-  </ol>
+  <div class="ar3-feat rv"><img src="/assets/img/race/rc-start-1280.webp" alt="" loading="lazy" decoding="async"><div class="ar3-feat-in">
+    <div class="ar3-feat-l"><p class="ar3-tag">Behavioural science, applied to AI</p><p class="ar3-lede">We decide where AI should speed things up, then build the tools, workflows and content that make the new way the easy way.</p></div>
+    <ul class="ar3-steps">
+      ${step('Find', 'Where time, effort and decisions go today, and which work AI should speed up.')}
+      ${step('Frame', 'One behaviour to change first, such as weekly use in one team, with a baseline.')}
+      ${step('Make', 'A first use that takes seconds: the workflow, the tool, the prompts, the training film.')}
+      ${step('Move', 'Adoption measured every week, friction removed, and what works scaled to the next team.')}
+    </ul>
+  </div></div>
 </div></section>
 
 <section class="ar2"><div class="wrap">
   <div class="ar2-head"><div><p class="ar2-k rv">Pit crew</p><h2 class="ar2-h rv" style="--d:1">What we do for you</h2></div></div>
-  <ul class="ar2-grid">
-    ${svc('AI adoption audit', 'Where AI fits, where it does not, and what stops your people using it.', '/services/consulting/', 'Consulting')}
-    ${svc('Workflow and tool build', 'Internal tools, assistants and automations built around how your teams already work.', '/services/software-development/', 'Software development')}
-    ${svc('Enablement content', 'Short films, guides and launch campaigns that make the first use feel safe and worth it.', '/services/video-creation/', 'Video creation')}
-    ${svc('Adoption measurement', 'A weekly view of who uses what, and which numbers moved because of it.', '/contact/', 'Talk to us')}
+  <ul class="ar3-rows">
+    ${row('AI adoption audit', 'Where AI fits, where it does not, and what stops your people using it.', '/services/consulting/', 'Consulting')}
+    ${row('Workflow and tool build', 'Internal tools, assistants and automations built around how your teams already work.', '/services/software-development/', 'Software development')}
+    ${row('Enablement content', 'Short films, guides and launch campaigns that make the first use feel safe and worth it.', '/services/video-creation/', 'Video creation')}
+    ${row('Adoption measurement', 'A weekly view of who uses what, and which numbers moved because of it.', '/contact/', 'Talk to us')}
   </ul>
-  <div class="ar2-read rv"><p class="ar2-k">Further reading</p><div><a class="ar2-pill ar2-pill-d" href="/thinking/adoption-is-a-behaviour-problem/">Adoption is a behaviour problem<span aria-hidden="true">›</span></a><a class="ar2-pill ar2-pill-d" href="/thinking/what-should-ai-speed-up/">What should AI speed up?<span aria-hidden="true">›</span></a><a class="ar2-pill ar2-pill-d" href="/thinking/ai-scales-content-behaviour-creates-trust/">AI can scale content. Only behaviour creates trust.<span aria-hidden="true">›</span></a></div></div>
+</div></section>
+
+<section class="ar2 ar3-read"><div class="wrap">
+  <div class="ar2-head"><div><p class="ar2-k rv">Further reading</p><h2 class="ar2-h rv" style="--d:1">From our thinking</h2></div><a class="ar2-pill rv" href="/thinking/">All articles<span aria-hidden="true">›</span></a></div>
+  <div class="bl-grid ar3-cards">${rd.map(a => `<div class="bl-card"><article><a class="bl-a" href="/thinking/${a.slug}/"><div class="bl-im"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}" loading="lazy"></div><div class="bl-tx"><div class="bl-m"><span>${esc(a.topic)}</span><i aria-hidden="true"></i><time datetime="${a.date}">${fmt(a.date)}</time><i aria-hidden="true"></i><span>${a.read} min read</span></div><h3 class="bl-t">${esc(a.title)}</h3><p class="bl-p">${esc(a.lede)}</p></div></a></article><span class="vl" aria-hidden="true"></span></div>`).join('')}</div>
 </div></section>
 
 <section class="ar2 ar2-end"><div class="ar2-flag" aria-hidden="true"></div><div class="wrap">
