@@ -17,8 +17,10 @@ const CL = readJSON('settings/clients.json');
 const clients = CL.logos.filter(l => !['Challenger Gold', 'HotCar'].includes(l.name)).map(l => [l.logo, l.name, l.context]);
 const PT = CL.partner;
 // logo grid: case-study clients first, then everyone else; Longeny has no logo file, so it is set as a wordmark
+const HERO_PICK = ['kate spade new york', 'tvs', 'saint-gobain', 'pelican', 'case-mate', 'gmr'];
 const LG_CS = { 'TVS': 'tvs-hlx', 'OptioRx': 'optiorx', 'BraveLabs': 'bravelabs' };
 const LG = (() => { const cs = [...clients.filter(c => LG_CS[c[1]]).map(c => [c[0], c[1], LG_CS[c[1]]]), [null, 'Longeny', 'longeny']], rest = clients.filter(c => !LG_CS[c[1]]).map(c => [c[0], c[1], '']), out = [...rest], at = [1, 9, 14, 22]; cs.forEach((c, i) => out.splice(Math.min(at[i], out.length), 0, c)); return out; })();
+const HERO_LG = HERO_PICK.map(k => clients.find(c => String(c[1]).toLowerCase().replace(/\s+/g, ' ') === k)).filter(c => c && c[0]);
 const logoBox = id => { const [w, h] = dims(id) || [3, 1], ar = w / h; let lw = Math.sqrt(5200 * ar), lh = lw / ar; if (lw > 150) { lw = 150; lh = lw / ar; } if (lh > 54) { lh = 54; lw = lh * ar; } return [Math.round(lw), Math.round(lh)]; };
 const HW = ['tvs-hlx', 'optiorx', 'longeny'].map(k => collection('cases').find(c => c.slug === k)).filter(Boolean);
 // every logo gets the same optical area, whatever its shape
@@ -93,13 +95,15 @@ function homeBody() {
 <div class="sh is-under" data-sh data-tone="dark">
 <div class="sh-stage">
 <section class="hx hxc hx2" aria-labelledby="h1">
-  <div class="hxc-bg" aria-hidden="true"><canvas class="aur-hero" data-aurora-hero aria-hidden="true"></canvas><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
+  <div class="hxc-bg" aria-hidden="true"><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
   <div class="wrap hxc-in hx2-in">
     <p class="hx2-k">Behavioural science consultancy</p>
     <h1 id="h1" class="hx2-h">We find out why customers hesitate. <span class="hx2-fix">Then we fix it.</span></h1>
     <p class="hx2-sub">Research, strategy, design and build in one team.</p>
     <div class="hx2-ctas"><a class="btn hx2-cta" href="/contact/">${CTA} ${arr}</a><a class="hx2-chk" href="/check/">Take the 2-minute hesitation check<span class="hx2-chev" aria-hidden="true">›</span></a></div>
     <p class="hx2-proof">600+ clients since 2020 <span aria-hidden="true">·</span> London and Bangalore</p>
+  </div>
+  <div class="wrap hx2-logos" aria-label="Some of the brands we have worked with"><p class="hx2-lk">Trusted by</p><ul>${HERO_LG.map(([id, n]) => `<li><img src="${img(id)}" alt="${esc(n)}" style="--w:${logoBox(id)[0]}px;--h:${logoBox(id)[1]}px" loading="eager" decoding="async"></li>`).join('')}</ul>
   </div>
 </section>
 </div>
@@ -382,7 +386,6 @@ ${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The win
 </section>
 <div class="rails" aria-hidden="true"></div>
 <script defer src="/assets/js/aurora.js?v=2"></script>
-<script defer src="/assets/js/aurora-hero.js?v=5"></script>
 `;
   return body;
 }
