@@ -373,3 +373,35 @@
 .sc-lid::before{inset:0!important;padding:.45%!important;background:linear-gradient(180deg,#3a3b3f 0%,#2a2b2e 50%,#232427 100%)!important;box-shadow:none!important}
 .sc-lid::after{inset:auto 0 0 0!important;height:3.2%!important;border-radius:0 0 inherit inherit!important;background:linear-gradient(180deg,#000 0%,#000 22%,#141416 26%,#0b0b0c 70%,#030303 100%)!important;box-shadow:none!important;z-index:0!important}
 @media (max-width:760px){.sc-lid::before{padding:.6%!important}}
+/* ===== Lid opens on scroll ===== */
+@property --open{syntax:'<number>';inherits:true;initial-value:1}
+@property --wake{syntax:'<number>';inherits:true;initial-value:1}
+.sc[data-lid] .sc-mac{perspective:4200px;perspective-origin:50% 100%}
+.sc[data-lid] .sc-lid{transform-origin:50% 100%;transform:rotateX(calc((1 - var(--open)) * var(--lid-dir,-89deg)));backface-visibility:hidden;will-change:transform}
+.sc-power{position:absolute;inset:0;z-index:40;pointer-events:none;background:#000;opacity:calc(1 - var(--wake,1))}
+.sc[data-lid] .sc-folders,.sc[data-lid] .sc-dock,.sc[data-lid] .sc-menu{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.sc[data-lid]:not(.lid-open) .sc-folders{opacity:0;transform:translateY(10px)}
+.sc[data-lid]:not(.lid-open) .sc-dock{opacity:0;transform:translateY(14px)}
+.sc[data-lid].lid-open .sc-fold{animation:scFoldIn .6s cubic-bezier(.2,.7,.2,1) both}
+.sc[data-lid].lid-open .sc-fold:nth-child(2){animation-delay:.08s}
+.sc[data-lid].lid-open .sc-fold:nth-child(3){animation-delay:.16s}
+.sc[data-lid].lid-open .sc-fold:nth-child(4){animation-delay:.24s}
+@keyframes scFoldIn{from{opacity:0}to{opacity:1}}
+.sc-note{transition:opacity .3s ease}
+/* phones and tablets: open once on view */
+.sc.lid-anim{transition:--open 1.5s cubic-bezier(.22,.8,.2,1),--wake 1s ease .9s}
+/* large screens: hold the section while the lid opens */
+body:has(.hx2) .sc[data-lid="scroll"]{padding:0!important;min-height:0!important;display:block!important}
+body:has(.hx2) .sc[data-lid="scroll"] .sc-scroll{height:190svh!important}
+body:has(.hx2) .sc[data-lid="scroll"] .sc-pin{position:sticky!important;top:0!important;height:100svh!important;overflow:hidden!important;display:flex!important;flex-direction:column;justify-content:center;box-sizing:border-box;padding:var(--fold-top,106px) 0 2svh!important}
+body:has(.hx2) .sc[data-lid="scroll"] .sc-head{flex:none}
+/* first-folder nudge */
+.sc-fold.sc-nudge .sc-ficon{position:relative}
+.sc-fold.sc-nudge .sc-ficon::after{content:"";position:absolute;inset:-14% -10%;border-radius:22%;border:1.5px solid rgba(255,255,255,.75);animation:scHint 1.6s ease-out 3;pointer-events:none}
+.sc-fold.sc-nudge .sc-ficon::before{content:"Click to open";position:absolute;left:50%;top:calc(100% + 5.2cqw);transform:translate(-50%,0);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:#111;font:500 11px/1 "Inter Tight",system-ui,sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:scChip .4s ease both;pointer-events:none;z-index:5}
+@keyframes scHint{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+@keyframes scChip{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.sc-fold.sc-nudge .sc-ficon::after{animation:none;opacity:.6}.sc[data-lid].lid-open .sc-fold{animation:none}}
+body:has(.hx2) .sc[data-lid="scroll"] .sc-mac{width:min(980px,calc((100% - 48px) / 1.21),calc((100svh - var(--fold-top,106px) - 12svh - 250px) * 1.506))!important}
+@media (max-width:819px){.sc-fold.sc-nudge .sc-ficon::before{display:none}}
+.sc[data-lid] .sc-lid{opacity:min(1,calc(var(--open) * 25))}
