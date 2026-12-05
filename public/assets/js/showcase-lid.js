@@ -30,18 +30,19 @@
   ['pointerover', 'focusin'].forEach(ev => sc.addEventListener(ev, e => { if (e.target.closest('.sc-fold')) { sc.dataset.used = '1'; stopNudge(); } }));
 
   /* eased follow: the lid chases the scroll position, so trackpads, wheels and touch all look smooth */
-  let target = 0, cur = 0, raf = 0;
+  let target = 0, cur = 0, raf = 0, last = 0;
   const apply = () => {
     sc.style.setProperty('--open', ease(cur).toFixed(4));
     if (cur >= 0.995 && target >= 0.995) { if (state !== 'open') setState('boot'); }
     else if (cur < 0.9) setState('closed');
   };
-  const loop = () => {
+  const loop = now => {
     raf = 0;
-    const d = target - cur;
-    cur = Math.abs(d) < 0.0008 ? target : cur + d * 0.14;
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60; last = now;
+    const d = target - cur, k = 1 - Math.exp(-dt / 0.11);
+    cur = Math.abs(d) < 0.0008 ? target : cur + d * k;
     apply();
-    if (cur !== target) raf = requestAnimationFrame(loop);
+    if (cur !== target) raf = requestAnimationFrame(loop); else last = 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
   const read = () => {
