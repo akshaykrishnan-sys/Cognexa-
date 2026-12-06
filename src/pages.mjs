@@ -229,14 +229,9 @@ export function about() {
 </div></section>
 
 <section class="ab2 ab2-light ab2-pv" aria-labelledby="ab2-ph"><div class="wrap">
-  <div class="ab4-card rv">
-    <div class="ab4-cl"><p class="ab4-tag">Founder perspective</p><h2 id="ab2-ph" class="ab4-h">On AI and human behaviour</h2>
-      <blockquote class="ab4-q"><p>“If anything, those questions become more important when technology moves faster than behaviour.”</p><cite>Hari Bala Krishnan P, co-founder</cite></blockquote>
-      <blockquote class="ab4-q ab4-q2"><p>“Brands love telling their story. Customers love skipping it. My job is to make the skip button feel lonely.”</p><cite>Akshay Krishnan, co-founder</cite></blockquote>
-      <p class="ab4-p">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p>
-      <a class="ab4-btn" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
-    <div class="ab4-cm"><img src="${img('238:41')}" alt="Hari Bala Krishnan P" loading="lazy"></div>
-  </div>
+  <div class="ab2-head"><div><p class="ab2-k rv">Founder perspective</p><h2 id="ab2-ph" class="ab4-h rv" style="--d:1">On AI and human behaviour</h2><p class="ab4-p rv" style="--d:2">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p></div><a class="ab2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
+  <div class="ab5-qs">${[['238:41', 'Hari Bala Krishnan P', 'Co-founder, behavioural strategy', '“If anything, those questions become more important when technology moves faster than behaviour.”'],
+    ['238:54', 'Akshay Krishnan', 'Co-founder, narrative and growth', '“AI did not make content mediocre. It made mediocre cheap. Brand intelligence that overlooks behaviour is not intelligence, just faster guessing.”']].map(([im, n, r, q], i) => `<figure class="ab5-q rv" style="--d:${i}"><div class="ab5-ph"><img src="${img(im)}" alt="${esc(n)}" loading="lazy"></div><blockquote><p>${q}</p></blockquote><figcaption><b>${esc(n)}</b><span>${esc(r)}</span></figcaption></figure>`).join('')}</div>
 </div></section>
 
 ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="cl-h" class="rv" style="--d:1">Brands we have worked with.</h2>')}
