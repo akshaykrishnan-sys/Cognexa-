@@ -213,23 +213,30 @@ export function about() {
 
 <section class="ab2 ab2-light" id="founders" aria-labelledby="ab2-fh"><div class="wrap">
   <div class="ab2-head"><div><p class="ab2-k rv">The founders</p><h2 id="ab2-fh" class="ab2-h rv" style="--d:1">A psychologist, a storyteller<br>and an engineer.</h2></div><a class="ab2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
-  <div class="ab2-fg">
+  <div class="ab3-fg">
     ${[['238:41', 'Hari Bala Krishnan P', 'Behavioural strategy and experience', 'Psychologist and behavioural strategist. Behaviour-led work for brands across Europe and the United States.', 'https://www.linkedin.com/in/haricv/'],
        ['238:54', 'Akshay Krishnan', 'Narrative, content and growth', 'Brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
-       ['238:67', 'Hari Krishnan', 'Technology and digital systems', 'Web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, r, p, li], i) => `<article class="ab2-fc rv" style="--d:${i}"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"><div class="ab2-glass"><h3>${esc(n)}</h3><p class="ab2-role">${esc(r)}</p><p class="ab2-bio">${esc(p)}</p>${li ? `<a class="ab2-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">LinkedIn<span aria-hidden="true">›</span></a>` : `<span class="ab2-li is-ph" aria-hidden="true">LinkedIn<span>›</span></span>`}</div></article>`).join('')}
+       ['238:67', 'Hari Krishnan', 'Technology and digital systems', 'Web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, r, p, li], i) => `<article class="ab3-fc rv" style="--d:${i}"><div class="ab3-ph"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"></div><div class="ab3-ft"><p class="ab3-role">${esc(r)}</p><h3 class="ab3-n">${esc(n)}</h3><p class="ab3-bio">${esc(p)}</p>${li ? `<a class="ab3-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">LinkedIn<span aria-hidden="true">›</span></a>` : `<span class="ab3-li is-ph" aria-hidden="true">LinkedIn<span>›</span></span>`}</div></article>`).join('')}
   </div>
   ${videoBlock(SETTINGS.foundersVideo, { label: 'Meet the founders' })}
 </div></section>
 
 <section class="ab2 ab2-light ab2-brief" aria-labelledby="ab-bh"><div class="wrap">
-  <div class="ab2-head"><div><p class="ab2-k rv">What we hear</p><h2 id="ab-bh" class="ab2-h rv" style="--d:1">The request is rarely<br>the real problem.</h2></div><a class="ab2-pill rv" href="/services/">See what we do<span aria-hidden="true">›</span></a></div>
-  <div class="ab2-bg">${[['“We need more leads.”', 'Often a trust problem.'], ['“We need a better digital experience.”', 'Often a clarity problem.'], ['“We need AI automation.”', 'Often an adoption problem.']].map(([q, r], i) => `<div class="ab2-bc rv" style="--d:${i}"><p class="ab2-bq">${q}</p><p class="ab2-ba">${r}</p></div>`).join('')}</div>
+  <div class="ab4-panel rv">
+    <div class="ab4-pl"><p class="ab4-tag">What we hear</p><h2 id="ab-bh" class="ab4-h">The request is rarely the real problem.</h2><p class="ab4-p">Most briefs name a symptom. We study the behaviour behind it first, then decide what to make.</p><a class="ab2-pill ab2-pill-d" href="/services/">See what we do<span aria-hidden="true">›</span></a></div>
+    <dl class="ab4-grid">${[['“We need more leads.”', 'Often a trust problem.'], ['“We need a better digital experience.”', 'Often a clarity problem.'], ['“We need AI automation.”', 'Often an adoption problem.'], ['Then', 'One team researches, designs and builds the fix.']].map(([q, r]) => `<div><dt>${q}</dt><dd>${r}</dd></div>`).join('')}</dl>
+  </div>
 </div></section>
 
 <section class="ab2 ab2-light ab2-pv" aria-labelledby="ab2-ph"><div class="wrap">
-  <div class="ab2-quote rv"><p class="ab2-k">Founder perspective</p><h2 id="ab2-ph" class="ab2-qh">On AI and human behaviour</h2>
-  <blockquote><p>“If anything, those questions become more important when technology moves faster than behaviour.”</p><cite>Hari Bala Krishnan P, co-founder</cite></blockquote>
-  <p class="ab2-qn">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p></div>
+  <div class="ab4-card rv">
+    <div class="ab4-cl"><p class="ab4-tag">Founder perspective</p><h2 id="ab2-ph" class="ab4-h">On AI and human behaviour</h2>
+      <blockquote class="ab4-q"><p>“If anything, those questions become more important when technology moves faster than behaviour.”</p><cite>Hari Bala Krishnan P, co-founder</cite></blockquote>
+      <blockquote class="ab4-q ab4-q2"><p>“Brands love telling their story. Customers love skipping it. My job is to make the skip button feel lonely.”</p><cite>Akshay Krishnan, co-founder</cite></blockquote>
+      <p class="ab4-p">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p>
+      <a class="ab4-btn" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
+    <div class="ab4-cm"><img src="${img('238:41')}" alt="Hari Bala Krishnan P" loading="lazy"></div>
+  </div>
 </div></section>
 
 ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="cl-h" class="rv" style="--d:1">Brands we have worked with.</h2>')}
@@ -247,7 +254,7 @@ ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="c
   <p class="ab2-k rv">Questions</p><h2 id="abfaq-h" class="ab2-h rv" style="--d:1">Cognexa, in plain answers</h2>
   <div class="faq">${ABOUT_FAQ.map(([q, a], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(a)}</p></div></details>`).join('')}</div>
 </div></section>
-<section class="ab2 ab2-ct" id="contact"><div class="wrap">
+<section class="ab2 ab2-ct" id="contact"><div class="wrap"><div class="ab4-ww">
   <h2 class="ab2-ch rv">Tell us what you are trying to change.</h2>
   <p class="ab2-cs rv">A founder reads every message and replies within one working day.</p>
   <form class="aform rv" name="about-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
@@ -259,6 +266,7 @@ ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="c
     <button class="btn ab2-send" type="submit">Send my brief ${arr}</button>
   </form>
   <div class="form-ok" role="status">Thank you. We have your note and will be in touch within one working day.</div>
+  </div>
   <div class="offices rv"><div><small>London, UK</small><span class="addr">128 City Road, London EC1V 2NX</span><a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></div><div><small>Bangalore, India</small><a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></div><div><small>Online</small><a href="/contact/">cognexadigital.com</a></div></div>
 </div></section>
 <div class="rails" aria-hidden="true"></div>`;
