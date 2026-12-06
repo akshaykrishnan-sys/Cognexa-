@@ -54,7 +54,7 @@ function withHead(html) {
     /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">Speak with our Head of Behavioural Growth today.</span></span>`));
 }
 function markBehave(html) {
-  return html.replace(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => /class="(?:bl|ab3|ab4)-/.test(attrs) ? m :
+  return html.replace(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => /class="(?:bl|ab3|ab4|sv5)-/.test(attrs) ? m :
     `<${tag}${attrs}>` + inner.replace(/(^|>)([^<]*)/g, (x, gt, text) =>
       gt + text.replace(/\b(behav(?:e|es|ed|ing|iour|iours|ioural|ior|iors|ioral)?)\b(?!-)([.,!?;:]?)/gi, '<span class="sig-w"><span class="sig">$1</span>$2</span>')) + `</${tag}>`);
 }

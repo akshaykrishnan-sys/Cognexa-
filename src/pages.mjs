@@ -49,51 +49,45 @@ export function hub() {
     <h1 id="hh"><span class="sv-h1a">The service comes second.</span> <span class="sv-h1b">We start with the behaviour.</span></h1>
     <p class="sv-sub">Strategy, design, technology and film, each shaped by how people actually decide.</p>
     <div class="ar2-ctas"><a class="btn hxc-cta" href="/contact/">${CTA} ${arr}</a><a class="ar2-chk" href="/services/behavioural-diagnosis/">Start with a Behavioural Diagnosis${chev}</a></div>
-    <nav class="sv-jump" aria-label="Our services">${ALL.map(([sl, , n]) => `<a class="sv-chip" href="/services/${sl}/">${n}</a>`).join('')}</nav>
   </div>
 </section>`;
 
   const framing = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
-  <div class="ab2-head"><div><p class="ab2-k rv">Start from your problem</p><h2 class="ab2-h rv" style="--d:1">We diagnose the behaviour first,<br>then choose the service.</h2></div><a class="ab2-pill rv" href="/check/">Take the 2-minute check${chev}</a></div>
-  <div class="sv-probs">${[['People arrive but do not buy or sign up', 'ux-design', 'Web Design and UX'], ['Ad spend rises, results do not', 'paid-media', 'Paid Media'], ['Nobody is sure what to fix first', 'consulting', 'Consulting'], ['A new tool or system is not being adopted', 'software-development', 'Software Development'], ['People do not understand or remember us', 'video-creation', 'Video Creation']].map(([t, sl, n], i) => `<a class="sv-prob rv" style="--d:${i}" href="/services/${sl}/"><span class="sv-pt">${t}</span><span class="sv-ps">${n}${chev}</span></a>`).join('')}</div>
+  <div class="ab2-head"><div><p class="ab2-k rv">Start from your problem</p><h2 class="sv5-x ab2-h rv" style="--d:1">We diagnose the behaviour first,<br>then choose the service.</h2></div><a class="ab2-pill rv" href="/check/">Take the 2-minute check${chev}</a></div>
+  <ul class="sv5-rows">${[['People arrive but do not buy or sign up', 'ux-design', 'Web Design and UX'], ['Ad spend rises, results do not', 'paid-media', 'Paid Media'], ['Nobody is sure what to fix first', 'consulting', 'Consulting'], ['A new tool or system is not being adopted', 'software-development', 'Software Development'], ['People do not understand or remember us', 'video-creation', 'Video Creation']].map(([t, sl, n], i) => `<li class="rv" style="--d:${i}"><a class="sv5-row" href="/services/${sl}/"><span class="sv5-t">${t}</span><span class="sv5-n">${n}${chev}</span></a></li>`).join('')}</ul></div>
 </div></section>`;
 
   const systems = DISC.map(S => `<section class="ab2 ab2-light sv-sec" id="${S.sys}" style="scroll-margin-top:80px"><div class="wrap">
   <div class="ab2-head"><div><p class="ab2-k rv">${SYSN[S.sys]}</p><h2 class="ab2-h rv" style="--d:1">${esc(S.title)}</h2></div></div>
-  <div class="sv-grid">${S.items.map(([slug, im, n, d, q, tags], i) => `<article class="sv-card rv" style="--d:${i}">
-    <img src="${img(im)}" alt="" loading="lazy">
-    <div class="ab2-glass sv-glass"><h3>${esc(n)}</h3><p class="sv-d">${esc(d)}</p><p class="sv-q"><span>We also ask</span>${esc(q)}</p><div class="sv-tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div><a class="ab2-li sv-go" href="/services/${slug}/">Explore ${esc(n)}${chev}</a></div></article>`).join('')}
-    ${S.sys === 'transformation' ? `<aside class="sv-note rv" style="--d:2"><p class="ab2-k">One layer, every service</p><p class="sv-nt">Behavioural science runs across all three as an additional way of seeing the problem.</p><a class="ab2-pill" href="/services/behavioural-diagnosis/">Behavioural Diagnosis${chev}</a></aside>` : ''}
+  <div class="sv5-grid">${S.items.map(([slug, im, n, d], i) => `<a class="sv5-card rv" style="--d:${i}" href="/services/${slug}/"><img src="${img(im)}" alt="" loading="lazy"><span class="sv5-ct"><span class="sv5-h">${esc(n)}</span><span class="sv5-d">${esc(d)}</span><span class="sv5-go">Explore${chev}</span></span></a>`).join('')}
+    ${S.sys === 'transformation' ? `<aside class="sv5-note rv" style="--d:2"><span class="sv5-nk">One layer, every service</span><span class="sv5-nt">Behavioural science runs across all three as an additional way of seeing the problem.</span><a class="sv5-pill" href="/services/behavioural-diagnosis/">Behavioural Diagnosis${chev}</a></aside>` : ''}
   </div>
 </div></section>`).join('\n');
 
   const fq = [['140:46', 'Signal', 'What changed, or isn’t changing?'], ['140:58', 'System', 'Where is it happening?'], ['140:70', 'Behaviour', 'What are people actually doing?'], ['140:83', 'Context', 'What is shaping that behaviour?'], ['140:102', 'Evidence', 'What supports the hypothesis?']];
-  const questions = `<section class="ar2 sv-dark" id="questions"><div class="wrap">
-  <div class="ar2-head"><div><p class="ar2-k rv">Different services</p><h2 class="ar2-h rv" style="--d:1">The same first questions.</h2></div></div>
-  <ol class="sv-fq">${fq.map(([im, k, h], i) => `<li class="ar2-card sv-fqc rv" style="--d:${i}"><div class="ar2-lap" aria-hidden="true"><i style="--p:${(i + 1) * 20}%"></i></div><span class="sv-fqi"><img src="${img(im)}" alt="" loading="lazy"></span><p class="sv-fqk">${k}</p><h3>${esc(h)}</h3></li>`).join('')}</ol>
+  const questions = `<section class="ab2 ab2-light sv-sec" id="questions"><div class="wrap">
+  <div class="sv5-dark rv"><div class="sv5-dl"><p class="sv5-k">Different services</p><h2 class="sv5-dh">The same first questions.</h2><p class="sv5-dp">Whatever the brief, we start with these five before we recommend anything.</p></div>
+  <ol class="sv5-qg">${fq.map(([, k, h]) => `<li><span>${k}</span><b>${esc(h)}</b></li>`).join('')}<li class="sv5-qx"><span>Then</span><b>The service that fits.</b></li></ol></div>
 </div></section>`;
 
   const short = ['Digital Marketing', 'Paid Media', 'Video', 'Web Design and UX', 'Web Development', 'Corporate Films', 'Consulting', 'Software'];
   const rows = [['One service', [4]], ['Three services', [1, 2, 6]], ['After the diagnosis', []]];
-  const scale = `<section class="ar2 sv-dark"><div class="wrap ar2-split">
-  <div><p class="ar2-k rv">Scope</p><h2 class="ar2-h rv" style="--d:1">We will tell you whether your brief needs one service or three.</h2></div>
-  <div class="ar2-glass sv-scope rv" style="--d:2" aria-label="Scope: one service, three services, or decided after the diagnosis">
-    ${rows.map(([l, on], r) => `<div class="sv-srow"><p class="sv-sl">${l}</p><div>${short.map((n, i) => `<span class="sv-sp${on.includes(i + 1) ? ' on' : ''}${r === 2 ? ' q' : ''}">${r === 2 ? '?' : n}</span>`).join('')}</div></div>`).join('')}
-  </div>
+  const scale = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
+  <div class="sv5-dark rv"><div class="sv5-dl"><p class="sv5-k">Scope</p><h2 class="sv5-dh">We will tell you whether your brief needs one service or three.</h2><p class="sv5-dp">Some briefs need one fix. Others touch several steps before a decision. The diagnosis decides.</p></div>
+  <div class="sv5-scope" aria-label="Scope: one service, three services, or decided after the diagnosis">
+    ${rows.map(([l, on], r) => `<div class="sv5-sr"><span class="sv5-sl">${l}</span><div>${short.map((n, i) => `<span class="sv5-sp${on.includes(i + 1) ? ' on' : ''}${r === 2 ? ' q' : ''}">${r === 2 ? '?' : n}</span>`).join('')}</div></div>`).join('')}
+  </div></div>
 </div></section>`;
 
   const angles = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
   <div class="ab2-head"><div><p class="ab2-k rv">Behavioural angles</p><h2 class="ab2-h rv" style="--d:1">Two ways to read the same problem.</h2></div></div>
-  <div class="sv-ang">${[['273:40', 'The data view', 'What the numbers show.', ['Where people hesitate, drop off or come back.', 'Which step carries the most friction.', 'What the behaviour says.']], ['273:54', 'The brand view', 'What the brand signals.', ['How it looks, sounds and feels at the moment of choice.', 'Whether trust is built or lost on the page.', 'What the message promises against what the page delivers.']]].map(([im, h, sb, li], i) => `<article class="sv-card sv-angc rv" style="--d:${i}"><img src="${img(im)}" alt="" loading="lazy"><div class="ab2-glass sv-glass"><h3>${h}</h3><p class="sv-d">${sb}</p><ul class="sv-ul">${li.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('')}</div>
+  <div class="sv5-ang">${[['273:40', 'The data view', 'What the numbers show.', ['Where people hesitate, drop off or come back.', 'Which step carries the most friction.', 'What the behaviour says.']], ['273:54', 'The brand view', 'What the brand signals.', ['How it looks, sounds and feels at the moment of choice.', 'Whether trust is built or lost on the page.', 'What the message promises against what the page delivers.']]].map(([im, h, sb, li], i) => `<article class="sv5-ac rv" style="--d:${i}"><div class="sv5-ai"><img src="${img(im)}" alt="" loading="lazy"></div><div class="sv5-at"><p class="sv5-ak">${sb}</p><h3 class="sv5-ah">${h}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div></article>`).join('')}</div>
   <p class="sv-close rv">We read both before we recommend anything.</p>
 </div></section>`;
 
-  const cases = `<section class="ar2 sv-dark" id="cases"><div class="wrap">
-  <div class="ar2-head"><div><p class="ar2-k rv">Deliverables</p><h2 class="ar2-h rv" style="--d:1">What you receive and how it is measured</h2></div><a class="ar2-pill rv" href="/case-studies/">See our work${chev}</a></div>
-  <div class="ar2-split sv-dv">
-    <ul class="sv-dl rv">${['Behavioural audit', 'Decision and friction map', 'Prioritised roadmap', 'Messaging and page structure', 'Design system and prototypes', 'Build and quality assurance', 'Campaign and media plan', 'Measurement dashboard'].map(t => `<li class="ar2-glass">${t}</li>`).join('')}</ul>
-    <div class="ar2-glass ar2-copy rv" style="--d:1"><p class="ar2-k">How it is measured</p><p>One behaviour and its baseline are agreed before work starts, so you can see what moved.</p></div>
-  </div>
+  const cases = `<section class="ab2 ab2-light sv-sec" id="cases"><div class="wrap">
+  <div class="sv5-dark rv"><div class="sv5-dl"><p class="sv5-k">Deliverables</p><h2 class="sv5-dh">What you receive and how it is measured</h2><p class="sv5-dp">One behaviour and its baseline are agreed before work starts, so you can see what moved.</p><a class="sv5-pill" href="/case-studies/">See our work${chev}</a></div>
+  <ul class="sv5-qg sv5-dg">${['Behavioural audit', 'Decision and friction map', 'Prioritised roadmap', 'Messaging and page structure', 'Design system and prototypes', 'Build and quality assurance', 'Campaign and media plan', 'Measurement dashboard'].map(t => `<li><b>${t}</b></li>`).join('')}</ul></div>
 </div></section>`;
 
   const pricing = `<section class="ab2 ab2-light sv-sec"><div class="wrap">
