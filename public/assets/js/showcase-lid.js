@@ -42,11 +42,15 @@
   let G = null;
   const measure = () => {
     const prevOpen = sc.style.getPropertyValue('--open'); sc.style.setProperty('--open', '1');
+    mac.style.setProperty('transition', 'none', 'important');
     mac.style.setProperty('transform', 'none', 'important');
     const p = pin.getBoundingClientRect(), m = mac.getBoundingClientRect(), s = screen.getBoundingClientRect();
     const hdr = document.querySelector('.hdr'), hh = hdr ? hdr.getBoundingClientRect().height : 64;
     const ctaH = innerWidth < 761 ? 132 : 108;
-    const top = hh + 12, bottom = p.height - ctaH, availW = p.width * (innerWidth < 761 ? 1 : 0.94), availH = bottom - top;
+    const probe = document.createElement('div'); probe.className = 'wrap'; probe.style.cssText = 'height:0;padding-top:0;padding-bottom:0;visibility:hidden;width:100%;align-self:stretch;box-sizing:border-box'; pin.appendChild(probe);
+    const fr = probe.getBoundingClientRect(), frameW = fr.width; probe.remove();
+    pin.style.clipPath = `inset(0 ${Math.max(0, p.right - fr.right).toFixed(1)}px 0 ${Math.max(0, fr.left - p.left).toFixed(1)}px)`;
+    const top = hh + 16, bottom = p.height - ctaH, availW = frameW - (innerWidth < 761 ? 0 : 48), availH = bottom - top;
     const phone = innerWidth < 761;
     const z = Math.max(1, phone ? Math.min(availH / s.height, 3.8) : Math.min(availW / s.width, availH / s.height));
     G = { ox: s.left + s.width / 2 - m.left, oy: s.top + s.height / 2 - m.top, dx: p.left + p.width / 2 - (s.left + s.width / 2), dy: top + availH / 2 - (s.top - p.top + s.height / 2), z };
@@ -86,6 +90,7 @@
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
   const read = () => {
     const r = scroll.getBoundingClientRect(), run = Math.max(1, r.height - innerHeight);
+    sc.style.setProperty('--exit', clamp((r.bottom - innerHeight) / (innerHeight * -0.35)).toFixed(3));
     target = clamp(-r.top / (run * 0.92));
     kick();
   };
