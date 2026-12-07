@@ -474,6 +474,5 @@ body:has(.hx2) .sc[data-lid="scroll"] .sc-note{display:none!important}
 body:has(.hx2) .sc[data-lid="scroll"] .sc-mac{margin-top:clamp(16px,3svh,36px)!important}body:has(.hx2) .sc[data-lid="scroll"] .sc-pin{justify-content:flex-start!important;padding-top:calc(var(--fold-top,106px) + 2svh)!important}
 body:has(.hx2) .sc[data-lid="scroll"] .sc-head{padding-top:0!important}
 /* zoom stays inside the dashed frame; base and shadow give way to the screen; callout leaves before the next section */
-.sc[data-lid="scroll"] .sc-base,.sc[data-lid="scroll"] .sc-floor{opacity:calc(1 - var(--zoom,0) * 1.6)}
 .sc.sc-zoomed.lid-open .sc-cta3{opacity:calc(1 - var(--exit,0) * 1.6)}
 body:has(.hx2) .sc[data-lid="scroll"] .sc-mac{transition:none!important}
