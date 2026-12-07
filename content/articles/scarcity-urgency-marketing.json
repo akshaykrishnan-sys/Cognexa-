@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 11,
+ "slug": "scarcity-urgency-marketing",
+ "title": "Scarcity and urgency: when they help buyers and when they backfire",
+ "lede": "Things feel more valuable when they are rare. That is useful when it is true, and corrosive when it is not.",
+ "desc": "How the scarcity effect works, when limited stock and deadlines genuinely help buyers decide, the research behind it, and why fake urgency now breaks rules and trust.",
+ "keywords": "scarcity marketing, scarcity effect, urgency in marketing, fake urgency dark pattern, limited time offer psychology",
+ "image": "/assets/img/ig-scarcity.webp",
+ "imageAlt": "Diagram: a nearly empty stock bar labelled only a few left, which makes the item feel more valuable",
+ "intro": "Scarcity changes how people value something. When an item seems rare or a chance seems to be closing, it feels more desirable and the decision feels more pressing. Used truthfully, that can help a hesitant buyer act. Used falsely, it is one of the fastest ways to lose trust.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "In a well-known study, Worchel, Lee and Adewole asked people to rate cookies from a jar. The same cookies were rated as more desirable when the jar held two than when it held ten, and more again when the supply had just been reduced. Scarcity raised perceived value without changing the product."
+  },
+  {
+   "heading": "When scarcity and urgency help",
+   "text": "### Real limits\n\nGenuine stock levels, limited places on a programme or a real booking deadline give buyers information they need to plan.\n\n### Honest deadlines\n\nA true end date on an offer helps people who already want the product stop postponing.\n\n### Clear consequences\n\nTelling buyers what changes after a deadline, for example a price rise or a closed cohort, lets them weigh the decision properly."
+  },
+  {
+   "heading": "When they backfire",
+   "text": "Countdown timers that reset, \"only 2 left\" messages that never change and fake demand signals are classed as harmful online design by regulators including the UK CMA and the US FTC. Beyond the legal risk, buyers increasingly recognise them, and once a buyer spots one false claim they discount everything else on the page."
+  },
+  {
+   "heading": "What we test",
+   "text": "We check that every scarcity or urgency message is true and specific, then test whether it reduces hesitation among buyers who already intend to purchase, without raising refunds, complaints or churn."
+  }
+ ],
+ "quote": "Urgency only helps when it is true. Buyers forgive a deadline, not a lie.",
+ "callT": "Urgency checks",
+ "call": [
+  {
+   "text": "Is every limit and deadline real?"
+  },
+  {
+   "text": "Does the message tell buyers what actually changes?"
+  },
+  {
+   "text": "Who is it aimed at: ready buyers or browsers?"
+  },
+  {
+   "text": "Are refunds and complaints part of the measure?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the scarcity effect in marketing?",
+   "answer": "The scarcity effect is the tendency to value something more when it seems rare or limited. In marketing it appears as limited stock, limited places and time-limited offers."
+  },
+  {
+   "question": "Does urgency marketing work?",
+   "answer": "Genuine urgency can help buyers who already want a product stop postponing. Fake urgency may lift short-term sales but tends to increase refunds and distrust, and it is treated as a harmful practice by consumer regulators."
+  },
+  {
+   "question": "Is fake urgency illegal?",
+   "answer": "In many markets, yes. The UK CMA and the US FTC both identify false scarcity and fake countdown timers as misleading practices, and consumer protection laws can apply."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Worchel, S., Lee, J. and Adewole, A. (1975). Effects of supply and demand on ratings of object value. Journal of Personality and Social Psychology, 32(5), 906 to 914.",
+   "url": "https://doi.org/10.1037/0022-3514.32.5.906"
+  },
+  {
+   "text": "Federal Trade Commission (2022). Bringing Dark Patterns to Light. Staff report.",
+   "url": "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+  },
+  {
+   "text": "Competition and Markets Authority (2022). Online Choice Architecture: How digital design can harm competition and consumers.",
+   "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers"
+  }
+ ],
+ "rel": [
+  {
+   "text": "social-proof-website"
+  },
+  {
+   "text": "cognitive-biases-in-purchasing"
+  }
+ ]
+}

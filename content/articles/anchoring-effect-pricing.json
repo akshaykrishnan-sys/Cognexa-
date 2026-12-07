@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 7,
+ "slug": "anchoring-effect-pricing",
+ "title": "The anchoring effect in pricing",
+ "lede": "The first number a buyer sees quietly sets the scale for every number after it.",
+ "desc": "What the anchoring effect is, how it shapes pricing pages, quotes and discounts, real research behind it, and how to use reference points honestly.",
+ "keywords": "anchoring effect, anchoring bias pricing, price anchoring, anchoring in marketing, reference price",
+ "image": "/assets/img/ig-anchor.webp",
+ "imageAlt": "Diagram: a high first price sets the reference, so the second price reads as smaller",
+ "intro": "People rarely judge a price on its own. They judge it against the first relevant number they saw. That first number is the anchor, and it pulls later estimates towards it, even when it is arbitrary.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "In a classic study, Tversky and Kahneman spun a wheel of fortune before asking people to estimate a quantity. Higher random numbers led to higher estimates. Later work by Ariely, Loewenstein and Prelec found that writing down the last two digits of a social security number shifted what people were willing to pay for everyday products.\n\nThe lesson for buying is simple: the reference point arrives first, and judgement adjusts from it, usually not far enough."
+  },
+  {
+   "heading": "Where anchors appear when people buy",
+   "text": "### List and comparison prices\n\nA crossed-out price, a competitor comparison or a \"typical cost\" line all set a reference before the real price is read.\n\n### The first plan shown\n\nOn a pricing page, the first tier a visitor reads often becomes the yardstick. Leading with the top tier makes the middle one feel modest; leading with the cheapest makes everything above it feel expensive.\n\n### Quotes and proposals\n\nIn B2B sales, the first figure mentioned in a call frames the rest of the negotiation, whoever says it."
+  },
+  {
+   "heading": "How to use anchors honestly",
+   "text": "Anchors work whether or not they are fair, which is why the line matters. Use reference points a buyer can check: the real cost of the problem, a genuine previous price, or a published alternative. Inflated \"was\" prices and invented comparisons may win a click, break trust, and in many markets breach consumer protection rules."
+  },
+  {
+   "heading": "What we test",
+   "text": "We look at what a buyer sees immediately before the price: the order of plans, the copy next to the number, and the comparison offered. Then we change one reference at a time and measure what customers actually choose."
+  }
+ ],
+ "quote": "The first number is not neutral. It is the ruler for everything after it.",
+ "callT": "Anchor checks",
+ "call": [
+  {
+   "text": "What is the first number a buyer sees?"
+  },
+  {
+   "text": "Is every reference price real and checkable?"
+  },
+  {
+   "text": "Which plan is read first, and is that deliberate?"
+  },
+  {
+   "text": "How will we measure the effect of a change?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the anchoring effect?",
+   "answer": "The anchoring effect is the tendency to rely on the first piece of numerical information encountered when making later judgements. In pricing, the first price or figure a buyer sees becomes the reference against which later prices are judged."
+  },
+  {
+   "question": "What is an example of price anchoring?",
+   "answer": "Showing a premium plan first so the middle plan feels reasonable, or showing the cost of a problem before the price of the solution. Both set a reference point before the price that matters is read."
+  },
+  {
+   "question": "Is price anchoring ethical?",
+   "answer": "It is ethical when the reference is true and relevant, such as a genuine previous price or the real cost of doing nothing. It is not ethical, and may be unlawful, when the reference is invented or inflated."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Tversky, A. and Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124 to 1131.",
+   "url": "https://doi.org/10.1126/science.185.4157.1124"
+  },
+  {
+   "text": "Ariely, D., Loewenstein, G. and Prelec, D. (2003). Coherent arbitrariness: Stable demand curves without stable preferences. The Quarterly Journal of Economics, 118(1), 73 to 106.",
+   "url": "https://doi.org/10.1162/00335530360535153"
+  }
+ ],
+ "rel": [
+  {
+   "text": "decoy-effect-pricing"
+  },
+  {
+   "text": "loss-aversion-pricing-page"
+  }
+ ]
+}

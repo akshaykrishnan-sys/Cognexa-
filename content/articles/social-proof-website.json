@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 8,
+ "slug": "social-proof-website",
+ "title": "Social proof on your website",
+ "lede": "When people are unsure, they look at what others like them did. Your site can show them, or leave them guessing.",
+ "desc": "How social proof works in buying decisions, which forms help on websites and landing pages, the research behind it, and how to avoid fake or weak proof.",
+ "keywords": "social proof, social proof marketing, social proof examples website, testimonials conversion, customer reviews psychology",
+ "image": "/assets/img/ig-social.webp",
+ "imageAlt": "Diagram: one figure looks at a crowd of similar figures who have already chosen, before choosing",
+ "intro": "Uncertainty is the moment social proof matters. A buyer who cannot judge quality directly borrows the judgement of people they see as similar. The closer the match, the stronger the effect.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "Robert Cialdini described social proof as one of the core principles of influence. A well-known hotel study by Goldstein, Cialdini and Griskevicius found that guests were more likely to reuse towels when told that most guests did so, and more again when told that most guests who had stayed in their room did so. Similarity sharpened the effect."
+  },
+  {
+   "heading": "Forms of proof that help buyers",
+   "text": "### Specific testimonials\n\nA named person, a role and a concrete outcome are more credible than a general compliment.\n\n### Proof near the decision\n\nReviews placed beside the price or the form do more work than reviews on a separate page.\n\n### Proof from people like the buyer\n\nA logo from the same industry, or a quote from someone in the same role, answers \"would this work for someone like me?\""
+  },
+  {
+   "heading": "When proof backfires",
+   "text": "Proof can work against you. Saying \"many people still have not acted\" can normalise the very behaviour you want to change. Thin proof, such as a single anonymous quote, can read as a warning sign. Fake reviews destroy trust and are illegal in many markets, including under UK and US rules."
+  },
+  {
+   "heading": "What we test",
+   "text": "We look at where hesitation happens on the page and whether credible proof sits there. Then we test which kind of proof, from whom, answers the doubt buyers actually have."
+  }
+ ],
+ "quote": "Proof works best at the exact moment of doubt, from someone the buyer recognises.",
+ "callT": "Proof checks",
+ "call": [
+  {
+   "text": "Where on the page do buyers hesitate?"
+  },
+  {
+   "text": "Is there credible proof at that point?"
+  },
+  {
+   "text": "Is the proof from people like the buyer?"
+  },
+  {
+   "text": "Is every review real and verifiable?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is social proof in marketing?",
+   "answer": "Social proof is the tendency to look at what other people do or think when deciding what to do ourselves. In marketing it appears as reviews, testimonials, client logos, usage numbers and case studies."
+  },
+  {
+   "question": "What are the most effective types of social proof?",
+   "answer": "Specific, verifiable proof from people similar to the buyer, placed close to the decision. A named testimonial with a concrete result beside the call to action usually does more than a page of general praise."
+  },
+  {
+   "question": "Can social proof hurt conversion?",
+   "answer": "Yes. Weak or vague proof can raise doubts, and messages that highlight how many people have not acted can make inaction feel normal. Fake proof damages trust and breaks consumer protection law in many countries."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Cialdini, R. B. (1984). Influence: The Psychology of Persuasion. New York: William Morrow.",
+   "url": "https://www.influenceatwork.com/"
+  },
+  {
+   "text": "Goldstein, N. J., Cialdini, R. B. and Griskevicius, V. (2008). A room with a viewpoint: Using social norms to motivate environmental conservation in hotels. Journal of Consumer Research, 35(3), 472 to 482.",
+   "url": "https://doi.org/10.1086/586910"
+  }
+ ],
+ "rel": [
+  {
+   "text": "trust-signals-that-cost-nothing"
+  },
+  {
+   "text": "cognitive-biases-in-purchasing"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 9,
+ "slug": "default-effect",
+ "title": "The default effect: why people keep what is pre-selected",
+ "lede": "Whatever is selected when a buyer arrives is the option most of them will leave.",
+ "desc": "What the default effect is, why defaults are so powerful in sign-up flows, plans and settings, the research behind it, and how to set defaults that serve customers.",
+ "keywords": "default effect, default bias, defaults in UX, choice architecture defaults, opt in vs opt out",
+ "image": "/assets/img/ig-default.webp",
+ "imageAlt": "Diagram: a list of options where the pre-selected one is kept by most people",
+ "intro": "Changing a default takes effort, attention and a decision. Most people do not spend that effort, and many read the default as a recommendation. That makes the pre-selected option one of the strongest levers in any buying flow.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "Johnson and Goldstein compared organ donation consent across European countries and found that countries where donation was the default had far higher consent rates than countries where people had to opt in. Madrian and Shea showed that when a US employer made pension enrolment automatic, participation rose sharply, and most people stayed with the default contribution rate."
+  },
+  {
+   "heading": "Where defaults shape buying",
+   "text": "### Plan and billing choices\n\nWhich plan is highlighted, and whether monthly or annual billing is pre-selected, steers what most buyers end up with.\n\n### Sign-up and checkout\n\nPre-ticked add-ons, delivery options and communication preferences are all defaults.\n\n### Product settings\n\nThe features switched on at first use decide what customers experience, and often whether they adopt the product at all."
+  },
+  {
+   "heading": "Defaults that serve the customer",
+   "text": "A good default is the option most customers would choose if they took the time to think it through, and it is easy to change. Pre-ticked paid extras and hard-to-find opt-outs are the opposite. Regulators, including the UK CMA and the US FTC, treat defaults that work against consumers as a harmful design practice."
+  },
+  {
+   "heading": "What we test",
+   "text": "We list every pre-selected option in a flow, ask whether it is the right one for most customers, and test alternatives against outcomes that matter, such as completed purchases, retention and refunds."
+  }
+ ],
+ "quote": "A default is a decision you have already made for most of your customers.",
+ "callT": "Default checks",
+ "call": [
+  {
+   "text": "What is pre-selected at each step?"
+  },
+  {
+   "text": "Would most customers choose it if they thought it through?"
+  },
+  {
+   "text": "Is changing it easy and obvious?"
+  },
+  {
+   "text": "Which outcome will we measure?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the default effect?",
+   "answer": "The default effect is the tendency for people to stick with the option that is pre-selected for them. It happens because changing it takes effort and because people often read a default as a recommendation."
+  },
+  {
+   "question": "What is an example of the default effect in marketing?",
+   "answer": "Highlighting the annual plan on a pricing page, pre-selecting standard delivery at checkout, or switching on a key feature at sign-up. In each case most customers keep what was pre-selected."
+  },
+  {
+   "question": "Are defaults a dark pattern?",
+   "answer": "Not in themselves. A default that matches what most customers want and is easy to change is good design. Defaults become a dark pattern when they add costs or commitments customers did not choose, which consumer regulators in the UK and US warn against."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Johnson, E. J. and Goldstein, D. (2003). Do defaults save lives? Science, 302(5649), 1338 to 1339.",
+   "url": "https://doi.org/10.1126/science.1091721"
+  },
+  {
+   "text": "Madrian, B. C. and Shea, D. F. (2001). The power of suggestion: Inertia in 401(k) participation and savings behavior. The Quarterly Journal of Economics, 116(4), 1149 to 1187.",
+   "url": "https://doi.org/10.1162/003355301753265543"
+  },
+  {
+   "text": "Competition and Markets Authority (2022). Online Choice Architecture: How digital design can harm competition and consumers.",
+   "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers"
+  }
+ ],
+ "rel": [
+  {
+   "text": "choice-overload-product-pages"
+  },
+  {
+   "text": "behavioural-ux-audit-checklist"
+  }
+ ]
+}

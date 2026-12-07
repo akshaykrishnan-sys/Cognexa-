@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 10,
+ "slug": "decoy-effect-pricing",
+ "title": "The decoy effect on pricing pages",
+ "lede": "Adding a third option can change which of the first two people choose.",
+ "desc": "What the decoy effect is, how three-tier pricing pages use it, the research behind it, and how to tell an honest middle option from a manipulative one.",
+ "keywords": "decoy effect, decoy pricing, asymmetric dominance effect, three tier pricing psychology, pricing page psychology",
+ "image": "/assets/img/ig-decoy.webp",
+ "imageAlt": "Diagram: three plans where a weaker third option makes one of the others look like the clear choice",
+ "intro": "People find it hard to judge an option in isolation and easy to judge it against something similar. The decoy effect uses that: an option that is clearly worse than one plan, but not the other, makes the plan it resembles look like the obvious choice.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "Huber, Payne and Puto first demonstrated the effect, also called asymmetric dominance, in 1982. Adding an option that was dominated by one existing option, but not by the other, increased the share of people choosing the dominating option. Dan Ariely later popularised it with a magazine subscription example where a print-only offer priced the same as print and web made the bundle look like a bargain."
+  },
+  {
+   "heading": "How it shows up on pricing pages",
+   "text": "### Three tiers\n\nA middle plan with only a small price gap to a much stronger top plan pushes buyers upward. A top plan that is barely better than the middle one pushes them to the middle.\n\n### Bundles\n\nA single item priced close to a bundle makes the bundle feel like the obvious deal.\n\n### Add-ons\n\nAn expensive add-on next to a modest one makes the modest one easier to accept."
+  },
+  {
+   "heading": "Honest options and manipulative ones",
+   "text": "A middle plan is honest when it is a real, sensible choice that some customers genuinely need. It becomes manipulative when it exists only to be rejected, has no real buyers, or hides what customers actually get. Buyers notice, and a pricing page that feels like a trick damages trust in everything else on the site."
+  },
+  {
+   "heading": "What we test",
+   "text": "We map who buys each tier and why, check whether every option has real buyers, and test tier structure and price gaps against revenue, plan mix and churn, not just the first sale."
+  }
+ ],
+ "quote": "People judge options against their neighbours, so the neighbours matter.",
+ "callT": "Pricing page checks",
+ "call": [
+  {
+   "text": "Does every tier have real buyers?"
+  },
+  {
+   "text": "Which plan does the layout make look obvious?"
+  },
+  {
+   "text": "Are the price gaps between tiers deliberate?"
+  },
+  {
+   "text": "Do we measure churn as well as the first sale?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the decoy effect?",
+   "answer": "The decoy effect, or asymmetric dominance effect, is when adding an option that is clearly worse than one existing option, but not another, makes people more likely to choose the option it is compared with."
+  },
+  {
+   "question": "How do pricing pages use the decoy effect?",
+   "answer": "Usually through three tiers, where one tier is priced or specified so that its neighbour looks like the obvious choice. Bundles priced close to a single item work the same way."
+  },
+  {
+   "question": "Is decoy pricing ethical?",
+   "answer": "It is ethical when every option is real and useful to some customers and the differences are clear. It becomes manipulative when an option exists only to be rejected or hides what buyers actually get."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Huber, J., Payne, J. W. and Puto, C. (1982). Adding asymmetrically dominated alternatives: Violations of regularity and the similarity hypothesis. Journal of Consumer Research, 9(1), 90 to 98.",
+   "url": "https://doi.org/10.1086/208899"
+  },
+  {
+   "text": "Ariely, D. (2008). Predictably Irrational: The Hidden Forces That Shape Our Decisions. New York: HarperCollins.",
+   "url": "https://danariely.com/books/"
+  }
+ ],
+ "rel": [
+  {
+   "text": "anchoring-effect-pricing"
+  },
+  {
+   "text": "loss-aversion-pricing-page"
+  }
+ ]
+}

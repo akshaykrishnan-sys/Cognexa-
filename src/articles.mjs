@@ -72,6 +72,11 @@ export const HELP = {
   'cognitive-biases-in-purchasing': ['ux', 'consulting', 'ecom'],
   'behavioural-ux-audit-checklist': ['ux', 'web', 'ecom'],
   'ai-in-consumer-research': ['consulting', 'ai', 'software'],
+  'anchoring-effect-pricing': ['ux', 'consulting', 'ecom'],
+  'social-proof-website': ['ux', 'web', 'marketing'],
+  'default-effect': ['ux', 'software', 'consulting'],
+  'decoy-effect-pricing': ['ux', 'consulting', 'ecom'],
+  'scarcity-urgency-marketing': ['marketing', 'ecom', 'ux'],
 };
 function helpBlock(slug) {
   const ks = HELP[slug] || []; if (!ks.length) return '';
