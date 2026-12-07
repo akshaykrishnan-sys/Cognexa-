@@ -252,9 +252,9 @@ function homeBody() {
 </section>
 
 <!-- DESIGN CAPABILITIES: Dhiren Sharma's work for Cognexa clients (assets only), shown as a MacBook desktop -->
-<link rel="stylesheet" href="/assets/css/showcase.css?v=28">
+<link rel="stylesheet" href="/assets/css/showcase.css?v=32">
 <section class="sc" data-sc aria-labelledby="sc-h">
-  <div class="wrap sc-head"><p class="sc-k rv">Creative work</p><h2 id="sc-h" class="rv" style="--d:1">Made for the moment people decide.</h2><p class="rv" style="--d:2">Campaigns, films and websites for our clients, kept in four folders. Hover over a folder to peek inside, or open it.</p></div>
+  <div class="wrap sc-head"><p class="sc-k rv">Creative work</p><h2 id="sc-h" class="rv" style="--d:1">Made for the moment people decide.</h2><p class="rv" style="--d:2">Campaigns, films and websites in three folders, and our case studies on the drive. Hover over a folder to peek inside, or open it.</p></div>
   <div class="sc-scroll"><div class="sc-pin"><div class="sc-glow" aria-hidden="true"></div>
     <div class="sc-mac"><div class="sc-lid"><div class="sc-screen"><span class="sc-notch" aria-hidden="true"></span><div class="sc-wall" aria-hidden="true"></div><div class="sc-menu" aria-hidden="true"></div><div class="sc-folders" role="group" aria-label="Folders of our work"></div><div class="sc-finder" role="region" aria-label="Folder contents" aria-hidden="true"></div><div class="sc-dock" aria-hidden="true"></div></div></div><div class="sc-base" aria-hidden="true"></div><div class="sc-floor" aria-hidden="true"></div></div>
     <p class="sc-note">Open a folder to see the work we have done lately.</p>
@@ -262,8 +262,8 @@ function homeBody() {
   <noscript><p class="wrap" style="color:#aaa;padding:24px 0">Turn on JavaScript to browse the work.</p></noscript>
   <script type="application/json" id="sc-data">${JSON.stringify(SC_DATA).replace(/</g, '\\u003c')}</script>
 </section>
-<script defer src="/assets/js/showcase.js?v=14"></script>
-<script defer src="/assets/js/showcase-lid.js?v=17"></script>
+<script defer src="/assets/js/showcase.js?v=15"></script>
+<script defer src="/assets/js/showcase-lid.js?v=18"></script>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
 <section class="bf" aria-labelledby="bf-h" data-bf>

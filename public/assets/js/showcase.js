@@ -96,13 +96,29 @@
   /* the hover pop shows the three strongest pieces from each folder */
   const PICK = { ads: [1, 2, 14], motion: [1, 3, 4], web: [0, 1, 3], cases: [0, 2, 4] };
   const fanOf = c => (PICK[c.id] || [0, 1, 2]).map(i => c.items[i]).filter(Boolean).slice(0, 3);
+  const CASES = C.findIndex(c => c.id === 'cases');
+  const openCases = from => { if (CASES < 0) return; if (W.innerWidth < 820) { setTimeout(() => { location.href = '/case-studies/'; }, 120); return; } openFolder(CASES, from); };
   C.forEach((c, ci) => {
+    if (c.id === 'cases') return; // case studies live on the external drive, not in a folder
     const fan = fanOf(c).map((it, k) => `<span class="sc-pk sc-pk-${c.id}" style="--k:${k - 1}"><img data-src="${thumbOf(c, it)}" alt=""></span>`).join('');
     const b = el('button', 'sc-fold', `<span class="sc-ficon"><span class="b"></span><span class="sc-pop" aria-hidden="true">${fan}</span><span class="f"></span></span><span class="sc-fname">${c.short}</span><small>${c.items.length} items</small>`);
     b.type = 'button'; b.setAttribute('aria-label', `Open the ${c.short} folder, ${c.items.length} items`);
     b.addEventListener('click', () => { if (c.id === 'cases' && W.innerWidth < 820) { setTimeout(() => { location.href = '/case-studies/'; }, 120); return; } if (W.innerWidth < 820) openGal(ci, 0, b); else openFolder(ci, b); });
     folders.appendChild(b);
   });
+  // the external drive: an icon on the desktop (top right, as macOS shows mounted drives), a tile in the phone grid, and the physical drive beside the MacBook
+  if (CASES >= 0) {
+    const n = C[CASES].items.length, glyph = '<span class="sc-dglyph" aria-hidden="true"><i></i></span>';
+    const di = el('button', 'sc-dicon', `${glyph}<span class="sc-fname">Case studies</span><small>${n} projects</small>`);
+    di.type = 'button'; di.setAttribute('aria-label', `Open the Case studies drive, ${n} projects`);
+    di.addEventListener('click', () => openCases(di)); root.querySelector('.sc-screen').appendChild(di);
+    const dt = el('button', 'sc-fold sc-drvf', `<span class="sc-ficon sc-dficon">${glyph}</span><span class="sc-fname">Case studies</span><small>${n} projects</small>`);
+    dt.type = 'button'; dt.setAttribute('aria-label', `Open the Case studies drive, ${n} projects`);
+    dt.addEventListener('click', () => openCases(dt)); folders.appendChild(dt);
+    const hd = el('button', 'sc-hdd', '<svg class="sc-cable" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C30 34 40 6 70 8 S96 20 100 22" fill="none"/></svg><span class="sc-hbody"><i class="sc-hled"></i></span><span class="sc-hlab">Case studies</span>');
+    hd.type = 'button'; hd.setAttribute('aria-label', `Open the Case studies drive, ${n} projects`);
+    hd.addEventListener('click', () => openCases(hd)); root.querySelector('.sc-mac').appendChild(hd);
+  }
   // Finder window: shows one folder's work; any piece opens the gallery
   function openFolder(ci, from) {
     const c = C[ci];

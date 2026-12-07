@@ -17,11 +17,11 @@
   const NOTE_OPEN = note ? note.textContent : '', NOTE_CLOSED = 'Keep scrolling to open it.';
 
   /* Liquid Glass callout: the real number of pieces across the folders, and one clear action */
-  let total = 0; try { total = JSON.parse(document.getElementById('sc-data').textContent).collections.reduce((n, c) => n + c.items.length, 0); } catch (e) {}
+  let total = 0; try { total = JSON.parse(document.getElementById('sc-data').textContent).collections.filter(c => c.id !== 'cases').reduce((n, c) => n + c.items.length, 0); } catch (e) {}
   const cta = document.createElement('div'); cta.className = 'sc-cta3';
   cta.innerHTML = `<p>${total ? total + ' pieces of work.' : 'Our recent work.'} <span>Pick a folder.</span></p><button type="button">Open the work<span aria-hidden="true">›</span></button>`;
   pin.appendChild(cta);
-  cta.querySelector('button').addEventListener('click', () => { const f = sc.querySelector('.sc-folders .sc-fold'); if (f) f.click(); });
+  cta.querySelector('button').addEventListener('click', () => { const f = sc.querySelector('.sc-folders .sc-fold:not(.sc-drvf)'); if (f) f.click(); });
 
   let state = '', bootT = 0, hinted = false, hintT = 0;
   const setState = s => {
@@ -49,7 +49,7 @@
     const ctaH = innerWidth < 761 ? 152 : 112;
     const probe = document.createElement('div'); probe.className = 'wrap'; probe.style.cssText = 'height:0;padding-top:0;padding-bottom:0;visibility:hidden;width:100%;align-self:stretch;box-sizing:border-box'; pin.appendChild(probe);
     const fr = probe.getBoundingClientRect(), frameW = fr.width; probe.remove();
-    pin.style.clipPath = `inset(0 ${Math.max(0, p.right - fr.right).toFixed(1)}px 0 ${Math.max(0, fr.left - p.left).toFixed(1)}px)`;
+    pin.style.clipPath = 'none';
     const top = hh + 16, bottom = p.height - ctaH, availW = frameW - (innerWidth < 761 ? 0 : 48), availH = bottom - top;
     const phone = innerWidth < 761;
     const extra = Math.max(0, m.bottom - s.bottom); // chin and base below the screen stay in view, above the callout

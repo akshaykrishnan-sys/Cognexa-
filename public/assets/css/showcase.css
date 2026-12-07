@@ -476,3 +476,50 @@ body:has(.hx2) .sc[data-lid="scroll"] .sc-head{padding-top:0!important}
 /* zoom stays inside the dashed frame; base and shadow give way to the screen; callout leaves before the next section */
 .sc.sc-zoomed.lid-open .sc-cta3{opacity:calc(1 - var(--exit,0) * 1.6)}
 body:has(.hx2) .sc[data-lid="scroll"] .sc-mac{transition:none!important}
+/* ===== External drive: case studies live on a drive plugged into the MacBook ===== */
+.sc-mac{overflow:visible!important}
+.sc-hdd{all:unset;cursor:pointer;position:absolute;left:111.5%;bottom:0;width:15%;aspect-ratio:15/13;display:block;z-index:3}
+.sc-cable{position:absolute;left:-3%;bottom:3%;width:50%;height:42%;overflow:visible}
+.sc-cable path{stroke:#2a2b2f;stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 0 rgba(255,255,255,.12))}
+.sc-hbody{position:absolute;right:0;bottom:0;width:54%;height:100%;border-radius:12%/9%;background:linear-gradient(90deg,#1c1d21 0%,#2d2e33 18%,#3a3b41 50%,#2a2b30 82%,#18191c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.06),0 14px 24px -10px rgba(0,0,0,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sc-hbody::before{content:"";position:absolute;left:14%;right:14%;top:9%;height:1px;background:rgba(255,255,255,.12)}
+.sc-hled{position:absolute;left:50%;top:5%;width:6%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:#3b3d42}
+.sc.lid-open .sc-hled{background:#7cf2b4;box-shadow:0 0 6px rgba(124,242,180,.9);animation:scLed 2.4s ease-in-out infinite}
+@keyframes scLed{0%,100%{opacity:1}50%{opacity:.45}}
+.sc-hlab{position:absolute;right:0;width:54%;top:calc(100% + 10px);text-align:center;font:500 12px/1.2 "Inter Tight",system-ui,sans-serif;color:rgba(255,255,255,.6);white-space:nowrap}
+.sc-hdd:hover .sc-hbody{transform:translateY(-4px)}
+.sc-hdd:hover .sc-hlab{color:#fff}
+.sc-hdd:focus-visible .sc-hbody{outline:2px solid #fff;outline-offset:4px}
+/* desktop icon for the mounted drive, top right as on a Mac */
+.sc-dicon{all:unset;cursor:pointer;position:absolute;right:2.6cqw;top:5.6cqw;z-index:5;width:11cqw;display:flex;flex-direction:column;align-items:center;gap:.5cqw;padding:.9cqw .6cqw;border-radius:1.4cqw;transition:background .2s,opacity .5s}
+.sc-dicon:hover,.sc-dicon:focus-visible{background:rgba(255,255,255,.14)}
+.sc-dglyph{position:relative;display:block;width:5.2cqw;aspect-ratio:4/5;border-radius:.9cqw;background:linear-gradient(90deg,#26272c,#44464d 50%,#26272c);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 .6cqw 1.2cqw -.4cqw rgba(0,0,0,.6)}
+.sc-dglyph i{position:absolute;left:50%;top:10%;width:.6cqw;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:#7cf2b4;box-shadow:0 0 .5cqw rgba(124,242,180,.9)}
+.sc-dicon .sc-fname{font:600 1.45cqw/1.2 "Inter Tight",system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);white-space:nowrap}
+.sc-dicon small{font:500 1.1cqw/1 "Inter Tight",system-ui,sans-serif;color:rgba(255,255,255,.7)}
+.sc[data-lid]:not(.lid-open) .sc-dicon{opacity:0;pointer-events:none}
+.sc-drvf{display:none!important}
+.sc-dficon{display:flex;align-items:flex-end;justify-content:center}
+.sc-dficon .sc-dglyph{width:62%}
+/* this section sits above the page frame, so the MacBook can run past it on purpose */
+body:has(.hx2) .sc[data-lid="scroll"] .sc-pin{z-index:6;background:#050506}
+@media (max-width:760px){
+  .sc-hdd{display:none}
+  .sc.sc-zgrid .sc-drvf{display:flex!important}
+  .sc.sc-zgrid .sc-dicon{display:none}
+}
+.sc[data-lid="scroll"] .sc-hdd{opacity:calc(1 - var(--zoom,0) * 2.2)}.sc.sc-zoomed .sc-hdd{pointer-events:none}
+.sc-hlab{top:auto!important;bottom:calc(100% + 8px)}
+/* drive v2: rugged bumper around a brushed aluminium plate, Cognexa mark */
+.sc-hbody{width:58%!important;border-radius:16%/11%!important;background:
+  radial-gradient(circle at 50% 50%,rgba(255,255,255,.05) 0 .6px,transparent .7px) 0 0/3px 3px,
+  linear-gradient(90deg,#2b2c2f 0%,#3c3d41 50%,#2b2c2f 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 3px rgba(0,0,0,.5),0 16px 26px -10px rgba(0,0,0,.85)!important}
+.sc-hbody::before{left:16%!important;right:16%!important;top:15%!important;bottom:15%;height:auto!important;border-radius:8%/6%;
+  background:linear-gradient(160deg,#d9dbdf 0%,#b9bcc1 45%,#9fa2a8 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 2px #232427,0 0 0 3px rgba(255,255,255,.06)}
+.sc-hbody::after{content:"";position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-62%);background:url(/favicon.svg) center/contain no-repeat;filter:invert(1) brightness(.92);opacity:.55;mix-blend-mode:multiply;border-radius:20%}
+.sc-hled{top:auto!important;bottom:6%!important;width:5%!important}
+.sc-dglyph{width:4.6cqw!important;aspect-ratio:2/3!important;border-radius:.8cqw!important;background:#333438!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 .6cqw 1.2cqw -.4cqw rgba(0,0,0,.6)!important}
+.sc-dglyph::before{content:"";position:absolute;inset:16% 16%;border-radius:.4cqw;background:linear-gradient(160deg,#d9dbdf,#a2a5ab)}
+.sc-dglyph i{top:auto!important;bottom:5%!important;width:.5cqw!important}
