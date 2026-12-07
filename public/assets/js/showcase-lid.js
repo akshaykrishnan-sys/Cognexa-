@@ -1,10 +1,12 @@
-/* Work showcase: the MacBook lid opens as the section scrolls into place, the screen boots (Cognexa mark and a progress bar),
-   then the desktop and folders appear and the first folder invites a click. Scroll drives the lid through an eased follow,
-   so it glides rather than jumps; the boot runs on its own clock once the lid is fully open. Runs on every device. */
+/* Work showcase. As the section scrolls into place:
+   1. the MacBook lid opens and the screen boots (Cognexa mark and a progress bar),
+   2. the MacBook zooms towards the viewer until its screen fills the window, frame sliding off the edges,
+   3. a Liquid Glass callout invites a click into the folders.
+   Scroll drives everything through an eased follow, so trackpads, wheels and touch all glide. Runs on every device. */
 (() => {
   const sc = document.querySelector('.sc[data-sc]'); if (!sc) return;
-  const scroll = sc.querySelector('.sc-scroll'), pin = sc.querySelector('.sc-pin'), head = sc.querySelector('.sc-head'), screen = sc.querySelector('.sc-screen'), note = sc.querySelector('.sc-note');
-  if (!scroll || !pin || !screen) return;
+  const scroll = sc.querySelector('.sc-scroll'), pin = sc.querySelector('.sc-pin'), head = sc.querySelector('.sc-head'), screen = sc.querySelector('.sc-screen'), note = sc.querySelector('.sc-note'), mac = sc.querySelector('.sc-mac');
+  if (!scroll || !pin || !screen || !mac) return;
   const clamp = v => Math.min(1, Math.max(0, v));
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
@@ -14,13 +16,20 @@
   screen.appendChild(power);
   const NOTE_OPEN = note ? note.textContent : '', NOTE_CLOSED = 'Keep scrolling to open it.';
 
+  /* Liquid Glass callout: the real number of pieces across the folders, and one clear action */
+  let total = 0; try { total = JSON.parse(document.getElementById('sc-data').textContent).collections.reduce((n, c) => n + c.items.length, 0); } catch (e) {}
+  const cta = document.createElement('div'); cta.className = 'sc-cta3';
+  cta.innerHTML = `<p>${total ? total + ' pieces of work.' : 'Our recent work.'} <span>Pick a folder.</span></p><button type="button">Open the work<span aria-hidden="true">›</span></button>`;
+  pin.appendChild(cta);
+  cta.querySelector('button').addEventListener('click', () => { const f = sc.querySelector('.sc-folders .sc-fold'); if (f) f.click(); });
+
   let state = '', bootT = 0, hinted = false, hintT = 0;
   const setState = s => {
     if (s === state) return; state = s;
     sc.classList.toggle('lid-boot', s === 'boot'); sc.classList.toggle('lid-open', s === 'open');
     if (note) note.textContent = s === 'open' ? NOTE_OPEN : s === 'boot' ? 'Starting up.' : NOTE_CLOSED;
     clearTimeout(bootT);
-    if (s === 'boot') bootT = setTimeout(() => setState('open'), 1700);
+    if (s === 'boot') bootT = setTimeout(() => setState('open'), 1500);
     if (s === 'open') { sc.classList.add('in'); if (!hinted) nudge(); }
   };
 
@@ -29,43 +38,74 @@
   const nudge = () => { hinted = true; hintT = setTimeout(() => { const f = sc.querySelector('.sc-folders .sc-fold'); if (f && !sc.dataset.used) { f.classList.add('sc-nudge'); hintT = setTimeout(stopNudge, 7000); } }, 900); };
   ['pointerover', 'focusin'].forEach(ev => sc.addEventListener(ev, e => { if (e.target.closest('.sc-fold')) { sc.dataset.used = '1'; stopNudge(); } }));
 
-  /* eased follow: the lid chases the scroll position, so trackpads, wheels and touch all look smooth */
+  /* zoom geometry, measured with the MacBook at rest */
+  let G = null;
+  const measure = () => {
+    const prevOpen = sc.style.getPropertyValue('--open'); sc.style.setProperty('--open', '1');
+    mac.style.setProperty('transform', 'none', 'important');
+    const p = pin.getBoundingClientRect(), m = mac.getBoundingClientRect(), s = screen.getBoundingClientRect();
+    const hdr = document.querySelector('.hdr'), hh = hdr ? hdr.getBoundingClientRect().height : 64;
+    const ctaH = innerWidth < 761 ? 132 : 108;
+    const top = hh + 12, bottom = p.height - ctaH, availW = p.width * (innerWidth < 761 ? 1 : 0.94), availH = bottom - top;
+    const phone = innerWidth < 761;
+    const z = Math.max(1, phone ? Math.min(availH / s.height, 3.8) : Math.min(availW / s.width, availH / s.height));
+    G = { ox: s.left + s.width / 2 - m.left, oy: s.top + s.height / 2 - m.top, dx: p.left + p.width / 2 - (s.left + s.width / 2), dy: top + availH / 2 - (s.top - p.top + s.height / 2), z };
+    mac.style.transformOrigin = `${G.ox}px ${G.oy}px`;
+    sc.style.setProperty('--open', prevOpen || '0');
+  };
+  let zcur = 0;
+  let dirty = true;
+  const zoomTo = e => {
+    zcur = e;
+    if (e <= 0) { dirty = true; sc.classList.remove('sc-zgrid'); if (G) { mac.style.setProperty('transform', 'none', 'important'); sc.style.setProperty('--zoom', '0'); sc.classList.remove('sc-zoomed'); } return; }
+    if (dirty || !G) { dirty = false; measure(); }
+    if (!G) return;
+    const k = ease(e);
+    mac.style.setProperty('transform', `translate(${(G.dx * k).toFixed(2)}px,${(G.dy * k).toFixed(2)}px) scale(${(1 + (G.z - 1) * k).toFixed(4)})`, 'important');
+    sc.style.setProperty('--zoom', k.toFixed(4));
+    sc.classList.toggle('sc-zoomed', k > 0.85); sc.classList.toggle('sc-zgrid', innerWidth < 761 && k > 0.12);
+  };
+
+  /* eased follow on one scroll value: first third opens the lid, the rest zooms in */
   let target = 0, cur = 0, raf = 0, last = 0;
   const apply = () => {
-    sc.style.setProperty('--open', ease(cur).toFixed(4));
-    if (cur >= 0.995 && target >= 0.995) { if (state !== 'open') setState('boot'); }
-    else if (cur < 0.9) setState('closed');
+    const lid = clamp(cur / 0.3), zm = clamp((cur - 0.38) / 0.42);
+    sc.style.setProperty('--open', ease(lid).toFixed(4));
+    if (lid >= 0.995 && clamp(target / 0.3) >= 0.995) { if (state !== 'open') setState('boot'); }
+    else if (lid < 0.9) setState('closed');
+    zoomTo(zm);
   };
   const loop = now => {
     raf = 0;
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60; last = now;
     const d = target - cur, k = 1 - Math.exp(-dt / 0.11);
-    cur = Math.abs(d) < 0.0008 ? target : cur + d * k;
+    cur = Math.abs(d) < 0.0006 ? target : cur + d * k;
     apply();
     if (cur !== target) raf = requestAnimationFrame(loop); else last = 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
   const read = () => {
     const r = scroll.getBoundingClientRect(), run = Math.max(1, r.height - innerHeight);
-    target = clamp(-r.top / (run * 0.55));
+    target = clamp(-r.top / (run * 0.92));
     kick();
   };
 
-  const tall = () => innerHeight >= 520;
   let mode = '';
   const setup = () => {
-    const m = tall() ? 'scroll' : 'view';
-    if (m === mode) { if (m === 'scroll') read(); return; }
-    mode = m; sc.setAttribute('data-lid', m);
-    if (m === 'scroll') {
-      if (head && head.parentElement !== pin) pin.insertBefore(head, pin.firstChild);
-      addEventListener('scroll', read, { passive: true }); read();
-    } else {
-      removeEventListener('scroll', read);
-      if (head && head.parentElement === pin) sc.insertBefore(head, scroll);
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { target = 1; kick(); io.disconnect(); } }), { threshold: 0.4 });
-      io.observe(sc.querySelector('.sc-mac'));
+    const m = innerHeight >= 520 ? 'scroll' : 'view';
+    if (m !== mode) {
+      mode = m; sc.setAttribute('data-lid', m);
+      if (m === 'scroll') {
+        if (head && head.parentElement !== pin) pin.insertBefore(head, pin.firstChild);
+        addEventListener('scroll', read, { passive: true });
+      } else {
+        removeEventListener('scroll', read);
+        if (head && head.parentElement === pin) sc.insertBefore(head, scroll);
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { target = 0.3; kick(); io.disconnect(); } }), { threshold: 0.4 });
+        io.observe(mac);
+      }
     }
+    if (m === 'scroll') { dirty = true; read(); } else { mac.style.removeProperty('transform'); G = null; }
   };
   setState('closed'); apply(); setup();
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(setup, 150); });
