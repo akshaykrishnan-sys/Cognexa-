@@ -4734,3 +4734,10 @@ body:has(.hx2) .hx.hx2 .hx2-ctas{margin-top:22px!important}
 .psc .chk-cols li a{color:var(--blue);white-space:nowrap}
 .psc-how{padding:0 0 110px}
 @media (max-width:760px){.psc-q fieldset{grid-template-columns:1fr}.psc-o{justify-self:start}.bh{padding:48px 0 20px}.bh-g{margin-bottom:48px}}
+/* About: company details */
+.ab-co{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:12px 0 0;background:rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.08);border-radius:14px;overflow:hidden}
+.ab-co>div{background:#f2f2f2;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.ab-co dt{font-size:12px;font-weight:500;color:rgba(0,0,0,.45)}
+.ab-co dd{margin:0;font-size:14px;line-height:1.35;color:#000}
+@media (max-width:900px){.ab-co{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ab-co{grid-template-columns:minmax(0,1fr)}}

@@ -101,7 +101,7 @@ function homeBody() {
     <h1 id="h1" class="hx2-h">We find out why customers hesitate. <span class="hx2-fix">Then we fix it.</span></h1>
     <p class="hx2-sub">Research, strategy, design and build in one team.</p>
     <div class="hx2-ctas"><a class="btn hx2-cta" href="/contact/">${CTA} ${arr}</a><a class="hx2-chk" href="/check/">Take the 2-minute hesitation check<span class="hx2-chev" aria-hidden="true">›</span></a></div>
-    <p class="hx2-proof">600+ clients since 2020 <span aria-hidden="true">·</span> London and Bangalore</p>
+    <p class="hx2-proof">100+ clients <span aria-hidden="true">·</span> London and Bangalore</p>
   </div>
   <div class="wrap hx2-logos" aria-label="Some of the brands we have worked with"><p class="hx2-lk">Trusted by</p><ul>${HERO_LG.map(([id, n]) => `<li><img src="${img(id)}" alt="${esc(n)}" style="--w:${logoBox(id)[0]}px;--h:${logoBox(id)[1]}px" loading="eager" decoding="async"></li>`).join('')}</ul>
   </div>
