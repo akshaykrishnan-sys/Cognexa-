@@ -99,7 +99,7 @@ export function footer({ fit = false } = {}) {
     <div class="ftr-base">
       <p class="tl">${SITE.tagline}</p>
       <p class="of"><span>128 City Road, London EC1V 2NX, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a>&nbsp;&nbsp; <a href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a></span><span><a href="https://www.linkedin.com/company/cognexa-digital/" target="_blank" rel="noopener me">LinkedIn</a></span><span><a href="/ai-adoption-race/">The AI adoption race</a>&nbsp;&nbsp; <a href="/privacy/">Privacy policy</a>&nbsp;&nbsp; <a href="/editorial-standards/">Editorial standards</a></span></p>
-      <p class="of ftr-legal">Cognexa Consulting Limited, company number 16837072. Registered office: 128 City Road, London EC1V 2NX. Cognexa Digital is a unit of QuantyX Technologies Pvt. Ltd</p>
+      <p class="of ftr-legal">Cognexa Consulting Limited, company number 16837072. Registered office: 128 City Road, London EC1V 2NX.</p>
     </div>
   </div>
 </footer>`;
@@ -143,7 +143,7 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
   const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : `${title} - Cognexa`);
   if (seo) desc = seo[1];
   const ld = [...schema];
-  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa Digital', alternateName: 'Cognexa', url: SITE.url, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' }, parentOrganization: { '@type': 'Organization', name: 'QuantyX Technologies Pvt. Ltd' }, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'],
+  if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa Digital', alternateName: 'Cognexa', url: SITE.url, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' }, sameAs: ['https://www.linkedin.com/company/cognexa-digital/'],
       logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png', width: 512, height: 512 }, image: SITE.url + '/icon-512.png',
       description: 'Cognexa is one of the world\u2019s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. 100+ clients, offices in London and Bangalore. We find the moment people hesitate and design the strategy, experience, content and technology that moves them.',
       email: 'hello@cognexadigital.com', telephone: [SITE.telUK, SITE.telIN], areaServed: ['United States', 'United Kingdom', 'India', 'Worldwide'],
