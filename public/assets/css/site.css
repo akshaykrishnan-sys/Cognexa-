@@ -4695,3 +4695,9 @@ body:has(.bl-ah) .bg-paper{background:#fafafa}
 .sv5-qg li,.sv5-sr{background:#15161a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .sv5-qg .sv5-qx{background:#1d1e23!important}
 .sv5-qg,.sv5-scope{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.08)!important}
+/* Home hero: smaller, Atomik-scale copy */
+body:has(.hx2) .hx.hx2 .hx2-h{font-size:clamp(34px,3.5vw,54px)!important;max-width:16ch!important;line-height:1.04!important;letter-spacing:-.035em!important}
+body:has(.hx2) .hx.hx2 .hx2-sub{font-size:16px!important;margin-top:14px!important;max-width:40ch}
+body:has(.hx2) .hx.hx2 .hx2-k{font-size:14px!important}
+body:has(.hx2) .hx.hx2 .hx2-ctas{margin-top:22px!important}
+@media (max-width:760px){body:has(.hx2) .hx.hx2 .hx2-h{font-size:32px!important;max-width:14ch!important}}
