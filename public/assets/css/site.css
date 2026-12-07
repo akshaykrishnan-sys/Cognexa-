@@ -4701,3 +4701,36 @@ body:has(.hx2) .hx.hx2 .hx2-sub{font-size:16px!important;margin-top:14px!importa
 body:has(.hx2) .hx.hx2 .hx2-k{font-size:14px!important}
 body:has(.hx2) .hx.hx2 .hx2-ctas{margin-top:22px!important}
 @media (max-width:760px){body:has(.hx2) .hx.hx2 .hx2-h{font-size:32px!important;max-width:14ch!important}}
+/* buying biases hub + pricing page scorer */
+.bh-ctas{display:flex;flex-wrap:wrap;gap:22px 30px;align-items:center;margin-top:36px}
+.bh-ctas .link{color:var(--paper)}
+.bh{padding:72px 0 40px}
+.bh-g{margin-bottom:72px}
+.bh-gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;border-bottom:1px solid var(--line-2);padding-bottom:18px;margin-bottom:8px}
+.bh-gh h2{font-family:var(--display);font-weight:300;font-size:clamp(30px,3vw,42px);line-height:1.1;letter-spacing:-.015em}
+.bh-gh p{color:var(--muted);font-size:17px}
+.bh-more{border-top:1px solid var(--line);padding-top:20px;font-size:17px}
+.psc{max-width:960px}
+.psc-q{list-style:none;margin:0;padding:0;display:grid}
+.psc-q li{padding:26px 0;border-bottom:1px solid var(--line-2);transition:background .3s}
+.psc-q li:first-child{padding-top:0}
+.psc-q li.miss{background:rgba(214,69,40,.08)}
+.psc-q fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:center}
+.psc-q legend{float:left;font-size:19px;line-height:1.45;padding:0;color:var(--ink)}
+.psc-q legend .mono-s{display:block;margin-bottom:8px;color:var(--muted)}
+.psc-o{display:flex;border:1px solid var(--line-2);border-radius:999px;padding:4px;gap:2px}
+.psc-o label{cursor:pointer}
+.psc-o input{position:absolute;opacity:0}
+.psc-o span{display:block;padding:9px 18px;border-radius:999px;font-size:15px;transition:background .2s,color .2s}
+.psc-o label:hover span{background:rgba(0,0,0,.06)}
+.psc-o input:checked+span{background:#111!important;color:#fff!important}
+.psc-o input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.psc-go{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin-top:36px;color:var(--muted)}
+.psc .chk-res{margin-top:48px;padding-top:40px;border-top:1px solid var(--ink)}
+.psc .chk-res h2 small{font-size:.45em;color:var(--muted);margin-left:4px}
+.psc-b{display:inline-block;vertical-align:middle;font-family:var(--sans,inherit);font-size:15px;letter-spacing:.02em;padding:6px 14px;border-radius:999px;background:#111;color:#fff!important;-webkit-text-fill-color:#fff;margin-left:14px}
+.psc .ctas{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.psc .chk-cols li b{font-weight:600}
+.psc .chk-cols li a{color:var(--blue);white-space:nowrap}
+.psc-how{padding:0 0 110px}
+@media (max-width:760px){.psc-q fieldset{grid-template-columns:1fr}.psc-o{justify-self:start}.bh{padding:48px 0 20px}.bh-g{margin-bottom:48px}}

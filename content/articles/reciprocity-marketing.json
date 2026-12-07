@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 15,
+ "slug": "reciprocity-marketing",
+ "title": "Reciprocity in marketing: give first, then ask",
+ "lede": "When someone does us a favour, we feel a pull to return it.",
+ "desc": "What the reciprocity principle is, the research behind it, how it works in content, free tools, samples and sales, and how to use it without strings.",
+ "keywords": "reciprocity principle, reciprocity marketing, reciprocity in sales, give before you ask, lead magnets",
+ "image": "/assets/img/ig-reciprocity.webp",
+ "imageAlt": "Diagram: a brand gives something useful first and the buyer returns attention and trust",
+ "intro": "People tend to return favours, even small and unrequested ones. For a brand, that means the most persuasive thing you can do before asking for a sale is often to give the buyer something genuinely useful.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "In a study by Regan, people who were given a soft drink by a stranger later bought about twice as many raffle tickets from him as people who were not, even when they did not particularly like him. Strohmetz and colleagues found that restaurant servers who gave customers a sweet with the bill received higher tips. Cialdini describes reciprocity as one of the most reliable principles of influence."
+  },
+  {
+   "heading": "Where reciprocity shapes buying",
+   "text": "### Useful content and tools\n\nA calculator, checklist or honest guide that solves part of the problem builds goodwill before any sales conversation.\n\n### Samples and trials\n\nA free sample is a small gift. It also lets people experience the product, which lowers risk.\n\n### Sales conversations\n\nA call that gives the buyer a real insight, even if they do not buy, is remembered and often repaid later."
+  },
+  {
+   "heading": "Giving without strings",
+   "text": "Reciprocity works best when the gift is useful, personal where possible, and unexpected. A gift that only works if the buyer hands over contact details feels like a trade, not a favour. Lead with value, and make the ask small and clear."
+  },
+  {
+   "heading": "What we test",
+   "text": "We look at what a buyer receives before the first ask and test giving more of it earlier: an ungated tool, a short audit, a useful answer. We measure enquiries, reply rates and the quality of leads, not just form fills."
+  }
+ ],
+ "quote": "The most persuasive thing before an ask is something useful.",
+ "callT": "Reciprocity checks",
+ "call": [
+  {
+   "text": "What does a buyer get before we ask?"
+  },
+  {
+   "text": "Is it useful on its own?"
+  },
+  {
+   "text": "Does it need an email to work?"
+  },
+  {
+   "text": "Is the ask small and clear?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is reciprocity in marketing?",
+   "answer": "Reciprocity is the tendency to return a favour. In marketing it means giving potential customers something of real value first, such as a useful tool, sample or insight, which makes them more open to a later request."
+  },
+  {
+   "question": "Should lead magnets be gated?",
+   "answer": "It depends on the goal. Gating collects emails but turns a gift into a trade. Many teams find that ungated tools and guides build more trust and are shared more, while a lighter ask later still captures intent."
+  },
+  {
+   "question": "Is reciprocity manipulative?",
+   "answer": "Not when the gift is genuinely useful and there is no pressure. It becomes manipulative when a small gift is used to push people into a larger commitment they would not otherwise make."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Regan, D. T. (1971). Effects of a favor and liking on compliance. Journal of Experimental Social Psychology, 7(6), 627 to 639.",
+   "url": "https://doi.org/10.1016/0022-1031(71)90025-4"
+  },
+  {
+   "text": "Strohmetz, D. B., Rind, B., Fisher, R. and Lynn, M. (2002). Sweetening the till: The use of candy to increase restaurant tipping. Journal of Applied Social Psychology, 32(2), 300 to 309.",
+   "url": "https://doi.org/10.1111/j.1559-1816.2002.tb00216.x"
+  },
+  {
+   "text": "Cialdini, R. B. (1984). Influence: The Psychology of Persuasion. New York: William Morrow.",
+   "url": ""
+  }
+ ],
+ "rel": [
+  {
+   "text": "social-proof-website"
+  },
+  {
+   "text": "trust-signals-that-cost-nothing"
+  }
+ ]
+}

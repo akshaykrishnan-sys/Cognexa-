@@ -7,6 +7,7 @@ import { ARTICLES, articlePage } from './articles.mjs';
 import { hub, about, contact, thinking, article, thanks, notFound, aiRace, diagnosis, methodPage } from './pages.mjs';
 import { SITE } from './lib.mjs';
 import { check } from './check.mjs';
+import { biasesHub, scorer } from './biases.mjs';
 import { markItalics, unmatched } from './italics.mjs';
 import { sizeImages } from './imgsize.mjs';
 
@@ -32,6 +33,8 @@ routes['/contact/'] = contact();
 routes['/thinking/'] = thinking();
 routes['/thinking/why-shoppers-hesitate/'] = article();
 routes['/check/'] = check();
+routes['/buying-biases/'] = biasesHub();
+routes['/tools/pricing-page-scorer/'] = scorer();
 routes['/thanks/'] = thanks();
 
 for (const [r, html] of Object.entries(routes)) {

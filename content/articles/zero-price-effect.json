@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 16,
+ "slug": "zero-price-effect",
+ "title": "The zero price effect: why free beats cheap",
+ "lede": "Free is not just a lower price. It changes how people decide.",
+ "desc": "What the zero price effect is, the research behind it, how it shapes free plans, free shipping and trials, and when free helps or hurts a business.",
+ "keywords": "zero price effect, power of free, free shipping psychology, freemium pricing psychology, free vs cheap",
+ "image": "/assets/img/ig-zero.webp",
+ "imageAlt": "Diagram: a price of one cent and a price of free, one cent apart but a different decision",
+ "intro": "A price of zero is treated differently from any other price. People stop weighing costs against benefits and focus on the benefit alone, because a free option seems to carry no risk. That makes free one of the strongest words in pricing, and one of the easiest to misuse.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "Shampanier, Mazar and Ariely offered people a premium chocolate truffle for 15 cents or an ordinary chocolate for 1 cent, and most chose the truffle. When both prices dropped by one cent, making the ordinary chocolate free, most people switched to the free one, even though the price gap was the same. The authors argued that free options feel as if they have no downside, so their benefits seem larger."
+  },
+  {
+   "heading": "Where the zero price effect shapes buying",
+   "text": "### Free shipping\n\nMany shoppers will add items to reach a free shipping threshold, even when the extra spend is larger than the delivery charge.\n\n### Free plans and trials\n\nA free plan removes the first decision completely, which brings more people in. Converting them to paid is a separate problem.\n\n### Free extras\n\nA free add-on can make an offer feel better than a discount of the same value."
+  },
+  {
+   "heading": "When free helps and when it hurts",
+   "text": "Free works when it gets people to experience real value quickly, and when the step from free to paid is clear and fair. It hurts when it attracts people who will never pay, sets an expectation that the product is worth nothing, or hides a cost that appears later. Hidden costs after a free offer are also a common target of consumer protection rules."
+  },
+  {
+   "heading": "What we test",
+   "text": "We look at what free gets a customer, how quickly they reach value, and what happens at the point they are asked to pay. We test thresholds, trial length and the free to paid step, and measure paid conversion and margin, not sign-ups alone."
+  }
+ ],
+ "quote": "Free gets people in. Value gets them to pay.",
+ "callT": "Free offer checks",
+ "call": [
+  {
+   "text": "What does free get a customer?"
+  },
+  {
+   "text": "How fast do they reach value?"
+  },
+  {
+   "text": "Is the step to paid clear and fair?"
+  },
+  {
+   "text": "Which outcome will we measure?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the zero price effect?",
+   "answer": "The zero price effect is the finding that people respond to a free option far more strongly than the small price difference would predict. Free removes the feeling of risk, so the benefits seem larger."
+  },
+  {
+   "question": "Why does free shipping work so well?",
+   "answer": "Delivery charges feel like a loss with no benefit. Removing them takes away that pain, and many shoppers will spend more to reach a free shipping threshold."
+  },
+  {
+   "question": "Is a freemium model always a good idea?",
+   "answer": "No. A free plan brings more people in, but it only pays off if enough of them reach real value and have a clear reason to upgrade. Otherwise it adds cost without revenue."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Shampanier, K., Mazar, N. and Ariely, D. (2007). Zero as a special price: The true value of free products. Marketing Science, 26(6), 742 to 757.",
+   "url": "https://doi.org/10.1287/mksc.1060.0254"
+  },
+  {
+   "text": "Ariely, D. (2008). Predictably Irrational: The Hidden Forces That Shape Our Decisions. New York: HarperCollins.",
+   "url": ""
+  }
+ ],
+ "rel": [
+  {
+   "text": "anchoring-effect-pricing"
+  },
+  {
+   "text": "decoy-effect-pricing"
+  }
+ ]
+}

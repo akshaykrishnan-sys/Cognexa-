@@ -77,6 +77,11 @@ export const HELP = {
   'default-effect': ['ux', 'software', 'consulting'],
   'decoy-effect-pricing': ['ux', 'consulting', 'ecom'],
   'scarcity-urgency-marketing': ['marketing', 'ecom', 'ux'],
+  'framing-effect-pricing': ['ux', 'consulting', 'marketing'],
+  'endowment-effect-free-trials': ['software', 'ux', 'consulting'],
+  'peak-end-rule': ['ux', 'consulting', 'ecom'],
+  'reciprocity-marketing': ['marketing', 'consulting', 'video'],
+  'zero-price-effect': ['ux', 'ecom', 'consulting'],
 };
 function helpBlock(slug) {
   const ks = HELP[slug] || []; if (!ks.length) return '';
@@ -105,6 +110,7 @@ export function articlePage(a) {
     <p class="rv">${esc(a.intro)}</p>
     ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="bl-ph rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}`).join('\n    ')}
     ${faq.length ? `<h2 id="faq" class="bl-ph rv">Questions people ask</h2><div class="faq">${faq.map(([q, x], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(x)}</p></div></details>`).join('')}</div>` : ''}
+    ${a.topic === 'Buying biases' ? `<p class="rv bh-more">Part of our <a href="/buying-biases/">buying biases library</a>. See how your own page does with the free <a href="/tools/pricing-page-scorer/">pricing page bias scorer</a>.</p>` : ''}
     ${helpBlock(a.slug)}
     ${refs.length ? `<div class="arefs rv"><p class="mono-s" style="color:#595957">References</p><ol>${refs.map(([t, u]) => `<li>${esc(t)}${u ? ` <a href="${esc(u)}" rel="noopener" target="_blank">Source</a>` : ''}</li>`).join('')}</ol></div>` : ''}
     <p class="mono rv" style="font-size:12px;color:#595957;border-top:1px solid var(--line);padding-top:20px;text-transform:none;letter-spacing:.02em">Written by ${esc(a.author || 'the Cognexa team')}.${a.sample ? ' Sample article text, to be replaced.' : ''} How we research and write: <a href="/editorial-standards/">editorial standards</a>.</p>

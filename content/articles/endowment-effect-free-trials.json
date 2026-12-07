@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 13,
+ "slug": "endowment-effect-free-trials",
+ "title": "The endowment effect: why free trials work, and when they do not",
+ "lede": "People value what they already own more than the same thing they could buy.",
+ "desc": "What the endowment effect is, the research behind it, how it explains free trials, onboarding and returns, and how to design trials that convert.",
+ "keywords": "endowment effect, endowment effect marketing, free trial conversion, IKEA effect, sense of ownership",
+ "image": "/assets/img/ig-endowment.webp",
+ "imageAlt": "Diagram: the same item valued at $3 before owning it and $7 once it is owned",
+ "intro": "Once something feels like ours, giving it up feels like a loss. That simple shift explains why good free trials convert, why easy returns can increase sales, and why a trial that nobody sets up rarely turns into a purchase.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "Kahneman, Knetsch and Thaler gave half of a group coffee mugs and let them trade. People who owned a mug asked for roughly twice as much to sell it as others were willing to pay to buy one. Peck and Shu found that simply touching a product increased people's sense of ownership and what they would pay. Norton, Mochon and Ariely found that people valued things they had built themselves more highly, which they called the IKEA effect."
+  },
+  {
+   "heading": "Where the endowment effect shapes buying",
+   "text": "### Free trials\n\nA trial works when people add their own data, settings or work. Then cancelling means losing something that feels like theirs.\n\n### Personalisation\n\nConfigurators, saved baskets and named projects all create a sense of ownership before payment.\n\n### Returns and guarantees\n\nAn easy return lowers the risk of trying. Once the product is in use, most people keep it."
+  },
+  {
+   "heading": "Trials that convert",
+   "text": "Get people to a moment of ownership early: their first project, their own data imported, a setting chosen. A trial spent looking at an empty dashboard creates nothing to lose. Be clear about when the trial ends and what it will cost, because ownership built on a surprise charge turns into a complaint."
+  },
+  {
+   "heading": "What we test",
+   "text": "We map what a trial user has made or saved by day one, three and seven, and test changes that bring the first piece of ownership forward. We measure paid conversion and early retention, not trial starts."
+  }
+ ],
+ "quote": "A trial converts when cancelling would mean losing something.",
+ "callT": "Trial checks",
+ "call": [
+  {
+   "text": "What has a trial user made by day one?"
+  },
+  {
+   "text": "Is their own data or work in the product?"
+  },
+  {
+   "text": "Is the end date and price clear?"
+  },
+  {
+   "text": "What would they lose by leaving?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the endowment effect?",
+   "answer": "The endowment effect is the tendency to value something more once you own it than you would pay to get it. Giving up something we own feels like a loss, and losses weigh more than equal gains."
+  },
+  {
+   "question": "How does the endowment effect relate to free trials?",
+   "answer": "A free trial lets people use a product as if it were theirs. If they set it up, add their data or create something, cancelling feels like giving that up, which makes paying more likely."
+  },
+  {
+   "question": "Is the endowment effect the same as the IKEA effect?",
+   "answer": "They are related. The endowment effect comes from ownership. The IKEA effect is the extra value people place on things they helped build. Both suggest getting buyers to invest a little effort early."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Kahneman, D., Knetsch, J. L. and Thaler, R. H. (1990). Experimental tests of the endowment effect and the Coase theorem. Journal of Political Economy, 98(6), 1325 to 1348.",
+   "url": "https://doi.org/10.1086/261737"
+  },
+  {
+   "text": "Peck, J. and Shu, S. B. (2009). The effect of mere touch on perceived ownership. Journal of Consumer Research, 36(3), 434 to 447.",
+   "url": "https://doi.org/10.1086/598614"
+  },
+  {
+   "text": "Norton, M. I., Mochon, D. and Ariely, D. (2012). The IKEA effect: When labor leads to love. Journal of Consumer Psychology, 22(3), 453 to 460.",
+   "url": "https://doi.org/10.1016/j.jcps.2011.08.002"
+  }
+ ],
+ "rel": [
+  {
+   "text": "loss-aversion-pricing-page"
+  },
+  {
+   "text": "default-effect"
+  }
+ ]
+}

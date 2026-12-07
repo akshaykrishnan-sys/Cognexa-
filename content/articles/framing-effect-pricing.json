@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 12,
+ "slug": "framing-effect-pricing",
+ "title": "The framing effect: same price, different decision",
+ "lede": "How a price or a fact is worded changes what people choose, even when the numbers are identical.",
+ "desc": "What the framing effect is, the research behind it, how it shows up in pricing, product claims and risk messages, and how to frame honestly.",
+ "keywords": "framing effect, framing effect marketing, price framing, attribute framing, gain vs loss framing",
+ "image": "/assets/img/ig-framing.webp",
+ "imageAlt": "Diagram: $365 a year and $1 a day shown as the same price in two frames",
+ "intro": "People do not judge a number on its own. They judge it against the frame it arrives in: per day or per year, saved or lost, 75 percent lean or 25 percent fat. Change the frame and the same offer can feel like a different decision.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "Tversky and Kahneman showed that people choose differently between identical outcomes when they are described as lives saved rather than lives lost. Levin and Gaeth found that beef described as 75 percent lean was rated better than the same beef described as 25 percent fat, and the effect held even after people tasted it. Gourville showed that expressing a cost as pennies a day can make people more willing to pay than when the same total is shown as one large sum."
+  },
+  {
+   "heading": "Where framing shapes buying",
+   "text": "### Price units\n\nPer month, per user, per day or per year. The unit decides what the price is compared with.\n\n### Gains and losses\n\n\"Save 200 pounds a year\" and \"You are losing 200 pounds a year\" describe the same fact. Loss frames often feel more urgent, and are easier to overdo.\n\n### Product claims\n\nSuccess rates, uptime and ingredients all read differently depending on which side of the number you show."
+  },
+  {
+   "heading": "Framing honestly",
+   "text": "A good frame helps buyers compare like with like. Show the unit buyers actually think in, and make the total easy to find. A frame that hides the real cost, such as a small daily price with a long minimum term buried below, wins the click and loses the customer, and draws attention from consumer regulators."
+  },
+  {
+   "heading": "What we test",
+   "text": "We list every number on the page, write down the frame each one uses, and test the alternatives buyers might find clearer. We measure completed purchases and refunds, not just clicks."
+  }
+ ],
+ "quote": "The number is the same. The decision is not.",
+ "callT": "Framing checks",
+ "call": [
+  {
+   "text": "What unit is each price shown in?"
+  },
+  {
+   "text": "Is it the unit buyers use to compare?"
+  },
+  {
+   "text": "Is the full cost easy to find?"
+  },
+  {
+   "text": "Are claims shown from the side buyers care about?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the framing effect?",
+   "answer": "The framing effect is the tendency for people to make different choices based on how the same information is presented, for example as a gain or a loss, or per day rather than per year."
+  },
+  {
+   "question": "What is an example of the framing effect in marketing?",
+   "answer": "Showing a subscription as 1 pound a day rather than 365 pounds a year, or describing a product as 95 percent fat free rather than 5 percent fat. The facts are the same, but buyers often respond differently."
+  },
+  {
+   "question": "Is price framing manipulative?",
+   "answer": "Not in itself. Every price has to be shown in some unit. Framing becomes misleading when it hides the total cost or the commitment, which consumer regulators treat as a harmful practice."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Tversky, A. and Kahneman, D. (1981). The framing of decisions and the psychology of choice. Science, 211(4481), 453 to 458.",
+   "url": "https://doi.org/10.1126/science.7455683"
+  },
+  {
+   "text": "Levin, I. P. and Gaeth, G. J. (1988). How consumers are affected by the framing of attribute information before and after consuming the product. Journal of Consumer Research, 15(3), 374 to 378.",
+   "url": "https://doi.org/10.1086/209174"
+  },
+  {
+   "text": "Gourville, J. T. (1998). Pennies-a-day: The effect of temporal reframing on transaction evaluation. Journal of Consumer Research, 24(4), 395 to 408.",
+   "url": "https://doi.org/10.1086/209517"
+  }
+ ],
+ "rel": [
+  {
+   "text": "anchoring-effect-pricing"
+  },
+  {
+   "text": "loss-aversion-pricing-page"
+  }
+ ]
+}

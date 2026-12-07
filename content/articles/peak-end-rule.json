@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-07",
+ "updated": "2026-12-07",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 14,
+ "slug": "peak-end-rule",
+ "title": "The peak-end rule: what customers remember about an experience",
+ "lede": "People judge an experience mostly by its most intense moment and by how it ends.",
+ "desc": "What the peak-end rule is, the research behind it, what it means for onboarding, checkout, support and delivery, and how to design better endings.",
+ "keywords": "peak-end rule, peak end rule customer experience, customer journey psychology, memorable experience, duration neglect",
+ "image": "/assets/img/ig-peakend.webp",
+ "imageAlt": "Diagram: an experience line with the peak and the end highlighted",
+ "intro": "Customers do not remember an experience minute by minute. They remember its best or worst moment and its final moment, and they largely ignore how long it took. That is why a smooth journey with a frustrating last step can be remembered as bad.",
+ "s": [
+  {
+   "heading": "What the research shows",
+   "text": "Kahneman and colleagues asked people to hold a hand in cold water for 60 seconds, and in another trial for 90 seconds where the last 30 were slightly less cold. Most chose to repeat the longer trial, because it ended better. Redelmeier and Kahneman found that patients' memories of a colonoscopy were predicted by the worst moment and the final moments, not by its length. A later trial found that adding a gentler ending improved how patients remembered the procedure."
+  },
+  {
+   "heading": "Where the peak-end rule shapes buying",
+   "text": "### Checkout and payment\n\nThe last step of a purchase is the end of the buying experience. A surprise fee or a failed payment colours everything before it.\n\n### Onboarding\n\nThe first real win is often the peak. If it never comes, nothing positive stands out.\n\n### Support and delivery\n\nHow a problem is closed, and how a parcel arrives, are endings customers remember and repeat to others."
+  },
+  {
+   "heading": "Designing better endings",
+   "text": "Find the moment where the experience peaks for good or bad, and the moment it ends. Fix the worst peak first, then make the ending clear and positive: a confirmation that says exactly what happens next, a quick first result, a support case closed with a real answer. Small changes at these points can matter more than improving every step a little."
+  },
+  {
+   "heading": "What we test",
+   "text": "We map the journey, mark the peaks and the endings, and use interviews and reviews to see which moments customers actually mention. Then we test changes at those points and track repeat purchases, reviews and referrals."
+  }
+ ],
+ "quote": "Customers remember the peak and the end. Design both on purpose.",
+ "callT": "Peak-end checks",
+ "call": [
+  {
+   "text": "What is the worst moment in the journey?"
+  },
+  {
+   "text": "What is the best?"
+  },
+  {
+   "text": "How does the experience end?"
+  },
+  {
+   "text": "What do customers mention in reviews?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the peak-end rule?",
+   "answer": "The peak-end rule is the finding that people judge a past experience largely by how it felt at its most intense point and at its end, rather than by the total or average of every moment."
+  },
+  {
+   "question": "How do you use the peak-end rule in customer experience?",
+   "answer": "Identify the most intense moment and the final moment of a journey, such as a surprise fee at checkout or the delivery of an order. Remove the worst peaks and make sure the ending is clear and positive."
+  },
+  {
+   "question": "What is duration neglect?",
+   "answer": "Duration neglect is the related finding that people pay little attention to how long an experience lasted when they remember it. A shorter experience is not always remembered as better."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Kahneman, D., Fredrickson, B. L., Schreiber, C. A. and Redelmeier, D. A. (1993). When more pain is preferred to less: Adding a better end. Psychological Science, 4(6), 401 to 405.",
+   "url": "https://doi.org/10.1111/j.1467-9280.1993.tb00589.x"
+  },
+  {
+   "text": "Redelmeier, D. A. and Kahneman, D. (1996). Patients' memories of painful medical treatments: Real-time and retrospective evaluations of two minimally invasive procedures. Pain, 66(1), 3 to 8.",
+   "url": "https://doi.org/10.1016/0304-3959(96)02994-6"
+  },
+  {
+   "text": "Redelmeier, D. A., Katz, J. and Kahneman, D. (2003). Memories of colonoscopy: A randomized trial. Pain, 104(1 to 2), 187 to 194.",
+   "url": "https://doi.org/10.1016/S0304-3959(03)00003-4"
+  }
+ ],
+ "rel": [
+  {
+   "text": "behavioural-ux-audit-checklist"
+  },
+  {
+   "text": "trust-signals-that-cost-nothing"
+  }
+ ]
+}
