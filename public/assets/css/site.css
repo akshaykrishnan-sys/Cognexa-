@@ -4793,3 +4793,7 @@ html.flm-lock{overflow:hidden}
 .flm .flm-top2{display:block;margin-bottom:clamp(20px,3.2svh,36px)}
 .flm .flm-top2 .flm-h{max-width:22ch}
 .flm h2.flm-h span.flm-g{display:block;color:rgba(0,0,0,.34)!important}
+/* Liquid Glass, 2026 refinement across the site: reduced transparency on pills and players */
+.flm-play{background:rgba(18,18,22,.55)!important}
+.flm-glass{background:rgba(255,255,255,.24)!important}
+.hdr.on-hero:not(.is-scrolled) .hdr-cta{background:rgba(255,255,255,.16)!important}

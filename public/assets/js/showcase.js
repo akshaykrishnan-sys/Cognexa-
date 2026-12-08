@@ -58,10 +58,20 @@
       <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M9 12.6l2.4-2.5a3.5 3.5 0 00-4.8 0z"/><path d="M4.4 7.9a6.5 6.5 0 019.2 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M1.6 5.1a10.4 10.4 0 0114.8 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M10.3 10.3L14 14" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>
       <svg viewBox="0 0 16 16" aria-hidden="true" class="eq"><rect x="1.5" y="5" width="1.6" height="6" rx=".8"/><rect x="4.6" y="2" width="1.6" height="12" rx=".8"/><rect x="7.7" y="4" width="1.6" height="8" rx=".8"/><rect x="10.8" y="1.5" width="1.6" height="13" rx=".8"/><rect x="13.9" y="5.5" width="1.6" height="5" rx=".8"/></svg>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="4.5" cy="4.5" r="1.6"/><rect x="1.5" y="9" width="13" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="11.5" cy="11.5" r="1.6"/></svg>
+      <button type="button" class="sc-cc" aria-label="Appearance" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="4.5" cy="4.5" r="1.6"/><rect x="1.5" y="9" width="13" height="5" rx="2.5" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="11.5" cy="11.5" r="1.6"/></svg></button>
     </span><span class="sc-clock"></span>`;
   const clockEl = root.querySelector('.sc-clock');
   const tickClock = () => { const n = new Date(), h = n.getHours() % 12 || 12; clockEl.innerHTML = `<span>${days[n.getDay()]} ${n.getDate()} ${mons[n.getMonth()]}</span><span>${h}:${String(n.getMinutes()).padStart(2, '0')}\u202f${n.getHours() < 12 ? 'AM' : 'PM'}</span>`; };
+  /* appearance: a Control Centre style panel with a Liquid Glass slider, from clear to tinted (macOS 27 style) */
+  const ccp = el('div', 'sc-ccp', '<p class="sc-ccp-h">Appearance</p><label class="sc-ccp-r"><span>Liquid Glass</span><input type="range" min="0" max="100" value="60" aria-label="Liquid Glass, clear to tinted"></label><div class="sc-ccp-l"><span>Clear</span><span>Tinted</span></div>');
+  ccp.setAttribute('role', 'dialog'); ccp.setAttribute('aria-label', 'Appearance');
+  root.querySelector('.sc-screen').appendChild(ccp);
+  const ccb = root.querySelector('.sc-cc'), rng = ccp.querySelector('input');
+  const setGlass = v => root.style.setProperty('--gt', (v / 100).toFixed(2));
+  setGlass(60);
+  rng.addEventListener('input', () => setGlass(+rng.value));
+  ccb.addEventListener('click', e => { e.stopPropagation(); const on = !ccp.classList.contains('on'); ccp.classList.toggle('on', on); ccb.setAttribute('aria-expanded', on); });
+  D.addEventListener('click', e => { if (!e.target.closest('.sc-ccp, .sc-cc')) { ccp.classList.remove('on'); ccb.setAttribute('aria-expanded', 'false'); } });
   const wg = el('div', 'sc-widgets'); wg.setAttribute('aria-hidden', 'true');
   const face = (city, tz) => `<div class="sc-wclock" data-tz="${tz}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19"/>${Array.from({ length: 12 }, (_, i) => `<text x="${(20 + 14.5 * Math.sin(i * Math.PI / 6)).toFixed(1)}" y="${(21.6 - 14.5 * Math.cos(i * Math.PI / 6)).toFixed(1)}">${i || 12}</text>`).join('')}<line class="h" x1="20" y1="20" x2="20" y2="11"/><line class="m" x1="20" y1="20" x2="20" y2="6"/><line class="s" x1="20" y1="23" x2="20" y2="5"/><circle cx="20" cy="20" r="1.2" class="c"/></svg><span>${city}</span></div>`;
   wg.innerHTML = `<div class="sc-wd sc-wd-clocks">${face('London', 'Europe/London')}${face('Bangalore', 'Asia/Kolkata')}</div><div class="sc-wd sc-wd-cal"><b class="d"></b><span class="w"></span><span class="m"></span><p>Free for a 15-minute call</p></div>`;
