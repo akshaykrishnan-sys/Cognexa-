@@ -4898,3 +4898,9 @@ html.flm-lock{overflow:hidden}
 .hx2-logos li.hx2-slot img{max-width:none}
 .hx2-logos li.hx2-slot:first-child{justify-content:flex-start}
 @media (max-width:760px){.hx2-logos li.hx2-slot{width:auto!important;height:auto!important;flex:0 1 auto;min-width:0}.hx2-logos li{min-width:0;flex:0 1 auto}.hx2-logos li img,.hx2-logos li.hx2-slot img{max-width:100%;flex:0 1 auto}}
+
+/* zero slop: sentence-case labels, solid two-tone text, no glow */
+.ftr .mono-s,.mmenu .mono-s,.ftr-news .mono-s{text-transform:none!important;letter-spacing:0!important;font-family:"Inter Tight",system-ui,sans-serif!important;font-size:13px!important}
+.ftr-news .btn,.mmenu .btn{text-transform:none!important;letter-spacing:0!important}
+.hx.hx2 .hx2-h .hx2-fix{background:none!important;animation:none!important;color:rgba(255,255,255,.55)!important;-webkit-text-fill-color:rgba(255,255,255,.55)!important}
+.gc-q{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}

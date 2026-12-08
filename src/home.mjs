@@ -416,16 +416,14 @@ ${raceLap(1, "start", "The AI adoption race", "AI is booming. <span class=\"rc-g
 </section>
 <!-- 12 FINAL CTA -->
 <section class="fx" aria-labelledby="fc-h">
-  <canvas class="aur aur-bg fx-aur" data-aurora data-base=".42" aria-hidden="true"></canvas>
   <div class="fx-in">
     <p class="fx-k rv">Bring us the brief</p>
-    <h2 id="fc-h" class="fx-h rv" style="--d:1">What are you really trying to change?</h2>
+    <h2 id="fc-h" class="fx-h rv" style="--d:1">Start with what you really want to change.</h2>
     <p class="fx-p rv" style="--d:2">Tell us the business problem as you see it. We will start with the questions the brief may have missed.</p>
     <div class="fx-ctas rv" style="--d:3"><a class="btn fx-btn" href="/contact/">${CTA} ${arr}</a></div>
   </div>
 </section>
 <div class="rails" aria-hidden="true"></div>
-<script defer src="/assets/js/aurora.js?v=2"></script>
 `;
   return body;
 }
