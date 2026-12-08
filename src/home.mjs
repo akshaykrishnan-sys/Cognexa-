@@ -184,38 +184,42 @@ function homeBody() {
 </div>
 
 <!-- 01b BRIEF CHOOSER -->
-<section class="vcs" aria-labelledby="cx-h">
-  <div class="wrap vc-head">
-    <h2 id="cx-h">Every brief is a guess about the problem.</h2>
-    <p>Pick the one that sounds like yours. We’ll show you the questions we ask before anything gets built.</p>
+<section class="vcs gc" aria-labelledby="cx-h" data-gc>
+  <div class="wrap gc-in">
+    <header class="gc-head">
+      <h2 id="cx-h">Every brief is a guess. <span>We start with the problem.</span></h2>
+      <p>Pick the one that sounds like yours. We’ll show you the question we ask before anything gets built.</p>
+    </header>
   </div>
-  <div class="vc vc-static" data-vc role="region" aria-label="Briefs we hear">
-    <div class="vc-view">
-      <ul class="vc-track">
-        ${briefs.map((b, i) => `<li class="vc-s${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-roledescription="slide" aria-label="${i + 1} of ${briefs.length}">
-          <video class="vc-v" muted loop playsinline preload="none" poster="/assets/img/brief-${b.v}.webp?v=2" data-src="/assets/video/brief-${b.v}.mp4?v=2" data-src-sm="/assets/video/brief-${b.v}-sm.mp4?v=2" aria-hidden="true"></video>
-          <div class="vc-shade" aria-hidden="true"></div>
-          <div class="vc-body">
-            <h3 class="vc-t">${esc(b.tab)}</h3>
-            <p class="vc-desc">${b.a ? esc(b.a) + ' ' : ''}${esc(b.b)}</p>
-            <a class="vc-cta" href="/contact/?brief=${encodeURIComponent(b.tab)}">Book a call<span aria-hidden="true">›</span></a>
-          </div>
-          <div class="vc-dev">
-            <div class="vc-phone" aria-hidden="true"><span class="vc-island"></span><span class="vc-block"></span></div>
-            <div class="vc-float">
-              <p class="vc-chip"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.2 6.3a1.9 1.9 0 0 1 3.6.6c0 1.2-1.8 1.5-1.8 2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></svg>${esc(b.q)}</p>
-              <div class="vc-opts" role="group" aria-label="${esc(b.q)}">${b.opts.map(o => `<button type="button" class="vc-o" aria-pressed="false">${esc(o)}</button>`).join('')}</div>
-            </div>
-            <div class="vc-dots" aria-hidden="true">${briefs.map((x, k) => `<i${k === i ? ' class="on"' : ''}></i>`).join('')}</div>
-          </div>
-        </li>`).join('')}
-      </ul>
-    </div>
-    <div class="wrap vc-bar">
-      <div class="vc-prog" role="tablist" aria-label="Choose a brief">${briefs.map((b, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${esc(b.tab)}"><i></i><span>${esc(b.tab)}</span></button>`).join('')}</div>
-      <div class="vc-nav"><button type="button" class="vc-prev" aria-label="Previous brief">&larr;</button><button type="button" class="vc-next" aria-label="Next brief">&rarr;</button></div>
+  <div class="gc-card">
+    <div class="gc-stage is-struck is-asked" aria-live="polite">
+      <p class="gc-k">The brief</p>
+      <p class="gc-brief"><span class="gc-t">${esc(briefs[0].tab.replace(/[“”]/g, ''))}</span></p>
+      <p class="gc-k gc-k2">The question we ask</p>
+      <p class="gc-q">${esc(briefs[0].q)}</p>
+      <p class="gc-sub">${briefs[0].a ? esc(briefs[0].a) + ' ' : ''}${esc(briefs[0].b)}</p>
     </div>
   </div>
+  <div class="wrap gc-foot">
+    <div class="gc-tabs" role="group" aria-label="Choose a brief">${briefs.map((b, i) => `<button type="button" class="gc-tab${i === 0 ? ' is-on' : ''}" aria-pressed="${i === 0}" data-t="${esc(b.tab.replace(/[“”]/g, ''))}" data-q="${esc(b.q)}" data-s="${esc((b.a ? b.a + ' ' : '') + b.b)}"><span>${esc(b.tab)}</span><i aria-hidden="true"></i></button>`).join('')}</div>
+    <a class="gc-cta" href="/contact/">Book a call <span aria-hidden="true">›</span></a>
+  </div>
+  <script>(function(){var r=document.querySelector('[data-gc]');if(!r)return;var st=r.querySelector('.gc-stage'),t=st.querySelector('.gc-t'),q=st.querySelector('.gc-q'),s=st.querySelector('.gc-sub'),tabs=[].slice.call(r.querySelectorAll('.gc-tab')),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,timers=[],cur=0,auto=true,hold=false,seen=false,DWELL=7000,left=DWELL,startAt=0,nextT=null;
+  function clr(){timers.forEach(clearTimeout);timers=[]}
+  function schedule(ms){clearTimeout(nextT);if(!auto)return;startAt=Date.now();left=ms;nextT=setTimeout(function(){play((cur+1)%tabs.length)},ms)}
+  function play(i){clr();cur=i;r.classList.toggle('is-auto',auto);tabs.forEach(function(x,k){x.classList.toggle('is-on',k===i);x.setAttribute('aria-pressed',k===i);x.classList.remove('run')});
+   st.classList.add('gc-reset');st.classList.remove('is-in','is-struck','is-asked');void st.offsetWidth;st.classList.remove('gc-reset');
+   t.textContent=tabs[i].dataset.t;q.textContent=tabs[i].dataset.q;s.textContent=tabs[i].dataset.s;
+   if(rm){st.classList.add('is-in','is-struck','is-asked');return}
+   timers.push(setTimeout(function(){st.classList.add('is-in')},40));
+   timers.push(setTimeout(function(){st.classList.add('is-struck')},900));
+   timers.push(setTimeout(function(){st.classList.add('is-asked')},1500));
+   if(auto){void tabs[i].offsetWidth;tabs[i].classList.add('run');schedule(DWELL)}}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){auto=false;clearTimeout(nextT);r.classList.remove('is-auto');play(i)})});
+  r.addEventListener('mouseenter',function(){if(!auto)return;hold=true;clearTimeout(nextT);left-=Date.now()-startAt;r.classList.add('is-hold')});
+  r.addEventListener('mouseleave',function(){if(!auto||!hold)return;hold=false;r.classList.remove('is-hold');schedule(Math.max(400,left))});
+  if(!rm){st.classList.add('gc-reset');st.classList.remove('is-struck','is-asked');void st.offsetWidth;st.classList.remove('gc-reset')}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;play(0)}})},{threshold:.35}).observe(r);else play(0);})();</script>
 </section>
 
 <!-- INDUSTRY TILES -->
