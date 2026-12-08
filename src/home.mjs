@@ -166,6 +166,7 @@ function homeBody() {
         <span class="flm-shade" aria-hidden="true"></span>
         <span class="flm-play" aria-hidden="true"><span class="flm-glass"><i></i></span><span class="flm-play-l"><b>Watch the film</b><small>0:53 · sound on</small></span></span>
       </button>
+      <p class="flm-cr">Photo courtesy: Matthew Yohe, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a></p>
     </div>
   </div>
 </section>

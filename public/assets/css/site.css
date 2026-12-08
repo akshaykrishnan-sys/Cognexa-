@@ -4806,3 +4806,11 @@ html.flm-lock{overflow:hidden}
 /* film card runs rail to rail; the fold grows to fit */
 @media (min-width:861px){.flm .flm-in{width:min(var(--max,1200px),calc(100vw - 48px))!important}.flm{min-height:auto;padding-bottom:clamp(40px,6svh,72px)}}
 @media (min-width:861px){.flm .flm-top{padding:0 var(--pad,32px)}}
+/* film card, Atomik measurements: 12px inside the rails, 20px corners, 2:1 frame; small photo credit beneath */
+.flm .flm-stage{flex-direction:column;align-items:stretch}
+@media (min-width:861px){.flm .flm-in{width:min(calc(var(--max,1200px) - 24px),calc(100vw - 72px))!important}.flm .flm-top{padding:0 calc(var(--pad,32px) - 12px)}.flm{min-height:100svh;padding-bottom:clamp(20px,3svh,36px)}}
+.flm .flm-card{aspect-ratio:2/1;border-radius:20px}
+.flm .flm-still img,.flm .flm-loop{object-position:50% 22%}
+.flm-cr{margin:10px 4px 0;font:450 11px/1.3 "Inter Tight",system-ui,sans-serif;color:rgba(0,0,0,.38);text-align:left}
+.flm-cr a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:860px){.flm .flm-card{aspect-ratio:16/9;border-radius:14px}}
