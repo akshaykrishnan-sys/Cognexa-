@@ -151,6 +151,51 @@ function homeBody() {
   </div>
 </section>
 
+<!-- FILM -->
+<section class="flm" id="film" aria-labelledby="flm-h">
+  <div class="wrap flm-in">
+    <header class="flm-top">
+      <div>
+        <p class="flm-k" data-rv>Our film</p>
+        <h2 id="flm-h" class="flm-h" data-rv>The ten seconds before<br> your customer buys.</h2>
+      </div>
+      <div class="flm-side" data-rv>
+        <p>Every customer hesitates before they buy. Most brands never find out why. This is what we do, in 53 seconds.</p>
+        <div class="flm-ctas">
+          <button class="flm-btn" type="button" data-flm-open>
+            <span class="flm-glass flm-glass-sm flm-glass-dark" aria-hidden="true"><i></i></span>Watch the film
+          </button>
+          <a class="flm-link" href="/contact/">Book a free 30 minute call</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="flm-stage" data-rv>
+      <button class="flm-card" type="button" data-flm-open aria-label="Play the Cognexa film, 53 seconds, with sound">
+        <video class="flm-loop" muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/video/film-loop.mp4"></video>
+        <picture class="flm-still">
+          <source media="(max-width:760px)" srcset="/assets/img/film-thumb-960.webp">
+          <img src="/assets/img/film-thumb.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        </picture>
+        <span class="flm-shade" aria-hidden="true"></span>
+        <span class="flm-play" aria-hidden="true"><span class="flm-glass"><i></i></span><span class="flm-play-l"><b>Watch the film</b><small>0:53 · sound on</small></span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<div class="flm-modal" role="dialog" aria-modal="true" aria-label="Cognexa film" hidden>
+  <div class="flm-backdrop" data-flm-close></div>
+  <div class="flm-player">
+    <video class="flm-v" playsinline controls controlslist="nodownload" preload="none"
+           poster="/assets/img/film-thumb.webp"
+           data-src="/assets/video/cognexa-film-1080.mp4" data-src-sm="/assets/video/cognexa-film-720.mp4">
+      <track kind="captions" src="/assets/video/cognexa-film.vtt" srclang="en" label="English">
+    </video>
+  </div>
+  <button class="flm-x" type="button" data-flm-close aria-label="Close the film"><span></span><span></span></button>
+</div>
+
 <!-- 01b BRIEF CHOOSER -->
 <section class="vcs" aria-labelledby="cx-h">
   <div class="wrap vc-head">
@@ -264,6 +309,7 @@ function homeBody() {
 </section>
 <script defer src="/assets/js/showcase.js?v=15"></script>
 <script defer src="/assets/js/showcase-lid.js?v=18"></script>
+<script defer src="/assets/js/film.js?v=1"></script>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
 <section class="bf" aria-labelledby="bf-h" data-bf>
@@ -397,7 +443,7 @@ const blocks = () => {
   homeBody().split(/\n(?=<!-- )/).forEach(b => { const m = b.match(/^<!--\s*(?:\d+b?\s+)?([A-Z][A-Z \-≠]+?)(?::|\s*-->)/); if (m) out[m[1].trim()] = b + '\n'; });
   return out;
 };
-const HOME_KEEP = ['HERO', 'CLIENTS', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'AI RACE', 'FINAL CTA'];
+const HOME_KEEP = ['HERO', 'CLIENTS', 'FILM', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'AI RACE', 'FINAL CTA'];
 export function home() {
   const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
   const body = HOME_KEEP.map(k => B[k]).join('');
