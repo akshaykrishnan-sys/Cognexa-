@@ -17,7 +17,9 @@ const CL = readJSON('settings/clients.json');
 const clients = CL.logos.filter(l => !['Challenger Gold', 'HotCar'].includes(l.name)).map(l => [l.logo, l.name, l.context]);
 const PT = CL.partner;
 // logo grid: case-study clients first, then everyone else; Longeny has no logo file, so it is set as a wordmark
-const HERO_PICK = ['kate spade new york', 'tvs', 'saint-gobain', 'pelican', 'case-mate', 'gmr'];
+const HERO_PICK = ['blockmate', 'eurogrip', 'saint-gobain', 'pelican', 'case-mate', 'gmr'];
+// slots keep the widths of the logos they replaced, so Pelican and everything to its right stay exactly where they were
+const HERO_SLOT = ['kate spade new york', 'tvs'];
 const LG_CS = { 'TVS': 'tvs-hlx', 'OptioRx': 'optiorx', 'BraveLabs': 'bravelabs' };
 const LG = (() => { const cs = [...clients.filter(c => LG_CS[c[1]]).map(c => [c[0], c[1], LG_CS[c[1]]]), [null, 'Longeny', 'longeny']], rest = clients.filter(c => !LG_CS[c[1]]).map(c => [c[0], c[1], '']), out = [...rest], at = [1, 9, 14, 22]; cs.forEach((c, i) => out.splice(Math.min(at[i], out.length), 0, c)); return out; })();
 const HERO_LG = HERO_PICK.map(k => clients.find(c => String(c[1]).toLowerCase().replace(/\s+/g, ' ') === k)).filter(c => c && c[0]);
@@ -100,7 +102,7 @@ function homeBody() {
     <h1 id="h1" class="hx2-h">We find out why customers hesitate. <span class="hx2-fix">Then we fix it.</span></h1>
     <div class="hx2-ctas"><a class="btn hx2-cta" href="/contact/">${CTA} ${arr}</a></div>
   </div>
-  <div class="wrap hx2-logos" aria-label="Some of the brands we have worked with"><p class="hx2-lk">Trusted by</p><ul>${HERO_LG.map(([id, n]) => `<li><img src="${img(id)}" alt="${esc(n)}" style="--w:${logoBox(id)[0]}px;--h:${logoBox(id)[1]}px" loading="eager" decoding="async"></li>`).join('')}</ul>
+  <div class="wrap hx2-logos" aria-label="Some of the brands we have worked with"><p class="hx2-lk" aria-hidden="true">Trusted by</p><ul>${HERO_LG.map(([id, n], i) => { const sl = HERO_SLOT[i] && clients.find(c => String(c[1]).toLowerCase() === HERO_SLOT[i]); return `<li${sl ? ` class="hx2-slot" style="--sw:${logoBox(sl[0])[0]}px;--sh:${logoBox(sl[0])[1]}px"` : ''}><img src="${img(id)}" alt="${esc(n)}" style="--w:${logoBox(id)[0]}px;--h:${logoBox(id)[1]}px" loading="eager" decoding="async"></li>`; }).join('')}</ul>
   </div>
 </section>
 </div>

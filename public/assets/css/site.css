@@ -4881,3 +4881,16 @@ html.flm-lock{overflow:hidden}
 .gc-tab{transition:background .45s cubic-bezier(.32,.72,0,1),color .3s,box-shadow .45s cubic-bezier(.32,.72,0,1)}
 .gc-tab.is-on{background:linear-gradient(180deg,#fff,#f7f7f9);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 3px 8px -2px rgba(0,0,0,.14),inset 0 1px 0 #fff}
 .gc-brief,.gc-k2,.gc-q,.gc-sub{transition-timing-function:cubic-bezier(.32,.72,0,1)!important}
+/* hero logos: no "Trusted by" label; its space is kept so Pelican and the logos after it do not move,
+   and the first three logos slide left to spread evenly across that space */
+.hx2-lk{visibility:hidden}
+.hx2-logos li.hx2-slot{width:calc(var(--sw) * .78);height:calc(var(--sh) * .78);flex:0 1 auto;min-width:0;overflow:visible}
+.hx2-logos li.hx2-slot img{flex:none}
+.hx2-logos{--lkw:61px}
+@media (min-width:761px){
+  .hx2-logos{--lsh:calc(var(--lkw,64px) + clamp(20px,3vw,44px))}
+  .hx2-logos li:nth-child(1){transform:translateX(calc(var(--lsh) * -1))}
+  .hx2-logos li:nth-child(2){transform:translateX(calc(var(--lsh) * -2 / 3))}
+  .hx2-logos li:nth-child(3){transform:translateX(calc(var(--lsh) * -1 / 3))}
+}
+@media (max-width:760px){.hx2-lk{display:none}.hx2-logos{padding-top:calc(18px + 14px + 1.2em)}.hx2-logos li.hx2-slot{width:calc(var(--sw) * .58);height:calc(var(--sh) * .58)}}
