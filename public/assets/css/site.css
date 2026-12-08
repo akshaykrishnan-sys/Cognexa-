@@ -4906,3 +4906,17 @@ html.flm-lock{overflow:hidden}
 .gc-q{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
 /* film section: fixed, even spacing like the brief section, never stretched to the screen height */
 @media (min-width:861px){.flm{min-height:0!important;justify-content:flex-start!important;padding:clamp(72px,8vw,120px) 0 clamp(64px,7vw,104px)!important}}
+
+/* homepage rhythm, Atomik spacing: every content section has 120px above and below (72px on phones),
+   none is stretched to the screen height, and section headings share one size */
+.lg,.flm,.gc,.fx{min-height:0!important;height:auto!important;padding-top:120px!important;padding-bottom:120px!important;justify-content:flex-start!important}
+.lg>*,.gc>*,.fx>*{margin-top:0}
+.gc-head h2,.flm .flm-h,.fx .fx-h{font-size:clamp(28px,2.7vw,40px)!important;line-height:1.08!important}
+.fx .fx-in{padding:0!important;margin:0 auto!important}
+@media (max-width:760px){.lg,.flm,.gc,.fx{padding-top:72px!important;padding-bottom:72px!important}.gc-head h2,.flm .flm-h,.fx .fx-h{font-size:30px!important}}
+html body .lg .lg-in{min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+html body section.vcs.gc,html body section.flm,html body section.lg,html body section.fx{min-height:0!important;height:auto!important;padding-top:120px!important;padding-bottom:120px!important}
+html body section.fx{align-content:start!important;place-content:start center!important}
+@media (max-width:760px){html body section.vcs.gc,html body section.flm,html body section.lg,html body section.fx{padding-top:72px!important;padding-bottom:72px!important}}
+body:has(.hx2) section.fx.fx{min-height:0!important;height:auto!important;padding-top:120px!important;padding-bottom:120px!important}
+@media (max-width:760px){body:has(.hx2) section.fx.fx{padding-top:72px!important;padding-bottom:72px!important}}
