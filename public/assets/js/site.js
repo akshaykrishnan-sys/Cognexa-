@@ -1268,7 +1268,7 @@ void main(){
     if (s.img.complete && s.img.naturalWidth) load(); else s.img.addEventListener('load', load, { once: true });
     return true;
   }
-  st.forEach(s => { try { setupGL(s); } catch (e) { s.gl = null; } });
+  st.forEach(s => { if (s.el.dataset.flat) return; try { setupGL(s); } catch (e) { s.gl = null; } });
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = -(e.clientY / innerHeight * 2 - 1); }, { passive: true });
@@ -1298,7 +1298,7 @@ void main(){
         gl.uniform1i(U.T, 0); gl.uniform2f(U.R, W, H); gl.uniform2f(U.I, g.iw, g.ih); gl.uniform1f(U.P, p);
         gl.uniform1f(U.Tm, (now - t0) / 1000); gl.uniform1f(U.V, Math.min(1, s.v * 1.4)); gl.uniform1f(U.L, LAP[s.k]); gl.uniform2f(U.M, mouse.x, mouse.y);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      } else s.img.style.transform = cam[s.k](p);
+      } else s.img.style.transform = s.el.dataset.flat ? `scale(${1 + p * .08})` : cam[s.k](p);
     }
     if (anyOn) kick();
   }

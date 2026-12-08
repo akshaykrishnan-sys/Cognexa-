@@ -405,8 +405,8 @@ function homeBody() {
 
 <!-- AI RACE -->
 <section class="arx" aria-labelledby="arx-h">
-${raceLap(1, "start", "The AI adoption race", "Everyone has the same AI. The winners change behaviour.", { full: true, href: '/ai-adoption-race/', cta: 'Read the race', h: 'arx-h' })}
-<script>(function(){var p=document.querySelector('.arx .rc-pin');if(!p)return;var fx=document.createElement('div');fx.className='rc-fx';fx.setAttribute('aria-hidden','true');var h='<span class="glow"></span>',S=[[30,66,38,4,1.7,0],[34,71,30,3,1.5,.4],[26,62,44,2,1.9,.8],[38,75,26,3,1.4,1.1],[22,69,40,2,2.1,.2],[42,64,22,2,1.6,1.4]];S.forEach(function(s){h+='<span class="st" style="--x:'+s[0]+'%;--y:'+s[1]+'%;--l:'+s[2]+'vw;--t:'+s[3]+'px;--d:'+s[4]+'s;--dl:'+s[5]+'s"></span>'});fx.innerHTML=h;var sh=p.querySelector('.rc-shade');p.insertBefore(fx,sh?sh.nextSibling:null);})();</script>
+${raceLap(1, "start", "The AI adoption race", "AI is booming. <span class=\"rc-g\">Is your brand?</span>", { full: true, img: 'boom', sub: 'Everyone has the same AI. The winners change behaviour.', href: '/ai-adoption-race/', cta: 'Read the race', h: 'arx-h' })}
+
 </section>
 <!-- 12 FINAL CTA -->
 <section class="fx" aria-labelledby="fc-h">
@@ -450,9 +450,9 @@ export function raceLap(n, k, name, line, o = {}) {
   const lap = '';
   const head = o.h ? `<h2 id="${o.h}" class="rc-line">${line}</h2>` : `<span class="rc-line">${line}</span>`;
   const cta = (o.href ? `<a class="btn rc-cta" href="${o.href}">${o.cta} <span aria-hidden="true">→</span></a>` : '') + (o.sound ? `<button type="button" class="rc-hear" aria-label="Hear the engine"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z"/><path d="M11 5.5c1 .7 1.5 1.6 1.5 2.5s-.5 1.8-1.5 2.5M12.8 3.6c1.6 1.2 2.4 2.7 2.4 4.4s-.8 3.2-2.4 4.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Hear the engine</span></button>` : '');
-  return `<div class="rc rc-${k}${o.full ? ' rc-full' : ''}" data-rc="${k}"${o.h ? '' : ' aria-hidden="true"'}><div class="rc-pin">
-<img class="rc-img" src="/assets/img/race/rc-${k}-1280.webp" srcset="/assets/img/race/rc-${k}-1280.webp 1280w, /assets/img/race/rc-${k}-2560.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async">
+  return `<div class="rc rc-${k}${o.full ? ' rc-full' : ''}" data-rc="${k}"${o.img ? ' data-flat="1"' : ''}${o.h ? '' : ' aria-hidden="true"'}><div class="rc-pin">
+<img class="rc-img" src="/assets/img/race/rc-${o.img || k}-1280.webp" srcset="/assets/img/race/rc-${o.img || k}-1280.webp 1280w, /assets/img/race/rc-${o.img || k}-2560.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async">
 <div class="rc-shade"></div>
-<div class="rc-txt">${lap}<span class="rc-name">${name}</span>${head}${cta}</div>
+<div class="rc-txt">${lap}<span class="rc-name">${name}</span>${head}${o.sub ? `<p class="rc-sub">${o.sub}</p>` : ''}${cta}</div>
 <div class="rc-bar"><i></i></div><div class="rc-out"></div></div></div>`;
 }
