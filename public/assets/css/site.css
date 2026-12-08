@@ -4825,3 +4825,8 @@ html.flm-lock{overflow:hidden}
 /* AI race fold sits inside the dashed rails, like the film card */
 .arx .rc-pin{width:min(calc(var(--max,1200px) - 24px),calc(100vw - 72px));margin:0 auto;top:12px;height:calc(100svh - 24px);border-radius:20px;isolation:isolate}
 @media (max-width:860px){.arx .rc-pin{width:calc(100% - 2 * var(--pad,16px));border-radius:16px}}
+/* dashed rails continue through the dark AI race section */
+.arx{position:relative}
+.arx::before,.arx::after{content:"";position:absolute;top:0;bottom:0;width:1px;z-index:7;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.32) 0 6px,transparent 6px 11px)}
+.arx::before{left:calc((100vw - var(--max,1200px)) / 2)}.arx::after{right:calc((100vw - var(--max,1200px)) / 2)}
+@media (max-width:860px){.arx .rc-pin{width:calc(var(--max,100vw) - 24px)}}
