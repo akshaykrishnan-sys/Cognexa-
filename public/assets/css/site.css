@@ -4904,3 +4904,5 @@ html.flm-lock{overflow:hidden}
 .ftr-news .btn,.mmenu .btn{text-transform:none!important;letter-spacing:0!important}
 .hx.hx2 .hx2-h .hx2-fix{background:none!important;animation:none!important;color:rgba(255,255,255,.55)!important;-webkit-text-fill-color:rgba(255,255,255,.55)!important}
 .gc-q{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+/* film section: fixed, even spacing like the brief section, never stretched to the screen height */
+@media (min-width:861px){.flm{min-height:0!important;justify-content:flex-start!important;padding:clamp(72px,8vw,120px) 0 clamp(64px,7vw,104px)!important}}
