@@ -295,7 +295,7 @@ function homeBody() {
 </section>
 <script defer src="/assets/js/showcase.js?v=16"></script>
 <script defer src="/assets/js/showcase-lid.js?v=18"></script>
-<script defer src="/assets/js/film.js?v=1"></script>
+<script defer src="/assets/js/film.js?v=2"></script>
 
 <!-- BRAND FILM: plays muted as it scrolls into view, grows to full width -->
 <section class="bf" aria-labelledby="bf-h" data-bf>

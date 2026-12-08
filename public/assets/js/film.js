@@ -20,19 +20,24 @@
     }, { threshold: 0.15 }).observe(sec);
   } else sec.classList.add('is-in');
 
-  // static thumbnail until hover; on hover the film plays silently from the start of the preview
+  // static thumbnail until hover; on hover the preview fades in only once a real frame is drawn,
+  // resumes where it left off (no seek stall) and fades out before pausing
   if (canHover) {
+    var showT = null, pauseT = null;
+    var reveal = function () {
+      if (!hovering) return;
+      if (loop.requestVideoFrameCallback) loop.requestVideoFrameCallback(function () { if (hovering) card.classList.add('is-live'); });
+      else showT = setTimeout(function () { if (hovering) card.classList.add('is-live'); }, 60);
+    };
     card.addEventListener('mouseenter', function () {
-      hovering = true;
-      if (!loop.src) loop.src = loop.dataset.src;
-      try { loop.currentTime = 0; } catch (e) {}
-      var p = loop.play();
-      var show = function () { if (hovering) card.classList.add('is-live'); };
-      if (p && p.then) p.then(show).catch(function () {}); else show();
+      hovering = true; clearTimeout(pauseT);
+      if (!loop.src) { loop.preload = 'auto'; loop.src = loop.dataset.src; }
+      var go = function () { var p = loop.play(); if (p && p.then) p.then(reveal).catch(function () {}); else reveal(); };
+      if (loop.readyState >= 3) go(); else loop.addEventListener('canplay', function h() { loop.removeEventListener('canplay', h); if (hovering) go(); });
     });
     card.addEventListener('mouseleave', function () {
-      hovering = false; card.classList.remove('is-live');
-      setTimeout(function () { if (!hovering) loop.pause(); }, 700);
+      hovering = false; clearTimeout(showT); card.classList.remove('is-live');
+      pauseT = setTimeout(function () { if (!hovering) loop.pause(); }, 750);
     });
   }
 

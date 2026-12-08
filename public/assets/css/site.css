@@ -4797,3 +4797,12 @@ html.flm-lock{overflow:hidden}
 .flm-play{background:rgba(18,18,22,.55)!important}
 .flm-glass{background:rgba(255,255,255,.24)!important}
 .hdr.on-hero:not(.is-scrolled) .hdr-cta{background:rgba(255,255,255,.16)!important}
+
+/* film hover: GPU-composited crossfade between still and live preview */
+.flm-loop,.flm-still{will-change:opacity;backface-visibility:hidden}
+.flm-loop{opacity:0;transition:opacity .6s cubic-bezier(.22,.8,.2,1)}
+.flm-card.is-live .flm-loop{opacity:1}
+.flm-still{transition:opacity .6s cubic-bezier(.22,.8,.2,1)!important}
+/* film card runs rail to rail; the fold grows to fit */
+@media (min-width:861px){.flm .flm-in{width:min(var(--max,1200px),calc(100vw - 48px))!important}.flm{min-height:auto;padding-bottom:clamp(40px,6svh,72px)}}
+@media (min-width:861px){.flm .flm-top{padding:0 var(--pad,32px)}}
