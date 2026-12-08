@@ -154,20 +154,9 @@ function homeBody() {
 <!-- FILM -->
 <section class="flm" id="film" aria-labelledby="flm-h">
   <div class="wrap flm-in">
-    <header class="flm-top">
-      <div>
-        <p class="flm-k" data-rv>Our film</p>
-        <h2 id="flm-h" class="flm-h" data-rv>The ten seconds before<br> your customer buys.</h2>
-      </div>
-      <div class="flm-side" data-rv>
-        <p>Every customer hesitates before they buy. Most brands never find out why. This is what we do, in 53 seconds.</p>
-        <div class="flm-ctas">
-          <button class="flm-btn" type="button" data-flm-open>
-            <span class="flm-glass flm-glass-sm flm-glass-dark" aria-hidden="true"><i></i></span>Watch the film
-          </button>
-          <a class="flm-link" href="/contact/">Book a free 30 minute call</a>
-        </div>
-      </div>
+    <header class="flm-top flm-top2">
+      <p class="flm-k" data-rv>Our film</p>
+      <h2 id="flm-h" class="flm-h" data-rv>Your customer almost bought. <span class="flm-g">Watch what stopped them.</span></h2>
     </header>
 
     <div class="flm-stage" data-rv>

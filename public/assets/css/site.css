@@ -4789,3 +4789,7 @@ html.flm-lock{overflow:hidden}
 .flm .flm-in{box-sizing:border-box;width:min(calc(var(--max,1200px) - 2 * var(--pad,32px)),calc((100svh - var(--fold-top,106px) - 230px) * 16 / 9))!important;max-width:none!important;padding:0!important;margin:0 auto!important}
 .flm .flm-card{width:100%!important}
 @media (max-width:860px){.flm .flm-in{width:calc(100% - 2 * var(--pad,16px))!important}}
+/* film header: one persuasive line, Atomik two-tone, no side copy or buttons */
+.flm .flm-top2{display:block;margin-bottom:clamp(20px,3.2svh,36px)}
+.flm .flm-top2 .flm-h{max-width:22ch}
+.flm h2.flm-h span.flm-g{display:block;color:rgba(0,0,0,.34)!important}
