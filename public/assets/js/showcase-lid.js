@@ -21,7 +21,7 @@
   const cta = document.createElement('div'); cta.className = 'sc-cta3';
   cta.innerHTML = `<p>${total ? total + ' pieces of work.' : 'Our recent work.'} <span>Pick a folder.</span></p><button type="button">Open the work<span aria-hidden="true">›</span></button>`;
   pin.appendChild(cta);
-  cta.querySelector('button').addEventListener('click', () => { const f = sc.querySelector('.sc-folders .sc-fold:not(.sc-drvf)'); if (f) f.click(); });
+  cta.querySelector('button').addEventListener('click', () => { const f = sc.querySelector('.sc-ws .sc-wt') || sc.querySelector('.sc-folders .sc-fold:not(.sc-drvf)'); if (f) f.click(); });
 
   let state = '', bootT = 0, hinted = false, hintT = 0;
   const setState = s => {
@@ -53,7 +53,8 @@
     const top = hh + 16, bottom = p.height - ctaH, availW = frameW - (innerWidth < 761 ? 0 : 48), availH = bottom - top;
     const phone = innerWidth < 761;
     const extra = Math.max(0, m.bottom - s.bottom); // chin and base below the screen stay in view, above the callout
-    const z = Math.max(1, phone ? Math.min(availH / (s.height + extra), 3.8) : Math.min(availW / s.width, availH / (s.height + extra)));
+    const wsOn = sc.classList.contains('sc-ws-on'); // the work screen needs all three tiles in view, so phones fit the width
+    const z = Math.max(1, phone && !wsOn ? Math.min(availH / (s.height + extra), 3.8) : Math.min((phone ? innerWidth - 16 : availW) / s.width, availH / (s.height + extra)));
     const used = z * (s.height + extra), y0 = top + Math.max(0, (availH - used) / 2);
     G = { ox: s.left + s.width / 2 - m.left, oy: s.top + s.height / 2 - m.top, dx: p.left + p.width / 2 - (s.left + s.width / 2), dy: y0 + z * s.height / 2 - (s.top - p.top + s.height / 2), z };
     mac.style.transformOrigin = `${G.ox}px ${G.oy}px`;

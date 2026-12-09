@@ -44,7 +44,7 @@
   /* ---------------- desktop scene ---------------- */
   const pin = root.querySelector('.sc-pin'), screen = root.querySelector('.sc-screen'), mac = root.querySelector('.sc-mac');
   // wallpaper: deep blue and violet curves
-  root.querySelector('.sc-wall').innerHTML = `<img src="${u('/assets/img/sc-wall-blue-2000.webp')}" srcset="${u('/assets/img/sc-wall-blue-1200.webp')} 1200w, ${u('/assets/img/sc-wall-blue-2000.webp')} 2000w" sizes="(max-width: 900px) 100vw, 80vw" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
+  root.querySelector('.sc-wall').innerHTML = `<img src="${u('/assets/img/sc-wall-pause3-2000.webp')}" srcset="${u('/assets/img/sc-wall-pause3-1200.webp')} 1200w, ${u('/assets/img/sc-wall-pause3-2000.webp')} 2000w" sizes="(max-width: 900px) 100vw, 80vw" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`;
   // menu bar
   const now = new Date(), days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mons = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const hh = now.getHours() % 12 || 12, mm = String(now.getMinutes()).padStart(2, '0');
@@ -116,8 +116,30 @@
     b.addEventListener('click', () => { if (c.id === 'cases' && W.innerWidth < 820) { setTimeout(() => { location.href = '/case-studies/'; }, 120); return; } if (W.innerWidth < 820) openGal(ci, 0, b); else openFolder(ci, b); });
     folders.appendChild(b);
   });
+  /* Cognexa work screen: three cinematic tiles built from the work itself (no imitation desktop chrome) */
+  (() => {
+    const scr = root.querySelector('.sc-screen'); if (!scr || true) return; // work screen parked: the macOS desktop is the chosen design
+    const ws = el('div', 'sc-ws'); const total = C.filter(c => c.id !== 'cases').reduce((a, c) => a + c.items.length, 0);
+    ws.innerHTML = `<div class="sc-ws-top"><span class="sc-ws-brand">Cognexa <i>Work</i></span><span class="sc-ws-count">${total} pieces, three disciplines</span></div><div class="sc-ws-grid"></div>`;
+    const grid = ws.querySelector('.sc-ws-grid');
+    C.forEach((c, ci) => {
+      if (c.id === 'cases') return;
+      const t = el('button', 'sc-wt sc-wt-' + c.id); t.type = 'button'; t.setAttribute('aria-label', `Open ${c.short}, ${c.items.length} pieces`);
+      let media = '';
+      if (c.id === 'ads') { const pick = [1, 2, 14, 5, 9, 20].map(i => c.items[i]).filter(Boolean); media = `<span class="sc-wt-m sc-wt-fade">${pick.map((it, k) => `<img loading="lazy" decoding="async" src="${thumbOf(c, it)}" alt="" style="--k:${k}">`).join('')}</span>`; }
+      else if (c.id === 'motion') { const it = c.items.find(x => /ai-ks-tortoise/.test(x.src)) || c.items[0]; media = `<span class="sc-wt-m"><img loading="lazy" decoding="async" src="${u(it.poster)}" alt=""><video muted loop playsinline preload="none" data-src="${u(it.src)}"></video></span>`; }
+      else { const it = c.items[0]; media = `<span class="sc-wt-m sc-wt-page"><img loading="lazy" decoding="async" src="${u(it.web)}" alt=""></span>`; }
+      t.innerHTML = `${media}<span class="sc-wt-shade"></span><span class="sc-wt-cap"><b>${c.short}</b><small>${c.items.length} pieces</small><em>Open <span aria-hidden="true">›</span></em></span>`;
+      const v = t.querySelector('video');
+      t.addEventListener('mouseenter', () => { t.classList.add('is-hot'); if (v && !reduce) { if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p && p.then) p.then(() => t.classList.add('is-live')).catch(() => {}); } });
+      t.addEventListener('mouseleave', () => { t.classList.remove('is-hot', 'is-live'); if (v) v.pause(); });
+      t.addEventListener('click', () => { root.dataset.used = '1'; openGal(ci, 0, t); });
+      grid.appendChild(t);
+    });
+    scr.appendChild(ws); root.classList.add('sc-ws-on');
+  })();
   // the external drive: an icon on the desktop (top right, as macOS shows mounted drives), a tile in the phone grid, and the physical drive beside the MacBook
-  if (CASES >= 0) {
+  if (false && CASES >= 0) { // case studies now live in their own section further down the homepage
     const n = C[CASES].items.length, glyph = '<span class="sc-dglyph" aria-hidden="true"><i></i></span>';
     const di = el('button', 'sc-dicon', `${glyph}<span class="sc-fname">Case studies</span><small>${n} projects</small>`);
     di.type = 'button'; di.setAttribute('aria-label', `Open the Case studies drive, ${n} projects`);
@@ -173,7 +195,7 @@
   const gal = el('div', 'sc-gal'); gal.setAttribute('role', 'dialog'); gal.setAttribute('aria-modal', 'true'); gal.setAttribute('aria-label', 'Work gallery');
   gal.innerHTML = `<div class="sc-gal-bg"></div>
     <div class="sc-gal-top"><button type="button" class="sc-ib sc-glass sc-x" aria-label="Close gallery">${ICON.close}<span>Close</span></button>
-      <div class="sc-tabs sc-glass" role="tablist" aria-label="Collections">${C.map((c, i) => `<button type="button" role="tab" data-c="${i}" aria-selected="false">${c.short}</button>`).join('')}</div>
+      <div class="sc-tabs sc-glass" role="tablist" aria-label="Collections">${C.map((c, i) => c.id === 'cases' ? '' : `<button type="button" role="tab" data-c="${i}" aria-selected="false">${c.short}</button>`).join('')}</div>
       <span class="sc-count" aria-live="polite"></span><button type="button" class="sc-ib sc-glass sc-fs" aria-label="Full screen">${ICON.full}</button></div>
     <button type="button" class="sc-ib sc-glass sc-nav prev" aria-label="Previous">${ICON.prev}</button>
     <div class="sc-stage"></div>
@@ -265,7 +287,7 @@
 
   /* ---------------- right-click on the desktop ---------------- */
   const ctx = el('div', 'sc-ctx'); ctx.setAttribute('role', 'menu'); screen.appendChild(ctx);
-  const CTX = [['New Folder', null], ['Get Info', () => go('/about/')], ['Change Wallpaper…', null], 0, ['Open Case Studies', () => { const i = idx('cases'); if (i >= 0) openFolder(i); }], ['Book a Call…', () => go('/contact/')], ['Read Our Thinking', () => go('/thinking/')], 0, ['Use Stacks', null], ['Sort By', null, true], ['Clean Up', () => { root.querySelectorAll('.sc-fold').forEach((f, i) => { f.animate([{ transform: 'scale(.9)' }, { transform: 'none' }], { duration: 300, delay: i * 60, easing: 'cubic-bezier(.3,1.5,.5,1)' }); }); }], ['Show View Options', null]];
+  const CTX = [['New Folder', null], ['Get Info', () => go('/about/')], ['Change Wallpaper…', null], 0, ['Book a Call…', () => go('/contact/')], ['Read Our Thinking', () => go('/thinking/')], 0, ['Use Stacks', null], ['Sort By', null, true], ['Clean Up', () => { root.querySelectorAll('.sc-fold').forEach((f, i) => { f.animate([{ transform: 'scale(.9)' }, { transform: 'none' }], { duration: 300, delay: i * 60, easing: 'cubic-bezier(.3,1.5,.5,1)' }); }); }], ['Show View Options', null]];
   ctx.innerHTML = CTX.map((x, i) => x === 0 ? '<hr>' : `<button type="button" role="menuitem" data-i="${i}"${x[1] ? '' : ' disabled'}>${x[0]}${x[2] ? '<span>›</span>' : ''}</button>`).join('');
   const hideCtx = () => ctx.classList.remove('on');
   screen.addEventListener('contextmenu', e => {
