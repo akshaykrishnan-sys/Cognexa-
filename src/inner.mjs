@@ -291,41 +291,47 @@ const pic = (im, sizes, eager) => `<img src="${im.src}" ${srcset(im.src)} sizes=
 const logoPlate = (c, cls = '') => c.logo ? `<span class="cw-logo ${cls}"><img src="${c.logo}" alt="${esc(c.logoAlt || c.client)}" loading="lazy"></span>` : `<span class="cw-logo cw-logo-t ${cls}">${esc(c.client)}</span>`;
 const PHOTO_NOTE = 'Photography is licensed stock from Pexels, chosen to show the setting and the people the work was about. It does not show project activity.';
 const SVC_NAME = Object.fromEntries(collection('services').map(x => [x.slug, x.name]));
-const caseCta = () => closingCta({ a: 'Bring us the decision.', b: 'We will find the behaviour behind it.', p: 'A 15-minute fit call. We bring a first read of where your customers, patients or teams hesitate.' }, 'Book a call');
+const caseCta = () => closingCta({ a: 'Bring us the decision.', b: 'We find what drives it.', p: 'A 15-minute fit call. We bring a first read of where your customers, patients or teams hesitate.' }, 'Book a call');
 
 export function caseStudies() {
   const list = PUB();
   const [f, ...rest] = list;
   const where = (c) => [c.industry.split(',')[0], c.market].filter(Boolean).join(', ');
-  const card = (c, i, big) => `<a class="cw2-card${big ? ' big' : ''} rv" style="--d:${i % 2}" href="/case-studies/${c.slug}/" id="${c.slug}">
-    <span class="cw2-im">${pic(c.hero, big ? '100vw' : '(max-width: 900px) 100vw, 50vw', big)}</span>
-    <span class="cw2-in">
-      <span class="cw2-k">${esc(c.client.replace(/^A US dermatology and skincare brand$/, 'US dermatology brand'))}<i aria-hidden="true"></i>${esc(where(c))}</span>
-      <span class="cw2-h">${esc(c.title)}</span>
-      ${big ? `<span class="cw2-d">${esc(c.dek)}</span>` : ''}
-      <span class="cw2-go">Read the case study ${arr}</span>
-    </span>
-  </a>`;
+  const sector = c => c.industry.split(',')[0].trim();
+  const name = c => c.client.replace(/^A US dermatology and skincare brand$/, 'US dermatology brand');
+  const row = (c, i) => `<article class="cw3-row${i % 2 ? ' flip' : ''}" id="${c.slug}">
+    <div class="cw3-t rv">
+      <p class="cw3-k">${esc(name(c))} case study</p>
+      <h2 class="cw3-h"><a href="/case-studies/${c.slug}/">${esc(c.title)}</a></h2>
+      <p class="cw3-d">${esc(c.dek)}</p>
+      <a class="cw3-go" href="/case-studies/${c.slug}/">View case study <span aria-hidden="true">›</span></a>
+      <dl class="cw3-f">
+        <div><dt>Sector</dt><dd>${esc(sector(c))}</dd></div>
+        <div><dt>Market</dt><dd>${esc(c.market || 'Global')}</dd></div>
+        <div><dt>The problem</dt><dd>${esc(c.short.problem)}</dd></div>
+        <div><dt>What changed</dt><dd>${esc(c.short.change)}</dd></div>
+      </dl>
+    </div>
+    <a class="cw3-m rv" style="--d:1" href="/case-studies/${c.slug}/" aria-label="Read the ${esc(name(c))} case study">
+      <span class="cw3-im">${pic(c.hero, '(max-width: 900px) 100vw, 46vw', i === 0)}</span>
+      <span class="cw3-cap"><span>${esc(name(c))}, ${esc(c.market || sector(c))}</span><span>Read the case study ›</span></span>
+    </a>
+  </article>`;
   const body = `
-<section class="cw2-hero bg-paper"><div class="wrap">
-  <div class="cw2-top">
-    <div><p class="wk-l rv">Our work</p><h1 class="t-display rv" style="--d:1">How people decide shapes what we build.</h1></div>
-    <p class="cw-lede rv" style="--d:2">Behavioural research and strategy for brands in mobility, pharmacy, skincare, longevity and marketing. Every case starts with how people think, perceive and choose.</p>
+<section class="cw3-hero"><div class="wrap">
+  <div class="cw3-top">
+    <div><p class="cw3-l rv">Our work</p><h1 class="cw3-h1 rv" style="--d:1">How people decide <span>shapes what we build.</span></h1></div>
+    <p class="cw3-lede rv" style="--d:2">Behavioural research and strategy for brands in mobility, pharmacy, skincare, longevity and marketing. Every case starts with how people think, perceive and choose.</p>
   </div>
-  <ul class="cw2-logos rv" style="--d:3" aria-label="Clients in these case studies">${list.map(c => `<li>${c.logo ? `<img src="${c.logo}" alt="${esc(c.logoAlt || c.client)}" loading="lazy">` : `<span>US dermatology brand</span>`}</li>`).join('')}</ul>
+  <ul class="cw3-logos rv" style="--d:3" aria-label="Clients in these case studies">${list.map(c => `<li>${c.logo ? `<img src="${c.logo}" alt="${esc(c.logoAlt || c.client)}" loading="lazy">` : `<span>US dermatology brand</span>`}</li>`).join('')}</ul>
 </div></section>
-<section class="cw2-grid bg-paper"><div class="wrap">
-  ${card(f, 0, true)}
-  <div class="cw2-two">${rest.map((c, i) => card(c, i)).join('')}</div>
+<section class="cw3-list"><div class="wrap">
+  ${list.map(row).join('')}
 </div></section>
-<section class="cw2-ins bg-ink"><div class="wrap">
-  <div class="cw2-ins-h"><p class="wk-l rv">The insight behind each brief</p><h2 class="h-sec-s rv" style="--d:1">Every brief had a behaviour underneath it.</h2></div>
-  <ul class="cw2-list">${list.map((c, i) => `<li class="rv" style="--d:${i}"><a href="/case-studies/${c.slug}/"><span class="c">${esc(c.client)}</span><span class="q">${esc(c.insight.line)}</span><span class="a" aria-hidden="true">→</span></a></li>`).join('')}</ul>
-</div></section>
-<section class="cw-how bg-paper"><div class="wrap">
-  <div><p class="wk-l rv">How these cases are written</p><h2 class="h-sec-s rv" style="--d:1">The thinking, not a highlight reel.</h2></div>
+<section class="cw3-how"><div class="wrap">
+  <div><p class="cw3-l rv">How these cases are written</p><h2 class="cw3-h2 rv" style="--d:1">The thinking, <span>not a highlight reel.</span></h2></div>
   <div class="cw-how-t rv" style="--d:2">
-    <p>Every case follows the same structure: the client and the brief, the challenge, the behavioural insight, our approach, what we delivered and what it led to.</p>
+    <p>Every case follows the same structure: the client and the brief, the challenge, the insight, our approach, what we delivered and what it led to.</p>
     <p>We do not publish invented figures. Where a client milestone is mentioned, it is shown as business context with its public source. One client is not named at its request.</p>
     <p class="cw-small">${PHOTO_NOTE} Client logos are trademarks of their owners.</p>
   </div>

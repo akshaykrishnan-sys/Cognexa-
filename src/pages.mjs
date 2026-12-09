@@ -209,7 +209,7 @@ export function about() {
   <div class="ab2-head"><div><p class="ab2-k rv">The founders</p><h2 id="ab2-fh" class="ab2-h rv" style="--d:1">A psychologist, a storyteller<br>and an engineer.</h2></div><a class="ab2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
   <div class="ab3-fg">
     ${[['238:41', 'Hari Bala Krishnan P', 'Behavioural strategy and experience', 'Psychologist and behavioural strategist. Behaviour-led work for brands across Europe and the United States.', 'https://www.linkedin.com/in/haricv/'],
-       ['238:54', 'Akshay Krishnan', 'Narrative, content and growth', 'Brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
+       ['/assets/img/akshay-krishnan.webp', 'Akshay Krishnan', 'Narrative, content and growth', 'Brand strategy, narrative systems, content ecosystems and growth campaigns.', 'https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'],
        ['238:67', 'Hari Krishnan', 'Technology and digital systems', 'Web platforms, product engineering, AI automation and systems integration.', '']].map(([im, n, r, p, li], i) => `<article class="ab3-fc rv" style="--d:${i}"><div class="ab3-ph"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"></div><div class="ab3-ft"><p class="ab3-role">${esc(r)}</p><h3 class="ab3-n">${esc(n)}</h3><p class="ab3-bio">${esc(p)}</p>${li ? `<a class="ab3-li" href="${li}" target="_blank" rel="noopener me" aria-label="${esc(n)} on LinkedIn">LinkedIn<span aria-hidden="true">›</span></a>` : `<span class="ab3-li is-ph" aria-hidden="true">LinkedIn<span>›</span></span>`}</div></article>`).join('')}
   </div>
   ${videoBlock(SETTINGS.foundersVideo, { label: 'Meet the founders' })}
@@ -225,7 +225,7 @@ export function about() {
 <section class="ab2 ab2-light ab2-pv" aria-labelledby="ab2-ph"><div class="wrap">
   <div class="ab2-head"><div><p class="ab2-k rv">Founder perspective</p><h2 id="ab2-ph" class="ab4-h rv" style="--d:1">On AI and human behaviour</h2><p class="ab4-p rv" style="--d:2">AI lowers the cost of producing and automating. It does not settle questions of trust, judgment, motivation and adoption.</p></div><a class="ab2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
   <div class="ab5-qs">${[['238:41', 'Hari Bala Krishnan P', 'Co-founder, behavioural strategy', '“If anything, those questions become more important when technology moves faster than behaviour.”'],
-    ['238:54', 'Akshay Krishnan', 'Co-founder, narrative and growth', '“AI did not make content mediocre. It made mediocre cheap. Brand intelligence that overlooks behaviour is not intelligence, just faster guessing.”']].map(([im, n, r, q], i) => `<figure class="ab5-q rv" style="--d:${i}"><div class="ab5-ph"><img src="${img(im)}" alt="${esc(n)}" loading="lazy"></div><blockquote><p>${q}</p></blockquote><figcaption><b>${esc(n)}</b><span>${esc(r)}</span></figcaption></figure>`).join('')}</div>
+    ['/assets/img/akshay-krishnan.webp', 'Akshay Krishnan', 'Co-founder, narrative and growth', '“AI did not make content mediocre. It made mediocre cheap. Brand intelligence that overlooks behaviour is not intelligence, just faster guessing.”']].map(([im, n, r, q], i) => `<figure class="ab5-q rv" style="--d:${i}"><div class="ab5-ph"><img src="${img(im)}" alt="${esc(n)}" loading="lazy"></div><blockquote><p>${q}</p></blockquote><figcaption><b>${esc(n)}</b><span>${esc(r)}</span></figcaption></figure>`).join('')}</div>
 </div></section>
 
 ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="cl-h" class="rv" style="--d:1">Brands we have worked with.</h2>')}
@@ -312,7 +312,7 @@ export function contact() {
         <div><span class="ct-l">Which area is closest?</span><div class="achips" data-group data-target="#f-area" role="group" aria-label="Area">${['Growth', 'Experience', 'Transformation', 'Not sure'].map(t => `<button type="button" aria-pressed="${t === 'Not sure'}">${t}</button>`).join('')}</div></div>
         <p class="fn">By booking, you agree to us contacting you about this call. See our <a href="/privacy/">privacy policy</a>.</p>
         <button class="btn" type="submit">Confirm my 15-min fit call ${arr}</button>
-        <div class="who"><span class="faces">${[['238:41', 'Hari Bala Krishnan P'], ['238:54', 'Akshay Krishnan'], ['238:67', 'Hari Krishnan']].map(([id, n]) => `<img src="${img(id)}" alt="${n}" width="40" height="40" loading="lazy">`).join('')}</span><p><b>You speak with one of the three founders.</b> ${CTA_SUB.split('. ')[0]}. No pitch deck, no obligation.</p></div>
+        <div class="who"><span class="faces">${[['238:41', 'Hari Bala Krishnan P'], ['/assets/img/akshay-krishnan.webp', 'Akshay Krishnan'], ['238:67', 'Hari Krishnan']].map(([id, n]) => `<img src="${img(id)}" alt="${n}" width="40" height="40" loading="lazy">`).join('')}</span><p><b>You speak with one of the three founders.</b> ${CTA_SUB.split('. ')[0]}. No pitch deck, no obligation.</p></div>
       </form>
       <div class="form-ok" role="status"><p class="serif" style="font-size:36px;line-height:1.1">Thank you.</p><p style="margin-top:10px">Your fit call request is in. We’ll confirm the slot by email within one working day.</p></div>
     </div>
