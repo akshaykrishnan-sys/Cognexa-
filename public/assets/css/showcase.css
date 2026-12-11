@@ -627,3 +627,17 @@ body:has(.hx2) .sc[data-lid="scroll"] .sc-pin{z-index:6;background:#050506}
 /* dashed rails run through the MacBook section, behind the laptop (the zoom never touches them) */
 body:has(.hx2) .sc,body:has(.hx2) .sc[data-lid="scroll"] .sc-pin{background-image:repeating-linear-gradient(to bottom,rgba(255,255,255,.2) 0 6px,transparent 6px 11px),repeating-linear-gradient(to bottom,rgba(255,255,255,.2) 0 6px,transparent 6px 11px)!important;background-size:1px 100%,1px 100%!important;background-repeat:no-repeat!important;background-position:calc((100vw - var(--max)) / 2) 0,calc(100vw - (100vw - var(--max)) / 2 - 1px) 0!important;background-attachment:scroll!important}
 body:has(.hx2) .sc{background-color:#050506}
+/* shorter scroll hold on the MacBook (half the pinned distance) */
+body:has(.hx2) .sc[data-lid="scroll"] .sc-scroll{height:220svh!important}
+/* Recent work widget: a slow crossfade through real ads, like a Photos widget */
+.sc-wd-work{position:relative;width:15.6cqw;aspect-ratio:1/1;padding:0!important;overflow:hidden}
+.sc-wk-ph{position:absolute;inset:0;display:block}
+.sc-wk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:scWk 24s infinite;animation-delay:calc(var(--k) * 4s)}
+.sc-wk-ph img:first-child{opacity:1}
+@keyframes scWk{0%{opacity:0;transform:scale(1.06)}3%{opacity:1}16.6%{opacity:1}20%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.sc-wk-l{position:absolute;left:1cqw;bottom:.9cqw;font:600 1cqw/1 var(--sc-ui);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.sc-wd-work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.sc-wk-l{z-index:1}
+@media (prefers-reduced-motion:reduce){.sc-wk-ph img{animation:none}}
+.sc-widgets.sc-widgets-r{left:auto!important;right:2cqw}
+.sc-widgets-r .sc-wd-work{width:13.5cqw}
