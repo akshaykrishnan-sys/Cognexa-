@@ -290,7 +290,7 @@ function homeBody() {
 </section>
 
 <!-- DESIGN CAPABILITIES: Dhiren Sharma's work for Cognexa clients (assets only), shown as a MacBook desktop -->
-<link rel="stylesheet" href="/assets/css/showcase.css?v=36">
+<link rel="stylesheet" href="/assets/css/showcase.css?v=37">
 <section class="sc" data-sc aria-labelledby="sc-h">
   <div class="wrap sc-head"><p class="sc-k rv">Creative work</p><h2 id="sc-h" class="rv" style="--d:1">Made for the moment people decide.</h2><p class="rv" style="--d:2">Campaigns, films and websites in three folders, and our case studies on the drive. Hover over a folder to peek inside, or open it.</p></div>
   <div class="sc-scroll"><div class="sc-pin"><div class="sc-glow" aria-hidden="true"></div>
@@ -300,7 +300,7 @@ function homeBody() {
   <noscript><p class="wrap" style="color:#aaa;padding:24px 0">Turn on JavaScript to browse the work.</p></noscript>
   <script type="application/json" id="sc-data">${JSON.stringify(SC_DATA).replace(/</g, '\\u003c')}</script>
 </section>
-<script defer src="/assets/js/showcase.js?v=19"></script>
+<script defer src="/assets/js/showcase.js?v=20"></script>
 <script defer src="/assets/js/showcase-lid.js?v=20"></script>
 <script defer src="/assets/js/film.js?v=2"></script>
 
