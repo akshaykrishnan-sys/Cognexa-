@@ -3,6 +3,17 @@ import { esc, arr, page, CTA, CTA_SUB } from './lib.mjs';
 import { collection } from './content.mjs';
 import { METHOD, METHOD_NAME, METHOD_LINE } from './method.mjs';
 
+/* full-bleed archive interludes between the moves: [after move index, clip, line, alt-free caption] */
+const INTERLUDES = {
+  0: ['mt-floor', ['watch what people do,', 'not what they say.'], 'Apollo 11 launch control, July 1969'],
+  2: ['mt-board', ['then measure', 'what actually moved.'], 'Launch status board, Apollo 11, July 1969'],
+};
+const interlude = ([clip, lines, cap]) => `<div class="mx-int" role="presentation">
+    <video class="mx-ivid" muted loop playsinline preload="none" aria-hidden="true" poster="/assets/img/${clip}.webp" data-poster-sm="/assets/img/${clip}-sm.webp" data-src="/assets/video/${clip}.mp4" data-src-sm="/assets/video/${clip}-sm.mp4"></video>
+    <p class="mx-int-t"><span>${lines[0]}</span> <span>${lines[1]}</span></p>
+    <p class="mx-int-cr">${cap}. NASA archive.</p>
+  </div>`;
+
 const ASKS = [
   ['What changed, or is not changing?', 'Where is it happening?', 'What are people actually doing?'],
   ['What is shaping that behaviour?', 'What supports the hypothesis, and what contradicts it?', 'Which pause costs the most?'],
@@ -17,8 +28,8 @@ export function methodPage() {
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-serif-display-latin.woff2" crossorigin>
 <section class="mx-hero" data-under aria-labelledby="mx-h">
   <div class="mx-media" aria-hidden="true">
-    <video class="mx-vid" muted loop playsinline preload="none" poster="/assets/img/mt-poster.webp"
-      data-src="/assets/video/mt-loop.mp4" data-src-sm="/assets/video/mt-loop-sm.mp4" data-poster-sm="/assets/img/mt-poster-sm.webp"></video>
+    <video class="mx-vid" muted loop playsinline preload="none" poster="/assets/img/mt-poster-v2.webp"
+      data-src="/assets/video/mt-loop-v2.mp4" data-src-sm="/assets/video/mt-loop-sm.mp4" data-poster-sm="/assets/img/mt-poster-sm.webp"></video>
   </div>
   <div class="mx-hero-in">
     <p class="mx-k">${METHOD_NAME}</p>
@@ -31,7 +42,7 @@ export function methodPage() {
   </div>
   <div class="mx-foot">
     <p>Archive footage: Apollo 11 launch control, July 1969. Courtesy of NASA, which does not endorse Cognexa.</p>
-    <button class="mx-pause" type="button" data-mx-pause aria-label="Pause the background footage">Pause footage</button>
+    <span class="mx-foot-c"><button class="mx-snd" type="button" data-mx-snd aria-pressed="false">Sound: off</button><button class="mx-pause" type="button" data-mx-pause aria-label="Pause the background footage">Pause footage</button></span>
   </div>
   <audio class="mx-audio" preload="none" data-src="/assets/audio/method-guide.mp3"></audio>
 </section>
@@ -59,7 +70,7 @@ export function methodPage() {
         <dt>Questions we ask</dt><dd><ul>${ASKS[i].map(q => `<li>${esc(q)}</li>`).join('')}</ul></dd>
       </dl>
     </div>
-  </article>`).join('')}
+  </article>${INTERLUDES[i] ? interlude(INTERLUDES[i]) : ''}`).join('')}
 </section>
 
 <section class="mx-exp" aria-labelledby="mx-e">
@@ -122,10 +133,11 @@ export function methodPage() {
 </section>
 
 <div class="mx-cap" data-mx-cap aria-live="polite" hidden></div>
-<script defer src="/assets/js/method.js?v=1"></script>`;
+<button class="mx-snd-fx" type="button" data-mx-snd-fx hidden>Sound on <span aria-hidden="true">·</span> turn off</button>
+<script defer src="/assets/js/method.js?v=5"></script>`;
   return page({
     title: 'The Decision Moment Method', desc: 'How Cognexa works: find the moment people hesitate, frame why it happens, make the change and move the number. Four moves, one agreed behaviour and baseline, on every engagement.',
-    path: '/method/', active: 'services', body, crumbs: [['The Decision Moment Method', '/method/']], ogImage: '/assets/img/mt-poster.webp',
+    path: '/method/', active: 'services', body, crumbs: [['The Decision Moment Method', '/method/']], ogImage: '/assets/img/mt-poster-v2.webp',
     schema: [{ '@type': 'HowTo', name: METHOD_NAME, description: METHOD_LINE, step: METHOD.map((m, i) => ({ '@type': 'HowToStep', position: i + 1, name: m.k, text: `${m.h} ${m.p}` })) }],
   });
 }

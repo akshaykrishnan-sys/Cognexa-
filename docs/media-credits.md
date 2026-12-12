@@ -24,3 +24,6 @@ mt-loop.mp4, mt-loop-sm.mp4, ../img/mt-poster.webp, ../img/mt-poster-sm.webp
 
 ../audio/method-guide.mp3
   Voice: ElevenLabs (voice "James - English Storyteller", eleven_v4), score: ElevenLabs Music (made for the Cognexa brand film). Generated on the Cognexa ElevenLabs plan.
+
+mt-floor.mp4, mt-board.mp4 (and -sm, posters): same NASA source as mt-loop, shots at 3:32 and 4:57, slowed to half speed.
+../audio/amb-room.mp3, ../audio/amb-board.mp3: ElevenLabs sound effects (eleven_text_to_sound_v3), made as seamless loops. Played only when the visitor turns sound on.
