@@ -6,3 +6,6 @@ Fonts in this folder are self-hosted copies of Google Fonts files:
 Both are licensed under the SIL Open Font License, Version 1.1.
 Full licence text: https://openfontlicense.org/open-font-license-official-text/
 Sources: https://fonts.google.com/specimen/Inter+Tight and https://fonts.google.com/specimen/JetBrains+Mono
+
+DM Serif Display (dm-serif-display-latin.woff2), by Colophon Foundry, Frank Grießhammer and Google: SIL Open Font License, Version 1.1.
+Source: https://fonts.google.com/specimen/DM+Serif+Display (latin subset, converted to WOFF2). Used for the Method page display type, matching the Cognexa brand film titles.

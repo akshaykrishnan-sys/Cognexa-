@@ -16,3 +16,11 @@ assets/video/brief-3.mp4, brief-3-sm.mp4, ../img/brief-3.webp (homepage brief ch
 - Photo of Steve Jobs (2010) by Matthew Yohe, CC BY-SA 3.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010-CROP_(cropped_2).jpg
 - Adapted (cropped, black and white, quote added). The adapted thumbnail is shared under CC BY-SA 3.0.
 - Quote: Steve Jobs, BusinessWeek, 25 May 1998.
+
+mt-loop.mp4, mt-loop-sm.mp4, ../img/mt-poster.webp, ../img/mt-poster-sm.webp
+  Source: NASA, "Apollo 11 Mission Control Center - Film Rolls" (KSC-19690716-MH-NAS01-0001), shots at 2:55, 3:32 and 4:57, graded black and white.
+  https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Mission_Control_Center_Film_Rolls1
+  Licence: NASA media is generally not subject to copyright in the US; credit NASA and do not imply endorsement (https://www.nasa.gov/nasa-brand-center/images-and-media/).
+
+../audio/method-guide.mp3
+  Voice: ElevenLabs (voice "James - English Storyteller", eleven_v4), score: ElevenLabs Music (made for the Cognexa brand film). Generated on the Cognexa ElevenLabs plan.
