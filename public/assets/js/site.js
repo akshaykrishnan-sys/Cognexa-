@@ -278,7 +278,7 @@
       $('links').innerHTML = (ind ? `<a href="/industries/${ind}/">The ${C.I[ind]} playbook →</a>` : '') + `<a href="/services/${L[3][0]}/">${L[3][1]} →</a><a href="/services/${L[4][0]}/">${L[4][1]} →</a>`;
       const brief = `Hesitation check result: ${L[0]}.\n` + ans.map(a => '- ' + a).join('\n');
       $('cta').href = '/contact/?brief=' + encodeURIComponent(brief);
-      try { fetch('/api/check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lever: top, industry: ind, pace }), keepalive: true }).catch(() => {}); } catch (e) { /* analytics only */ }
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'hesitation_check', { lever: top, industry: ind, pace: pace }); } catch (e) { /* analytics only */ }
       show(qs.length);
       res.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }

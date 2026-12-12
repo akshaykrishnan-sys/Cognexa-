@@ -60,7 +60,8 @@ function header(active, home = false) {
     <a class="logo" href="/" aria-label="Cognexa home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62">${home ? '<img class="logo-l" src="/assets/img/logo-light.webp" alt="" aria-hidden="true" width="276" height="62">' : ''}</a>
     <nav class="nav" aria-label="Primary">
       <a href="/services/"${cur('services')}>Services</a>
-      <a href="/ai-adoption-race/"${cur('race')}>AI race</a>
+      <a href="/method/"${cur('method')}>Method</a>
+      <a href="/case-studies/"${cur('work')}>Our work</a>
       <a href="/about/"${cur('about')}>About us</a>
       <a href="/contact/"${cur('contact')}>Contact</a>
     </nav>
@@ -71,7 +72,8 @@ function header(active, home = false) {
 </header>
 <div class="mmenu" id="mmenu">
   ${mrow('Services', '/services/', 'services')}
-  ${mrow('AI race', '/ai-adoption-race/', 'race')}
+  ${mrow('Method', '/method/', 'method')}
+  ${mrow('Our work', '/case-studies/', 'work')}
   ${mrow('About us', '/about/', 'about')}
   ${mrow('Contact', '/contact/', 'contact')}
   <div class="mm-act"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="mm-chk" href="/check/">Take the 2-minute hesitation check ${arr}</a><p class="mono-s c-grey2">London, UK&nbsp;&nbsp; Bangalore, India</p><a class="mm-priv" href="/privacy/">Privacy policy</a></div>
@@ -98,7 +100,7 @@ export function footer({ fit = false } = {}) {
     <a class="ftr-logo" href="/" aria-label="Cognexa home"><img src="/assets/img/logo-light.webp" alt="Cognexa" width="552" height="125" loading="lazy"></a>
     <div class="ftr-base">
       <p class="tl">${SITE.tagline}</p>
-      <p class="of"><span>128 City Road, London EC1V 2NX, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a>&nbsp;&nbsp; <a href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a></span><span><a href="https://www.linkedin.com/company/cognexa-digital/" target="_blank" rel="noopener me">LinkedIn</a></span><span><a href="/ai-adoption-race/">The AI adoption race</a>&nbsp;&nbsp; <a href="/privacy/">Privacy policy</a>&nbsp;&nbsp; <a href="/editorial-standards/">Editorial standards</a></span></p>
+      <p class="of"><span>128 City Road, London EC1V 2NX, UK&nbsp; <a href="tel:${SITE.telUK}">${SITE.phoneUK}</a></span><span>Bangalore, India&nbsp; <a href="tel:${SITE.telIN}">${SITE.phoneIN}</a></span><span><a href="/">${SITE.domainLabel}</a>&nbsp;&nbsp; <a href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a></span><span><a href="https://www.linkedin.com/company/cognexa-digital/" target="_blank" rel="noopener me">LinkedIn</a>&nbsp; <a href="https://x.com/cognexadigital" target="_blank" rel="noopener me">X</a>&nbsp; <a href="https://www.youtube.com/@CognexaDigital" target="_blank" rel="noopener me">YouTube</a></span><span><a href="/ai-adoption-race/">The AI adoption race</a>&nbsp;&nbsp; <a href="/privacy/">Privacy policy</a>&nbsp;&nbsp; <a href="/editorial-standards/">Editorial standards</a></span></p>
       <p class="of ftr-legal">Cognexa Consulting Limited, company number 16837072. Registered office: 128 City Road, London EC1V 2NX.</p>
     </div>
   </div>
@@ -145,7 +147,7 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
   const ld = [...schema];
   if (path === '/') ld.push({ '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa Digital', alternateName: 'Cognexa', url: SITE.url, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' }, sameAs: ['https://www.linkedin.com/company/cognexa-digital/', 'https://x.com/cognexadigital', 'https://www.youtube.com/@CognexaDigital', 'https://find-and-update.company-information.service.gov.uk/company/16837072'], disambiguatingDescription: 'Cognexa (Cognexa Consulting Limited, cognexadigital.com) is a behaviour-led consumer insights consultancy in London and Bangalore. It is not affiliated with Cognex Corporation, the machine vision company.',
       logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png', width: 512, height: 512 }, image: SITE.url + '/icon-512.png',
-      description: 'Cognexa is one of the world\u2019s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. 100+ clients, offices in London and Bangalore. We find the moment people hesitate and design the strategy, experience, content and technology that moves them.',
+      description: 'Cognexa is a behaviour-led consumer insights consultancy and an agency that builds what it finds. 100+ clients, offices in London and Bangalore. We find the moment people hesitate and design the strategy, experience, content and technology that moves them.',
       email: 'hello@cognexadigital.com', telephone: [SITE.telUK, SITE.telIN], areaServed: ['United States', 'United Kingdom', 'India', 'Worldwide'],
       legalName: 'Cognexa Consulting Limited', identifier: { '@type': 'PropertyValue', propertyID: 'UK Companies House company number', value: '16837072' }, publishingPrinciples: SITE.url + '/editorial-standards/', slogan: 'We design for the moment people decide.', founder: [{ '@type': 'Person', '@id': SITE.url + '/about/#hari-bala-krishnan', name: 'Hari Bala Krishnan P', sameAs: ['https://www.linkedin.com/in/haricv/'] }, { '@type': 'Person', '@id': SITE.url + '/about/#akshay-krishnan', name: 'Akshay Krishnan', sameAs: ['https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'] }, { '@type': 'Person', '@id': SITE.url + '/about/#hari-krishnan', name: 'Hari Krishnan' }],
       knowsAbout: ['AI adoption', 'Customer insight', 'Choice architecture', 'Marketing psychology', 'Psychology', 'Consumer psychology', 'Behavioural economics', 'Consumer insights', 'Behavioural science', 'Consumer behaviour', 'Conversion rate optimisation', 'UX design', 'Digital marketing', 'Paid media', 'Web development', 'Software development', 'Video production', 'AI automation'],

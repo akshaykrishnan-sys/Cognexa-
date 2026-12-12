@@ -54,10 +54,10 @@ console.log(`Built ${Object.keys(routes).length + 1} pages`);
 /* the closing "Book a call" sections say who the call is with; other buttons stay clean */
 function withHead(html) {
   return html.replace(/<section class="(?:ccta|fcta|fx|empty-cta)[\s\S]*?<\/section>/g, sec => sec.replace(/<a class="(btn(?:-amber)?(?: [^"]*)?)"([^>]*href="\/contact\/[^"]*"[^>]*)>([\s\S]*?)<\/a>/, (m, cls) =>
-    /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">Speak with our Head of Behavioural Growth today.</span></span>`));
+    /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">You speak with a founder.</span></span>`));
 }
 function markBehave(html) {
-  return html.replace(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => /class="(?:bl|ab3|ab4|sv5|cw3)-|class="wk-l/.test(attrs) ? m :
+  return html.replace(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => /class="(?:bl|ab3|ab4|sv5|cw3|hm)-|class="wk-l/.test(attrs) ? m :
     `<${tag}${attrs}>` + inner.replace(/(^|>)([^<]*)/g, (x, gt, text) =>
       gt + text.replace(/\b(behav(?:e|es|ed|ing|iour|iours|ioural|ior|iors|ioral)?)\b(?!-)([.,!?;:]?)/gi, '<span class="sig-w"><span class="sig">$1</span>$2</span>')) + `</${tag}>`);
 }

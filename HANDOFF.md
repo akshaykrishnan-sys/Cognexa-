@@ -3,7 +3,7 @@
 Read this first. It is the state of the site as of 3 Dec 2026 (after the speed release, commit 964278b) and the working rules agreed with the owner.
 
 ## Owner's standing rules (follow exactly)
-- Nothing goes live and nothing is pushed until the owner says "ship". Show a preview first (screenshots, desktop and phone).
+- Shipping rule (updated 12 Dec 2026 by the owner): ship tested changes directly. Every change must pass the build, tests, link check, accessibility scan and a desktop/tablet/phone visual check before it goes live. Do not publish broken or untested changes.
 - Ship only the specific change asked for.
 - Compact replies. No em or en dashes anywhere (copy or replies).
 - Clean black-and-white, Squarespace-like look. Font: Inter Tight. Zero "AI slop": no gradient blobs, glowing dots, spaced-out uppercase labels, numbered 01/02 steps, mirrored "AI can / only humans can" lists, buzzword headings.
@@ -19,6 +19,7 @@ Read this first. It is the state of the site as of 3 Dec 2026 (after the speed r
 - `npm run build` writes 44 pages into `public/`. `npm test` runs 13 checks; keep them passing.
 - `src/build.mjs` post-processes every page: `withHead()` adds "with the Head of Behavioural Science, Cognexa" under every in-page "Book a call" button; `markBehave()` wraps behave/behaviour words in h1/h2 for the colour-fade highlight; `markItalics()`.
 - Bump `?v=` for `hero3d.js` and `hero3d.css` in `src/pages.mjs` when they change (now `hero3d.js?v=11`, `hero3d.css?v=8`). `site.css` and `site.js` versions are hashed automatically.
+- `site.css`, `site.js` and every other `/assets/css|js` file are cached for one year (see `.htaccess`). Any file whose version is set by hand (`showcase.*`, `hero3d.*`, `film.js`, `aurora.js`) MUST get a new `?v=` whenever it changes, or returning visitors keep the old copy.
 - Local check: `python3 -m http.server 8765` inside `public/`, then Playwright at 1440x900 and 390x844. For Lighthouse, serve with compression (brotli) as the live host does; an uncompressed server overstates the CSS cost.
 
 ## Hosting and deploy (Hostinger, via the Hostinger Connector)
