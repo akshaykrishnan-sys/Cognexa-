@@ -25,7 +25,7 @@ ${GROUPS.map(([h, p, sl]) => `<section class="bh-g" aria-label="${esc(h)}"><div 
   const url = SITE.url + '/buying-biases/';
   const schema = [{ '@type': 'CollectionPage', '@id': url, name: 'Buying biases', url, inLanguage: 'en-GB', publisher: { '@id': SITE.url + '/#org' },
     mainEntity: { '@type': 'ItemList', itemListElement: all.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.url + `/thinking/${s}/`, name: bySlug[s].title })) } }];
-  return page({ title: 'Buying biases: the psychology of why people buy', desc: 'A practical library of the cognitive biases that shape buying decisions: anchoring, decoys, framing, defaults, social proof, scarcity, loss aversion and more, with research and fixes.', path: '/buying-biases/', active: 'thinking', body, schema, crumbs: [['Thinking', '/thinking/'], ['Buying biases', '/buying-biases/']] });
+  return page({ title: 'Buying biases: the psychology of why people buy', desc: 'A practical library of the biases that shape buying decisions: anchoring, decoys, framing, defaults, social proof, scarcity and loss aversion, with fixes.', path: '/buying-biases/', active: 'thinking', body, schema, crumbs: [['Thinking', '/thinking/'], ['Buying biases', '/buying-biases/']] });
 }
 
 /* 12 questions, each tied to one bias page */

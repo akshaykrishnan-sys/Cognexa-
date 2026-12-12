@@ -125,6 +125,6 @@ ${relatedCards(a.rel)}
     ...(a.keywords ? { keywords: a.keywords } : {}), wordCount: words,
     ...(refs.length ? { citation: refs.map(([t, u]) => u ? { '@type': 'CreativeWork', name: t, url: u } : t) } : {}) }];
   if (faq.length) schema.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) });
-  return page({ title: a.title, desc: a.desc || a.lede, path: artHref(a.slug), active: 'thinking', body, crumbs: [['Thinking', '/thinking/'], [a.title, artHref(a.slug)]],
+  return page({ title: a.seoTitle || a.title, desc: a.desc || a.lede, path: artHref(a.slug), active: 'thinking', body, crumbs: [['Thinking', '/thinking/'], [a.title, artHref(a.slug)]],
     ogType: 'article', ogImage: a.image, published: a.date, modified: a.updated || a.date, schema });
 }
