@@ -167,7 +167,7 @@ export function methodPage() {
   ${workCards(['tvs-hlx', 'optiorx', 'longeny'])}
 </div></section>
 ${calmCta('Start with Find and Frame.', 'Most clients begin with a Behavioural Diagnosis: the first two stages of the method, as a fixed-scope study.', '/services/behavioural-diagnosis/', 'See the Behavioural Diagnosis')}`;
-  return page({ title: 'The Decision Moment Method', desc: '', path: '/method/', active: 'method', body, crumbs: [['The Decision Moment Method', '/method/']],
+  return page({ title: 'The Decision Moment Method', desc: '', path: '/method/', active: 'services', body, crumbs: [['The Decision Moment Method', '/method/']],
     schema: [{ '@type': 'HowTo', name: METHOD_NAME, description: METHOD_LINE, step: METHOD.map((m, i) => ({ '@type': 'HowToStep', position: i + 1, name: m.k, text: `${m.h} ${m.p}` })) }] });
 }
 
@@ -494,4 +494,68 @@ ${raceLap(3, 'front', 'The finish', 'Brake late. Land the decision.', { full: tr
 </div></section>
 <div class="rails" aria-hidden="true"></div>`;
   return page({ title: 'The AI adoption race', desc: 'Every company can buy the same AI. The winners change behaviour. How Cognexa helps teams adopt AI: find, frame, make and move.', path: '/ai-adoption-race/', active: 'race', body, crumbs: [['The AI adoption race', '/ai-adoption-race/']] });
+}
+
+/* Houston: the second Cognexa film, on its own page (the homepage keeps the brand film) */
+const HOUSTON_LINES = [
+  ['Narrator', 'In 1969, mankind landed on the moon...'], ['Narrator', 'with less computing power than your phone.'],
+  ['Cognexa', 'And you still can’t get a stranger to press buy.'], ['Narrator', 'Houston.'], ['Narrator', 'We have a conversion problem.'],
+  ['Mission control', 'Copy that, Houston.'], ['Mission control', 'It’s you.'], ['Narrator', 'This is your marketing.'],
+  ['Cognexa', 'This is your marketing... on AI.'], ['Narrator', 'Observe. The customer.'], ['Narrator', 'One tap from checkout.'],
+  ['Cognexa', '[bleep] dead.'], ['Mission control', 'Uh... we’ve lost him.'], ['Agency', 'Brand awareness is up!'],
+  ['Cognexa', 'Translation: nothing happened.'], ['Cognexa', 'People don’t buy the best product.'], ['Cognexa', 'They buy the safest yes.'],
+  ['Cognexa', 'Your AI knows what they clicked.'], ['Cognexa', 'Not why they left.'], ['Cognexa', 'We find out why.'],
+  ['Cognexa', 'AI is done. Marketing is done.'], ['Cognexa', 'People aren’t.'], ['Narrator', 'This has been a public service announcement.']];
+export function houstonFilm() {
+  const body = `<section class="flm flm-pg" id="film" aria-labelledby="flm-h">
+  <div class="wrap flm-in">
+    <header class="flm-top flm-top2">
+      <p class="flm-k" data-rv>A Cognexa film</p>
+      <h1 id="flm-h" class="flm-h" data-rv>Houston, we have a conversion problem. <span class="flm-g">59 seconds on why customers stall.</span></h1>
+    </header>
+    <div class="flm-stage" data-rv>
+      <button class="flm-card" type="button" data-flm-open aria-label="Play Houston, we have a conversion problem, 59 seconds, with sound. Contains strong language, bleeped.">
+        <video class="flm-loop" muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/video/houston-loop.mp4"></video>
+        <picture class="flm-still">
+          <source media="(max-width:760px)" srcset="/assets/img/houston-poster-960.webp">
+          <img src="/assets/img/houston-poster.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+        </picture>
+        <span class="flm-shade" aria-hidden="true"></span>
+        <span class="flm-play" aria-hidden="true"><span class="flm-glass"><i></i></span><span class="flm-play-l"><b>Watch the film</b><small>0:59 · sound on · strong language, bleeped</small></span></span>
+      </button>
+      <p class="flm-cr">Archive footage courtesy of NASA, which does not endorse Cognexa. Voices are AI-generated.</p>
+    </div>
+  </div>
+</section>
+
+<div class="flm-modal" role="dialog" aria-modal="true" aria-label="Houston, we have a conversion problem" hidden>
+  <div class="flm-backdrop" data-flm-close></div>
+  <div class="flm-player hst-sq">
+    <video class="flm-v" playsinline controls controlslist="nodownload" preload="none"
+           poster="/assets/img/houston-square.webp"
+           data-src="/assets/video/cognexa-houston-1080.mp4" data-src-sm="/assets/video/cognexa-houston-720.mp4">
+      <track kind="captions" src="/assets/video/cognexa-houston.vtt" srclang="en" label="English">
+    </video>
+  </div>
+  <button class="flm-x" type="button" data-flm-close aria-label="Close the film"><span></span><span></span></button>
+</div>
+
+<section class="hst" aria-labelledby="hst-h">
+  <div class="wrap hst-in">
+    <div class="hst-why">
+      <h2 id="hst-h" class="rv">Why we made it</h2>
+      <p class="rv" style="--d:1">We landed people on the moon in 1969. Today a stranger still won’t press buy. Most marketing measures what people clicked. It rarely asks why they stopped.</p>
+      <p class="rv" style="--d:2">That moment is the work we do. We find where your customers hesitate, then design and build the fix.</p>
+      <div class="ctas rv" style="--d:3"><a class="btn btn-ink" href="/contact/">${CTA} ${arr}</a><a class="link" href="/check/">Take the 2-minute hesitation check</a></div>
+    </div>
+    <div class="hst-tx">
+      <h2 class="rv">Transcript</h2>
+      <ol class="hst-lines">${HOUSTON_LINES.map(([w, l]) => `<li><span>${esc(w)}</span>${esc(l)}</li>`).join('')}</ol>
+      <p class="hst-note">Strong language is bleeped. Archive footage courtesy of NASA, which does not endorse Cognexa. Voices are AI-generated with ElevenLabs.</p>
+    </div>
+  </div>
+</section>
+<script defer src="/assets/js/film.js?v=2"></script>`;
+  const schema = [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: 'Houston, we have a conversion problem', description: 'A 59-second Cognexa film about the moment customers hesitate before they buy.', thumbnailUrl: `${SITE.url}/assets/img/houston-poster.webp`, uploadDate: '2026-12-12', duration: 'PT59S', contentUrl: `${SITE.url}/assets/video/cognexa-houston-1080.mp4`, publisher: { '@type': 'Organization', name: 'Cognexa', url: SITE.url } }];
+  return page({ title: 'Houston, we have a conversion problem: a Cognexa film', desc: 'A 59-second Cognexa film on why customers stall one tap from checkout, with NASA archive footage. Watch it, read the transcript, then find out why your customers hesitate.', path: '/films/houston/', body, schema, ogImage: '/assets/img/houston-poster.webp', crumbs: [['Houston, we have a conversion problem', '/films/houston/']] });
 }

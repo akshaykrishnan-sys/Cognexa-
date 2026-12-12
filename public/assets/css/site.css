@@ -4019,26 +4019,21 @@ body:has(.hx2) .hw .hw-h{font-size:clamp(19px,1.6vw,23px);line-height:1.25}
 body:has(.cw3-hero) .ccta h2{font-size:clamp(30px,3.2vw,48px)!important;line-height:1.06!important}
 body:has(.cw3-hero) .ccta h2 .c-amber{color:rgba(255,255,255,.5)!important}
 @media (max-width:860px){.cw3-f{grid-template-columns:1fr 1fr!important}.cw3-f div:nth-child(1){border-right:1px solid rgba(0,0,0,.08)!important}.cw3-f div:nth-child(n+3){grid-column:1/-1}}
-/* audit fixes 2026-12: readable nav over hero imagery; 24px touch targets in the footer */
-.hdr.on-hero::before{content:"";position:absolute;left:0;right:0;top:0;height:140%;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none;z-index:-1}
-@media (pointer:coarse){footer a{display:inline-flex;align-items:center;min-height:24px;min-width:24px;justify-content:center;padding:4px 0}}
-.hx2-sub{margin:22px 0 0;max-width:46ch;font:400 clamp(16px,1.35vw,20px)/1.5 var(--sans);color:rgba(255,255,255,.82)}
-.hx2-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-.hx2-alt{color:#fff;font:500 15px/1.3 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45);min-height:24px;display:inline-flex;align-items:center}
-.hx2-alt:hover{text-decoration-color:#fff}
-.flm-player.sq{aspect-ratio:1/1;width:min(860px,100%,calc(100vh - 112px))}
-.hm-mt{padding:120px 0;background:var(--paper)}
-.hm-mt-head h2{margin:12px 0 0;max-width:22ch;font:600 clamp(30px,3.4vw,52px)/1.04 var(--sans);letter-spacing:-.035em}
-.hm-mt-g{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.hm-mt-g li{padding:28px 28px 8px 0}
-.hm-mt-g li+li{padding-left:28px;border-left:1px solid var(--line)}
-.hm-mt-k{margin:0 0 14px;font:500 14px/1 var(--sans);color:var(--grey2,#6b6b6b)}
-.hm-mt-g h3{margin:0 0 12px;font:600 21px/1.2 var(--sans);letter-spacing:-.02em}
-.hm-mt-g p:last-child{margin:0;font:400 16px/1.55 var(--sans);color:var(--grey,#4a4a4a)}
-.hm-mt-cta{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
-@media (max-width:900px){.hm-mt{padding:72px 0}.hm-mt-g{grid-template-columns:1fr 1fr}.hm-mt-g li:nth-child(3){padding-left:0;border-left:0}.hm-mt-g li{padding-bottom:28px;border-bottom:1px solid var(--line)}}
-@media (max-width:560px){.hm-mt-g{grid-template-columns:1fr}.hm-mt-g li,.hm-mt-g li+li{padding-left:0;border-left:0}}
-.hm-mt-l{margin:0;font:500 14px/1.3 var(--sans);color:var(--grey2,#6b6b6b);letter-spacing:0;text-transform:none}
-.hm-mt .btn{text-transform:none;letter-spacing:0}
-
+/* audit fixes 2026-12: 24px touch targets; readable Book a call over dark heroes */
+.hdr.on-hero:not(.is-scrolled) .hdr-cta{color:#fff!important}
 @media (pointer:coarse){.ar2-chk,.ab3-li{display:inline-flex;align-items:center;min-height:24px}}
+/* Houston film page */
+.flm-pg{padding-top:calc(var(--fold-top,106px) + 24px)}
+.hst-sq{aspect-ratio:1/1;width:min(860px,100%,calc(100vh - 112px))}
+.hst{background:#fafafa;color:#000;padding:clamp(56px,8vw,112px) 0 clamp(72px,9vw,128px);border-top:1px solid rgba(0,0,0,.08)}
+.hst-in{width:min(calc(var(--max,1200px) - 24px),calc(100vw - 72px));margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,112px);align-items:start}
+.hst h2{margin:0 0 20px;font:600 clamp(24px,2.2vw,32px)/1.1 Switzer,"Inter Tight",system-ui,sans-serif;letter-spacing:-.025em}
+.hst-why p{margin:0 0 16px;max-width:44ch;font-size:18px;line-height:1.55;color:rgba(0,0,0,.72)}
+.hst-why .ctas{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.hst-why .btn{text-transform:none;letter-spacing:0}
+.hst-lines{list-style:none;margin:0;padding:0;border-top:1px solid rgba(0,0,0,.1)}
+.hst-lines li{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:16px;line-height:1.45;color:#141518}
+.hst-lines li span{font-size:13px;line-height:22px;color:rgba(0,0,0,.5)}
+.hst-note{margin:20px 0 0;font-size:13px;line-height:1.5;color:rgba(0,0,0,.55)}
+@media (max-width:860px){.hst-in{grid-template-columns:1fr;width:calc(100vw - 48px)}.hst-lines li{grid-template-columns:104px 1fr}}
+@media (max-width:420px){.hst-in{width:calc(100vw - 32px)}.hst-lines li{grid-template-columns:1fr;gap:2px}}

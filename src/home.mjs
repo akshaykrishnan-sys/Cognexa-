@@ -2,7 +2,6 @@ import { img, esc, arr, page , CTA, CTA_SUB, IND, mark, fpos } from './lib.mjs';
 import { readFileSync } from 'node:fs';
 import { readJSON, collection } from './content.mjs';
 import { dims } from './imgsize.mjs';
-import { METHOD, METHOD_NAME } from './method.mjs';
 
 const scope = readFileSync(new URL('../public/assets/svg/nested-scope.svg', import.meta.url), 'utf8')
   .replace('<svg ', '<svg aria-hidden="true" ');
@@ -101,8 +100,7 @@ function homeBody() {
   <div class="hxc-bg" aria-hidden="true"><video data-src="/assets/video/hero-premium.mp4" data-src-sm="/assets/video/hero-premium-sm.mp4" poster="/assets/img/hero-premium.webp" autoplay muted loop playsinline preload="auto"></video><script>(function(v){v.src=innerWidth<761?v.dataset.srcSm:v.dataset.src})(document.currentScript.previousElementSibling)</script></div>
   <div class="wrap hxc-in hx2-in">
     <h1 id="h1" class="hx2-h">We find out why customers hesitate. <span class="hx2-fix">Then we fix it.</span></h1>
-    <p class="hx2-sub">Cognexa is a behavioural insights consultancy for founders and brand teams in the UK, US and India. We study where your customers stall, then design and build the fix.</p>
-    <div class="hx2-ctas"><a class="btn hx2-cta" href="/contact/">${CTA} ${arr}</a><a class="hx2-alt" href="/check/">Take the 2-minute hesitation check</a></div>
+    <div class="hx2-ctas"><a class="btn hx2-cta" href="/contact/">${CTA} ${arr}</a></div>
   </div>
   <div class="wrap hx2-logos" aria-label="Some of the brands we have worked with"><p class="hx2-lk" aria-hidden="true">Trusted by</p><ul>${HERO_LG.map(([id, n], i) => { const sl = HERO_SLOT[i] && clients.find(c => String(c[1]).toLowerCase() === HERO_SLOT[i]); return `<li${sl ? ` class="hx2-slot" style="--sw:${logoBox(sl[0])[0]}px;--sh:${logoBox(sl[0])[1]}px"` : ''}><img src="${img(id)}" alt="${esc(n)}" style="--w:${logoBox(id)[0]}px;--h:${logoBox(id)[1]}px" loading="eager" decoding="async"></li>`; }).join('')}</ul>
   </div>
@@ -157,31 +155,31 @@ function homeBody() {
   <div class="wrap flm-in">
     <header class="flm-top flm-top2">
       <p class="flm-k" data-rv>Our film</p>
-      <h2 id="flm-h" class="flm-h" data-rv>Houston, we have a conversion problem. <span class="flm-g">Watch what stopped your customer.</span></h2>
+      <h2 id="flm-h" class="flm-h" data-rv>Your customer almost bought. <span class="flm-g">Watch what stopped them.</span></h2>
     </header>
 
     <div class="flm-stage" data-rv>
-      <button class="flm-card" type="button" data-flm-open aria-label="Play the Cognexa film, 59 seconds, with sound. Contains strong language, bleeped.">
-        <video class="flm-loop" muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/video/houston-loop.mp4"></video>
+      <button class="flm-card" type="button" data-flm-open aria-label="Play the Cognexa film, 53 seconds, with sound">
+        <video class="flm-loop" muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/video/film-loop.mp4"></video>
         <picture class="flm-still">
-          <source media="(max-width:760px)" srcset="/assets/img/houston-poster-960.webp">
-          <img src="/assets/img/houston-poster.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+          <source media="(max-width:760px)" srcset="/assets/img/film-thumb-v4-960.webp">
+          <img src="/assets/img/film-thumb-v4.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
         </picture>
         <span class="flm-shade" aria-hidden="true"></span>
-        <span class="flm-play" aria-hidden="true"><span class="flm-glass"><i></i></span><span class="flm-play-l"><b>Watch the film</b><small>0:59 · sound on · strong language, bleeped</small></span></span>
+        <span class="flm-play" aria-hidden="true"><span class="flm-glass"><i></i></span><span class="flm-play-l"><b>Watch the film</b><small>0:53 · sound on</small></span></span>
       </button>
-      <p class="flm-cr">Archive footage courtesy of NASA, which does not endorse Cognexa. Voices are AI-generated.</p>
+      <p class="flm-cr">Photo courtesy: Matthew Yohe, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a></p>
     </div>
   </div>
 </section>
 
 <div class="flm-modal" role="dialog" aria-modal="true" aria-label="Cognexa film" hidden>
   <div class="flm-backdrop" data-flm-close></div>
-  <div class="flm-player sq">
+  <div class="flm-player">
     <video class="flm-v" playsinline controls controlslist="nodownload" preload="none"
-           poster="/assets/img/houston-square.webp"
-           data-src="/assets/video/cognexa-houston-1080.mp4" data-src-sm="/assets/video/cognexa-houston-720.mp4">
-      <track kind="captions" src="/assets/video/cognexa-houston.vtt" srclang="en" label="English">
+           poster="/assets/img/film-thumb-v4.webp"
+           data-src="/assets/video/cognexa-film-v2-1080.mp4" data-src-sm="/assets/video/cognexa-film-v2-720.mp4">
+      <track kind="captions" src="/assets/video/cognexa-film-v2.vtt" srclang="en" label="English">
     </video>
   </div>
   <button class="flm-x" type="button" data-flm-close aria-label="Close the film"><span></span><span></span></button>
@@ -411,15 +409,6 @@ function homeBody() {
   </div>
 </section>
 
-<!-- METHOD -->
-<section class="hm-mt" aria-labelledby="hm-mt-h">
-  <div class="wrap">
-    <div class="hm-mt-head"><p class="hm-mt-l rv">How we work</p><h2 id="hm-mt-h" class="hm-mt-h rv" style="--d:1">${METHOD_NAME}. <span class="c-grey2">One behaviour, one baseline, agreed before any work starts.</span></h2></div>
-    <ol class="hm-mt-g">${METHOD.map((m, i) => `<li class="rv" style="--d:${i}"><p class="hm-mt-k">${esc(m.k)}</p><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p></li>`).join('')}</ol>
-    <div class="hm-mt-cta rv"><a class="btn btn-ink" href="/services/behavioural-diagnosis/">Start with a Behavioural Diagnosis ${arr}</a><a class="link" href="/method/">How the method works</a></div>
-  </div>
-</section>
-
 <!-- AI RACE -->
 <section class="arx" aria-labelledby="arx-h">
 ${raceLap(1, "start", "The AI adoption race", "AI is booming. <span class=\"rc-g\">Is your brand?</span>", { full: true, img: 'boom', sub: 'Everyone has the same AI. The winners change behaviour.', href: '/ai-adoption-race/', cta: 'Read the race', h: 'arx-h' })}
@@ -445,7 +434,7 @@ const blocks = () => {
   homeBody().split(/\n(?=<!-- )/).forEach(b => { const m = b.match(/^<!--\s*(?:\d+b?\s+)?([A-Z][A-Z \-≠]+?)(?::|\s*-->)/); if (m) out[m[1].trim()] = b + '\n'; });
   return out;
 };
-const HOME_KEEP = ['HERO', 'CLIENTS', 'FILM', 'METHOD', 'BRIEF CHOOSER', 'PROOF', 'DESIGN CAPABILITIES', 'FINAL CTA'];
+const HOME_KEEP = ['HERO', 'CLIENTS', 'FILM', 'BRIEF CHOOSER', 'DESIGN CAPABILITIES', 'AI RACE', 'FINAL CTA'];
 export function home() {
   const B = blocks(), missing = HOME_KEEP.filter(k => !B[k]); if (missing.length) throw new Error('home blocks missing: ' + missing);
   const body = HOME_KEEP.map(k => B[k]).join('');

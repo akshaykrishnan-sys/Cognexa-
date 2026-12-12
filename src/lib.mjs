@@ -60,8 +60,7 @@ function header(active, home = false) {
     <a class="logo" href="/" aria-label="Cognexa home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62">${home ? '<img class="logo-l" src="/assets/img/logo-light.webp" alt="" aria-hidden="true" width="276" height="62">' : ''}</a>
     <nav class="nav" aria-label="Primary">
       <a href="/services/"${cur('services')}>Services</a>
-      <a href="/method/"${cur('method')}>Method</a>
-      <a href="/case-studies/"${cur('work')}>Our work</a>
+      <a href="/ai-adoption-race/"${cur('race')}>AI race</a>
       <a href="/about/"${cur('about')}>About us</a>
       <a href="/contact/"${cur('contact')}>Contact</a>
     </nav>
@@ -72,8 +71,7 @@ function header(active, home = false) {
 </header>
 <div class="mmenu" id="mmenu">
   ${mrow('Services', '/services/', 'services')}
-  ${mrow('Method', '/method/', 'method')}
-  ${mrow('Our work', '/case-studies/', 'work')}
+  ${mrow('AI race', '/ai-adoption-race/', 'race')}
   ${mrow('About us', '/about/', 'about')}
   ${mrow('Contact', '/contact/', 'contact')}
   <div class="mm-act"><a class="btn" href="/contact/">${CTA} ${arr}</a><a class="mm-chk" href="/check/">Take the 2-minute hesitation check ${arr}</a><p class="mono-s c-grey2">London, UK&nbsp;&nbsp; Bangalore, India</p><a class="mm-priv" href="/privacy/">Privacy policy</a></div>
@@ -93,7 +91,7 @@ export function footer({ fit = false } = {}) {
     <nav class="ftr-map" aria-label="Site map">
       <div><p class="mono-s">Industries</p>${IND.map(([s, n]) => `<a href="/industries/${s}/">${n}</a>`).join('')}<a href="/industries/">All industries</a></div>
       <div><p class="mono-s">Services</p>${SVC_DD.flatMap(([, items]) => items).map(([s, n]) => `<a href="/services/${s}/">${n}</a>`).join('')}</div>
-      <div><p class="mono-s">Company</p><a href="/about/">About us</a><a href="/method/">Our method</a><a href="/case-studies/">Our work</a><a href="/thinking/">Thinking</a><a href="/buying-biases/">Buying biases</a><a href="/contact/">Contact</a></div>
+      <div><p class="mono-s">Company</p><a href="/about/">About us</a><a href="/method/">Our method</a><a href="/case-studies/">Our work</a><a href="/thinking/">Thinking</a><a href="/buying-biases/">Buying biases</a><a href="/films/houston/">Houston film</a><a href="/contact/">Contact</a></div>
       <div><p class="mono-s">Start here</p><a href="/contact/">${CTA}</a><a href="/check/">2-minute hesitation check</a><a href="/tools/pricing-page-scorer/">Pricing page bias scorer</a><a href="/thinking/why-shoppers-hesitate/">Read: Why shoppers hesitate</a><p class="ftr-note">${CTA_SUB}</p></div>
     </nav>
     ${S.newsletter ? `<div class="ftr-news-w"><form class="ftr-news" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/?n=1"><input type="hidden" name="form-name" value="newsletter"><p hidden><label>Leave empty <input name="bot-field"></label></p><div><p class="mono-s">Thinking, by email</p><p class="ftr-note">One short note a month: a decision we studied, what moved it, and one idea you can test. Unsubscribe any time.</p></div><label class="sr" for="nl-email">Work email</label><input id="nl-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email"><button class="btn" type="submit">Subscribe</button></form><p class="form-ok ftr-ok" role="status">You are subscribed. The next note arrives at the start of the month.</p></div>` : ''}

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { home } from './home.mjs';
 import { vertical, service, VERTS, SVCS, industriesLanding, caseStudies, caseStudy, privacy, editorial, CASES } from './inner.mjs';
 import { ARTICLES, articlePage } from './articles.mjs';
-import { hub, about, contact, thinking, article, thanks, notFound, aiRace, diagnosis, methodPage } from './pages.mjs';
+import { hub, about, contact, thinking, article, thanks, notFound, aiRace, diagnosis, methodPage, houstonFilm } from './pages.mjs';
 import { SITE } from './lib.mjs';
 import { check } from './check.mjs';
 import { biasesHub, scorer } from './biases.mjs';
@@ -29,6 +29,7 @@ routes['/editorial-standards/'] = editorial();
 for (const a of ARTICLES) routes[`/thinking/${a.slug}/`] = articlePage(a);
 routes['/about/'] = about();
 routes['/ai-adoption-race/'] = aiRace();
+routes['/films/houston/'] = houstonFilm();
 routes['/contact/'] = contact();
 routes['/thinking/'] = thinking();
 routes['/thinking/why-shoppers-hesitate/'] = article();
@@ -54,7 +55,7 @@ console.log(`Built ${Object.keys(routes).length + 1} pages`);
 /* the closing "Book a call" sections say who the call is with; other buttons stay clean */
 function withHead(html) {
   return html.replace(/<section class="(?:ccta|fcta|fx|empty-cta)[\s\S]*?<\/section>/g, sec => sec.replace(/<a class="(btn(?:-amber)?(?: [^"]*)?)"([^>]*href="\/contact\/[^"]*"[^>]*)>([\s\S]*?)<\/a>/, (m, cls) =>
-    /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">You speak with a founder.</span></span>`));
+    /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">Speak with our Head of Behavioural Growth today.</span></span>`));
 }
 function markBehave(html) {
   return html.replace(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => /class="(?:bl|ab3|ab4|sv5|cw3|hm)-|class="wk-l/.test(attrs) ? m :
