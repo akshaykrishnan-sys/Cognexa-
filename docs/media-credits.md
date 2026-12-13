@@ -30,6 +30,3 @@ mt-floor.mp4, mt-board.mp4 (and -sm, posters): same NASA source as mt-loop, shot
 
 orbit-gallery.mp4, orbit-gallery-sm.mp4, ../img/orbit-poster*.webp
   Source: "orbit_gallery" motion piece supplied by the owner, who confirmed it is licensed (13 Dec 2026). The demo text burned into the original ("A whole new universe", "Article · The Design Process", "Explore") is masked out; the loop is crossfaded to be seamless.
-
-neon-wave.mp4, neon-wave-sm.mp4, ../img/neon-wave-poster.webp
-  Source: "neon_wave_tag_reveal" motion piece supplied by the owner (13 Dec 2026). The original "northline studio" tag and its line are masked out; the Cognexa tag on /library/ is live HTML synced to the video. Licence terms for this piece: to be confirmed by the owner.

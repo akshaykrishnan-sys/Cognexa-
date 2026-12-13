@@ -6,6 +6,7 @@ import { relatedCards, readingFor } from './articles.mjs';
 import { METHOD, METHOD_NAME, OFFERS } from './method.mjs';
 import { homeMoved } from './home.mjs';
 import { orbitHero } from './orbit.mjs';
+import { clothFold } from './cloth.mjs';
 const SITE_URL = readJSON('settings/site.json').url;
 
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -320,6 +321,7 @@ export function caseStudies() {
   </article>`;
   const body = `
 ${orbitHero()}
+${clothFold()}
 <section class="cw3-hero ob-after"><div class="wrap">
   <ul class="cw3-logos rv" style="--d:3" aria-label="Clients in these case studies">${list.map(c => `<li>${c.logo ? `<img src="${c.logo}" alt="${esc(c.logoAlt || c.client)}" loading="lazy">` : `<span>US dermatology brand</span>`}</li>`).join('')}</ul>
 </div></section>
