@@ -4181,3 +4181,35 @@ main .mx-end-cta a.btn.mx-btn:hover{background:#e9e9e9!important}
 .mx-snd-fx{position:fixed;left:20px;bottom:20px;z-index:79;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:500 13px/1 Switzer,"Inter Tight",sans-serif;cursor:pointer}
 .mx-snd-fx[hidden]{display:none}
 @media (max-width:760px){.mx-snd-fx{left:16px;bottom:84px}}
+/* ===== Our work: orbit gallery ===== */
+.ob{position:relative;min-height:100svh;box-sizing:border-box;background:#020202;color:#fff;overflow:hidden;display:grid;grid-template-rows:1fr auto;padding-top:calc(var(--hh,80px) + 24px)}
+.ob-field{position:absolute;inset:0;perspective:1400px;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
+.ob-field.is-ready{opacity:1}
+.ob-t{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform,opacity;border-radius:12px;overflow:hidden;background:#111;box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;cursor:default}
+a.ob-t{cursor:pointer}
+.ob-t img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.ob::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 40% at 50% 50%,rgba(2,2,2,.88) 0%,rgba(2,2,2,.6) 48%,rgba(2,2,2,0) 100%)}
+.ob-in{position:relative;z-index:2;align-self:center;justify-self:center;width:min(940px,calc(100vw - 48px));text-align:center;pointer-events:none}
+.ob-in a,.ob-in button{pointer-events:auto}
+.ob-k{margin:0;font:500 13px/1.3 Switzer,"Inter Tight",system-ui,sans-serif;color:rgba(255,255,255,.62)}
+main h1.ob-h1{margin:16px 0 0;font:400 clamp(52px,8.4vw,136px)/.9 "DM Serif Display",Georgia,"Times New Roman",serif!important;letter-spacing:-.045em!important;color:#fff;text-wrap:balance}
+main h1.ob-h1 *{font-family:inherit!important;font-weight:inherit!important}
+.ob .ob-h1 .ob-g.ob-g{display:block;color:rgba(255,255,255,.5)!important}
+.ob-lede{margin:28px auto 0;max-width:50ch;font:400 clamp(16px,1.3vw,19px)/1.55 Switzer,"Inter Tight",sans-serif;color:rgba(255,255,255,.78)}
+.ob-cta{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 28px}
+main .ob-cta a.btn.ob-btn{background:#fff!important;color:#000!important;border-color:#fff!important;text-transform:none;letter-spacing:0;height:52px;padding:0 24px;font-size:15px}
+main .ob-cta a.btn.ob-btn:hover{background:#e9e9e9!important}
+.ob-alt{color:#fff;font:500 15px/1.3 Switzer,"Inter Tight",sans-serif;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.4)}
+.ob-alt:hover{text-decoration-color:#fff}
+.ob-foot{position:relative;z-index:2;width:min(calc(var(--max,1200px) - 24px),calc(100vw - 72px));margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.14);padding:14px 0 18px}
+.ob-cap{margin:0;font:400 12px/1.4 Switzer,"Inter Tight",sans-serif;color:rgba(255,255,255,.62);min-height:17px}
+.ob-pause{flex:none;background:none;border:0;padding:4px 0;min-height:24px;color:rgba(255,255,255,.8);font:500 12px/1 Switzer,"Inter Tight",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ob-pause:focus-visible,.ob-alt:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cw3-hero.ob-after{padding-top:clamp(40px,5vw,72px)}
+@media (prefers-reduced-motion:no-preference){.ob-in>*{opacity:0;transform:translateY(16px);animation:obIn 1s cubic-bezier(.2,.8,.2,1) forwards}.ob-in>:nth-child(2){animation-delay:.08s}.ob-in>:nth-child(3){animation-delay:.2s}.ob-in>:nth-child(4){animation-delay:.3s}}
+@keyframes obIn{to{opacity:1;transform:none}}
+@media (max-width:760px){.ob-foot{width:calc(100vw - 32px)}.ob::after{background:radial-gradient(ellipse 70% 38% at 50% 50%,rgba(2,2,2,.9) 0%,rgba(2,2,2,.62) 52%,rgba(2,2,2,0) 100%)}.ob-t{border-radius:9px}}
+.ob-field{z-index:0}
+.ob::after{z-index:1}
+.ob::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,2,2,.92) 0,rgba(2,2,2,0) calc(var(--hh,80px) + 70px),rgba(2,2,2,0) calc(100% - 120px),rgba(2,2,2,.92) 100%)}
+.ob::before{background:linear-gradient(180deg,rgba(2,2,2,.97) 0,rgba(2,2,2,.9) var(--hh,80px),rgba(2,2,2,0) calc(var(--hh,80px) + 90px),rgba(2,2,2,0) calc(100% - 120px),rgba(2,2,2,.92) 100%)}

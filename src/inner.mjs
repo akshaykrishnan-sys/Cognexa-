@@ -5,6 +5,7 @@ import { collection, readJSON } from './content.mjs';
 import { relatedCards, readingFor } from './articles.mjs';
 import { METHOD, METHOD_NAME, OFFERS } from './method.mjs';
 import { homeMoved } from './home.mjs';
+import { orbitHero } from './orbit.mjs';
 const SITE_URL = readJSON('settings/site.json').url;
 
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -318,14 +319,11 @@ export function caseStudies() {
     </a>
   </article>`;
   const body = `
-<section class="cw3-hero"><div class="wrap">
-  <div class="cw3-top">
-    <div><p class="cw3-l rv">Our work</p><h1 class="cw3-h1 rv" style="--d:1">How people decide <span>shapes what we build.</span></h1></div>
-    <p class="cw3-lede rv" style="--d:2">Behavioural research and strategy for brands in mobility, pharmacy, skincare, longevity and marketing. Every case starts with how people think, perceive and choose.</p>
-  </div>
+${orbitHero()}
+<section class="cw3-hero ob-after"><div class="wrap">
   <ul class="cw3-logos rv" style="--d:3" aria-label="Clients in these case studies">${list.map(c => `<li>${c.logo ? `<img src="${c.logo}" alt="${esc(c.logoAlt || c.client)}" loading="lazy">` : `<span>US dermatology brand</span>`}</li>`).join('')}</ul>
 </div></section>
-<section class="cw3-list"><div class="wrap">
+<section class="cw3-list" id="cases"><div class="wrap">
   ${list.map(row).join('')}
 </div></section>
 <section class="cw3-how"><div class="wrap">
