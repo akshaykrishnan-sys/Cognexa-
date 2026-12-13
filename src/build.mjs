@@ -6,6 +6,7 @@ import { vertical, service, VERTS, SVCS, industriesLanding, caseStudies, caseStu
 import { ARTICLES, articlePage } from './articles.mjs';
 import { hub, about, contact, thinking, article, thanks, notFound, aiRace, diagnosis, houstonFilm } from './pages.mjs';
 import { methodPage } from './methodpage.mjs';
+import { library } from './librarypage.mjs';
 import { SITE } from './lib.mjs';
 import { check } from './check.mjs';
 import { biasesHub, scorer } from './biases.mjs';
@@ -31,6 +32,7 @@ for (const a of ARTICLES) routes[`/thinking/${a.slug}/`] = articlePage(a);
 routes['/about/'] = about();
 routes['/ai-adoption-race/'] = aiRace();
 routes['/films/houston/'] = houstonFilm();
+routes['/library/'] = library();
 routes['/contact/'] = contact();
 routes['/thinking/'] = thinking();
 routes['/thinking/why-shoppers-hesitate/'] = article();
@@ -59,7 +61,7 @@ function withHead(html) {
     /hdr-cta/.test(cls) ? m : `<span class="cta-with">${m}<span class="cta-with-l">Speak with our Head of Behavioural Growth today.</span></span>`));
 }
 function markBehave(html) {
-  return html.replace(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => /class="(?:bl|ab3|ab4|sv5|cw3|hm|mx|ob)-|class="wk-l/.test(attrs) ? m :
+  return html.replace(/<(h[12])\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => /class="(?:bl|ab3|ab4|sv5|cw3|hm|mx|ob|lib)-|class="wk-l/.test(attrs) ? m :
     `<${tag}${attrs}>` + inner.replace(/(^|>)([^<]*)/g, (x, gt, text) =>
       gt + text.replace(/\b(behav(?:e|es|ed|ing|iour|iours|ioural|ior|iors|ioral)?)\b(?!-)([.,!?;:]?)/gi, '<span class="sig-w"><span class="sig">$1</span>$2</span>')) + `</${tag}>`);
 }

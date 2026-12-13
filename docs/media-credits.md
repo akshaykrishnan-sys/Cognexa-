@@ -27,3 +27,9 @@ mt-loop.mp4, mt-loop-sm.mp4, ../img/mt-poster.webp, ../img/mt-poster-sm.webp
 
 mt-floor.mp4, mt-board.mp4 (and -sm, posters): same NASA source as mt-loop, shots at 3:32 and 4:57, slowed to half speed.
 ../audio/amb-room.mp3, ../audio/amb-board.mp3: ElevenLabs sound effects (eleven_text_to_sound_v3), made as seamless loops. Played only when the visitor turns sound on.
+
+orbit-gallery.mp4, orbit-gallery-sm.mp4, ../img/orbit-poster*.webp
+  Source: "orbit_gallery" motion piece supplied by the owner, who confirmed it is licensed (13 Dec 2026). The demo text burned into the original ("A whole new universe", "Article · The Design Process", "Explore") is masked out; the loop is crossfaded to be seamless.
+
+neon-wave.mp4, neon-wave-sm.mp4, ../img/neon-wave-poster.webp
+  Source: "neon_wave_tag_reveal" motion piece supplied by the owner (13 Dec 2026). The original "northline studio" tag and its line are masked out; the Cognexa tag on /library/ is live HTML synced to the video. Licence terms for this piece: to be confirmed by the owner.
