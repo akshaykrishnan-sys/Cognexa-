@@ -42,7 +42,7 @@ export function methodPage() {
   </div>
   <div class="mx-foot">
     <p>Archive footage: Apollo 11 launch control, July 1969. Courtesy of NASA, which does not endorse Cognexa.</p>
-    <span class="mx-foot-c"><button class="mx-snd" type="button" data-mx-snd aria-pressed="false">Sound: off</button><button class="mx-pause" type="button" data-mx-pause aria-label="Pause the background footage">Pause footage</button></span>
+    <span class="mx-foot-c"><button class="mx-snd" type="button" data-mx-snd aria-pressed="false">Sound: off</button><button class="mx-pause" type="button" data-mx-pause>Pause footage</button></span>
   </div>
   <audio class="mx-audio" preload="none" data-src="/assets/audio/method-guide.mp3"></audio>
 </section>
@@ -134,7 +134,7 @@ export function methodPage() {
 
 <div class="mx-cap" data-mx-cap aria-live="polite" hidden></div>
 <button class="mx-snd-fx" type="button" data-mx-snd-fx hidden>Sound on <span aria-hidden="true">·</span> turn off</button>
-<script defer src="/assets/js/method.js?v=5"></script>`;
+<script defer src="/assets/js/method.js?v=6"></script>`;
   return page({
     title: 'The Decision Moment Method', desc: 'How Cognexa works: find the moment people hesitate, frame why it happens, make the change and move the number. Four moves, one agreed behaviour and baseline, on every engagement.',
     path: '/method/', active: 'services', body, crumbs: [['The Decision Moment Method', '/method/']], ogImage: '/assets/img/mt-poster-v2.webp',

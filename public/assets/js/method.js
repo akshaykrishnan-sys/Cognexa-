@@ -8,7 +8,7 @@
   var vid = d.querySelector('.mx-vid'), pauseBtn = d.querySelector('[data-mx-pause]'), userPaused = reduce;
   if (vid) {
     if (small && vid.dataset.posterSm) vid.poster = vid.dataset.posterSm;
-    var setLabel = function () { if (pauseBtn) { pauseBtn.textContent = userPaused ? 'Play footage' : 'Pause footage'; pauseBtn.setAttribute('aria-label', userPaused ? 'Play the background footage' : 'Pause the background footage'); } };
+    var setLabel = function () { if (pauseBtn) { pauseBtn.textContent = userPaused ? 'Play footage' : 'Pause footage'; } };
     var load = function () { if (!vid.src) vid.src = small ? vid.dataset.srcSm : vid.dataset.src; };
     var play = function () { if (userPaused) return; load(); var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
     setLabel();

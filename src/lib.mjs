@@ -57,7 +57,7 @@ function header(active, home = false) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr${home ? ' is-float on-hero' : ''}">
   <div class="wrap hdr-in">
-    <a class="logo" href="/" aria-label="Cognexa home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62">${home ? '<img class="logo-l" src="/assets/img/logo-light.webp" alt="" aria-hidden="true" width="276" height="62">' : ''}</a>
+    <a class="logo" href="/" aria-label="Cognexa home"><img src="${img('28:32')}" alt="Cognexa" width="276" height="62"><img class="logo-l" src="${img('28:32')}" alt="" aria-hidden="true" width="276" height="62"></a>
     <nav class="nav" aria-label="Primary">
       <a href="/services/"${cur('services')}>Services</a>
       <a href="/ai-adoption-race/"${cur('race')}>AI race</a>
@@ -92,7 +92,7 @@ export function footer({ fit = false } = {}) {
       <div><p class="mono-s">Industries</p>${IND.map(([s, n]) => `<a href="/industries/${s}/">${n}</a>`).join('')}<a href="/industries/">All industries</a></div>
       <div><p class="mono-s">Services</p>${SVC_DD.flatMap(([, items]) => items).map(([s, n]) => `<a href="/services/${s}/">${n}</a>`).join('')}</div>
       <div><p class="mono-s">Company</p><a href="/about/">About us</a><a href="/method/">Our method</a><a href="/case-studies/">Our work</a><a href="/thinking/">Thinking</a><a href="/buying-biases/">Buying biases</a><a href="/films/houston/">Houston film</a><a href="/contact/">Contact</a></div>
-      <div><p class="mono-s">Start here</p><a href="/contact/">${CTA}</a><a href="/check/">2-minute hesitation check</a><a href="/tools/pricing-page-scorer/">Pricing page bias scorer</a><a href="/thinking/why-shoppers-hesitate/">Read: Why shoppers hesitate</a><p class="ftr-note">${CTA_SUB}</p></div>
+      <div><p class="mono-s">Start here</p><a href="/contact/">${CTA}</a><a href="/services/behavioural-diagnosis/">Behavioural Diagnosis</a><a href="/check/">2-minute hesitation check</a><a href="/tools/pricing-page-scorer/">Pricing page bias scorer</a><a href="/thinking/why-shoppers-hesitate/">Read: Why shoppers hesitate</a><p class="ftr-note">${CTA_SUB}</p></div>
     </nav>
     ${S.newsletter ? `<div class="ftr-news-w"><form class="ftr-news" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/?n=1"><input type="hidden" name="form-name" value="newsletter"><p hidden><label>Leave empty <input name="bot-field"></label></p><div><p class="mono-s">Thinking, by email</p><p class="ftr-note">One short note a month: a decision we studied, what moved it, and one idea you can test. Unsubscribe any time.</p></div><label class="sr" for="nl-email">Work email</label><input id="nl-email" name="email" type="email" required placeholder="you@company.com" autocomplete="email"><button class="btn" type="submit">Subscribe</button></form><p class="form-ok ftr-ok" role="status">You are subscribed. The next note arrives at the start of the month.</p></div>` : ''}
     <a class="ftr-logo" href="/" aria-label="Cognexa home"><img src="/assets/img/logo-light.webp" alt="Cognexa" width="552" height="125" loading="lazy"></a>
@@ -154,7 +154,7 @@ export function page({ title, desc, path, active = '', body, fitFooter = false, 
     { '@type': 'ProfessionalService', '@id': SITE.url + '/#london', name: 'Cognexa Digital, London', url: SITE.url + '/contact/', parentOrganization: { '@id': SITE.url + '/#org' }, telephone: SITE.telUK, address: { '@type': 'PostalAddress', streetAddress: '128 City Road', addressLocality: 'London', postalCode: 'EC1V 2NX', addressCountry: 'GB' } },
     { '@type': 'ProfessionalService', '@id': SITE.url + '/#bangalore', name: 'Cognexa Digital, Bangalore', url: SITE.url + '/contact/', parentOrganization: { '@id': SITE.url + '/#org' }, telephone: SITE.telIN, address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' } });
   if (crumbs) ld.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE.url + u })) });
-  if (path === '/thinking/why-shoppers-hesitate/') ld.push({ '@type': 'Article', headline: 'Why shoppers hesitate at the last click', description: desc, inLanguage: 'en-GB', author: { '@id': SITE.url + '/#org' }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + img('22:17'), mainEntityOfPage: SITE.url + path });
+  if (path === '/thinking/why-shoppers-hesitate/') ld.push({ '@type': 'Article', headline: 'Why shoppers hesitate at the last click', description: desc, inLanguage: 'en-GB', author: { '@id': SITE.url + '/#org' }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + img('22:17'), datePublished: '2026-11-30', dateModified: '2026-12-12', mainEntityOfPage: SITE.url + path });
   if (!ld.some(n => /^(WebPage|AboutPage|ContactPage|CollectionPage|Article)$/.test(String(n['@type'])))) ld.push({ '@type': path === '/about/' ? 'AboutPage' : path === '/contact/' ? 'ContactPage' : ['/services/', '/thinking/', '/industries/', '/case-studies/'].includes(path) ? 'CollectionPage' : 'WebPage',
     '@id': SITE.url + path + '#webpage', url: SITE.url + path, name: full, description: desc, inLanguage: 'en-GB', isPartOf: { '@id': SITE.url + '/#website' }, about: { '@id': SITE.url + '/#org' } });
   const OGI = ogImage ? (ogImage.startsWith('http') ? ogImage : SITE.url + ogImage) : SITE.url + img('22:17');
@@ -188,6 +188,7 @@ ${ldTag}<meta name="theme-color" content="#f3eee6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-tight-latin.woff2" crossorigin>
 ${path === '/' ? '<link rel="preload" as="image" href="/assets/img/hero-premium.webp" fetchpriority="high">\n' : ''}<link rel="stylesheet" href="/assets/css/site.css?v=${V_CSS}">
+<link rel="expect" href="#under-done" blocking="render">${[...String(body).matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => `\n<link rel="preload" as="style" href="${m[1]}">`).join('')}
 <script defer src="/assets/js/site.js?v=${V_JS}"></script>
 ${S.analytics?.plausibleDomain ? `<script defer data-domain="${esc(S.analytics.plausibleDomain)}" src="https://plausible.io/js/script.outbound-links.js"></script>` : ''}${S.analytics?.ga4Id ? `<script>/* Google Analytics loads after the page has finished loading, so it never competes with the first paint */addEventListener('load',function(){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${esc(S.analytics.ga4Id)}';document.head.appendChild(g);});window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(S.analytics.ga4Id)}',{anonymize_ip:true});</script>` : ''}
 </head>
@@ -196,6 +197,7 @@ ${header(active, path === '/')}
 <main id="main">
 ${TN_DONE.has(path) ? body : tonality(body) + '\n<div class="rails" aria-hidden="true"></div>'}
 </main>
+<script>/* put the first section under the floating header before the first paint, so nothing shifts when site.js runs */(function(){var d=document,w=window,h=d.querySelector('.hdr'),m=d.querySelector('main');if(!h||!m)return;var s=d.querySelector('[data-sh],[data-under]')||m.firstElementChild;if(!s||s.classList.contains('is-under'))return;h.classList.add('is-float');var o=h.querySelector('.logo'),i=o&&o.querySelector('img:not(.logo-l)');if(i&&!o.querySelector('.logo-l')){var l=d.createElement('img');l.className='logo-l';l.alt='';l.setAttribute('aria-hidden','true');l.src=i.getAttribute('src').replace(/[^\\/]+$/,'logo-light.webp');o.appendChild(l)}var hh=h.offsetHeight;s.style.setProperty('--hh',hh+'px');s.classList.add('is-under');if(!s.matches('[data-sh],[data-under]')){var pt=parseFloat(getComputedStyle(s).paddingTop)||0;s.style.paddingTop=(pt+hh)+'px'}var dk=true;for(var n=s;n;n=n.parentElement){var c=getComputedStyle(n).backgroundColor.match(/[\\d.]+/g);if(c&&(c.length<4||+c[3]>0)){dk=(.299*c[0]+.587*c[1]+.114*c[2])<140;break}}s.dataset.tone=dk?'dark':'light';var ov=s.matches('[data-sh],[data-under]')?s.getBoundingClientRect().bottom>hh+4:w.scrollY<Math.min(s.offsetHeight,w.innerHeight)-hh;h.classList.toggle('on-hero',ov&&dk);h.classList.toggle('on-light',ov&&!dk)})();</script><i id="under-done" hidden></i>
 ${footer({ fit: fitFooter })}
 ${path === '/contact/' || /^\/thinking\/.+/.test(path) ? '' : `<a class="mcta" href="/contact/">${esc(S.cta)} ${arr}</a>`}
 </body>

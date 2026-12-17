@@ -43,18 +43,24 @@ void main(){
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't'), uK = gl.getUniformLocation(pr, 'k');
-    const scale = +(cv.dataset.scale || .5), base = +(cv.dataset.base || .66), speed = reduce ? .35 : 1;
+    /* software WebGL (no GPU) burns the CPU on every frame: draw one still frame there instead */
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info'), rn = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+    const still = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn);
+    const scale = +(cv.dataset.scale || .5) * (innerWidth < 761 ? .7 : 1), base = +(cv.dataset.base || .66), speed = reduce ? .35 : 1;
     const size = () => { const w = Math.max(2, Math.round(cv.clientWidth * scale)), h = Math.max(2, Math.round(cv.clientHeight * scale)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } };
     let on = true, last = 0, t0 = performance.now(), raf = 0;
     const frame = now => {
-      raf = 0; if (!on || document.hidden) return;
+      raf = 0; if (!on || document.hidden || (still && cv.classList.contains('on'))) return;
       if (now - last > 32) { last = now; size(); gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000 * speed + 40); gl.uniform1f(uK, base); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); cv.classList.add('on'); }
       raf = requestAnimationFrame(frame);
     };
-    const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    let ready = false;
+    const go = () => { if (ready && !raf) raf = requestAnimationFrame(frame); };
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting; if (on) go(); })).observe(cv); else go();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
-    window.addEventListener('resize', go);
-    go();
+    window.addEventListener('resize', () => { if (still) cv.classList.remove('on'); go(); });
+    /* start once the page is idle, so the first render and input are never held up */
+    const start = () => ('requestIdleCallback' in window ? requestIdleCallback(() => { ready = true; go(); }, { timeout: 1500 }) : setTimeout(() => { ready = true; go(); }, 600));
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
   });
 })();

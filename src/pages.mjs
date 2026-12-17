@@ -103,7 +103,7 @@ export function hub() {
 </div></section>
 <div class="rails" aria-hidden="true"></div>`;
 
-  return page({ title: 'Services', desc: 'Strategy, design, technology and film, each shaped by how people actually decide. Start with a Behavioural Diagnosis.', path: '/services/', active: 'services', body: [hero, framing, systems, questions, scale, angles, cases, pricing, cta].join('\n') });
+  return page({ title: 'Services', desc: 'Strategy, design, technology and film, each shaped by how people actually decide. Start with a Behavioural Diagnosis.', path: '/services/', active: 'services', body: [hero, framing, systems, questions, scale, angles, cases, pricing, cta].join('\n'), crumbs: [['Services', '/services/']] });
 }
 
 /* ======================= BEHAVIOURAL DIAGNOSIS (entry offer) ======================= */
@@ -203,7 +203,7 @@ export function about() {
   </div>
 </section>
 <script defer src="/assets/js/vendor/three.min.js?v=r128"></script>
-<script defer src="/assets/js/hero3d.js?v=11"></script>
+<script defer src="/assets/js/hero3d.js?v=12"></script>
 
 <section class="ab2 ab2-light" id="founders" aria-labelledby="ab2-fh"><div class="wrap">
   <div class="ab2-head"><div><p class="ab2-k rv">The founders</p><h2 id="ab2-fh" class="ab2-h rv" style="--d:1">A psychologist, a storyteller<br>and an engineer.</h2></div><a class="ab2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>
@@ -260,7 +260,7 @@ ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="c
   <dl class="ab-co rv"><div><dt>Company</dt><dd>Cognexa Consulting Limited</dd></div><div><dt>Company number</dt><dd>16837072</dd></div><div><dt>Incorporated</dt><dd>6 November 2025</dd></div><div><dt>Director</dt><dd>Hari Bala Krishnan Pakkiaraj</dd></div><div><dt>Registered office</dt><dd>128 City Road, London EC1V 2NX</dd></div></dl>
 </div></section>
 <div class="rails" aria-hidden="true"></div>`;
-  return page({ title: 'About', desc: 'Cognexa Digital: strategy, design, growth and technology shaped by applied behavioural science. Meet the founders.', path: '/about/', active: 'about', body, schema: [
+  return page({ title: 'About', desc: 'Cognexa Digital: strategy, design, growth and technology shaped by applied behavioural science. Meet the founders.', path: '/about/', active: 'about', body, crumbs: [['About', '/about/']], schema: [
     { '@type': 'Organization', '@id': SITE.url + '/#org', name: 'Cognexa', legalName: 'Cognexa Consulting Limited', identifier: { '@type': 'PropertyValue', propertyID: 'UK Companies House company number', value: '16837072' }, url: SITE.url, sameAs: ['https://www.linkedin.com/company/cognexa-digital/', 'https://x.com/cognexadigital', 'https://www.youtube.com/@CognexaDigital'], description: 'One of the world’s first behaviour-led consumer insights consultancies, and an agency that builds what it finds. 100+ clients.', founder: [{ '@id': SITE.url + '/about/#hari-bala-krishnan' }, { '@id': SITE.url + '/about/#akshay-krishnan' }, { '@id': SITE.url + '/about/#hari-krishnan' }] },
     { '@type': 'Person', '@id': SITE.url + '/about/#hari-bala-krishnan', name: 'Hari Bala Krishnan P', jobTitle: 'Co-founder, Behavioural Strategy and Experience', description: 'Psychologist and behavioural strategist who has worked with brands across Europe and the United States on behaviour-led interventions.', url: SITE.url + '/about/', knowsAbout: ['Psychology', 'Behavioural science', 'Consumer behaviour', 'Behavioural strategy', 'Customer experience'], worksFor: { '@id': SITE.url + '/#org' }, sameAs: ['https://www.linkedin.com/in/haricv/'] },
     { '@type': 'Person', '@id': SITE.url + '/about/#akshay-krishnan', name: 'Akshay Krishnan', alternateName: 'Akshay G Krishnan', jobTitle: 'Co-founder, Narrative, Content and Growth', description: 'Leads brand strategy, narrative systems, content ecosystems and growth campaigns.', url: SITE.url + '/about/', knowsAbout: ['Brand strategy', 'Content strategy', 'Narrative', 'Growth marketing'], worksFor: { '@id': SITE.url + '/#org' }, sameAs: ['https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/'] },
@@ -277,7 +277,7 @@ export function contact() {
   <div class="ar2-ctas rv" style="--d:3"><a class="btn ct-cta" href="#book">Pick a time ${arr}</a><a class="ar2-chk" href="mailto:hello@cognexadigital.com">hello@cognexadigital.com<span aria-hidden="true">›</span></a></div></div>
   <div class="ar2-glass ct-15 rv" style="--d:2"><p class="ar2-k">In 15 minutes</p><ul>${['Your brief, as you see it.', 'Our first read of what may sit behind it.', 'A plain next step, even if it is not us.'].map((t, i) => `<li><div class="ar2-lap" aria-hidden="true"><i style="--p:${(i + 1) * 33.4}%"></i></div>${t}</li>`).join('')}</ul></div>
 </div></section>
-<script defer src="/assets/js/aurora.js?v=2"></script>
+<script defer src="/assets/js/aurora.js?v=3"></script>
 
 <section class="ab2 ab2-light ct-book" id="book" style="scroll-margin-top:80px"><div class="wrap">
   <div class="ab2-head"><div><p class="ab2-k rv">Book</p><h2 class="ab2-h rv" style="--d:1">Pick a time and tell us the brief</h2></div></div>
@@ -349,7 +349,7 @@ L.textContent='Your local time ('+me.replace(/_/g,' ')+') is shown under each sl
 tg.forEach(function(b){b.addEventListener('click',function(){setTimeout(draw,0)})});draw();})();
 document.querySelectorAll('[data-prompt]').forEach(function(x){x.addEventListener('click',function(){ta.value=(ta.value?ta.value.trim()+'\\n':'')+x.dataset.prompt;ta.focus();});});})();
 </script>`;
-  return page({ title: 'Contact & booking', desc: 'Book a 15-minute fit call with Cognexa. Bring us the problem, and the brief too. Offices in London and Bangalore.', path: '/contact/', active: 'contact', body });
+  return page({ title: 'Contact & booking', desc: 'Book a 15-minute fit call with Cognexa. Bring us the problem, and the brief too. Offices in London and Bangalore.', path: '/contact/', active: 'contact', body, crumbs: [['Contact', '/contact/']] });
 }
 
 /* ======================= THINKING ======================= */
@@ -369,7 +369,7 @@ export function thinking() {
     return `<div class="bl-card" data-tags="${esc(pillarOf(a.slug, a.topic))}"><article><a class="bl-a" href="/thinking/${a.slug}/"><div class="bl-im"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}"${i < 3 ? ' fetchpriority="high"' : ' loading="lazy"'}></div><div class="bl-tx"><div class="bl-m">${meta}</div><h2 class="bl-t">${esc(a.title)}</h2><p class="bl-p">${esc(a.lede)}</p></div></a></article><span class="vl" aria-hidden="true"></span></div>`; };
   const body = `
 <div class="bl-page"><div class="wrap">
-<section class="bl-hd" aria-labelledby="bl-h"><h1 id="bl-h" class="bl-h1"><span>Thinking</span><span class="g">Behaviour, decoded</span></h1><p class="bl-intro">Ideas and research on how people decide, buy and trust, and what businesses can do about it.</p></section>
+<section class="bl-hd" aria-labelledby="bl-h"><h1 id="bl-h" class="bl-h1"><span>Thinking</span> <span class="g">Behaviour, decoded</span></h1><p class="bl-intro">Ideas and research on how people decide, buy and trust, and what businesses can do about it.</p></section>
 <section aria-label="Articles">
 <nav aria-label="Article topics" class="bl-tabs" data-group data-filter=".bl-card" data-mode="hide" id="tfil"><button type="button" aria-pressed="true" data-value="All">All</button>${Object.keys(PILLARS).map(k => `<button type="button" aria-pressed="false" data-value="${esc(k)}">${SHORT[k]}</button>`).join('')}</nav>
 <div class="bl-grid">${list.map(card).join('')}</div>
@@ -380,7 +380,7 @@ export function thinking() {
 (function(){var g=document.querySelector('.bl-grid');if(!g)return;function lines(){var c=getComputedStyle(g).gridTemplateColumns.split(' ').length,k=0;[].forEach.call(g.children,function(x){if(x.classList.contains('is-hide'))return;k++;x.classList.toggle('end',k%c===0)})}lines();addEventListener('resize',lines);document.getElementById('tfil').addEventListener('click',function(){setTimeout(lines,0)});})();
 (function(){var q=new URLSearchParams(location.search).get('topic');if(!q)return;var n=function(x){return x.toLowerCase().replace(/&/g,'and').replace(/[-\s]+/g,' ').trim()};q=n(q);var b=[].slice.call(document.querySelectorAll('#tfil button')).find(function(x){return n(x.dataset.value)===q||n(x.textContent)===q});if(b)setTimeout(function(){b.click()},50);})();
 </script>`;
-  return page({ title: 'Thinking', desc: 'Ideas, research and perspectives from the intersection of business, behaviour and technology.', path: '/thinking/', active: 'thinking', body });
+  return page({ title: 'Thinking', desc: 'Ideas, research and perspectives from the intersection of business, behaviour and technology.', path: '/thinking/', active: 'thinking', body, crumbs: [['Thinking', '/thinking/']] });
 }
 
 export function article() {
@@ -557,5 +557,5 @@ export function houstonFilm() {
 </section>
 <script defer src="/assets/js/film.js?v=2"></script>`;
   const schema = [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: 'Houston, we have a conversion problem', description: 'A 59-second Cognexa film about the moment customers hesitate before they buy.', thumbnailUrl: `${SITE.url}/assets/img/houston-poster.webp`, uploadDate: '2026-12-12', duration: 'PT59S', contentUrl: `${SITE.url}/assets/video/cognexa-houston-1080.mp4`, publisher: { '@type': 'Organization', name: 'Cognexa', url: SITE.url } }];
-  return page({ title: 'Houston, we have a conversion problem: a Cognexa film', desc: 'A 59-second Cognexa film on why customers stall one tap from checkout, with NASA archive footage. Watch it, read the transcript, then find out why your customers hesitate.', path: '/films/houston/', body, schema, ogImage: '/assets/img/houston-poster.webp', crumbs: [['Houston, we have a conversion problem', '/films/houston/']] });
+  return page({ title: 'Houston, we have a conversion problem', desc: 'A 59-second Cognexa film on why customers stall one tap from checkout, with NASA archive footage. Watch it, then read the transcript.', path: '/films/houston/', body, schema, ogImage: '/assets/img/houston-poster.webp', crumbs: [['Houston, we have a conversion problem', '/films/houston/']] });
 }

@@ -36,6 +36,10 @@
     return;
   }
 
+  /* software WebGL (no GPU): every frame costs the CPU a lot, so draw only while the visitor scrolls */
+  var SOFT = false;
+  try { var gl0 = renderer.getContext(), dbg0 = gl0.getExtension('WEBGL_debug_renderer_info'); SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(dbg0 ? String(gl0.getParameter(dbg0.UNMASKED_RENDERER_WEBGL)) : ''); } catch (e) {}
+
   var css = getComputedStyle(hero);
   function tok(name) { return new THREE.Color(css.getPropertyValue(name).trim() || '#ffffff'); }
   var C = {
@@ -375,7 +379,7 @@
   var W = 1, H = 1, aspect = 1;
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; aspect = W / H;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, PHONE ? 1.5 : 2));
+    renderer.setPixelRatio(SOFT ? 1 : Math.min(window.devicePixelRatio || 1, PHONE ? 1.5 : 2));
     renderer.setSize(W, H, false);
     sky.size(W, H, renderer.getPixelRatio());
     camera.aspect = aspect; camera.updateProjectionMatrix();
@@ -418,7 +422,7 @@
   }
 
   /* ---------- main loop ---------- */
-  var time = 0, last = performance.now(), prog = 0;
+  var time = 0, last = performance.now(), prog = 0, softDrawn = false;
   var v3 = new THREE.Vector3();
   var rot = [0.16, 0.22, 0.13];
 
@@ -431,6 +435,11 @@
     requestAnimationFrame(frame);
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!visible) return;
+    if (SOFT) {
+      var r0 = hero.getBoundingClientRect(), t0 = clamp(-r0.top / Math.max(1, hero.offsetHeight - stage.offsetHeight), 0, 1);
+      if (softDrawn && Math.abs(t0 - prog) < 0.0005) return;
+      softDrawn = true;
+    }
     time += dt * (reduceMotion ? 0.12 : 1);
 
     // scroll -> progress (smoothed)

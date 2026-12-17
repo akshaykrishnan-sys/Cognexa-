@@ -146,7 +146,7 @@ function homeBody() {
 <section class="lg" aria-labelledby="lg-h">
   <div class="lg-in">
     <h2 id="lg-h" class="lg-h">Brands we have worked with</h2>
-    <ul class="lg-grid">${LG.map(([id, n, cs]) => `<li class="lg-c">${cs ? `<a class="lg-a" href="/case-studies/${cs}/" aria-label="${esc(n)}: read the case study">` : '<div class="lg-a">'}${id ? `<img src="${img(id)}" alt="${cs ? '' : esc(n) + ' logo'}" loading="lazy" style="--w:${logoBox(id)[0]}px;--h:${logoBox(id)[1]}px">` : `<span class="lg-word">${esc(n)}</span>`}${cs ? '<span class="lg-cs">Case study</span></a>' : '</div>'}</li>`).join('')}</ul>
+    <ul class="lg-grid">${LG.map(([id, n, cs]) => `<li class="lg-c">${cs ? `<a class="lg-a" href="/case-studies/${cs}/" aria-label="${esc(n)} case study">` : '<div class="lg-a">'}${id ? `<img src="${img(id)}" alt="${cs ? '' : esc(n) + ' logo'}" loading="lazy" style="--w:${logoBox(id)[0]}px;--h:${logoBox(id)[1]}px">` : `<span class="lg-word">${esc(n)}</span>`}${cs ? '<span class="lg-cs">Case study</span></a>' : '</div>'}</li>`).join('')}</ul>
   </div>
 </section>
 
