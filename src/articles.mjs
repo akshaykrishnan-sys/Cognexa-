@@ -14,9 +14,19 @@ export function relatedCards(slugs) {
 </div></section>`;
 }
 
-/* section text: blank lines split blocks; "### " starts a subheading; a block of "- " lines is a list */
+/* section text: blank lines split blocks; "### " starts a subheading; a block of "- " lines is a list;
+   "::video src | poster | WxH | caption" and "::image src | alt | WxH | caption" place media (video loads only when played) */
+function media(x) {
+  const [kind, rest] = [x.slice(2, x.indexOf(' ')), x.slice(x.indexOf(' ') + 1)];
+  const [src, b, wh, cap] = rest.split('|').map(s => s.trim()); const [w, h] = (wh || '16x9').split('x');
+  const fig = kind === 'video'
+    ? `<video controls playsinline preload="none" poster="${esc(b)}" width="${w}" height="${h}"><source src="${esc(src)}" type="video/mp4"></video>`
+    : `<img src="${esc(src)}" alt="${esc(b)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+  return `<figure class="afig rv">${fig}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
+}
 function blocks(text) {
   return String(text).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => {
+    if (/^::(video|image) /.test(x)) return media(x);
     if (x.startsWith('### ')) return `<h3 class="rv">${esc(x.slice(4))}</h3>`;
     const lines = x.split('\n');
     if (lines.every(l => /^- /.test(l))) return `<ul class="plist rv">${lines.map(l => `<li>${esc(l.slice(2))}</li>`).join('')}</ul>`;
@@ -92,6 +102,9 @@ export const HELP = {
   'halo-effect-marketing': ['web', 'ux', 'films'],
   'mere-exposure-effect': ['marketing', 'paid', 'video'],
   'ikea-effect': ['software', 'ux'],
+  'how-to-master-muse-ai': ['ai', 'software', 'consulting'],
+  'ai-agents-shopping-websites': ['ecom', 'web', 'ux'],
+  'automation-bias-ai-agents': ['ai', 'software', 'ux'],
 };
 function helpBlock(slug) {
   const ks = HELP[slug] || []; if (!ks.length) return '';

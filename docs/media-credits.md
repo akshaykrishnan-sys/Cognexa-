@@ -30,3 +30,8 @@ mt-floor.mp4, mt-board.mp4 (and -sm, posters): same NASA source as mt-loop, shot
 
 orbit-gallery.mp4, orbit-gallery-sm.mp4, ../img/orbit-poster*.webp
   Source: "orbit_gallery" motion piece supplied by the owner, who confirmed it is licensed (13 Dec 2026). The demo text burned into the original ("A whole new universe", "Article · The Design Process", "Explore") is masked out; the loop is crossfaded to be seamless.
+
+## Meta Muse (Thinking: "How to master Muse AI today" and "AI agents will shop for your customers")
+- `assets/video/muse-sizzle.mp4` (poster `assets/img/muse-sizzle-poster.webp`): Meta's "Introducing Muse" launch film, from the Meta Newsroom press post of 8 September 2026 (https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), downloaded from the post's "Download video" link. Re-encoded to 720p. Credited on the page as "Video: Meta". Editorial use only.
+- `assets/video/muse-shopping.mp4` (poster `assets/img/muse-shopping-poster.webp`): Meta's "Muse Shopping" demo clip from the same press post. Credited "Video: Meta". Editorial use only.
+- `assets/img/muse-cover.webp`: Meta's social share image for the same post, cropped to 16:10. Editorial use only.

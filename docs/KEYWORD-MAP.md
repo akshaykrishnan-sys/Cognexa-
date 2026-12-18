@@ -118,3 +118,6 @@ Each owns its primary keyword; none overlaps a service page or an earlier articl
 | /thinking/halo-effect-marketing/ | I | halo effect | brand halo, horn effect, first impressions website |
 | /thinking/mere-exposure-effect/ | I | mere exposure effect | familiarity principle, ad frequency |
 | /thinking/ikea-effect/ | I | IKEA effect | effort justification, onboarding psychology, customisation |
+| /thinking/how-to-master-muse-ai/ | I | Muse AI | Meta Muse, how to use Muse AI, Muse AI agent, Muse Spark |
+| /thinking/ai-agents-shopping-websites/ | I, C | AI shopping agents | agentic commerce, agent-ready website |
+| /thinking/automation-bias-ai-agents/ | I | automation bias | human in the loop AI, AI agent approval, algorithm aversion |

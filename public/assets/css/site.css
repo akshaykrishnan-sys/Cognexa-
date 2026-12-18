@@ -4272,3 +4272,6 @@ main h2.cl-h{margin:0;font:600 clamp(30px,4.6vw,56px)/1.04 Switzer,"Inter Tight"
 @media (max-width:560px){.cl-stage{width:calc(100vw - 32px);height:calc((100vw - 32px) * 1.95)}.cl-foot{width:calc(100vw - 32px)}}
 
 .ftr .of a[href^="https://x.com"]{display:inline-block;min-width:24px;min-height:24px;line-height:24px;text-align:center}
+.afig{margin:36px 0}
+.afig video,.afig img{display:block;width:100%;height:auto;border-radius:14px;background:#0e0f11}
+.afig figcaption{margin-top:10px;font:400 14px/1.5 var(--sans);color:#6b6b68}
