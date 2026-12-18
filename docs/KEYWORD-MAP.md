@@ -101,3 +101,20 @@ Re-run this check monthly against Search Console's Performance report: any query
 | Brand strategy and perception | not yet written | needs founder input on real positioning work |
 | Market research and competitive intelligence | not yet written | needs a real example or method from client work |
 
+
+### Thinking articles added 18 Dec 2026
+
+Each owns its primary keyword; none overlaps a service page or an earlier article (anchoring, choice overload and social proof keep their terms).
+
+| URL | Intent | Primary keyword | Owns (do not target elsewhere) |
+|---|---|---|---|
+| /thinking/nudge-theory-marketing/ | I | nudge theory | nudge marketing, nudging examples, does nudging work |
+| /thinking/dark-patterns/ | I | dark patterns | deceptive design, dark pattern examples, dark patterns regulation |
+| /thinking/jobs-to-be-done/ | I | jobs to be done | JTBD framework, switch interview, job statement |
+| /thinking/what-is-conversion-rate-optimisation/ | I | what is conversion rate optimisation | CRO meaning, how to calculate conversion rate (UX design keeps "CRO agency") |
+| /thinking/cognitive-load-ux/ | I | cognitive load | cognitive load in UX, working memory, reduce cognitive load |
+| /thinking/hicks-law/ | I | Hick's law | Hick-Hyman law, Hick's law UX |
+| /thinking/charm-pricing/ | I | charm pricing | left-digit effect, prices ending in 9, psychological pricing |
+| /thinking/halo-effect-marketing/ | I | halo effect | brand halo, horn effect, first impressions website |
+| /thinking/mere-exposure-effect/ | I | mere exposure effect | familiarity principle, ad frequency |
+| /thinking/ikea-effect/ | I | IKEA effect | effort justification, onboarding psychology, customisation |

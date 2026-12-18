@@ -82,6 +82,16 @@ export const HELP = {
   'peak-end-rule': ['ux', 'consulting', 'ecom'],
   'reciprocity-marketing': ['marketing', 'consulting', 'video'],
   'zero-price-effect': ['ux', 'ecom', 'consulting'],
+  'nudge-theory-marketing': ['consulting', 'ux', 'marketing'],
+  'dark-patterns': ['ux', 'ecom', 'consulting'],
+  'jobs-to-be-done': ['consulting', 'software'],
+  'what-is-conversion-rate-optimisation': ['ux', 'ecom', 'web'],
+  'cognitive-load-ux': ['ux', 'web'],
+  'hicks-law': ['ux', 'web'],
+  'charm-pricing': ['ux', 'ecom', 'consulting'],
+  'halo-effect-marketing': ['web', 'ux', 'films'],
+  'mere-exposure-effect': ['marketing', 'paid', 'video'],
+  'ikea-effect': ['software', 'ux'],
 };
 function helpBlock(slug) {
   const ks = HELP[slug] || []; if (!ks.length) return '';

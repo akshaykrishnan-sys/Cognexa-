@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-18",
+ "updated": "2026-12-18",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 23,
+ "slug": "charm-pricing",
+ "title": "Charm pricing: why prices ending in 9 work, and when they backfire",
+ "seoTitle": "Charm pricing: why prices ending in 9 work",
+ "lede": "A price ending in 9 is read from the left, and the left digit does most of the work.",
+ "desc": "Charm pricing explained: the left-digit effect, what the research on prices ending in 9 shows, when 99p pricing backfires, and how to test it.",
+ "keywords": "charm pricing, left-digit effect, psychological pricing, prices ending in 9, 99p pricing",
+ "image": "/assets/img/ig-charm.webp",
+ "imageAlt": "Diagram: the price 2.99 with the leading 2 shown large and the 99 shown small, placed on a scale closer to 2 than to 3",
+ "intro": "Charm pricing is the practice of setting prices just below a round number, such as 9.99 instead of 10 or 49 instead of 50, so they feel cheaper than the small difference justifies. It is one of the oldest habits in retail and one of the few pricing tactics with field experiments behind it. The evidence also shows where it stops working, which matters as much as the headline.",
+ "s": [
+  {
+   "heading": "What charm pricing is, and why it works",
+   "text": "The main mechanism is the left-digit effect. People read numbers from left to right and tend to encode the first digit firmly and the rest only partly, especially when they are scanning quickly. So 2.99 is filed as two and a bit, not as almost three. The one penny difference is tiny, but the change in the leftmost digit is not.\n\nThere is a second, separate mechanism. Because retailers have used 9-endings for discounts and promotions for so long, the ending itself can signal value. A price of 39 can read as a deal before the buyer has compared it with anything.\n\nBoth mechanisms depend on the buyer not looking closely. When someone is carefully comparing two prices, or doing arithmetic, the effect is likely to be weaker."
+  },
+  {
+   "heading": "What the research actually shows",
+   "text": "### The left-digit effect in the lab\n\nThomas and Morwitz (2005) asked people to judge the magnitude of price differences. A price one cent lower was judged as meaningfully lower when the cut changed the leftmost digit, for example from 3.00 to 2.99. When the left digit stayed the same, the one cent drop made no such difference. That pattern is the clearest evidence that the leftmost digit, not the ending, is doing the work.\n\n### Field experiments with real sales\n\nSchindler and Kibarian (1996) ran a direct mail test and found that 99-ending prices produced higher sales than 00-ending prices.\n\nAnderson and Simester (2003) tested prices in a women's clothing mail-order catalogue, sending different versions to different customers. The same item sold more at 39 dollars than at either 34 or 44 dollars. Selling more at a higher price is the striking part: the 9-ending was doing something a lower price could not. They also found the effect was weaker for items already marked as on sale, which fits the idea that a 9-ending partly works as a discount signal, and a sale tag already sends that signal.\n\n### The honest caveat\n\nThese are a small number of studies, in particular settings: catalogues, direct mail and lab judgements. They show the effect is real, not that it is large everywhere. How much it moves your sales is an empirical question for your customers and your category."
+  },
+  {
+   "heading": "Where charm pricing shows up in buying",
+   "text": "- Consumer retail and e-commerce, where shoppers scan many prices quickly and the left digit carries most of the impression.\n- Subscription plans, where 9.99 a month or 49 a month is the default way to present a tier.\n- Price thresholds that customers filter on, such as under 50 or under 100, where crossing a left digit also changes which search results a product appears in.\n- Promotions, where a 9-ending reinforces the sense of a deal.\n\nIn each case the useful question is the same: is the buyer scanning or calculating at this moment? Charm pricing works on the scan."
+  },
+  {
+   "heading": "When charm pricing backfires",
+   "text": "### Feelings-driven purchases\n\nWadhwa and Zhang (2015) found that round prices fit purchases driven by feelings, while non-round prices fit purchases driven by thinking. A price of 100 for a gift or a celebration can simply feel right, and that sense of fit can improve how the product is judged. A precise or 9-ending price suits a functional purchase where the buyer is weighing specifications.\n\n### Premium and luxury positioning\n\nIf a 9-ending signals a discount, it can also signal that the brand competes on price. For a premium product, a clean round number is consistent with the rest of the brand. This follows from the discount signal described above, but it is a reasoned risk rather than a tested result in the studies here.\n\n### B2B and high-consideration deals\n\nA proposal for 49,999 reads like a retail trick in a context where buyers expect a confident, considered figure, and where the buyer is likely to be calculating rather than scanning. The left-digit effect needs inattention, and a procurement process is designed to remove it.\n\n### Overuse\n\nWhen every price on a site ends in 9, the ending stops carrying information and may make the whole range feel cheap. Again, treat this as a hypothesis to test, not a rule."
+  },
+  {
+   "heading": "How to test charm pricing",
+   "text": "Start with observation. Look at how customers meet your prices: do they scan a grid of products, compare two plans side by side, or receive a quote and take it to a finance team? Charm pricing is a reasonable hypothesis for the first, a weaker one for the second, and probably the wrong tool for the third.\n\nThen form a specific hypothesis, such as: moving this plan from 50 to 49 will raise sign-ups without raising early cancellations. Write down why you expect it, so the result teaches you something either way.\n\nTest against outcomes that matter. Price tests can lift units and still lose money, or lift conversion and lower perceived quality. Track revenue per visitor, margin, refunds and repeat purchase, not just the click. Where you can, test the round price against the charm price at the same left digit too, because if the left digit is not changing, the evidence suggests the effect will be small."
+  }
+ ],
+ "quote": "Charm pricing works on a glance. If your buyer is calculating, the 9 is just noise.",
+ "callT": "Charm pricing checks",
+ "call": [
+  {
+   "text": "Are buyers scanning prices or calculating them at this point?"
+  },
+  {
+   "text": "Does the change actually move the leftmost digit?"
+  },
+  {
+   "text": "Is this a feelings-driven or a thinking-driven purchase?"
+  },
+  {
+   "text": "Which outcome beyond conversion will we track, such as margin or refunds?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is charm pricing?",
+   "answer": "Charm pricing is setting a price just below a round number, such as 9.99 instead of 10 or 49 instead of 50. It relies mainly on the left-digit effect: people give the leftmost digit more weight than the digits after it, so the price feels meaningfully lower than the tiny difference would suggest."
+  },
+  {
+   "question": "Why do prices end in 99?",
+   "answer": "Prices end in 99 because the leftmost digit shapes how cheap a price feels, so 4.99 reads closer to 4 than to 5. Endings in 9 have also become associated with deals. Field tests, including Schindler and Kibarian's 1996 direct mail study, found 99-ending prices sold more than 00-ending prices."
+  },
+  {
+   "question": "What is an example of charm pricing in marketing?",
+   "answer": "A subscription at 9.99 a month instead of 10, or a jacket at 39 instead of 40. In Anderson and Simester's 2003 catalogue experiment, the same clothing item sold more at 39 dollars than at 34 or 44 dollars, which suggests the 9-ending did more than a lower price could."
+  },
+  {
+   "question": "Does charm pricing still work?",
+   "answer": "The evidence says it can, but not everywhere. It works best when buyers scan prices quickly and the change moves the leftmost digit. It is weaker for items already on sale, and round prices may suit emotional purchases better. The only reliable answer for your business comes from testing with your own customers."
+  },
+  {
+   "question": "Should luxury or B2B brands use prices ending in 9?",
+   "answer": "Usually with caution. Because 9-endings are associated with discounts, they can sit awkwardly with premium positioning, and B2B buyers tend to calculate rather than scan, which removes the left-digit effect. Research by Wadhwa and Zhang also suggests round prices fit feelings-driven purchases. Test before assuming either way."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Thomas, M. and Morwitz, V. (2005). Penny wise and pound foolish: The left-digit effect in price cognition. Journal of Consumer Research, 32(1), 54 to 64.",
+   "url": "https://doi.org/10.1086/429600"
+  },
+  {
+   "text": "Anderson, E. T. and Simester, D. I. (2003). Effects of $9 price endings on retail sales: Evidence from field experiments. Quantitative Marketing and Economics, 1(1), 93 to 110.",
+   "url": "https://doi.org/10.1023/A:1023581927405"
+  },
+  {
+   "text": "Schindler, R. M. and Kibarian, T. M. (1996). Increased consumer sales response through use of 99-ending prices. Journal of Retailing, 72(2), 187 to 199.",
+   "url": "https://doi.org/10.1016/S0022-4359(96)90013-5"
+  },
+  {
+   "text": "Wadhwa, M. and Zhang, K. (2015). This number just feels right: The impact of roundedness of price numbers on product evaluations. Journal of Consumer Research, 41(5), 1172 to 1185.",
+   "url": "https://doi.org/10.1086/678484"
+  }
+ ],
+ "rel": [
+  {
+   "text": "anchoring-effect-pricing"
+  },
+  {
+   "text": "framing-effect-pricing"
+  }
+ ]
+}

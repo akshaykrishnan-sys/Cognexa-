@@ -3,9 +3,9 @@ import { esc, arr, page, CTA, CTA_SUB, SITE } from './lib.mjs';
 import { bySlug } from './articles.mjs';
 
 const GROUPS = [
-  ['Biases that shape price', 'How buyers judge whether a price is fair.', ['anchoring-effect-pricing', 'decoy-effect-pricing', 'framing-effect-pricing', 'zero-price-effect', 'loss-aversion-pricing-page']],
+  ['Biases that shape price', 'How buyers judge whether a price is fair.', ['anchoring-effect-pricing', 'decoy-effect-pricing', 'framing-effect-pricing', 'zero-price-effect', 'charm-pricing', 'loss-aversion-pricing-page']],
   ['Biases that shape the choice', 'How buyers pick between options, or put the choice off.', ['default-effect', 'choice-overload-product-pages', 'social-proof-website', 'scarcity-urgency-marketing']],
-  ['Biases that shape trust and memory', 'Why buyers commit, come back and recommend.', ['endowment-effect-free-trials', 'reciprocity-marketing', 'peak-end-rule', 'trust-signals-that-cost-nothing']],
+  ['Biases that shape trust and memory', 'Why buyers commit, come back and recommend.', ['endowment-effect-free-trials', 'reciprocity-marketing', 'peak-end-rule', 'ikea-effect', 'halo-effect-marketing', 'mere-exposure-effect', 'trust-signals-that-cost-nothing']],
 ];
 
 export function biasesHub() {

@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-18",
+ "updated": "2026-12-18",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Buying biases",
+ "read": 6,
+ "order": 26,
+ "slug": "ikea-effect",
+ "title": "The IKEA effect: why people value what they help build",
+ "seoTitle": "IKEA effect: why effort makes people value things",
+ "lede": "Effort creates value only when it ends in something people finished and can call their own.",
+ "desc": "The IKEA effect explained: the research on why people value what they build, how it shapes onboarding and customisation, and when it backfires.",
+ "keywords": "IKEA effect, IKEA effect marketing, effort justification, labour leads to love, product onboarding psychology, customisation",
+ "image": "/assets/img/ig-ikea.webp",
+ "imageAlt": "Diagram: a person assembles a simple box step by step, and a value marker rises when the box is complete but drops to zero when it is left unfinished",
+ "intro": "The IKEA effect is the tendency for people to value something more when they have helped to make it themselves. The name comes from flat-pack furniture: a shelf you assembled feels worth more to you than the same shelf bought ready-made. For product and marketing teams it explains why setup steps, templates and configurators can increase commitment. It also explains why a badly designed setup can do the opposite.",
+ "s": [
+  {
+   "heading": "What the IKEA effect is",
+   "text": "When people put their own labour into something, they tend to value the result more than an identical thing they did not work on. The effort becomes part of the object's worth, at least in the eyes of the person who made it.\n\nTwo explanations fit the evidence. The first is a sense of competence: finishing something shows people they are capable, and that good feeling attaches to the result. The second is ownership: a thing you shaped feels more like yours. Both depend on the effort ending in success. Effort that leads nowhere does not create value, it creates frustration.\n\nThe idea sits close to an older one, effort justification. In 1959 Elliot Aronson and Judson Mills found that people who went through a more demanding initiation to join a group later rated the group more favourably. Having paid a price, people seem motivated to see what they paid for as worth it."
+  },
+  {
+   "heading": "What the research shows",
+   "text": "Michael Norton, Daniel Mochon and Dan Ariely named the IKEA effect in a 2012 paper. Across several experiments, people assembled IKEA storage boxes, folded origami or built Lego sets. Builders were willing to pay more for their own creations than non-builders were willing to pay for the same items. Builders also valued their amateur origami close to the way they valued origami made by experts.\n\nThe conditions are as important as the effect. It disappeared when people built something and then destroyed it, and it disappeared when people failed to complete the task. Labour led to love only when the labour ended in a finished product.\n\nNikolaus Franke, Martin Schreier and Ulrike Kaiser studied the same pattern in mass customisation in 2010. People valued products they had designed themselves more than standard ones, partly because of a feeling of accomplishment. The effect depended on people feeling that the outcome was genuinely their own design.\n\nTogether these studies point to one rule: effort adds value when it is completed and when the result feels personal."
+  },
+  {
+   "heading": "Where the IKEA effect shows up",
+   "text": "### Onboarding and setup\n\nAsking a new user to name a workspace, import their own data or set up a first project gives them something they made. A product they have shaped is harder to walk away from than an empty one. This overlaps with the endowment effect: once something is yours, losing it feels like a loss.\n\n### Customisation and configurators\n\nChoosing colours, features or a layout turns buyers into co-designers. Franke and colleagues' findings suggest the value comes from the sense that the result is theirs, not from the number of options.\n\n### Templates people adapt\n\nA template someone edits into their own version sits between a blank page and a finished product. It keeps the task completable while leaving room for real input.\n\n### Co-creation\n\nInviting customers to vote on features, test early versions or shape a product line can deepen commitment among those who take part.\n\n### The cake mix story\n\nYou will often read that instant cake mix sold poorly until manufacturers removed the powdered egg so home bakers had to add a fresh one. It is a widely told anecdote, and its accuracy is debated. Treat it as an illustration, not as evidence."
+  },
+  {
+   "heading": "Limits and misuse",
+   "text": "The IKEA effect is easy to misread as permission to make customers work harder. The research says something narrower.\n\n- It only works when the task is completed. Norton and colleagues found the effect vanished when people failed. A setup flow that many users abandon creates frustration, not attachment.\n- Too hard is worse than too easy. If assembly feels like a struggle with no clear end, people blame the product.\n- Effort must feel meaningful. Choosing a workspace name or shaping a design feels like making something. Retyping details you already gave, or hunting for a button, is just friction.\n- It does not transfer to others. Builders valued their creations more than non-builders did. Your customer's customised dashboard is precious to them, not to a colleague who sees it later.\n- Effects measured in labs, using small tasks and willingness to pay, may not carry the same size into a real product.\n\nThere is an ethical point too. Making cancellation painful because customers have invested effort exploits the effect rather than serving it."
+  },
+  {
+   "heading": "How to apply and test it",
+   "text": "Look first at what a new customer actually makes in their first session. Many products ask for effort that produces nothing visible, such as long forms or settings with no immediate result. Replace that with small, completable tasks that end in something the person can see and recognise as theirs.\n\nA useful hypothesis is that users who complete one meaningful setup task early will stay longer than those who do not. Test it by changing the first task, not just its wording, and measure activation and retention rather than setup completion alone. Watch drop-off at each step: if a task is too hard, the data will show it before the complaints do.\n\nKeep effort proportionate. A little genuine input builds attachment. Too much becomes a reason to leave."
+  }
+ ],
+ "quote": "People value what they finish, not what they struggle with. Design the effort so it ends in something theirs.",
+ "callT": "Quick IKEA effect check",
+ "call": [
+  {
+   "text": "What does a new user make in their first session that feels like theirs?"
+  },
+  {
+   "text": "Can most people complete our setup tasks without help?"
+  },
+  {
+   "text": "Which steps feel like making something, and which are just friction?"
+  },
+  {
+   "text": "Are we measuring retention, not only setup completion?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the IKEA effect?",
+   "answer": "The IKEA effect is the tendency for people to value something more when they have helped to make it. Norton, Mochon and Ariely named it in 2012 after finding that people who assembled IKEA boxes, folded origami or built Lego were willing to pay more for their own creations than others would pay for the same items."
+  },
+  {
+   "question": "What is an example of the IKEA effect in marketing?",
+   "answer": "Product configurators, onboarding flows that ask users to set up their first project, and templates customers adapt are all common examples. In each case the customer puts in a small amount of effort and ends up with something that feels like their own, which tends to increase how much they value it and how committed they feel."
+  },
+  {
+   "question": "What is the difference between the IKEA effect and effort justification?",
+   "answer": "Effort justification, studied by Aronson and Mills in 1959, describes people valuing a group or outcome more after paying a high price to get it. The IKEA effect is narrower: people value objects more when they have built them. Both link effort to value, but the IKEA effect depends on completing the task successfully."
+  },
+  {
+   "question": "When does the IKEA effect not work?",
+   "answer": "It does not work when people fail to finish the task. Norton and colleagues found the effect disappeared when participants failed to complete their creation or when they built it and then destroyed it. Tasks that are too difficult, or effort that feels like pointless friction, are more likely to cause frustration and drop-off."
+  },
+  {
+   "question": "Is the cake mix story true?",
+   "answer": "The story says instant cake mix sold better once bakers had to add a fresh egg themselves. It is widely repeated as an example of the IKEA effect, but its accuracy is debated and it is best treated as an anecdote. The experimental evidence for the effect comes from controlled studies, not from this story."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Norton, M. I., Mochon, D. and Ariely, D. (2012). The IKEA effect: When labor leads to love. Journal of Consumer Psychology, 22(3), 453 to 460.",
+   "url": "https://doi.org/10.1016/j.jcps.2011.08.002"
+  },
+  {
+   "text": "Franke, N., Schreier, M. and Kaiser, U. (2010). The \"I designed it myself\" effect in mass customization. Management Science, 56(1), 125 to 140.",
+   "url": "https://doi.org/10.1287/mnsc.1090.1077"
+  },
+  {
+   "text": "Aronson, E. and Mills, J. (1959). The effect of severity of initiation on liking for a group. Journal of Abnormal and Social Psychology, 59(2), 177 to 181.",
+   "url": "https://doi.org/10.1037/h0047195"
+  }
+ ],
+ "rel": [
+  {
+   "text": "endowment-effect-free-trials"
+  },
+  {
+   "text": "adoption-is-a-behaviour-problem"
+  }
+ ]
+}
