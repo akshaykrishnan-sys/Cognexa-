@@ -1,0 +1,97 @@
+{
+ "order": 38,
+ "date": "2026-12-19",
+ "updated": "2026-12-19",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "linkedin-algorithm-2026",
+ "topic": "AI and Behaviour",
+ "title": "LinkedIn algorithm 2026: what changed and how B2B teams should post now",
+ "seoTitle": "LinkedIn algorithm 2026: what changed in the feed",
+ "lede": "Engagement bait worked because it borrowed real social instincts, and LinkedIn now says it will stop rewarding it.",
+ "desc": "The LinkedIn algorithm 2026 update explained: LLM ranking, action on engagement pods and engagement bait, and how B2B marketers should post now.",
+ "keywords": "LinkedIn algorithm 2026, LinkedIn feed changes, LinkedIn engagement pods, LinkedIn engagement bait, LinkedIn Generative Recommenders",
+ "image": "/assets/img/ig-linkedin.webp",
+ "imageAlt": "A simple diagram contrasting a closed loop of the same accounts commenting on each other's posts with a post that reaches readers matched by their interests.",
+ "intro": "The LinkedIn algorithm 2026 update is a change to how the LinkedIn Feed ranks posts, announced by LinkedIn on 12 March 2026 and rolling out since: larger models that try to understand what a post is about, action against engagement pods and comment automation, and less engagement bait and recycled content. LinkedIn says it wants the Feed to be relevant to your interests, not a popularity contest. For B2B marketers and founders, that turns posting from a game of collecting reactions into a question of who each post is actually for.",
+ "s": [
+  {
+   "heading": "What the LinkedIn algorithm 2026 update is and what changed",
+   "text": "LinkedIn announced the changes in a pressroom post on 12 March 2026 and said they were already rolling out, with more testing and updates to follow as the Feed evolves. The post names four changes.\n\n### Ranking with Generative Recommenders and LLMs\n\nLinkedIn says it is upgrading how the Feed ranks content using larger sequence models, which it calls Generative Recommenders, augmented with large language models. According to LinkedIn, these systems better understand what a post is actually about and how a member's professional interests change over time. They use signals members choose to share, such as industry, skills, experience and geography, alongside how they engage with content over time. LinkedIn says the result is posts that match what matters to a member, whether they come from that member's network or from professionals they have not met.\n\n### Action against inauthentic engagement\n\nLinkedIn says it is working to make engagement pods ineffective and to curb comment automation and unauthorised third-party tools that create fake conversations. It adds that this is not about limiting reach or discouraging participation.\n\n### Less engagement bait and recycled content\n\nLinkedIn says it is reducing repetitive, low-substance posts and engagement bait. Its two examples are \"comment to agree\" prompts and videos that do not match the text.\n\n### An Interest Picker for new members\n\nLinkedIn is testing an Interest Picker at sign-up, where new members choose topics such as Leadership, Job Search Skills or Career Growth so their Feed is personalised from day one.\n\nThe post does not say which countries get the changes first, how fast the rollout is, or how much reach any type of post will gain or lose. Anyone quoting reach figures for the 2026 changes is not quoting LinkedIn's announcement."
+  },
+  {
+   "heading": "Why engagement bait worked in the first place",
+   "text": "Engagement bait worked because it borrowed two strong social instincts.\n\nThe first is reciprocity. People feel a pull to return a favour, even a small one. An engagement pod turns that instinct into a rota: I comment on your post within the first hour, you comment on mine.\n\nThe second is social proof. When we are unsure whether something is worth our attention, we look at what other people are doing. A post with hundreds of comments looks important before anyone has read it, and that look draws in more readers.\n\nBait also cut effort close to zero. Typing one word to agree is easier than forming an opinion, so a \"comment YES\" prompt reliably produced comments. For a ranking system that treated comments as a sign of value, that looked like a popular post. The gap between what was measured, activity, and what readers wanted, useful content, is the gap the bait lived in. When a measure becomes a target, people learn to move the measure rather than the thing it was meant to track."
+  },
+  {
+   "heading": "Why LinkedIn engagement pods and bait now backfire",
+   "text": "LinkedIn's stated aim is to rank posts by relevance to each reader's interests rather than by popularity. If that works as described, a burst of comments from the same small circle says little about whether a post suits a particular reader, and LinkedIn has said plainly that it wants pods to stop working. LinkedIn has not published how it detects pods, automation or bait, so treat any detailed claim about thresholds or penalties with caution.\n\nThe behavioural cost does not depend on the algorithm. Readers on LinkedIn have seen these tactics for years, and once people recognise a persuasion tactic they tend to discount the message and sometimes the messenger. Social proof only persuades when it looks genuine. A thread of identical \"Great insight!\" comments from the same twenty accounts tells a careful buyer that the engagement was arranged, which is the opposite of the signal intended.\n\nReciprocity weakens too: a favour that is clearly part of a scheme creates little real obligation, and pods rarely produce the relationships that lead to sales conversations.\n\nThe same logic applies to company programmes. A scheme in which the same colleagues are asked to comment on every company post within minutes can look, in behaviour, much like a pod. LinkedIn has not said how it tells the two apart, so the safer course is to ask staff to share and comment only where they have something to add."
+  },
+  {
+   "heading": "Write for interest, not popularity",
+   "text": "If the Feed matches posts to readers by topic and interest, the job changes from attracting the most reactions to being unmistakably useful to a specific reader. A few habits follow.\n\n- Pick the reader before you write. Name their role, industry and problem, and write for that person rather than everyone.\n- Make the subject obvious early. LinkedIn says its models try to understand what a post is actually about. A clear topic in plain words helps readers decide in seconds, and it is a reasonable bet, though not something LinkedIn states, that it helps matching too.\n- Offer one specific idea: a decision you made, a number from your own work, a mistake and what changed after it.\n- Ask questions people would want to answer. \"What did you try when your trial conversion stalled?\" invites a real reply. \"Comment to agree\" is the example LinkedIn names as bait.\n- Match the media to the words. LinkedIn names videos that do not match the text as bait, so the clip should show what the post discusses.\n- Stop recycling. Reposting the same carousel each quarter is the repetitive content LinkedIn says it is reducing.\n- Reply properly. A real exchange in the comments is the authentic conversation LinkedIn says it wants to protect.\n\nBecause LinkedIn says posts can reach professionals a member has not met, write each post so it makes sense to a stranger who has never seen your earlier ones."
+  },
+  {
+   "heading": "What to measure after the LinkedIn feed changes",
+   "text": "Likes and comment counts were partly a measure of how well bait worked, so teams need a different scorecard.\n\n### Who, not how many\n\nLook at who reacted, commented, followed or visited your profile. Ten comments from people in your target roles matter more than a hundred from other content creators.\n\n### Quality of conversation\n\nCount substantive comments, the ones that add an example, a disagreement or a question, separately from one-word replies.\n\n### Outcomes outside LinkedIn\n\nTrack messages, meeting requests, demo sign-ups and mentions on sales calls that trace back to a post.\n\n### Change one thing at a time\n\nLinkedIn has published no figures on how reach will shift, and the rollout continues, so a drop or rise in one week tells you little. Compare like with like over several weeks, change one element at a time, such as the topic, the opening line or the format, and keep a simple log."
+  },
+  {
+   "heading": "What this means for founders and B2B marketers",
+   "text": "The 2026 changes reward the behaviour that good B2B marketing always needed: knowing your buyer, saying something specific and starting real conversations. Leave pods, stop any tool that writes comments on your behalf, and treat engagement as a by-product of relevance rather than the goal. LinkedIn says it will keep testing and updating the Feed, so check its announcements rather than second-hand claims."
+  }
+ ],
+ "quote": "If a post has to ask for comments, it has probably not given anyone a reason to write one.",
+ "callT": "Before you post on LinkedIn",
+ "call": [
+  {
+   "text": "Who exactly is this post for, and would they recognise themselves in the first two lines?"
+  },
+  {
+   "text": "Is the topic clear without the reader needing to click see more?"
+  },
+  {
+   "text": "Am I asking for a real answer, or just for a comment?"
+  },
+  {
+   "text": "Which outcome beyond reactions will tell us whether this worked?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is the LinkedIn algorithm 2026 update?",
+   "answer": "It is a set of LinkedIn Feed changes announced on 12 March 2026. LinkedIn says it is ranking posts with larger models called Generative Recommenders, augmented with large language models, acting against engagement pods and comment automation, showing less engagement bait and recycled content, and testing an Interest Picker for new members at sign-up. LinkedIn says the changes are rolling out."
+  },
+  {
+   "question": "Does LinkedIn penalise engagement pods?",
+   "answer": "LinkedIn says it is working to make engagement pods ineffective and to curb comment automation and unauthorised third-party tools that create fake conversations. It has not published how it detects pods or what happens to posts involved. It says the aim is not to limit reach or discourage participation, but to make sure engagement comes from real people."
+  },
+  {
+   "question": "What counts as engagement bait on LinkedIn?",
+   "answer": "LinkedIn describes engagement bait as posts designed purely to game distribution. Its examples are \"comment to agree\" prompts and videos that do not match the text. It also says it is reducing repetitive, low-substance and recycled posts, and wants to show more posts offering genuine insight, actionable ideas and thoughtful perspectives."
+  },
+  {
+   "question": "Will the LinkedIn feed changes reduce my reach?",
+   "answer": "LinkedIn has not published reach figures for the 2026 changes, so nobody can say from its announcement how much any post will gain or lose. LinkedIn says the work is not about limiting reach. Posts that rely on pods, automated comments or bait are the ones it says it is acting against."
+  },
+  {
+   "question": "Are the LinkedIn feed changes live in the UK and India?",
+   "answer": "LinkedIn's March 2026 announcement says the changes are already rolling out but does not list countries or a timetable for each region. It also says the Interest Picker is still being tested at sign-up. Check LinkedIn's own pressroom for any regional details rather than relying on unofficial reports."
+  }
+ ],
+ "refs": [
+  {
+   "text": "LinkedIn (2026). How LinkedIn Is Improving the Feed to Show More Relevant, Authentic Professional Content. LinkedIn Pressroom, 12 March 2026.",
+   "url": "https://news.linkedin.com/2026/ImprovingTheFeed"
+  }
+ ],
+ "rel": [
+  {
+   "text": "social-proof-website"
+  },
+  {
+   "text": "reciprocity-marketing"
+  }
+ ],
+ "read": 8
+}

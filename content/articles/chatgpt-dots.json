@@ -1,0 +1,97 @@
+{
+ "order": 33,
+ "date": "2026-12-19",
+ "updated": "2026-12-19",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "chatgpt-dots",
+ "topic": "AI and Behaviour",
+ "title": "ChatGPT dots: what proactive AI assistants mean for pricing and retention",
+ "seoTitle": "ChatGPT dots: what proactive assistants change",
+ "lede": "When an assistant pays attention for your customer, the profit that came from their inattention goes away.",
+ "desc": "ChatGPT dots are proactive assistants that catch bill increases and price drops. What launched, who gets them, and how businesses should respond.",
+ "keywords": "ChatGPT dots, what are dots in ChatGPT, proactive AI assistant, AI price match, OpenAI dots, customer inertia",
+ "image": "/assets/img/ig-dots.webp",
+ "imageAlt": "A simple diagram showing a customer's attention fading over time after purchase, with an assistant's steady line watching prices and bills beside it.",
+ "intro": "ChatGPT dots are proactive personal assistants from OpenAI that take on ongoing jobs, such as watching your bills for unexpected increases or checking whether something you bought has since dropped in price. On 2 December 2026 OpenAI brought dots to ChatGPT Plus worldwide and to the EEA, the UK and Switzerland. For businesses, the bigger story is what happens to pricing and retention models that quietly depend on customers not paying attention.",
+ "s": [
+  {
+   "heading": "What ChatGPT dots are and what changed",
+   "text": "OpenAI introduced dots in September 2026. It describes them as proactive personal assistants that can take on ongoing responsibilities, learn what matters to you and find ways to help before you ask. Each dot works on its own cloud computer and with apps you choose to connect, such as email and calendar from Google, Microsoft or iCloud.\n\n### What changed on 2 December 2026\n\n- Dots came to ChatGPT Plus worldwide.\n- Availability across plans expanded to the European Economic Area, the UK and Switzerland.\n- Dots are now available globally on Plus, Pro, Business Standard and Business Premium, and are on by default in ChatGPT Enterprise.\n- Enterprise teams can try dots at no extra charge until 13 January 2027, with billing from 14 January.\n- Dots are included with Plus, Pro and Business plans with temporarily extended usage. Work a dot starts in Codex or ChatGPT Work counts towards your plan's usage allowance as usual.\n\nOpenAI also added smoother logins using a saved 1Password or ChatGPT Password Manager login, with your approval, and checkout through ChatGPT Wallet, built with American Express, Chase, Mastercard and Visa. You approve every purchase. Wallet is available only to Plus and Pro users in the US. You can reach your dot in ChatGPT or Slack, by calling it in ChatGPT or through Apple CarPlay, and eligible Pro users can text it.\n\n### The examples that matter for businesses\n\nOpenAI's own examples of what a dot will do include catching an unexpected increase in your internet bill and looking for a better deal, noticing that a TV you bought a few weeks ago is now $300 cheaper, checking the store's price-match policy and starting a refund request once you approve, and flagging a subscription that has quietly gone up in price."
+  },
+  {
+   "heading": "ChatGPT dots and the business of inattention",
+   "text": "Many pricing and retention models work partly because customers stop paying attention after they buy. This is rarely written into a strategy document, but it shows up in the numbers.\n\nA few well-established behavioural patterns sit underneath it:\n\n- Status quo bias: people tend to stick with their current option even when switching would leave them better off. Samuelson and Zeckhauser (1988) documented this across a range of real and hypothetical decisions.\n- Limited attention: checking a bill line by line, or comparing a renewal quote with the market, takes effort that most people do not spend on routine payments.\n- Hassle costs: a refund or price match that needs a receipt, a form and a phone call often goes unclaimed, even when the customer is entitled to it.\n\nThe result is that money stays with the business not because customers chose it, but because they did not notice or did not get round to acting. Price rises at renewal, small monthly increases and generous-looking price-match promises all lean on this gap.\n\nA proactive assistant closes it. A dot does not get bored of checking receipts, does not forget the renewal date and does not mind filling in the form. OpenAI's design keeps the person in charge: the dot asks before starting a refund request. But the noticing, which was the real barrier, is now done for them."
+  },
+  {
+   "heading": "Price matching and refunds when someone is always checking",
+   "text": "Price-match and refund policies were often designed with low take-up in mind. A promise to refund the difference if the price falls costs little when few people check. When an assistant checks every receipt in someone's inbox, take-up can rise sharply.\n\nThat creates a choice. A business can make claims harder, with shorter windows, narrower conditions and more paperwork, or it can design a policy it is happy to honour every time. The first route is tempting but risky: friction that frustrates a person also gets reported back to them by their assistant, and the experience of fighting for a refund tends to colour how people remember the whole purchase.\n\nThe better route is to write terms you would be comfortable seeing used in full:\n\n- State the price-match window and conditions in plain words on the product page and the receipt.\n- Make the claim route simple and machine readable: a clear page, a short form, a predictable outcome.\n- Decide in advance how you will handle claims that start with an assistant, so staff are not improvising.\n- Price on the assumption that eligible customers will claim, then promote the policy as a reason to buy now."
+  },
+  {
+   "heading": "Honest renewals and value customers notice",
+   "text": "Subscriptions and recurring bills are where an assistant's watchfulness bites hardest. OpenAI's own example is flagging a subscription that has quietly gone up in price, and looking for a way to pay less for the same service.\n\nIf a retention model depends on silent increases and a hard-to-find cancel button, it is now exposed. The customer will hear about the increase at exactly the moment the business would prefer they did not, along with an alternative.\n\nWhat holds up better:\n\n- Tell customers about price changes clearly and early, with the reason. A change they hear from you is easier to accept than one their assistant finds.\n- Offer existing customers the same deals as new ones, or explain plainly why not.\n- Make the value visible. If an assistant summarises a bill as a cost with nothing set against it, the service looks like a target for cutting. Usage summaries, savings delivered or problems solved give the customer, and their assistant, something to weigh against the price.\n- Keep cancellation as easy as sign-up. Customers who leave easily are more likely to come back than those who felt trapped."
+  },
+  {
+   "heading": "Designing for the approval moment",
+   "text": "Dots are built to check in before important actions. OpenAI says it has improved how well a dot knows when to follow through and when to check in, and that it waits for approval before steps such as sending an email or starting a refund request. Purchases through Wallet need the customer's approval every time.\n\nThat approval moment is where a business now meets its customer. The person is not browsing your site; they are reading a short summary from their assistant and deciding yes or no. What they see is shaped by information you published: prices, terms, policies and the plain facts of the offer.\n\nSo the practical work is to make those facts accurate, easy to find and easy to summarise. Persuasion through urgency banners and visual tricks counts for less when a summary is what the customer reads. A fair policy stated clearly, and a product whose value is visible, are what survive the summary. Businesses that rely on inattention have the most to lose; businesses that already earn their renewals have little to fear and something to gain."
+  }
+ ],
+ "quote": "If your margin depends on customers not checking, an assistant that always checks is a pricing problem.",
+ "callT": "Before a customer's assistant checks your terms",
+ "call": [
+  {
+   "text": "Would we be comfortable if every eligible customer claimed our price match?"
+  },
+  {
+   "text": "Do customers hear about price rises from us first?"
+  },
+  {
+   "text": "Can our refund and cancellation routes be completed without a phone call?"
+  },
+  {
+   "text": "Is the value of our service visible next to its price?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What are dots in ChatGPT?",
+   "answer": "Dots are proactive personal assistants from OpenAI inside ChatGPT. They take on ongoing responsibilities, such as watching your bills for increases, checking whether recent purchases have dropped in price or tracking follow-ups at work. They learn what matters to you, use apps you connect, and check with you before important actions like sending an email or starting a refund."
+  },
+  {
+   "question": "Are ChatGPT dots available in the UK?",
+   "answer": "Yes. On 2 December 2026 OpenAI expanded dots across plans to the European Economic Area, the UK and Switzerland. Dots are now available globally, including in the UK and India, on ChatGPT Plus, Pro, Business Standard and Business Premium, and are on by default in ChatGPT Enterprise. ChatGPT Wallet checkout is limited to Plus and Pro users in the US."
+  },
+  {
+   "question": "How much do ChatGPT dots cost?",
+   "answer": "OpenAI says dots are included with ChatGPT Plus, Pro and Business plans, with temporarily extended usage, and does not list a separate price. Tasks a dot starts in Codex or ChatGPT Work count towards your plan's usage allowance. Enterprise teams can try dots at no extra charge until 13 January 2027, with billing starting on 14 January."
+  },
+  {
+   "question": "Can ChatGPT get me a refund when a price drops?",
+   "answer": "OpenAI says a dot can check receipts in your inbox for recent purchases that have since dropped in price, see whether you qualify for a refund or price match, and ask you before starting a request. Its example is a TV found $300 cheaper a few weeks after purchase. Whether you get money back depends on the store's policy."
+  },
+  {
+   "question": "Are ChatGPT dots safe?",
+   "answer": "OpenAI says it has built privacy, security and safety into dots, tests its safety checks so dots follow instructions such as waiting for approval before sending an email, and has launched a dots Privacy Center. With Wallet, you approve every purchase and your card details are kept private from the dot and the business. Connect only the apps you need."
+  }
+ ],
+ "refs": [
+  {
+   "text": "OpenAI (2026). Bringing dots to more people in ChatGPT. OpenAI, 2 December 2026.",
+   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+  },
+  {
+   "text": "Samuelson, W. and Zeckhauser, R. (1988). Status quo bias in decision making. Journal of Risk and Uncertainty, 1(1), 7 to 59.",
+   "url": "https://doi.org/10.1007/BF00055564"
+  }
+ ],
+ "rel": [
+  {
+   "text": "loss-aversion-pricing-page"
+  },
+  {
+   "text": "endowment-effect-free-trials"
+  }
+ ],
+ "read": 8
+}

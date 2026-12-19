@@ -121,3 +121,13 @@ Each owns its primary keyword; none overlaps a service page or an earlier articl
 | /thinking/how-to-master-muse-ai/ | I | Muse AI | Meta Muse, how to use Muse AI, Muse AI agent, Muse Spark |
 | /thinking/ai-agents-shopping-websites/ | I, C | AI shopping agents | agentic commerce, agent-ready website |
 | /thinking/automation-bias-ai-agents/ | I | automation bias | human in the loop AI, AI agent approval, algorithm aversion |
+| /thinking/chatgpt-for-marketing/ | I | ChatGPT for Marketing | ChatGPT Marketing plugin, how marketers use ChatGPT, OpenAI Marketing plugin, AI brand consistency |
+| /thinking/gpt-6-3-astra/ | I | GPT-6.3 Astra | GPT-6.3 Astra for marketers, GPT-6.3 Astra video understanding, Persistent mode, OpenAI Astra audio |
+| /thinking/openai-skydive/ | I | OpenAI Skydive | ChatGPT Skydive, Skydive computer use, Skydive Mac, computer-use agent, automation bias |
+| /thinking/chatgpt-dots/ | I | ChatGPT dots | what are dots in ChatGPT, proactive AI assistant, AI price match, OpenAI dots, customer inertia |
+| /thinking/full-duplex-voice-ai/ | I | full-duplex voice AI | GPT-Live-1.2, Gemini Live Duplex 1, AI that listens while it talks, voice AI turn-taking, ChatGPT live video |
+| /thinking/nano-banana-3/ | I | Nano Banana 3 | Nano Banana 3 for marketers, Google AI image model, SynthID, AI image editing, C2PA Content Credentials |
+| /thinking/how-people-search-2026/ | I | AI search 2026 | how people search in 2026, AI Mode queries, Google AI Overviews clicks, SEO for AI search |
+| /thinking/universal-commerce-protocol/ | I | Universal Commerce Protocol | UCP checkout, YouTube Ads checkout, agentic checkout Google, Google UCP |
+| /thinking/linkedin-algorithm-2026/ | I | LinkedIn algorithm 2026 | LinkedIn feed changes, LinkedIn engagement pods, LinkedIn engagement bait, LinkedIn Generative Recommenders |
+| /thinking/eu-ai-act-article-50/ | I | EU AI Act Article 50 | AI-generated content labelling, deepfake disclosure, AI transparency obligations, chatbot disclosure |

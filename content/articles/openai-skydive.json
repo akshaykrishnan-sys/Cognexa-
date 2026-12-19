@@ -1,0 +1,101 @@
+{
+ "order": 32,
+ "date": "2026-12-19",
+ "updated": "2026-12-19",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "openai-skydive",
+ "topic": "AI and Behaviour",
+ "title": "OpenAI Skydive: what it is and how to work alongside a fast computer-use agent",
+ "seoTitle": "OpenAI Skydive: a behavioural guide to using it",
+ "lede": "When an agent moves faster than you can read, watching it is no longer the same as supervising it.",
+ "desc": "OpenAI Skydive lets ChatGPT control your Mac or Windows PC by voice or text. Who can use it, and how to supervise a fast agent without rubber-stamping it.",
+ "keywords": "OpenAI Skydive, ChatGPT Skydive, Skydive computer use, Skydive Mac, computer-use agent, automation bias",
+ "image": "/assets/img/ig-skydive.webp",
+ "imageAlt": "A simple diagram showing a fast stream of agent actions on a screen, with a person stepping in at three marked checkpoints rather than watching every action.",
+ "intro": "OpenAI Skydive is a new feature in the ChatGPT desktop app that lets you control your computer by speaking or typing: you say what you want, and it clicks, types and moves through your apps while you watch. OpenAI launched it on 14 December 2026 for macOS and added Windows on 18 December. The interesting question is not how fast it goes, but what happens to human attention when an agent works faster than a person can follow.",
+ "s": [
+  {
+   "heading": "What OpenAI Skydive is and what changed",
+   "text": "Skydive is an interface inside the ChatGPT desktop app that turns words into actions. It sees what is on your screen and can click, type and navigate through your desktop apps. You can watch, give feedback and change direction mid-task, and it can draw on an overlay on top of your screen to show what it is doing, annotate an app or circle where you should click when it is teaching you something.\n\nOpenAI says Skydive runs at speeds over 10 times faster than ChatGPT's existing computer use. It reports that Skydive's response time is 17 times faster on the Default tier and 26 times faster on the Fastest tier, and that on the OSWorld 2.1 desktop benchmark it took around 2 minutes per task against 11 minutes before, with similar accuracy. These are OpenAI's own measurements, not independent tests.\n\n### Who can use it\n\n- From 14 December 2026, in the ChatGPT desktop app for macOS, for all Pro users outside the European Economic Area, the United Kingdom and Switzerland, and for all Business Premium users globally.\n- OpenAI says it is working to bring Skydive to Pro users in the EEA, the UK and Switzerland.\n- On 18 December 2026 OpenAI added that Skydive is now available in the ChatGPT desktop app for Windows.\n\nSo a Pro user in London cannot use it yet, while a Business Premium user in London or Bangalore can. All users get Default speed; Pro 500 users also get Fastest, which costs more.\n\n### Usage\n\nSkydive draws on your existing ChatGPT and Codex usage limits while it acts or listens. OpenAI's figures for spending a whole allowance on Skydive are: Pro 100, 5 hours a week; Pro 200, 10 hours; Pro 500, 25 hours on Default or 2.7 hours on Fastest; Business Premium, 5 hours.\n\n### Starting and stopping\n\nThe first time, click the new icon in the bottom-left corner of the ChatGPT desktop app, to the right of your profile. After that, start from the same icon, the icon in your dock or a keyboard shortcut. To stop at once, click the on-screen stop button, press Escape twice or use the same shortcut. Moving your mouse takes control, because OpenAI says Skydive always puts user inputs ahead of its own."
+  },
+  {
+   "heading": "Watching Skydive is not the same as supervising it",
+   "text": "OpenAI frames Skydive as a collaborator: you make the creative decisions and it handles execution, and you can jump in at any moment. That only works if you actually notice the moment to jump in.\n\nHuman attention has a speed limit. A person can follow a cursor, read a field label and judge whether a click was right, but only at a certain pace. When actions run faster than that pace, the eye keeps watching while the mind stops checking. What feels like supervision becomes spectating.\n\nResearch on automated systems has described this for decades. Bainbridge's (1983) paper on the ironies of automation pointed out that the more a system does, the more we rely on a human monitor who is poorly placed to catch its rare errors, because watching a process you are not doing is hard to sustain. Parasuraman and Manzey (2010) reviewed evidence that people monitor automated aids less carefully than their own work and tend to accept an aid's output even when it is wrong.\n\nSkydive includes a sensible counterweight: a mouse speed setting. Slowing the cursor makes clicks and movements easier to track. The behavioural point is that speed is a choice. Go slow on anything new or consequential, and save full speed for routines you have already seen it do correctly."
+  },
+  {
+   "heading": "Automation bias at Skydive speed",
+   "text": "Automation bias is the tendency to favour what an automated system does or suggests over your own judgement or contradicting evidence. Speed makes it worse in two ways.\n\nFirst, a fast agent produces a finished-looking result before you have formed your own view. Once a spreadsheet is filled or a slide is laid out, it becomes the default, and editing a default feels like more effort than accepting it. Second, a smooth run builds a feeling of competence that is not the same as accuracy. A run with no visible hesitation looks right, whether or not it is.\n\nOpenAI has built a pause into the flow: Skydive asks for your review and waits a few seconds before certain actions, like sending a message or permanently deleting files. Those few seconds are the main place your judgement enters. Treat them as a decision, not a countdown.\n\n- Read the specific thing about to happen: the recipient, the file name, the amount.\n- Ask Skydive to say what it did and what it could not check.\n- If a pause appears for something you did not expect it to be doing, stop the session before you approve.\n- Spot check outputs against the source, especially numbers copied between apps."
+  },
+  {
+   "heading": "When to hand a task to Skydive and when to do it yourself",
+   "text": "A useful test is to ask what the task is for. Some tasks are about the output: rename these files, move this data into a template, resize these images. Others are about what you learn by doing them: working out why a budget does not add up, or learning a new design tool.\n\nHand over tasks where:\n\n- You know the steps by heart and would only be slower.\n- A mistake is visible and easy to undo.\n- The result can be checked faster than it can be made.\n\nKeep tasks yourself, or use Skydive as a teacher, where:\n\n- The judgement lives in the small steps, not the end result.\n- Errors are silent, such as a wrong figure in a cell.\n- The action is hard to reverse, such as sending, deleting or paying.\n\nOpenAI's teaching example fits here: you can ask Skydive to show you how to use layer masks in a photo editor, and it circles where to click. That builds skill rather than replacing it."
+  },
+  {
+   "heading": "What fast computer-use agents mean for websites and software",
+   "text": "Skydive operates software the way a person does, through the screen. OpenAI notes that it still has to wait for apps and websites to respond, and that some apps limit how fast users can operate them. The design of your interface now shapes how well an agent, and the person supervising it, can get through it.\n\nThe things that help agents are mostly the same things that help people:\n\n- Clear, literal labels on buttons and fields, so the action matches its name.\n- Predictable flows without surprise modals, shifting layouts or buttons that move as the page loads.\n- Confirmation steps before irreversible actions, with the specifics shown, so the human's few seconds of review have something to read.\n- Visible state: what has been saved, sent or charged, so a person reviewing an agent's run can see what actually happened.\n- Undo where possible, because fast mistakes need cheap recovery.\n\nHidden cancel routes and ambiguous buttons will slow agents down and mislead the people watching them. Clear design was already good practice; fast agents raise the cost of ignoring it."
+  }
+ ],
+ "quote": "Speed is a setting. Use it on tasks you have already watched go right.",
+ "callT": "Before you hand a task to Skydive",
+ "call": [
+  {
+   "text": "Could I tell from watching whether this went wrong?"
+  },
+  {
+   "text": "Is the action reversible if it does?"
+  },
+  {
+   "text": "Should I slow the cursor down for this one?"
+  },
+  {
+   "text": "Do I need to learn this task rather than delegate it?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is OpenAI Skydive?",
+   "answer": "Skydive is a feature in the ChatGPT desktop app, launched by OpenAI on 14 December 2026, that lets an AI control your computer. You tell it what to do by voice or text and it clicks, types and navigates through your apps while you watch. It can also draw on-screen annotations to show what it is doing or teach you a tool."
+  },
+  {
+   "question": "Is Skydive available in the UK?",
+   "answer": "Partly. At launch OpenAI rolled Skydive out to Pro users outside the European Economic Area, the UK and Switzerland, so Pro users in the UK cannot use it yet. Business Premium users get it globally, including in the UK. OpenAI says it is working to bring Skydive to Pro users in the EEA, the UK and Switzerland."
+  },
+  {
+   "question": "How do I use ChatGPT Skydive?",
+   "answer": "Update the ChatGPT desktop app for Mac or Windows. The first time, click the new icon in the bottom-left corner, next to your profile. Later you can start from that icon, the dock icon or a keyboard shortcut. Then type or speak what you want. Stop it with the stop button, Escape twice or the same shortcut."
+  },
+  {
+   "question": "How much does Skydive cost?",
+   "answer": "OpenAI's post does not list a separate price. Skydive comes with ChatGPT Pro and Business Premium plans and uses your existing ChatGPT and Codex usage limits. OpenAI says a full allowance gives about 5 hours a week on Pro 100, 10 on Pro 200, 25 on Pro 500 at Default speed and 5 on Business Premium."
+  },
+  {
+   "question": "Is Skydive safe to use?",
+   "answer": "OpenAI says its safeguards check Skydive's actions in real time and can block them, that it pauses for review before actions like sending messages or deleting files, and that screen images, video and audio are not stored. It may keep transcripts and action records if safety checks flag a concern. Still review its work, especially irreversible steps."
+  }
+ ],
+ "refs": [
+  {
+   "text": "OpenAI (2026). Meet Skydive. OpenAI, 14 December 2026.",
+   "url": "https://openai.com/index/meet-skydive/"
+  },
+  {
+   "text": "Bainbridge, L. (1983). Ironies of automation. Automatica, 19(6), 775 to 779.",
+   "url": "https://doi.org/10.1016/0005-1098(83)90046-8"
+  },
+  {
+   "text": "Parasuraman, R. and Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. Human Factors, 52(3), 381 to 410.",
+   "url": "https://doi.org/10.1177/0018720810376055"
+  }
+ ],
+ "rel": [
+  {
+   "text": "automation-bias-ai-agents"
+  },
+  {
+   "text": "ai-agents-shopping-websites"
+  }
+ ],
+ "read": 8
+}

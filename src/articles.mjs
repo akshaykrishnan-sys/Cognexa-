@@ -105,6 +105,16 @@ export const HELP = {
   'how-to-master-muse-ai': ['ai', 'software', 'consulting'],
   'ai-agents-shopping-websites': ['ecom', 'web', 'ux'],
   'automation-bias-ai-agents': ['ai', 'software', 'ux'],
+  'chatgpt-for-marketing': ['marketing', 'ai', 'consulting'],
+  'gpt-6-3-astra': ['ai', 'video', 'consulting'],
+  'openai-skydive': ['ux', 'web', 'ai'],
+  'chatgpt-dots': ['ecom', 'consulting', 'ux'],
+  'full-duplex-voice-ai': ['ai', 'ux', 'software'],
+  'nano-banana-3': ['marketing', 'paid', 'films'],
+  'how-people-search-2026': ['marketing', 'web', 'consulting'],
+  'universal-commerce-protocol': ['ecom', 'paid', 'web'],
+  'linkedin-algorithm-2026': ['marketing', 'paid', 'video'],
+  'eu-ai-act-article-50': ['ai', 'ux', 'consulting'],
 };
 function helpBlock(slug) {
   const ks = HELP[slug] || []; if (!ks.length) return '';
