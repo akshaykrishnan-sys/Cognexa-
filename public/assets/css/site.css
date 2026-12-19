@@ -4284,3 +4284,4 @@ main h2.cl-h{margin:0;font:600 clamp(30px,4.6vw,56px)/1.04 Switzer,"Inter Tight"
 .ytp:after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}
 .ytb:hover .ytp,.ytb:focus-visible .ytp{background:#000}
 .ayt iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:14px}
+.acred{margin:10px 0 0;font:400 13px/1.4 var(--sans);color:#6b6b68}

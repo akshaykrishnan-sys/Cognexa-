@@ -12,8 +12,9 @@
  "lede": "Removing friction from checkout is only progress if the friction was not doing a job.",
  "desc": "The Universal Commerce Protocol (UCP) now powers checkout in US YouTube Ads. What it is, who can use it, and what one-step buying means for returns.",
  "keywords": "Universal Commerce Protocol, UCP checkout, YouTube Ads checkout, agentic checkout Google, Google UCP",
- "image": "/assets/img/ig-ucp.webp",
- "imageAlt": "A diagram comparing a long path from video to product page to basket to payment with a short path from video straight to a Google Pay button, with a returns arrow looping back from the short path.",
+ "image": "/assets/img/ucp-cover.webp",
+ "imageAlt": "Google's image for UCP checkout: a woman on a sofa holding a phone and a TV remote",
+ "imageCredit": "Image: Google",
  "intro": "The Universal Commerce Protocol (UCP) is an open standard, co-developed by Google with the industry, that lets shoppers buy a product in a few clicks wherever they find it, without going to the retailer's website. On 10 December 2026 Google announced that UCP-powered checkout is rolling out in YouTube Ads across the US, on phones and TVs, with Google Pay. For retailers, the change is behavioural as much as technical: the moment of wanting and the moment of paying are now almost the same moment.",
  "key": [
   {

@@ -12,8 +12,9 @@
  "lede": "Nano Banana 3 makes creative variants almost free, which makes choosing between them the expensive part.",
  "desc": "Nano Banana 3 is Google's new AI image model. What it does, where it is available, what it costs, and how marketers can choose and test creative well.",
  "keywords": "Nano Banana 3, Nano Banana 3 for marketers, Google AI image model, SynthID, AI image editing, C2PA Content Credentials",
- "image": "/assets/img/ig-nanobanana.webp",
- "imageAlt": "A funnel with many small image tiles entering at the top and only two or three leaving at the bottom, with a label showing they are chosen by customer behaviour rather than by preference in review.",
+ "image": "/assets/img/nano-banana-3-cover.webp",
+ "imageAlt": "Google's launch image for Nano Banana 3, showing a woman in a yellow dress among patterned textiles",
+ "imageCredit": "Image: Google",
  "intro": "Nano Banana 3 is Google's newest AI image model, launched on 8 December 2026, which can isolate any object in a picture, split an image into editable layers and keep characters, products and brand styles consistent across many edits. Google says it is rolling out globally in the Gemini app, Google Search, Google Flow and the Gemini API, and every image it creates or edits carries an invisible SynthID watermark. For marketers, the tool removes most of the cost of making variants. The cost of choosing between them stays where it was.",
  "key": [
   {

@@ -12,8 +12,9 @@
  "lede": "A tool that learns from your past campaigns will happily help you make the same campaign faster.",
  "desc": "ChatGPT for Marketing explained: what OpenAI's Marketing plugin does, who can get it, and how to brief and review its work so campaigns stay distinctive.",
  "keywords": "ChatGPT for Marketing, ChatGPT Marketing plugin, how marketers use ChatGPT, OpenAI Marketing plugin, AI brand consistency",
- "image": "/assets/img/ig-chatgpt-marketing.webp",
- "imageAlt": "A diagram showing past campaigns feeding an AI tool that outputs near-identical campaigns, with a second loop where fresh customer evidence enters and pushes the output in a new direction.",
+ "image": "/assets/img/chatgpt-marketing-cover.webp",
+ "imageAlt": "OpenAI's launch image for ChatGPT for Marketing, reading Market beyond your means",
+ "imageCredit": "Image: OpenAI",
  "intro": "ChatGPT for Marketing is OpenAI's new offer for marketing teams: a Marketing plugin that connects ChatGPT to the tools a team already uses and draws on its customer research, brand guidelines and past campaigns to help plan, create and measure campaigns. OpenAI launched it on 18 December 2026. The obvious gain is speed. The risk that gets less attention is that a tool built on your past work makes it very easy to produce more of the same, faster.",
  "key": [
   {

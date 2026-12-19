@@ -12,8 +12,9 @@
  "lede": "When AI can talk while you talk, the hard design problem moves from speed to turn-taking and trust.",
  "desc": "Full-duplex voice AI listens while it talks. How Gemini Live Duplex 1 and GPT-Live-1.2 work, who can use them, and how to design and test for it.",
  "keywords": "full-duplex voice AI, GPT-Live-1.2, Gemini Live Duplex 1, AI that listens while it talks, voice AI turn-taking, ChatGPT live video",
- "image": "/assets/img/ig-duplex.webp",
- "imageAlt": "Two parallel horizontal tracks labelled person and AI, with speech blocks overlapping in places instead of strictly alternating, and small marks for listening cues and interruptions.",
+ "image": "/assets/img/gemini-duplex-cover.webp",
+ "imageAlt": "Google's launch image introducing Gemini Live 1 and Gemini Live Duplex 1",
+ "imageCredit": "Image: Google",
  "intro": "Full-duplex voice AI is a voice model that can listen and speak at the same time, so you can interrupt it, it can say \"mm-hmm\" while you talk, and the conversation no longer has to alternate strictly. In the same week of December 2026, Google launched Gemini Live Duplex 1 and OpenAI launched GPT-Live-1.2, which can also watch your camera or screen while it speaks. Once a voice assistant uses the timing cues people use with each other, people start reading meaning into those cues, and that is where the design work now sits.",
  "key": [
   {

@@ -144,7 +144,7 @@ export function articlePage(a) {
   <p class="s rv" style="--d:2">${esc(a.lede)}</p>
   <p class="mono rv" style="--d:3;font-size:12px;color:#595957;margin-top:26px">${esc(a.author || 'Cognexa team')}&nbsp;&nbsp;/&nbsp;&nbsp;${a.read} min read${a.date ? `&nbsp;&nbsp;/&nbsp;&nbsp;${new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}${a.updated && a.updated !== a.date ? `&nbsp;&nbsp;/&nbsp;&nbsp;Updated ${new Date(a.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}</p>
 </div></header>
-<div class="bg-paper" style="padding:0 0 64px"><div class="wrap"><div class="acover rv-img"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}" fetchpriority="high"></div></div></div>
+<div class="bg-paper" style="padding:0 0 64px"><div class="wrap"><div class="acover rv-img"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}" fetchpriority="high"></div>${a.imageCredit ? `<p class="acred">${esc(a.imageCredit)}</p>` : ''}</div></div>
 <div class="bg-paper" style="padding:0 0 96px"><div class="wrap abody">
   <nav class="toc" aria-label="In this article"><p class="mono-s" style="color:#595957">In this article</p>${a.s.map(([h], i) => `<a href="#${ids[i]}"${i ? '' : ' class="on"'}>${esc(h)}</a>`).join('')}${faq.length ? `<a href="#faq">${String(a.s.length + 1).padStart(2, '0')}&nbsp;&nbsp; Questions</a>` : ''}</nav>
   <div class="prose">

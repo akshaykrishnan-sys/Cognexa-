@@ -221,6 +221,7 @@ collections:
       - { label: Topic, name: topic, widget: select, options: ['AI and Transformation', 'Growth and Marketing', 'Consumer Decision-Making', 'Digital Experience', 'Technology Adoption', 'Business Systems', 'Behavioural Science'] }
       - { label: 'Minutes to read', name: read, widget: number, value_type: int, default: 5 }
       - { label: 'Cover image', name: image, widget: image }
+      - { label: 'Cover image credit (shown under the cover)', name: imageCredit, widget: string, required: false }
       - { label: 'Summary (card and meta description)', name: lede, widget: text }
       - { label: 'Opening paragraph', name: intro, widget: text }
       - { label: 'Key points (3 short sentences, shown above the opening)', name: key, widget: list, required: false, summary: '{{fields.text}}', fields: [ { label: Point, name: text, widget: string } ] }

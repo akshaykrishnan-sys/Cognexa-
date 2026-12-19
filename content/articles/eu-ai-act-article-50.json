@@ -12,8 +12,9 @@
  "lede": "A disclosure that nobody notices meets the letter of a transparency rule and misses its point.",
  "desc": "EU AI Act Article 50 explained: chatbot disclosure, AI content marking, deepfake labels, dates and fines, and how to test that people notice your notices.",
  "keywords": "EU AI Act Article 50, AI-generated content labelling, deepfake disclosure, AI transparency obligations, chatbot disclosure",
- "image": "/assets/img/ig-aiact.webp",
- "imageAlt": "A simple diagram showing a disclosure label placed at the moment a person first meets an AI system, compared with the same label buried at the edge of the screen where attention does not reach.",
+ "image": "/assets/img/eu-flag-cover.webp",
+ "imageAlt": "The flag of the European Union: twelve gold stars in a circle on blue",
+ "imageCredit": "Flag of the European Union",
  "intro": "EU AI Act Article 50 is the part of the EU's AI law, Regulation (EU) 2024/1689, that sets transparency obligations: people must be told when they are interacting with an AI system, synthetic content must be marked in a machine-readable way, deepfakes must be disclosed, and people exposed to emotion recognition must be informed. It applies to providers who build these systems and to deployers who use them, and it has applied since 2 August 2026. This article summarises the text, then looks at the question the law leaves to design: whether people actually notice a disclosure. It is not legal advice.",
  "key": [
   {

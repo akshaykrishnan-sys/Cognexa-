@@ -12,8 +12,9 @@
  "lede": "When an assistant pays attention for your customer, the profit that came from their inattention goes away.",
  "desc": "ChatGPT dots are proactive OpenAI assistants that catch bill increases and price drops. What launched, who gets them, and what it means for pricing.",
  "keywords": "ChatGPT dots, what are dots in ChatGPT, proactive AI assistant, AI price match, OpenAI dots, customer inertia",
- "image": "/assets/img/ig-dots.webp",
- "imageAlt": "A simple diagram showing a customer's attention fading over time after purchase, with an assistant's steady line watching prices and bills beside it.",
+ "image": "/assets/img/dots-cover.webp",
+ "imageAlt": "OpenAI's image for bringing dots to more people in ChatGPT, showing five felt dot characters",
+ "imageCredit": "Image: OpenAI",
  "intro": "ChatGPT dots are proactive personal assistants from OpenAI that take on ongoing jobs, such as watching your bills for unexpected increases or checking whether something you bought has since dropped in price. On 2 December 2026 OpenAI brought dots to ChatGPT Plus worldwide and to the EEA, the UK and Switzerland. For businesses, the bigger story is what happens to pricing and retention models that quietly depend on customers not paying attention.",
  "key": [
   {

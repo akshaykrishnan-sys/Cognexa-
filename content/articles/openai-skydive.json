@@ -12,8 +12,9 @@
  "lede": "When an agent moves faster than you can read, watching it is no longer the same as supervising it.",
  "desc": "OpenAI Skydive lets ChatGPT control your Mac or Windows PC by voice or text. Who can use it, what it costs, and how to supervise a fast agent properly.",
  "keywords": "OpenAI Skydive, ChatGPT Skydive, Skydive computer use, Skydive Mac, computer-use agent, automation bias",
- "image": "/assets/img/ig-skydive.webp",
- "imageAlt": "A simple diagram showing a fast stream of agent actions on a screen, with a person stepping in at three marked checkpoints rather than watching every action.",
+ "image": "/assets/img/skydive-cover.webp",
+ "imageAlt": "OpenAI's launch image for Skydive, with the Skydive icon between the words OpenAI and Skydive",
+ "imageCredit": "Image: OpenAI",
  "intro": "OpenAI Skydive is a new feature in the ChatGPT desktop app that lets you control your computer by speaking or typing: you say what you want, and it clicks, types and moves through your apps while you watch. OpenAI launched it on 14 December 2026 for macOS and added Windows on 18 December. The speed is the headline. The question we care about is what happens to human attention when an agent works faster than a person can follow.",
  "key": [
   {

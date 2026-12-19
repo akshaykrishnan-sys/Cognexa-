@@ -12,8 +12,9 @@
  "lede": "A model that can hear hesitation is useful only if you still check what it heard.",
  "desc": "GPT-6.3 Astra explained: native video and audio understanding, Persistent mode, price and availability, and how to check what it hears before you trust it.",
  "keywords": "GPT-6.3 Astra, GPT-6.3 Astra for marketers, GPT-6.3 Astra video understanding, Persistent mode, OpenAI Astra audio",
- "image": "/assets/img/ig-astra.webp",
- "imageAlt": "A diagram of a customer video split into three tracks, what they say, how they sound and what they do, with a person checking timestamps where the tracks disagree.",
+ "image": "/assets/img/gpt-astra-cover.webp",
+ "imageAlt": "OpenAI's launch image for GPT-6.3 Astra: the model name over a starry arc",
+ "imageCredit": "Image: OpenAI",
  "intro": "GPT-6.3 Astra is OpenAI's new flagship model, released on 11 December 2026, and the first Astra model that can perceive sound and motion directly rather than relying on transcripts or still frames. It also brings Persistent mode, which lets the model work on a single request for hours. For marketers and researchers, the useful change is the chance to study how customers sound and what they do, as well as what they say. That chance comes with new ways to be confidently wrong.",
  "key": [
   {

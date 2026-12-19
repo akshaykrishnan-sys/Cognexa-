@@ -12,8 +12,9 @@
  "lede": "When the answer arrives first, a click stops being the default and becomes a decision.",
  "desc": "AI search in 2026: Google's data on longer queries, AI Mode follow-ups and Lens, Pew's research on clicks, and what content still earns the visit.",
  "keywords": "AI search 2026, how people search in 2026, AI Mode queries, Google AI Overviews clicks, SEO for AI search",
- "image": "/assets/img/ig-search2026.webp",
- "imageAlt": "A diagram of a long conversational question flowing into an AI answer box, with most arrows stopping there and a few continuing on to a website.",
+ "image": "/assets/img/search-2026-cover.webp",
+ "imageAlt": "Google's header image for its 2026 search review: soft arrow, search and sparkle shapes",
+ "imageCredit": "Image: Google",
  "intro": "AI search in 2026 means people talk to Google in full sentences, ask follow-up questions and search with images and voice, and an AI answer often arrives before any link. Google's year-end review, published on 9 December 2026, shows queries getting longer, more personal and more visual. Independent research from Pew Research Center shows the cost: when an AI summary appears, people click fewer links. For anyone who depends on search traffic, ranking still matters, but the sharper question is what makes someone want to leave the answer.",
  "key": [
   {

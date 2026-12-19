@@ -12,8 +12,9 @@
  "lede": "Engagement bait worked because it borrowed real social instincts, and LinkedIn now says it will stop rewarding it.",
  "desc": "LinkedIn algorithm 2026, from LinkedIn's own announcement: LLM ranking, action on pods and bait, which viral claims to ignore, and how B2B teams should post.",
  "keywords": "LinkedIn algorithm 2026, LinkedIn feed changes, LinkedIn engagement pods, LinkedIn engagement bait, LinkedIn Generative Recommenders, LinkedIn reach drop",
- "image": "/assets/img/ig-linkedin.webp",
- "imageAlt": "A simple diagram contrasting a closed loop of the same accounts commenting on each other's posts with a post that reaches readers matched by their interests.",
+ "image": "/assets/img/linkedin-feed-cover.webp",
+ "imageAlt": "LinkedIn's header image for its feed update, showing a hand scrolling the LinkedIn feed on a tablet",
+ "imageCredit": "Image: LinkedIn",
  "intro": "The LinkedIn algorithm 2026 update is a change to how the LinkedIn Feed ranks posts, announced by LinkedIn on 12 March 2026: larger models that try to work out what a post is about and who it suits, action against engagement pods and comment automation, and less engagement bait and recycled content. LinkedIn's own summary is blunt: \"We want the Feed to be relevant to your interests, not a popularity contest.\" For B2B marketers and founders, posting stops being a contest for reactions and becomes a question of who each post is for.",
  "key": [
   {

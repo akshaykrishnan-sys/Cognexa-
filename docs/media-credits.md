@@ -35,3 +35,11 @@ orbit-gallery.mp4, orbit-gallery-sm.mp4, ../img/orbit-poster*.webp
 - `assets/video/muse-sizzle.mp4` (poster `assets/img/muse-sizzle-poster.webp`): Meta's "Introducing Muse" launch film, from the Meta Newsroom press post of 8 September 2026 (https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/), downloaded from the post's "Download video" link. Re-encoded to 720p. Credited on the page as "Video: Meta". Editorial use only.
 - `assets/video/muse-shopping.mp4` (poster `assets/img/muse-shopping-poster.webp`): Meta's "Muse Shopping" demo clip from the same press post. Credited "Video: Meta". Editorial use only.
 - `assets/img/muse-cover.webp`: Meta's social share image for the same post, cropped to 16:10. Editorial use only.
+
+## AI news article covers (added 19 December 2026)
+Official announcement images, used with credit under each cover, for news reporting on the announcement they illustrate:
+- chatgpt-marketing-cover, gpt-astra-cover, skydive-cover, dots-cover: OpenAI, from the og:image of each announcement on openai.com.
+- gemini-duplex-cover, nano-banana-3-cover, search-2026-cover, ucp-cover: Google, from the header image of each post on blog.google.
+- linkedin-feed-cover: LinkedIn, header image of "How LinkedIn Is Improving the Feed" on news.linkedin.com (padded to 16:9 in LinkedIn blue).
+- eu-flag-cover: flag of the European Union, drawn by us to the official geometry.
+- yt-*.webp: thumbnails of official YouTube videos embedded in the articles (OpenAI, Google for Developers, Google DeepMind, Google Search Central).
