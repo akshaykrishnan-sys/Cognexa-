@@ -43,3 +43,5 @@ Official announcement images, used with credit under each cover, for news report
 - linkedin-feed-cover: LinkedIn, header image of "How LinkedIn Is Improving the Feed" on news.linkedin.com (padded to 16:9 in LinkedIn blue).
 - eu-flag-cover: flag of the European Union, drawn by us to the official geometry.
 - yt-*.webp: thumbnails of official YouTube videos embedded in the articles (OpenAI, Google for Developers, Google DeepMind, Google Search Central).
+- ucp-youtube-checkout.mp4 and poster: Google, inline video from "UCP checkout expands across Google and more platforms" on blog.google (10 December 2026), re-encoded to 1280x720.
+- yt-ATvEGA9jpeM.webp: thumbnail of OpenAI's "Calling your dot from Apple CarPlay" (YouTube, 17 December 2026).
