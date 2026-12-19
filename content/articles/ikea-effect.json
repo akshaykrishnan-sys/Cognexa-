@@ -24,7 +24,7 @@
    "text": "It held up in a 2017 conceptual replication, but only when the task is finished: failed or undone effort removes the extra value."
   },
   {
-   "text": "Our view: design first-session tasks people can complete and see as theirs, then measure retention, not setup completion."
+   "text": "Design first-session tasks people can complete and see as theirs, then measure retention, not setup completion."
   }
  ],
  "s": [
@@ -49,7 +49,7 @@
    "text": "Look first at what a new customer actually makes in their first session. Many products ask for effort that produces nothing visible, such as long forms or settings with no immediate result. Replace that with small, completable tasks that end in something the person can see and recognise as theirs.\n\nA simple decision rule for any setup step: does it end in something the user made and can see? If yes, keep it and make it easier to finish. If no, cut it, automate it or move it later.\n\nThe Mochon findings suggest one more angle. People who feel out of their depth may be the ones who value a small, finished creation most. Our reading is that a quick, visible win early in onboarding matters most for less confident users, which is a hypothesis worth testing rather than a proven result.\n\nIllustrative example, not a client case: a reporting tool replaces a blank dashboard with a starter template the user edits with their own data. Test it by comparing activation and 30-day retention against the old flow, not just setup completion, and watch drop-off at each step. If a task is too hard, the data will show it before the complaints do.\n\nKeep effort proportionate. A little genuine input builds attachment. Too much becomes a reason to leave."
   }
  ],
- "quote": "People value what they finish, not what they struggle with. Design the effort so it ends in something theirs.",
+ "quote": "People value what they finish. Design the effort so it ends in something that is theirs.",
  "callT": "Quick IKEA effect check",
  "call": [
   {

@@ -24,12 +24,12 @@
    "text": "OpenAI gives no price and no country list: it says availability varies by plan, region and workspace settings."
   },
   {
-   "text": "Our view: fix the brand rules, write the core idea yourself and review against the brief, or the plugin will mostly hand you last year's campaign, faster."
+   "text": "Fix the brand rules, write the core idea yourself and review against the brief, or the plugin will mostly hand you last year's campaign, faster."
   }
  ],
  "s": [
   {
-   "heading": "What ChatGPT for Marketing is and what changed",
+   "heading": "ChatGPT for Marketing: what OpenAI launched on 18 December",
    "text": "OpenAI introduced ChatGPT for Marketing on 18 December 2026 in a post titled Market beyond your means. OpenAI's own summary is that ChatGPT for Marketing \"helps you turn a single idea into an entire campaign, whatever the size of your team.\"\n\nThe core of it is the Marketing plugin. When you set it up, you show ChatGPT where your context lives: brand guides, templates, design systems, research and past campaigns. OpenAI says that each time you use the plugin, it pulls in the right context so the work stays consistent and on brand. To start, you install the plugin, connect your tools and build your brand identity in a marketing Space, then review what ChatGPT finds and choose what to save for future projects.\n\nOpenAI's examples cover research, briefs, email, ads and video. One research prompt asks ChatGPT to compare customer interviews with recent public reviews, show where they disagree and link each finding to its source.\n\nPartner plugins bring other tools into the same workflow. OpenAI names, among others:\n\n- Brand assets and guidance: Dropbox, Brandfolder, Notion and Slack.\n- Research: Ahrefs, Profound, SurveyMonkey, Exa and Tinyfish.\n- Planning and briefs: Asana, Airtable, Hightouch, monday.com, Gamma and Beautiful.ai.\n- Design and video: Adobe Creative Cloud, Canva, Figma, Higgsfield, Magnific, CapCut, Suno and others.\n- Channels and measurement: ActiveCampaign, Salesforce Marketing Cloud, HubSpot, Adobe Customer Journey Analytics and Supermetrics.\n\nOn availability, OpenAI says only that it varies by plan, region and workspace settings, with admin controls described in its Help Center. As of December 2026 the post lists no countries and no prices, and app access depends on each team's setup and permissions.\n\n::youtube 3ZQbp3FMCyA | ChatGPT for Marketing: Market beyond your means | 2026-12-18 | Video: OpenAI on YouTube."
   },
   {
@@ -53,7 +53,7 @@
    "text": "If production gets cheaper, the scarce resources become good evidence and good judgement. That suggests moving time from making assets to understanding customers and reviewing ideas.\n\nIt also changes what to measure. Counting assets or campaigns shipped will look great and say little. Better questions are how many campaigns tested a genuinely new idea, how many decisions were traced back to customer evidence, and whether results improved for the behaviour you were trying to change. We would not judge the plugin in its first quarter on output volume at all."
   }
  ],
- "quote": "On brand should mean recognisably yours, not the same as last time.",
+ "quote": "Brand rules should make you recognisable. Sameness is a different problem, and the tool makes it easier.",
  "callT": "Before you ship a ChatGPT for Marketing campaign",
  "call": [
   {

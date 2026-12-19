@@ -48,7 +48,7 @@
    "text": "Use it as a prompt to examine how choices are presented, not as a rule to delete options.\n\n- Group related options so people can rule out whole sets at once.\n- Order items in a way people already understand, such as alphabetical, numeric or by frequency of use.\n- Highlight a recommended option when one choice suits most people, and say why.\n- Use progressive disclosure: show the common options first and reveal the rest when needed.\n- Separate the familiar from the unfamiliar. Hick's law may hold for experienced users while new visitors are still scanning.\n\nThen test. Watch where people hesitate, form a hypothesis about why, and compare versions against outcomes that matter, such as task completion, errors and conversions. A faster click is only useful if it leads to the right choice."
   }
  ],
- "quote": "Fewer options is not the lesson. Options people can rule out quickly is.",
+ "quote": "What slows people down is options they cannot rule out quickly.",
  "callT": "Hick's law check",
  "call": [
   {
