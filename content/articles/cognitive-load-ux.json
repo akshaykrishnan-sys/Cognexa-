@@ -10,22 +10,33 @@
  "title": "Cognitive load in UX: what it is and how to reduce it",
  "seoTitle": "Cognitive load: what it is and how to reduce it",
  "lede": "Every extra thing a buyer has to work out is a reason to stop.",
- "desc": "What cognitive load is, what the research on working memory shows, where extraneous load hides in sites and products, and how to reduce it.",
- "keywords": "cognitive load, cognitive load in UX, reduce cognitive load, cognitive load theory, working memory",
+ "desc": "Cognitive load in UX explained: what working memory research shows, how load changes what buyers choose, where it hides, and a simple load audit.",
+ "keywords": "cognitive load, cognitive load in UX, reduce cognitive load, types of cognitive load, measure cognitive load, working memory",
  "image": "/assets/img/ig-load.webp",
  "imageAlt": "Diagram: a small box labelled working memory filled by the task itself and by extra clutter, with the clutter removed to leave room",
  "intro": "Cognitive load is the amount of mental effort it takes to understand and use something, from a pricing page to a sign-up form. Working memory, the part of the mind that holds what we are thinking about right now, is small, so every extra thing a person has to notice, interpret or remember competes for the same limited space. When the load is too high, people slow down, make mistakes, take shortcuts or leave.",
+ "key": [
+  {
+   "text": "Cognitive load is the mental effort needed to understand and use something; working memory is small, so every extra thing to process competes for space."
+  },
+  {
+   "text": "Cut extraneous load, the effort your design adds, and keep the information buyers need: the goal is less work, not less detail."
+  },
+  {
+   "text": "Load changes choices as well as speed: Shiv and Fedorikhin (1999) found people holding more in memory picked cake over fruit more often."
+  }
+ ],
  "s": [
   {
    "heading": "What cognitive load is and why working memory matters",
-   "text": "Cognitive load theory grew out of John Sweller's research on problem solving in the late 1980s. His 1988 paper argued that some ways of tackling a problem take up so much mental capacity that little is left for learning from it. The idea that followed is simple: the mind can only process a little new information at once.\n\nThe theory separates two kinds of load:\n\n- Intrinsic load is the effort that comes from the task itself. Choosing a pension or comparing insurance cover is genuinely complex, and no amount of design removes all of that.\n- Extraneous load is the effort added by the way the task is presented. Confusing labels, cluttered layouts and forms that ask for the same thing twice add work without adding anything useful.\n\nSome versions of the theory add a third type, germane load, for the effort that goes into building understanding. For product teams, the first distinction is what matters. You cannot always make a decision simpler, but you can almost always stop making it harder than it needs to be."
+   "text": "Cognitive load theory grew out of John Sweller's research on problem solving in the late 1980s. His 1988 paper argued that some ways of tackling a problem take up so much mental capacity that little is left for learning from it. The idea that followed is simple: the mind can only process a little new information at once.\n\nThe theory separates two kinds of load:\n\n- Intrinsic load is the effort that comes from the task itself. Choosing a pension or comparing insurance cover is genuinely complex, and no amount of design removes all of that.\n- Extraneous load is the effort added by the way the task is presented. Confusing labels, cluttered layouts and forms that ask for the same thing twice add work without adding anything useful.\n\nSome versions of the theory add a third type, germane load, for the effort that goes into building understanding. For product teams, the first distinction is the one that matters. You cannot always make a decision simpler, but you can almost always stop making it harder than it needs to be. A practical test: if you removed this element, label or step, would the buyer understand less? If not, it is extraneous load."
   },
   {
-   "heading": "What the research actually shows",
-   "text": "In 1956, George Miller published a famous paper on the \"magical number seven, plus or minus two\". He noted that people could hold roughly that many items in immediate memory, and that grouping items into meaningful chunks lets them hold more.\n\nIn 2001, Nelson Cowan reviewed the evidence again and argued that when people cannot rehearse or chunk, the real capacity is closer to about four chunks. That makes seven plus or minus two an outdated rule for designers. The principle matters more than the number: capacity is small, and depends on how familiar and well grouped the information is.\n\nLoad also changes decisions, not just speed. In a 1999 study, Baba Shiv and Alexander Fedorikhin asked people to memorise either a seven-digit or a two-digit number and then choose a snack. Those holding the longer number were more likely to choose chocolate cake over fruit salad. The interpretation is that a busy mind leans more on immediate feeling and less on deliberate reasoning. This was a set of lab experiments with snacks, so treat it as evidence of direction rather than an effect size you should expect on a checkout page.\n\nThe Nielsen Norman Group applies the same thinking to interfaces. Kathryn Whitenton's 2013 article defines cognitive load as the mental resources needed to operate a system and recommends cutting visual clutter, building on patterns people already know, and offloading tasks such as remembering information from one screen to the next."
+   "heading": "What the research shows, including what changed since Miller",
+   "text": "In 1956, George Miller published a famous paper on the \"magical number seven, plus or minus two\". He noted that people could hold roughly that many items in immediate memory, and that grouping items into meaningful chunks lets them hold more.\n\nIn 2001, Nelson Cowan reviewed the evidence again and argued that when people cannot rehearse or chunk, the real capacity is closer to about four chunks. Many UX articles still quote seven plus or minus two as a design rule. The principle matters more than either number: capacity is small, and depends on how familiar and well grouped the information is.\n\n### Load changes what people choose, not only how fast\n\nThis is the finding we think matters most for anyone who sells. In a 1999 study, Baba Shiv and Alexander Fedorikhin asked people to memorise either a seven-digit or a two-digit number and then choose a snack. Those holding the longer number were more likely to choose chocolate cake over fruit salad. The interpretation is that a busy mind leans more on immediate feeling and less on deliberate reasoning.\n\nThis was a set of lab experiments with snacks, so treat it as evidence of direction rather than an effect size you should expect on a checkout page. But the direction is the point: a confusing page does not only slow buyers down, it can change which option they pick, and push them towards whatever is easiest or most vivid.\n\nThe Nielsen Norman Group applies the same thinking to interfaces. Kathryn Whitenton's 2013 article defines cognitive load as the mental resources needed to operate a system and recommends cutting visual clutter, building on patterns people already know, and offloading tasks such as remembering information from one screen to the next."
   },
   {
-   "heading": "Where extraneous load hides in sites and products",
+   "heading": "Where extraneous cognitive load hides in sites and products",
    "text": "Buyers rarely arrive with a clear head. The load your design adds sits on top of whatever they are already carrying.\n\n### Forms\n\nLong forms, unclear field labels, strict formatting rules and error messages that appear only after submission all ask people to hold and correct information in their heads.\n\n### Jargon\n\nInternal product names, acronyms and feature labels that mean something to your team force buyers to translate. That effort competes with the decision itself.\n\n### An unclear next step\n\nWhen a page offers several actions of similar weight, people have to work out which one applies to them. A single clear primary action removes that question.\n\n### Too many options with equal weight\n\nPlans, products or menu items presented with the same visual emphasis force a full comparison. Grouping and a clear starting point reduce the work.\n\n### Inconsistent patterns\n\nWhen buttons, icons or terms change meaning between pages, people cannot rely on what they learned a moment ago.\n\n### Remembering across steps\n\nAsking someone to remember a price, a reference number or an option they chose three screens earlier is one of the clearest forms of extraneous load. Show it again where it is needed."
   },
   {
@@ -34,7 +45,7 @@
   },
   {
    "heading": "How to measure and reduce cognitive load",
-   "text": "Cognitive load is not visible in a dashboard, but its effects are.\n\n- Watch people use the flow. Short usability sessions where people think aloud show where they hesitate, re-read or go back.\n- Look for signs in analytics: long time on simple steps, repeated field errors, back-and-forth between pages, and drop-off at specific form fields.\n- Ask a simple question after a task, such as how easy or difficult it was, and compare versions.\n- Count what people must remember, decide and interpret at each step.\n\nThen form a hypothesis about one source of extraneous load, change it, and test it against outcomes that matter: completed tasks, errors, support contacts and conversions, not just clicks. Reduce the load you add, and keep the information buyers actually need."
+   "text": "Cognitive load is not visible in a dashboard, but its effects are.\n\n- Watch people use the flow. Short usability sessions where people think aloud show where they hesitate, re-read or go back.\n- Look for signs in analytics: long time on simple steps, repeated field errors, back-and-forth between pages, and drop-off at specific form fields.\n- Ask a simple question after a task, such as how easy or difficult it was, and compare versions.\n- Count what people must remember, decide and interpret at each step.\n\n### A load audit, step by step\n\nThe last point is the most useful and the least used. As an illustrative example, take a three-step checkout and list, for each screen, every item in three columns:\n\n- Remember: anything the buyer must carry from an earlier screen, such as the delivery date they picked or a discount code.\n- Decide: every choice, including ones with an obvious answer, such as delivery speed or account creation.\n- Interpret: every label, icon or term that needs a moment of thought, such as an internal plan name or an unexplained fee.\n\nThen mark each item as needed for the decision or added by the design. The added ones are your hypotheses. Pick one, change it, and test it against outcomes that matter: completed tasks, errors, support contacts and conversions, not just clicks. Reduce the load you add, and keep the information buyers actually need."
   }
  ],
  "quote": "You cannot always make a decision simpler, but you can stop making it harder.",
@@ -59,16 +70,16 @@
    "answer": "Cognitive load in UX is the mental effort a person needs to understand and use an interface. It includes reading, interpreting labels, comparing options and remembering information between steps. Because working memory is small, interfaces that add unnecessary effort make people slower, more error-prone and more likely to give up before finishing what they came to do."
   },
   {
-   "question": "What are the types of cognitive load?",
-   "answer": "Cognitive load theory distinguishes intrinsic load, which comes from the complexity of the task itself, and extraneous load, which comes from how the task is presented. Some versions add germane load, the effort spent building understanding. Designers usually cannot remove intrinsic load, but they can reduce extraneous load through clearer layouts, plain language and fewer things to remember."
+   "question": "What are the three types of cognitive load?",
+   "answer": "Cognitive load theory names intrinsic load, which comes from the complexity of the task itself, and extraneous load, which comes from how the task is presented. Many versions add germane load, the effort spent building understanding. Designers usually cannot remove intrinsic load, but they can cut extraneous load through clearer layouts, plain language and fewer things to remember."
   },
   {
-   "question": "Is the magic number seven still true?",
-   "answer": "Not as a design rule. George Miller's 1956 paper described a capacity of about seven items, plus or minus two. Nelson Cowan's 2001 review argued that, without rehearsal or chunking, capacity is closer to about four chunks. Either way, the useful lesson is that working memory is limited, not that menus need a fixed number of items."
+   "question": "What is an example of cognitive load?",
+   "answer": "A checkout that asks you to remember a discount code from an earlier page, decode a fee called something unfamiliar, and choose between five delivery options of equal weight adds cognitive load. None of that effort helps the purchase. Showing the code again, naming the fee plainly and marking a default delivery option removes it."
   },
   {
-   "question": "How does cognitive load affect buying decisions?",
-   "answer": "A loaded mind can choose differently, not only more slowly. In a 1999 study by Shiv and Fedorikhin, people memorising a seven-digit number were more likely to pick chocolate cake over fruit salad than people memorising a two-digit number. Busy or tired buyers may rely more on feeling and simple cues than on careful comparison."
+   "question": "How do you measure cognitive load in UX?",
+   "answer": "You measure its effects rather than the load itself. Watch think-aloud usability sessions for hesitation and re-reading, check analytics for long times on simple steps, repeated field errors and drop-off at particular fields, and ask people how easy a task felt. Counting what each step asks people to remember, decide and interpret shows where load comes from."
   },
   {
    "question": "How do you reduce cognitive load on a website?",
@@ -105,5 +116,5 @@
    "text": "behavioural-ux-audit-checklist"
   }
  ],
- "read": 7
+ "read": 8
 }

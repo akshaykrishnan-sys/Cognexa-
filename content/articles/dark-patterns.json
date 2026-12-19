@@ -7,34 +7,49 @@
  "sample": false,
  "slug": "dark-patterns",
  "topic": "Customer Experience",
- "title": "Dark patterns: examples, evidence and why they backfire",
+ "title": "Dark patterns: examples, evidence, the law and why they backfire",
  "seoTitle": "Dark patterns: examples and why they backfire",
  "lede": "Dark patterns borrow conversions from your future customers, and the interest is paid in refunds and lost trust.",
- "desc": "Dark patterns explained: common deceptive design examples, the research on how well they work, how regulators treat them, and how to audit your own flows.",
+ "desc": "Dark patterns explained: common deceptive design examples, what research shows, how UK, EU, US and Indian rules treat them, and how to audit your own flows.",
  "keywords": "dark patterns, dark patterns UX, deceptive design patterns, dark pattern examples, dark patterns regulation",
  "image": "/assets/img/ig-dark.webp",
  "imageAlt": "Diagram: a checkout path where a short arrow shows conversion going up, while a longer arrow behind it shows refunds, complaints and cancellations coming back",
- "intro": "Dark patterns are interface designs that push people into choices they did not intend to make, such as buying extras, sharing data or staying subscribed. The term was coined by UX designer Harry Brignull in 2010, and regulators now use the related phrase deceptive design. They often lift a metric in the short term. The evidence suggests they cost more than they earn once trust, refunds and regulation are counted.",
+ "intro": "Dark patterns are interface designs that push people into choices they did not intend to make, such as buying extras, sharing data or staying subscribed. UX designer Harry Brignull coined the term in 2010, and regulators now often use the phrase deceptive design. They can lift a metric in the short term, but once refunds, cancellations, lost trust and regulation are counted, the evidence suggests they cost more than they earn.",
+ "key": [
+  {
+   "text": "Dark patterns are interface designs that steer people into choices they did not intend, such as hidden fees, fake urgency or hard cancellation."
+  },
+  {
+   "text": "They can lift conversion: in one experiment mild dark patterns roughly doubled acceptance of a dubious offer, but aggressive ones also provoked anger."
+  },
+  {
+   "text": "As of December 2026, US, UK, EU and Indian regulators all act against them, so judge flows on refunds and cancellations, not just conversion."
+  }
+ ],
  "s": [
   {
    "heading": "What dark patterns are",
-   "text": "Every interface steers people somehow. A dark pattern is steering that works against the person being steered. It relies on people not noticing, not understanding or not having the energy to resist, and it benefits the business at their expense.\n\nGray, Kou, Battles, Hoggatt and Toombs analysed examples collected by practitioners and grouped them into five broad strategies: nagging, obstruction, sneaking, interface interference and forced action. That grouping is useful because it describes how the pattern works rather than what it looks like, so it still applies when the visual design changes.\n\nThe mechanism is the same set of mental shortcuts that honest choice architecture uses: people keep defaults, react to scarcity, avoid effort and follow what others seem to do. The difference is intent and honesty. A nudge helps people do what they would choose on reflection. A dark pattern exploits the gap between a quick reaction and a considered one."
+   "text": "Every interface steers people somehow. A dark pattern is steering that works against the person being steered. It relies on people not noticing, not understanding or not having the energy to resist, and it benefits the business at their expense.\n\nGray, Kou, Battles, Hoggatt and Toombs analysed examples collected by practitioners and grouped them into five strategies: nagging, obstruction, sneaking, interface interference and forced action. That grouping describes how a pattern works rather than what it looks like, so it still applies when the visual design changes.\n\nThe mechanism is the same set of mental shortcuts that honest choice architecture uses: people keep defaults, react to scarcity, avoid effort and follow what others seem to do. The difference is honesty and whose interest is served. A nudge helps people do what they would choose on reflection. A dark pattern exploits the gap between a quick reaction and a considered one."
   },
   {
-   "heading": "What the research shows",
-   "text": "Mathur and colleagues, led by researchers at Princeton, built a crawler and examined about 11,000 shopping websites. They found 1,818 instances of dark patterns on 1,254 sites, roughly 11 percent of those studied. Some were not just manipulative but plainly false, including countdown timers that reset and messages about other shoppers' activity that were generated rather than real.\n\nLuguri and Strahilevitz then tested how well dark patterns work. In an experiment, participants were offered a dubious data protection plan. Compared with a neutral design, mild dark patterns roughly doubled the share who accepted it, and aggressive ones nearly quadrupled it. Two further findings matter for businesses. Aggressive patterns produced a backlash, with more participants reporting anger at the company. And less educated participants were more susceptible to the mild patterns, which raises obvious fairness concerns.\n\nRegulators have reached similar conclusions. The US Federal Trade Commission's 2022 staff report, Bringing Dark Patterns to Light, described how these designs trick or manipulate consumers, and the UK Competition and Markets Authority published a review of online choice architecture the same year setting out how design can harm consumers and competition. In the EU, the Digital Services Act includes a prohibition on online platforms designing interfaces that deceive or manipulate users."
+   "heading": "What the research shows about dark patterns",
+   "text": "Mathur and colleagues, led by researchers at Princeton, built a crawler and examined about 11,000 shopping websites. They found 1,818 instances of dark patterns on 1,254 sites, roughly 11 percent of those studied. Some were not just manipulative but plainly false, including countdown timers that reset and messages about other shoppers' activity that were generated rather than real. A crawler cannot see every pattern, so this is best read as a lower bound.\n\nLuguri and Strahilevitz then tested how well dark patterns work. Participants were offered a dubious data protection plan. Compared with a neutral design, mild dark patterns roughly doubled the share who accepted, and aggressive ones nearly quadrupled it. Two further findings matter for businesses. Aggressive patterns produced a backlash, with more participants reporting anger at the company. And less educated participants were more susceptible to the mild patterns, which raises obvious fairness concerns.\n\nNote what the experiment does not show: what happens weeks later. It measured the moment of acceptance, not refunds, cancellations or whether people came back. That gap is where a business should look."
   },
   {
    "heading": "Dark pattern examples",
-   "text": "Most dark patterns fall into a small number of familiar types:\n\n- Fake urgency: countdown timers that reset, or sales that never actually end.\n- Fake scarcity: only 2 left or 14 people are viewing this, when the number is invented or meaningless.\n- Confirmshaming: a decline link worded to make people feel foolish, such as no thanks, I prefer paying full price.\n- Sneak into basket: an item or insurance added to the order without being chosen.\n- Hidden costs: fees that appear only at the final step of checkout.\n- Roach motel: signing up takes one click, cancelling takes a phone call or a maze of screens.\n- Forced continuity: a free trial that rolls into a paid subscription without a clear reminder.\n- Pre-ticked boxes: consent to marketing or a paid extra selected by default.\n- Nagging: repeated prompts to accept something until the person gives in.\n\nThe line between persuasion and deception is often a single fact. A countdown is honest when the offer really ends. A stock message is honest when the stock really is low. A default is honest when most customers would choose it anyway."
+   "text": "Most dark patterns fall into a small number of familiar types:\n\n- Fake urgency: countdown timers that reset, or sales that never actually end.\n- Fake scarcity: only 2 left or 14 people are viewing this, when the number is invented or meaningless.\n- Confirmshaming: a decline link worded to make people feel foolish, such as no thanks, I prefer paying full price.\n- Sneak into basket: an item or insurance added to the order without being chosen.\n- Hidden costs, or drip pricing: fees that appear only at the final step of checkout.\n- Roach motel: signing up takes one click, cancelling takes a phone call or a maze of screens.\n- Forced continuity: a free trial that rolls into a paid subscription without a clear reminder.\n- Pre-ticked boxes: consent to marketing or a paid extra selected by default.\n- Nagging: repeated prompts to accept something until the person gives in.\n\nThe line between persuasion and deception is often a single fact. A countdown is honest when the offer really ends. A stock message is honest when the stock really is low. A default is honest when most customers would choose it anyway. That gives a team a test it can apply to any element: name the fact the design implies, then check whether it is true."
+  },
+  {
+   "heading": "Are dark patterns illegal?",
+   "text": "In many places, yes, and the rules have tightened. As of December 2026:\n\n- United States: the Federal Trade Commission's 2022 staff report, Bringing Dark Patterns to Light, set out how these designs trick or manipulate consumers. In September 2025 the FTC announced a 2.5 billion dollar settlement with Amazon over allegations that it enrolled people in Prime without clear consent and made cancelling difficult. Amazon did not admit wrongdoing.\n- United Kingdom: the Competition and Markets Authority published its review of online choice architecture in 2022. Since April 2025, the Digital Markets, Competition and Consumers Act 2024 lets the CMA decide for itself that consumer law has been broken and fine firms up to 10 percent of global turnover.\n- European Union: Article 25 of the Digital Services Act prohibits online platforms from designing interfaces that deceive or manipulate users or impair their ability to make free and informed decisions.\n- India: the Central Consumer Protection Authority notified the Guidelines for Prevention and Regulation of Dark Patterns in November 2023, listing 13 specified patterns, including false urgency, basket sneaking, confirm shaming and drip pricing.\n\nThis is a summary, not legal advice. The practical point is that a pattern which once looked like growth can now become evidence."
   },
   {
    "heading": "Why dark patterns backfire",
-   "text": "The short-term case for dark patterns is that they move a metric. The Luguri and Strahilevitz results show why that metric is misleading.\n\nThe people who convert because of a dark pattern are, by definition, people who would not have chosen this on reflection. Some of them notice later. That shows up as refunds, chargebacks, cancellations, complaints and support contacts, and those costs usually land in a different team's numbers from the one that ran the test.\n\nTrust is harder to measure but easier to lose. The backlash in the experiment suggests that aggressive designs make people angry, and angry customers do not renew, recommend or forgive the next mistake.\n\nThen there is regulatory risk. The FTC, the CMA and EU law all now treat manipulative design as a consumer protection issue rather than a matter of taste. A pattern that once looked like growth can become evidence."
+   "text": "The short-term case for dark patterns is that they move a metric. The people who convert because of a dark pattern are, by definition, people who would not have chosen this on reflection. Some of them notice later. That shows up as refunds, chargebacks, cancellations, complaints and support contacts, and those costs usually land in a different team's numbers from the one that ran the test.\n\nTrust is harder to measure and easier to lose. The anger in the Luguri and Strahilevitz experiment suggests aggressive designs damage the relationship at the moment they win the sale, and angry customers do not renew, recommend or forgive the next mistake. Our view: a dark pattern is a loan against future revenue, taken out without telling finance."
   },
   {
-   "heading": "How to audit a flow for dark patterns",
-   "text": "Start with the journeys where money or data changes hands: sign-up, checkout, upgrade, consent and cancellation. Walk each one as a new customer would and record every point where the design steers a choice.\n\nFor each one, ask a few plain questions. Is every claim true, including timers, stock levels and activity messages? Is every pre-selected option one most customers would choose? Is leaving as easy as joining? Would the customer be surprised by anything on their next statement?\n\nThen look at outcomes that sit downstream of conversion. Compare refund rates, chargebacks, early cancellations and complaints for customers who came through each version of a flow. If a change lifts conversion but also lifts those, it has not improved the business.\n\nFinally, replace rather than simply remove. Most dark patterns exist because a real goal sits behind them, such as reducing churn or raising order value. An honest design aimed at the same goal, tested against the outcomes above, is usually a better route."
+   "heading": "How to audit your own flows for dark patterns",
+   "text": "Start with the journeys where money or data changes hands: sign-up, checkout, upgrade, consent and cancellation. Walk each one as a new customer would, on a phone as well as a laptop, and record every point where the design steers a choice.\n\nFor each one, ask:\n\n- Is every claim true, including timers, stock levels and activity messages?\n- Is every pre-selected option one most customers would choose?\n- Is leaving as easy as joining, by the same route?\n- Would the customer be surprised by anything on their next statement?\n\nThen look downstream of conversion. Compare refund rates, chargebacks, early cancellations and complaints for customers who came through each version of a flow, over at least one billing cycle. If a change lifts conversion but also lifts those, it has not improved the business.\n\nFinally, replace rather than simply remove. Most dark patterns exist because a real goal sits behind them, such as reducing churn or raising order value. An honest design aimed at the same goal, for example a cancellation flow that offers a pause option on the first screen, tested against the outcomes above, is usually the better route."
   }
  ],
  "quote": "If a design only works when customers do not notice it, it is not working for customers.",
@@ -56,23 +71,23 @@
  "faq": [
   {
    "question": "What are dark patterns?",
-   "answer": "Dark patterns are design choices in websites and apps that steer people into decisions they did not intend, such as buying extras, sharing personal data or staying subscribed. They work by exploiting habits like keeping defaults or reacting to urgency. The term was coined by UX designer Harry Brignull in 2010. Regulators also call them deceptive design."
+   "answer": "Dark patterns are design choices in websites and apps that steer people into decisions they did not intend, such as buying extras, sharing personal data or staying subscribed. They exploit habits like keeping defaults or reacting to urgency. UX designer Harry Brignull coined the term in 2010, and regulators also call them deceptive design."
   },
   {
    "question": "What is an example of a dark pattern?",
    "answer": "Common examples include countdown timers that reset, invented low stock warnings, insurance added to a basket without being chosen, fees revealed only at the last step of checkout, and subscriptions that are easy to start but hard to cancel. Confirmshaming, where the decline option is worded to make people feel foolish, is another."
   },
   {
-   "question": "How common are dark patterns?",
-   "answer": "A 2019 crawl of about 11,000 shopping websites by a team led by Princeton researchers found 1,818 dark pattern instances on 1,254 sites, around 11 percent of those examined. Some were outright deceptive, such as fake countdown timers and fabricated messages about other shoppers. Not every manipulative pattern is detectable by a crawler, so this is likely a lower bound."
+   "question": "Are dark patterns illegal?",
+   "answer": "Many are, depending on the pattern and the country. The EU Digital Services Act prohibits platforms from designing deceptive or manipulative interfaces. In the UK, the CMA can fine firms directly for consumer law breaches since April 2025. India's 2023 guidelines list 13 banned patterns, and the US FTC secured a 2.5 billion dollar settlement with Amazon over Prime sign-up and cancellation in 2025."
   },
   {
-   "question": "Are dark patterns illegal?",
-   "answer": "Many are, depending on the pattern and the country. The US FTC and the UK CMA treat deceptive and manipulative design as a consumer protection issue, and the EU Digital Services Act prohibits online platforms from designing interfaces that deceive or manipulate users. Fake urgency, hidden costs and hard cancellation are frequent areas of concern."
+   "question": "How common are dark patterns?",
+   "answer": "A 2019 crawl of about 11,000 shopping websites by a team led by Princeton researchers found 1,818 dark pattern instances on 1,254 sites, around 11 percent of those examined. Some were outright deceptive, such as fake countdown timers and fabricated messages about other shoppers. A crawler cannot detect every pattern, so this is likely a lower bound."
   },
   {
    "question": "Do dark patterns increase conversion?",
-   "answer": "In the short term they can. In one experiment, mild dark patterns roughly doubled the share of people who accepted a dubious offer and aggressive ones nearly quadrupled it. But aggressive patterns also made more people angry, and the extra conversions tend to return as refunds, chargebacks, complaints and lost trust."
+   "answer": "In the short term they can. In one experiment, mild dark patterns roughly doubled the share of people who accepted a dubious offer and aggressive ones nearly quadrupled it. But aggressive patterns also made more people angry, and the extra conversions tend to come back as refunds, chargebacks, complaints and lost trust."
   }
  ],
  "refs": [
@@ -95,6 +110,22 @@
   {
    "text": "Competition and Markets Authority (2022). Online Choice Architecture: How digital design can harm competition and consumers.",
    "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers"
+  },
+  {
+   "text": "Federal Trade Commission (2025). FTC Secures Historic $2.5 Billion Settlement Against Amazon. Press release, 25 September 2025.",
+   "url": "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon"
+  },
+  {
+   "text": "Digital Markets, Competition and Consumers Act 2024 (c. 13). UK Parliament.",
+   "url": "https://www.legislation.gov.uk/ukpga/2024/13/contents"
+  },
+  {
+   "text": "Regulation (EU) 2022/2065 of the European Parliament and of the Council on a Single Market for Digital Services (Digital Services Act), Article 25.",
+   "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+  },
+  {
+   "text": "Ministry of Consumer Affairs, Food and Public Distribution, Government of India (2023). CCPA notifies Guidelines for Prevention and Regulation of Dark Patterns, 2023. Press Information Bureau.",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1983994"
   }
  ],
  "rel": [
@@ -105,5 +136,5 @@
    "text": "default-effect"
   }
  ],
- "read": 6
+ "read": 7
 }

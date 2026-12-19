@@ -223,6 +223,7 @@ collections:
       - { label: 'Cover image', name: image, widget: image }
       - { label: 'Summary (card and meta description)', name: lede, widget: text }
       - { label: 'Opening paragraph', name: intro, widget: text }
+      - { label: 'Key points (3 short sentences, shown above the opening)', name: key, widget: list, required: false, summary: '{{fields.text}}', fields: [ { label: Point, name: text, widget: string } ] }
       - { label: Sections, name: s, widget: list, summary: '{{fields.heading}}', hint: 'Each section gets a heading in the contents list. Leave a blank line between paragraphs.', fields: [ { label: Heading, name: heading, widget: string }, { label: Text, name: text, widget: text } ] }
       - { label: 'Pull quote (after section 1)', name: quote, widget: string, required: false }
       - { label: 'Checklist title (after section 2)', name: callT, widget: string, required: false }

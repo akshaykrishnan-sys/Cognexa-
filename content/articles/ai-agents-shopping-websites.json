@@ -7,18 +7,29 @@
  "sample": false,
  "slug": "ai-agents-shopping-websites",
  "topic": "AI and Behaviour",
- "title": "AI agents will shop for your customers. Is your website ready?",
- "seoTitle": "AI agents will shop for you: is your site ready?",
+ "title": "AI shopping agents will buy for your customers. Is your website ready?",
+ "seoTitle": "AI shopping agents: is your website ready?",
  "lede": "Your next visitor may be an agent doing the work and a person approving it in a single glance, and your website has to serve both.",
- "desc": "AI shopping agents such as Meta's Muse can browse, fill forms and pay. What an agent-ready website needs for the agent and for the person who approves.",
- "keywords": "AI shopping agents, agentic commerce, AI agents ecommerce, agent-ready website, Meta Muse shopping",
+ "desc": "AI shopping agents such as Meta's Muse can browse, fill forms and pay. What an agent-ready website needs, for the agent and for the person who approves.",
+ "keywords": "AI shopping agents, agentic commerce, AI agents ecommerce, agent-ready website, Universal Commerce Protocol, Meta Muse shopping",
  "image": "/assets/img/ig-agents.webp",
  "imageAlt": "Diagram: a person sets a goal, an AI agent browses shops, and the person approves the purchase",
- "intro": "AI shopping agents are software assistants that browse websites, compare options, fill in forms and complete purchases on a person's behalf, usually asking that person to approve before money changes hands. This stopped being a thought experiment in 2026. Meta launched Muse, its personal AI agent, in the US in September, the UK in November and the EU on 7 December, and shopping is one of the jobs Meta says it does. For anyone who runs a website that sells something, that means designing for two audiences at once: the agent that reads the page and the person who makes the final call.",
+ "intro": "AI shopping agents are software assistants that browse websites, compare options, fill in forms and complete purchases on a person's behalf, usually asking that person to approve before money changes hands. In 2026 they became real products: Meta launched Muse, its personal AI agent, in the US in September, the UK in November and the EU on 7 December, and shopping is one of the jobs Meta says it does. For anyone who sells online, that means designing for two audiences at once: the agent that reads the page and the person who makes the final call.",
+ "key": [
+  {
+   "text": "AI shopping agents such as Meta's Muse browse, fill in forms and pay for people, and Meta says Muse asks for approval before it makes a purchase."
+  },
+  {
+   "text": "An agent-ready website gives the agent facts as text: full price, stock, delivery and returns, with consistent names and predictable forms."
+  },
+  {
+   "text": "The person approving decides in one glance, so clear totals and return terms persuade more than copy. Tactics that rely on people not noticing are likely to backfire."
+  }
+ ],
  "s": [
   {
-   "heading": "What changes when an agent does the shopping",
-   "text": "Until now, the visitor and the decision maker were the same person. Agentic commerce splits them.\n\nThe agent does the legwork: finding products, checking prices and delivery, filling in the checkout. The person does the judging, often at the very end, when the agent asks whether to go ahead. The agent does not feel your hero image. The person may never see your category page.\n\nThis is early. Nobody yet knows what share of traffic will be agent-driven or how that will differ between categories, and we have no data on it ourselves. What we can do is read what Meta says the product does and think clearly about the behaviour it implies."
+   "heading": "What changes when AI shopping agents do the shopping",
+   "text": "Until now, the visitor and the decision maker were the same person. Agentic commerce splits them.\n\nThe agent does the legwork: finding products, checking prices and delivery, filling in the checkout. The person does the judging, often at the very end, when the agent asks whether to go ahead. The agent does not feel your hero image. The person may never see your category page.\n\nThe pieces are arriving from several directions. On 10 December 2026 Google said checkout powered by its Universal Commerce Protocol (UCP), an open standard it co-developed with the industry, already works in the Gemini app and in AI Mode and organic product listings on Search, and was rolling out to YouTube Ads in the US. Google says retailers remain the merchant of record with UCP, and that it complements how agents can browse the web on consumers' behalf.\n\nThis is still early. Nobody yet knows what share of traffic will be agent-driven or how that will differ between categories, and we have no data on it ourselves. What we can do is read what the platforms say their products do, and think clearly about the behaviour it implies."
   },
   {
    "heading": "How Muse shops, according to Meta",
@@ -26,19 +37,19 @@
   },
   {
    "heading": "Your first audience: the agent",
-   "text": "An agent is trying to complete a task accurately for someone else. It needs facts it can find and trust, and a process it can follow without guessing.\n\n### Facts in text, not only in images\n\nPrices, sizes, delivery dates and return terms often live in banners or size charts saved as pictures. An agent needs them as readable text on the page.\n\n### Prices that include everything\n\nIf fees appear only at the last step, the agent's comparison is wrong from the start. Show the full price, or how it is calculated, early.\n\n### Consistent naming\n\nIf a product has one name on the listing and another in the basket, the agent has to guess they are the same. Use one name and one set of variant labels everywhere.\n\n### Predictable forms\n\nClear labels, standard field types and error messages that say what went wrong help an agent finish a checkout. Forms that reset when one field fails make it harder.\n\n### Structured data\n\nSchema.org defines a shared vocabulary for describing products and offers, including name, price, currency and availability. Marking up product pages with it states the facts in a form machine readers can parse."
+   "text": "An agent is trying to complete a task accurately for someone else. It needs facts it can find and trust, and a process it can follow without guessing.\n\n### Facts in text, not only in images\n\nPrices, sizes, delivery dates and return terms often live in banners or size charts saved as pictures. An agent needs them as readable text on the page.\n\n### Prices that include everything\n\nIf fees appear only at the last step, the agent's comparison is wrong from the start. Show the full price, or how it is calculated, early.\n\n### Consistent naming\n\nIf a product has one name on the listing and another in the basket, the agent has to guess they are the same. Use one name and one set of variant labels everywhere.\n\n### Predictable forms\n\nClear labels, standard field types and error messages that say what went wrong help an agent finish a checkout. Forms that reset when one field fails make it harder.\n\n### Structured data and feeds\n\nSchema.org defines a shared vocabulary for describing products and offers, including name, price, currency and availability. Marking up product pages with it states the facts in a form machine readers can parse. Google says UCP checkout on YouTube draws products from a merchant's Google Merchant Center feed, so an accurate feed is now part of being shoppable by machines, not just a Shopping ads chore."
   },
   {
    "heading": "Your second audience: the person who approves",
-   "text": "The person approving a purchase asked for the outcome, did not do the browsing, and is now asked to say yes or no, probably on a phone and probably quickly. That single moment of judgement rests on very little.\n\nIn that moment they need to recognise who they are buying from, see a total they can believe, and know what happens if it goes wrong: returns, guarantees, delivery. These are the same signals that reassure any shopper, compressed into the few lines an agent can relay.\n\nThis changes where effort goes. Clear, honest policy wording matters more than persuasive copy, because the agent will carry the policy to the approver and leave the persuasion behind. A familiar brand name does a lot of work, so smaller sellers have more reason to make their terms unusually clear. If the total looks higher than expected, or the returns policy is vague, the easiest answer is no."
+   "text": "The person approving a purchase asked for the outcome, did not do the browsing, and is now asked to say yes or no, probably on a phone and probably quickly. That single moment of judgement rests on very little.\n\nIn that moment they need to recognise who they are buying from, see a total they can believe, and know what happens if it goes wrong. Google's Black Friday 2026 data shows what shoppers already check when AI does the research: Google says searches for \"return policy for online orders\" rose more than 5,000% year on year, and Gemini prompts asking whether a brand was \"legit\" rose 160%. People are using AI to do the legwork and keeping the trust questions for themselves.\n\nThis changes where effort goes. Clear, honest policy wording matters more than persuasive copy, because the agent will carry the policy to the approver and leave the persuasion behind. A familiar brand name does a lot of work, so smaller sellers have more reason to make their terms unusually clear. If the total looks higher than expected, or the returns policy is vague, the easiest answer is no.\n\n### An illustrative approval\n\nThis example is ours. An agent sends: \"Running shoes, size 9, from a shop you have not used before. Total including delivery: the amount shown. Arrives Thursday. Free returns within 30 days. Approve?\" Every phrase in that message came from the retailer's page. If the page had hidden the delivery charge or buried the returns window in a PDF, the message would be vaguer, and a vague approval is easy to decline."
   },
   {
-   "heading": "Why tricks stop working",
-   "text": "Many online sales tactics exploit the limits of human attention: countdown timers, fees added at the end, pre-ticked extras. The UK Competition and Markets Authority's 2022 paper on online choice architecture sets out how practices like these can harm consumers and competition.\n\nAn agent changes the arithmetic. Fake urgency is aimed at a feeling the agent does not have. Drip pricing produces a total that contradicts what the agent found earlier, which is exactly the kind of inconsistency that should prompt it to flag the purchase or look elsewhere. Pre-ticked extras either get removed or appear on the summary the person reviews, at the worst possible moment for the seller.\n\nWe do not know exactly how each agent will treat each tactic. But design that relies on people not noticing becomes a liability when a careful reader does the noticing for them. Dark patterns were already unethical. With agents in the loop, they are also likely to be pointless or harmful to sales."
+   "heading": "Why dark patterns stop working on AI shopping agents",
+   "text": "Many online sales tactics exploit the limits of human attention: countdown timers, fees added at the end, pre-ticked extras. The UK Competition and Markets Authority's 2022 paper on online choice architecture sets out how practices like these can harm consumers and competition.\n\nAn agent changes the arithmetic. Fake urgency is aimed at a feeling the agent does not have. Drip pricing produces a total that contradicts what the agent found earlier, exactly the inconsistency that should prompt it to flag the purchase or look elsewhere. Pre-ticked extras either get removed or appear on the summary the person reviews, at the worst possible moment for the seller.\n\nWe do not know exactly how each agent will treat each tactic. But design that relies on people not noticing becomes a liability when a careful reader does the noticing for them. Dark patterns were already unethical. With agents in the loop, they are also likely to cost sales."
   },
   {
    "heading": "An agent-ready website checklist",
-   "text": "None of this requires waiting for certainty, and most of it helps human customers too.\n\n- Make the facts explicit: price including fees, delivery dates, stock, sizes, materials and returns as plain text on the product page.\n- Add schema.org Product and Offer markup to product pages, matching what the page says.\n- Keep policies on the page, or one clear link away, rather than buried in PDFs or images.\n- Use consistent names for products, variants and sizes from listing to confirmation.\n- Remove anything that depends on someone not noticing, such as late fees, false urgency or pre-ticked extras.\n- Test your own checkout by asking an AI agent to complete it, and note every point where it stalls, guesses or asks for help.\n- Watch your analytics for new patterns, such as unusually fast sessions that go straight to checkout, before drawing conclusions.\n\nThe behavioural principle underneath is simple. Help the agent get the facts right, and help the person feel safe saying yes."
+   "text": "None of this requires waiting for certainty, and most of it helps human customers too.\n\n- Make the facts explicit: price including fees, delivery dates, stock, sizes, materials and returns as plain text on the product page.\n- Add schema.org Product and Offer markup to product pages, matching what the page says, and keep any Merchant Center feed in step with the site.\n- Keep policies on the page, or one clear link away, rather than buried in PDFs or images.\n- Use consistent names for products, variants and sizes from listing to confirmation.\n- Remove anything that depends on someone not noticing, such as late fees, false urgency or pre-ticked extras.\n- Write the approval message you would want an agent to send, then check that every fact in it is on your page.\n- Test your own checkout by asking an AI agent to complete it, and note every point where it stalls, guesses or asks for help.\n- Watch your analytics for new patterns, such as unusually fast sessions that go straight to checkout, before drawing conclusions.\n\nThe behavioural principle underneath is simple. Help the agent get the facts right, and help the person feel safe saying yes."
   }
  ],
  "quote": "An agent reads everything and feels nothing, so the only persuasion left is being clear.",
@@ -64,15 +75,19 @@
   },
   {
    "question": "What is agentic commerce?",
-   "answer": "Agentic commerce is buying and selling where an AI agent carries out much of the shopping task for a person, from searching to checkout. The person usually stays in control of the final decision. For businesses, it means a share of visits may come from software acting for a customer, so product facts, prices and policies need to be clear to machines as well as people."
+   "answer": "Agentic commerce is buying and selling where an AI agent carries out much of the shopping task for a person, from searching to checkout. The person usually keeps the final decision. For businesses, it means some visits may come from software acting for a customer, so product facts, prices and policies need to be clear to machines as well as people."
   },
   {
    "question": "Can Meta Muse buy things for you?",
    "answer": "Yes, according to Meta. It says Muse can check out using Link, built by Stripe, which generates a one-time-use card so the person's real card details stay hidden. Meta says Muse checks with the person before making a purchase and keeps an audit trail of what it has done. Meta lists Shop Pay as a payment option coming soon."
   },
   {
+   "question": "What is the Universal Commerce Protocol?",
+   "answer": "The Universal Commerce Protocol, or UCP, is an open standard Google says it co-developed with the industry so shoppers can go from discovering a product to checkout in a few clicks. Google says UCP checkout works in the Gemini app, AI Mode and Search listings, and in December 2026 began rolling out to YouTube Ads in the US. Retailers remain the merchant of record."
+  },
+  {
    "question": "How do I make my website ready for AI agents?",
-   "answer": "Start with clarity. Put prices including fees, delivery dates, stock, sizes and return terms on the page as text. Add schema.org Product and Offer markup. Keep names consistent from listing to confirmation, make forms predictable, and remove tactics that rely on people not noticing. Then ask an AI agent to complete your own checkout and fix wherever it stalls."
+   "answer": "Start with clarity. Put prices including fees, delivery dates, stock, sizes and return terms on the page as text. Add schema.org Product and Offer markup and keep product feeds accurate. Keep names consistent from listing to confirmation, make forms predictable, and remove tactics that rely on people not noticing. Then ask an AI agent to complete your own checkout."
   },
   {
    "question": "Do dark patterns work on AI agents?",
@@ -81,12 +96,20 @@
  ],
  "refs": [
   {
-   "text": "Meta (2026). Introducing Muse: The World's First Personal AI Agent Built for Everyone. Meta Newsroom.",
+   "text": "Meta (2026). Introducing Muse: The World's First Personal AI Agent Built for Everyone. Meta Newsroom, 8 September 2026.",
    "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
   },
   {
-   "text": "Meta (2026). Meet Muse: Your Personal AI Agent, Now in the EU. Meta Newsroom.",
+   "text": "Meta (2026). Meet Muse: Your Personal AI Agent, Now in the EU. Meta Newsroom, 7 December 2026.",
    "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+  },
+  {
+   "text": "Google (2026). UCP checkout expands across Google and more platforms. The Keyword, 10 December 2026.",
+   "url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/"
+  },
+  {
+   "text": "Google (2026). What this year's Black Friday trends say about how people shop. The Keyword, 30 November 2026.",
+   "url": "https://blog.google/products-and-platforms/products/shopping/black-friday-trends-2026/"
   },
   {
    "text": "Schema.org. Product.",
@@ -105,5 +128,5 @@
    "text": "trust-signals-that-cost-nothing"
   }
  ],
- "read": 7
+ "read": 9
 }

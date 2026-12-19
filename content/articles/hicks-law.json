@@ -10,15 +10,26 @@
  "title": "Hick's law: what it says, where it applies and how it is misused",
  "seoTitle": "Hick's law: what it says and how to use it in UX",
  "lede": "Hick's law explains how fast people choose between options they already understand, not how many options you should offer.",
- "desc": "Hick's law explained: what the research measured, why decision time grows with the logarithm of options, common misuses and how to apply it in UX.",
- "keywords": "Hick's law, Hick-Hyman law, Hick's law UX, Hick's law examples, decision time",
+ "desc": "Hick's law explained: the formula, what Hick and Hyman actually measured, four checks for when it applies in UX, and the common misuses to avoid.",
+ "keywords": "Hick's law, Hick-Hyman law, Hick's law UX, Hick's law formula, Hick's law examples, decision time",
  "image": "/assets/img/ig-hick.webp",
  "imageAlt": "Diagram: a curve of decision time rising steeply at first and then flattening as the number of options doubles",
  "intro": "Hick's law says that the time it takes to choose between options rises with the number of options, but not in a straight line: it grows with the logarithm of the number of equally likely choices. Doubling the options adds roughly a fixed amount of time rather than doubling it. It is one of the most cited laws in UX design, and one of the most stretched beyond what the evidence supports.",
+ "key": [
+  {
+   "text": "Hick's law says decision time grows with the logarithm of the number of equally likely options: doubling the options adds a roughly fixed step."
+  },
+  {
+   "text": "It was measured on simple, practised choices lasting fractions of a second, so it says little about unfamiliar pages or whether people buy."
+  },
+  {
+   "text": "Our verdict: group, order and highlight the likely option rather than cutting options, then test against task completion and conversions."
+  }
+ ],
  "s": [
   {
    "heading": "What Hick's law says",
-   "text": "The law is usually written as RT = a + b log2(n + 1). RT is reaction time, n is the number of equally likely options, and a and b are constants that depend on the person and the task. The plus one is often explained as the extra option of not responding at all.\n\nThe key word is logarithm. Going from one option to three adds a certain amount of decision time. Going from three to seven adds about the same amount again, and seven to fifteen adds it once more. Each doubling costs a similar extra step, so decision time grows quickly at first and then more slowly.\n\nThe reason is that people do not compare every option one by one. If they know the options well, they can narrow them down in something like halves, discarding groups at a time. That is why the law is sometimes described in terms of information: each extra bit of uncertainty adds a fixed amount of time. It is also known as the Hick-Hyman law, after the two researchers who established it."
+   "text": "Textbooks write the law in slightly different forms. A common one is RT = a + b log2(n + 1). RT is reaction time, n is the number of equally likely options, and a and b are constants that depend on the person and the task. The plus one is often explained as the extra option of not responding at all.\n\nThe key word is logarithm. Going from one option to three adds a certain amount of decision time. Going from three to seven adds about the same amount again, and seven to fifteen adds it once more. Each doubling costs a similar extra step, so decision time grows quickly at first and then more slowly.\n\nThe usual explanation is that people do not compare every option one by one. If they know the options well, they can narrow them down in something like halves, discarding groups at a time. That is why the law is often described in terms of information: each extra bit of uncertainty adds a fixed amount of time. It is also known as the Hick-Hyman law, after the two researchers who established it.\n\n### Does Hick's law apply here? Four checks\n\nBefore citing the law in a design review, check that the situation resembles the one it was measured in:\n\n- Do people already know what every option means?\n- Are the options in an order they recognise, such as alphabetical, numeric or by frequency?\n- Is speed of choosing the thing that matters, rather than whether they choose well or at all?\n- Are the options roughly equally likely, or is one far more popular?\n\nIf the first three answers are no, Hick's law is the wrong tool, and scanning, comprehension or choice overload are better explanations for what you see."
   },
   {
    "heading": "What the research actually measured",
@@ -56,23 +67,23 @@
  "faq": [
   {
    "question": "What is Hick's law?",
-   "answer": "Hick's law states that the time it takes to make a choice increases with the logarithm of the number of equally likely options. It is often written as RT = a + b log2(n + 1). In practice, doubling the number of options adds roughly a constant amount of decision time rather than doubling it. It is also called the Hick-Hyman law."
+   "answer": "Hick's law states that the time it takes to make a choice increases with the logarithm of the number of equally likely options. In practice, doubling the number of options adds roughly a constant amount of decision time rather than doubling it. It is also called the Hick-Hyman law, after W. E. Hick and Ray Hyman, who established it in 1952 and 1953."
+  },
+  {
+   "question": "What is the formula for Hick's law?",
+   "answer": "A common form is RT = a + b log2(n + 1), where RT is reaction time, n is the number of equally likely options, and a and b are constants that depend on the person and the task. Some sources drop the plus one or the constant a. Hyman's 1953 work showed the same pattern holds when options differ in probability."
   },
   {
    "question": "What is an example of Hick's law in UX?",
-   "answer": "A navigation menu is a common example. When categories are familiar and ordered, a broad menu with fewer levels can be faster than a deep menu that requires several clicks. Landauer and Nachbar's 1985 study of ordered touch screen menus found selection time per level rose logarithmically, so broader, shallower menus were faster overall."
+   "answer": "A navigation menu is the common example. When categories are familiar and ordered, a broad menu with fewer levels can be faster than a deep menu that requires several clicks. Landauer and Nachbar's 1985 study of ordered touch screen menus found selection time per level rose logarithmically, so broader, shallower menus were faster overall."
   },
   {
    "question": "What is the difference between Hick's law and choice overload?",
    "answer": "Hick's law describes how reaction time grows with the number of options in simple, learned choices, measured in fractions of a second. Choice overload describes larger or more complex option sets leading people to delay, avoid or feel less sure of a decision. They are separate findings, and one should not be used as evidence for the other."
   },
   {
-   "question": "Does Hick's law apply to long menus and lists?",
-   "answer": "Only partly. Hick's law assumes people know the options and can narrow them down efficiently. When people scan an unfamiliar or unordered list, they tend to read item by item, so search time grows closer to linearly. Ordering, grouping and clear labels help bring longer menus nearer the faster, logarithmic pattern."
-  },
-  {
-   "question": "How do you apply Hick's law in design?",
-   "answer": "Group related options, order them in a way users understand, highlight a recommended choice where one suits most people, and use progressive disclosure to show common options first. Then test the change against outcomes such as task completion, errors and conversions, rather than assuming fewer options will automatically perform better."
+   "question": "What are the limitations of Hick's law?",
+   "answer": "Hick's law was measured on simple, practised choices, such as pressing a key when a lamp lit. It assumes people know the options and can narrow them down efficiently. When people scan an unfamiliar or unordered list, search time grows closer to linearly. The law also says nothing about whether people buy, abandon or regret a choice."
   }
  ],
  "refs": [
@@ -101,5 +112,5 @@
    "text": "five-second-rule-homepage"
   }
  ],
- "read": 6
+ "read": 7
 }

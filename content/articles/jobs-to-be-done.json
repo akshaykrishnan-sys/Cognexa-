@@ -10,31 +10,42 @@
  "title": "Jobs to be done: what the framework is and how to use it",
  "seoTitle": "Jobs to be done: framework, interviews, examples",
  "lede": "People do not buy products, they hire them to make progress, and the circumstance explains the choice better than the customer profile does.",
- "desc": "What jobs to be done means, the milkshake story, how to run a switch interview, how to write job statements, and where the JTBD framework falls short.",
+ "desc": "Jobs to be done explained: the JTBD framework, the milkshake example, how to run a switch interview, and how to write and test job statements.",
  "keywords": "jobs to be done, jobs to be done framework, JTBD, jobs to be done interview, job statement examples",
  "image": "/assets/img/ig-jtbd.webp",
  "imageAlt": "Diagram: a person in a specific situation on the left, an arrow labelled progress leading to a better situation on the right, and several different products lined up as candidates to be hired for the job",
- "intro": "Jobs to be done is a way of understanding demand that asks what progress a person is trying to make in a particular circumstance, rather than who they are or which features they want. The idea, popularised by Clayton Christensen and colleagues, is that people hire a product to get a job done and fire it when something else does the job better. It changes the question from who buys this to what were they trying to get done.",
- "s": [
+ "intro": "Jobs to be done is a way of understanding demand that asks what progress a person is trying to make in a particular circumstance, rather than who they are or which features they want. The idea, popularised by Clayton Christensen and colleagues, is that people hire a product to get a job done and fire it when something else does the job better. It changes the question from who buys this to what were they trying to get done, and when.",
+ "key": [
   {
-   "heading": "What a job is",
-   "text": "Christensen, Hall, Dillon and Duncan define a job as the progress a person is trying to make in a particular circumstance. Both halves matter. Progress means moving from a current situation to a better one. Circumstance means the when, where and with whom: the same person has different jobs at seven in the morning in a car and at eight in the evening at home.\n\nJobs have more than one dimension:\n\n- Functional: the practical task, such as getting a team's invoices paid on time.\n- Social: how the person wants to be seen, such as looking competent to a new manager.\n- Emotional: how they want to feel, such as no longer dreading month-end.\n\nThe functional part is the easiest to spot and the least likely to explain a choice on its own.\n\nA line widely attributed to Theodore Levitt makes a similar point: people do not want to buy a quarter-inch drill, they want a quarter-inch hole. Jobs thinking also asks why they want the hole, and why now."
+   "text": "Jobs to be done says people hire a product to make progress in a specific circumstance, so the circumstance explains choice better than the customer profile."
   },
   {
-   "heading": "The milkshake story, and why profiles miss the job",
-   "text": "Christensen tells the story of a fast-food chain that wanted to sell more milkshakes. The company had profiled its milkshake buyers and asked them how the product could be improved. Changes based on those answers did not lift sales.\n\nResearchers then watched who bought milkshakes and when. Many were bought early in the morning by people on their own, who bought nothing else and drove off with them. Asked what they were hiring the milkshake to do, these commuters described a long, boring drive. They wanted something filling that kept them occupied, could be managed with one hand and lasted the journey. The real competition was not other milkshakes but things like bananas, bagels and doughnuts.\n\nCustomer profiles describe correlations: who tends to buy. Feature requests describe improvements to the product people already know. Neither explains the circumstance that caused the purchase. In Competing Against Luck, Christensen and colleagues argue that innovation looks like luck partly because teams organise their data around customers and products rather than around jobs."
+   "text": "It is a useful lens with little controlled evidence behind it; the famous milkshake example is a consulting story, not a study."
+  },
+  {
+   "text": "Our view: treat every job statement as a prediction and check it against what people actually buy, cancel and return."
+  }
+ ],
+ "s": [
+  {
+   "heading": "What a job is in the jobs to be done framework",
+   "text": "In their 2016 Harvard Business Review article, Christensen, Hall, Dillon and Duncan define a job as the progress a person is trying to make in a particular circumstance. Both halves matter. Progress means moving from a current situation to a better one. Circumstance means the when, where and with whom: the same person has different jobs at seven in the morning in a car and at eight in the evening at home.\n\nJobs have three dimensions:\n\n- Functional: the practical task, such as getting a team's invoices paid on time.\n- Social: how the person wants to be seen, such as looking competent to a new manager.\n- Emotional: how they want to feel, such as no longer dreading month-end.\n\nThe functional part is the easiest to spot and the least likely to explain a choice on its own.\n\nJobs also come at different sizes. Jim Kalbach's Jobs To Be Done Playbook separates large aspirations from the smaller jobs and tasks beneath them. Picking the level is often the hardest part: too high and the job is a platitude, too low and it is just a feature request.\n\nA line widely attributed to Theodore Levitt makes a similar point: people do not want a quarter-inch drill, they want a quarter-inch hole. Jobs thinking goes on to ask why they want the hole, and why now."
+  },
+  {
+   "heading": "The milkshake example, and why profiles miss the job",
+   "text": "Christensen tells the story of a fast-food chain that wanted to sell more milkshakes. The company had profiled its milkshake buyers and asked them how the product could be improved. Changes based on those answers did not lift sales.\n\nResearchers then watched who bought milkshakes and when. Many were bought early in the morning by people on their own, who bought nothing else and drove off with them. These commuters described a long, boring drive. They wanted something filling that kept them occupied, could be managed with one hand and lasted the journey. The real competition was bananas, bagels and doughnuts, not other milkshakes.\n\nTwo lessons follow. Customer profiles describe correlations: who tends to buy. Feature requests describe improvements to the product people already know. Neither explains the circumstance that caused the purchase.\n\nThe second lesson is about evidence. The milkshake is a consulting story told to illustrate the idea, not a published study, and it is retold with varying details. It shows what the framework looks for. It does not prove that the framework works."
   },
   {
    "heading": "Where jobs show up in real decisions",
-   "text": "### Positioning and competition\n\nThe job reveals the real competition. A B2B reporting tool may compete less with other dashboards than with a trusted spreadsheet, or with doing nothing.\n\n### Product roadmaps\n\nA feature request is a customer's guess at a solution. The job behind it tells you whether a simpler change would deliver the same progress.\n\n### Messaging and landing pages\n\nCopy that names the circumstance, such as the end of a quarter or a first week in a new role, is recognisable in a way a feature list is not.\n\n### Onboarding and retention\n\nThe first session should show quick progress on the job customers hired the product for. Some churn is a sign that the product was hired for one job and then judged on another."
+   "text": "### Positioning and competition\n\nThe job reveals the real competition. A B2B reporting tool may compete less with other dashboards than with a trusted spreadsheet, or with doing nothing.\n\n### Product roadmaps\n\nA feature request is a customer's guess at a solution. The job behind it tells you whether a simpler change would deliver the same progress.\n\n### Messaging and landing pages\n\nCopy that names the circumstance, such as the end of a quarter or a first week in a new role, is recognisable in a way a feature list is not.\n\n### Onboarding and retention\n\nThe first session should show quick progress on the job customers hired the product for. Some churn means the product was hired for one job and then judged on another, which is worth checking in cancellation reasons before changing the product."
   },
   {
-   "heading": "Limits and common misuse",
-   "text": "Jobs to be done is a lens, not a measurement, and it fails in predictable ways:\n\n- Jobs that are too vague to use. Everyone wants to save time or feel in control. A useful job tells you what not to build.\n- Stories that sound right but are never checked. People tidy up their reasons after the fact. A neat story about why someone switched is a hypothesis, not a finding.\n- Confusing understanding with prediction. Knowing the job does not tell you whether people will change behaviour, pay more or stay longer. That needs behavioural data and tests.\n- Arguing about the true version. Christensen's approach centres on circumstances and causal stories. Anthony Ulwick's outcome-driven innovation turns a job into desired outcome statements that customers rate by importance and satisfaction, to find outcomes that are important but poorly served.\n\nThe fix is to pair interviews with behavioural data: what people actually bought, cancelled and returned, and how they respond when something changes."
+   "heading": "Limits, evidence and common misuse",
+   "text": "Jobs to be done is a lens, not a measurement. We have not found controlled studies showing that teams using it build more successful products than teams that do not, and most of the published support is case material from its advocates. That does not make it wrong. It means it should be judged by whether the insights it produces survive contact with behaviour.\n\nIt fails in predictable ways:\n\n- Jobs that are too vague to use. Everyone wants to save time or feel in control. A useful job tells you what not to build.\n- Stories that sound right but are never checked. People tidy up their reasons after the fact. A neat story about why someone switched is a hypothesis, not a finding.\n- Confusing understanding with prediction. Knowing the job does not tell you whether people will change behaviour, pay more or stay longer.\n- Arguing about the true version. Christensen's approach centres on circumstances and causal stories. Anthony Ulwick's outcome-driven innovation turns a job into desired outcome statements that customers rate by importance and satisfaction, to find outcomes that are important but poorly served. Ulwick says he introduced his approach to Christensen around 1999. For most teams the two are complementary.\n\nThe fix is to pair interviews with behavioural data: what people actually bought, cancelled and returned, and how they respond when something changes."
   },
   {
-   "heading": "How to run a switch interview and write a job statement",
-   "text": "The most practical way into a job is to talk to people who recently switched: they started using your product, left it, or moved to it from something else. Recent matters, because memory of the circumstances fades.\n\n### Reconstruct the timeline\n\nAsk about the moment they first felt something had to change, what they tried, what nearly stopped them and the day they decided. Ask for specifics, not opinions about features.\n\n### Map the four forces\n\nA model associated with Bob Moesta and Chris Spiek describes four forces acting on any switch:\n\n- Push of the current situation: what is frustrating or failing now.\n- Pull of the new solution: the better future the person imagines.\n- Anxiety of the new: worry about cost, effort or getting it wrong.\n- Habit of the present: the comfort of the way things are done today.\n\nA switch happens when push and pull outweigh anxiety and habit. Many teams only work on pull, when reducing anxiety or habit might matter more.\n\n### Write the job statement\n\nA good job statement names the progress and the circumstance without naming your product. Ulwick suggests structuring a job as a verb, an object and a context, for example: collect payment for freelance work without chasing clients.\n\n### Test it against behaviour\n\nIf this is the job, people in this circumstance should respond to a specific change in onboarding, messaging or pricing. Test that against outcomes that matter, such as activation, retention and refunds."
+   "heading": "How to run a jobs to be done interview and test a job statement",
+   "text": "The most practical way into a job is to talk to people who recently switched: they started using your product, left it, or moved to it from something else. Recent matters, because memory of the circumstances fades.\n\n### Reconstruct the timeline\n\nAsk for events, not opinions. Questions we would use:\n\n- When did you first think the old way was not working? What happened that day?\n- What did you try or look at before choosing?\n- What nearly stopped you?\n- Who else was involved in the decision?\n- What did you stop using once you started?\n\n### Map the four forces\n\nA model associated with Bob Moesta and Chris Spiek describes four forces acting on any switch:\n\n- Push of the current situation: what is frustrating or failing now.\n- Pull of the new solution: the better future the person imagines.\n- Anxiety of the new: worry about cost, effort or getting it wrong.\n- Habit of the present: the comfort of the way things are done today.\n\nA switch happens when push and pull outweigh anxiety and habit. Many teams only work on pull, when reducing anxiety or habit might matter more.\n\n### Write the job statement\n\nA good job statement names the progress and the circumstance without naming your product. Ulwick suggests structuring a job as a verb, an object and a context, for example: collect payment for freelance work without chasing clients.\n\n### Turn it into a prediction\n\nThis is the step most guides skip. Write down what people in that circumstance should do differently if the job is right. As an illustration: if the job is collect payment without chasing clients, then a sign-up page that leads with automatic reminders should beat one that leads with invoice templates on paid activation, not just clicks. Test it. If the prediction fails, revise the job, not the data."
   }
  ],
  "quote": "Nobody buys your product. They hire it to get out of a situation, and the situation is the brief.",
@@ -59,20 +70,20 @@
    "answer": "Jobs to be done is a framework for understanding why people buy. It treats a purchase as hiring a product to make progress in a particular circumstance. Rather than describing customers by demographics or asking which features they want, it asks what situation they were in, what they were trying to achieve, and which functional, social and emotional needs mattered."
   },
   {
-   "question": "What is the milkshake example in jobs to be done?",
-   "answer": "Clayton Christensen describes a fast-food chain whose milkshake improvements, based on customer profiles and feedback, did not lift sales. Researchers then found that many milkshakes were bought by morning commuters who wanted something filling and slow to finish during a long, dull drive. The milkshake was competing with bananas and bagels, not with other milkshakes."
+   "question": "What is an example of jobs to be done?",
+   "answer": "The best known is Clayton Christensen's milkshake story. A fast-food chain's improvements based on customer profiles did not lift sales. Researchers found many milkshakes were bought by morning commuters who wanted something filling and slow to finish on a long, dull drive. The milkshake was competing with bananas and bagels, not other milkshakes. It is an illustrative consulting story, not a study."
   },
   {
-   "question": "What is a jobs to be done interview?",
-   "answer": "It is an interview, often called a switch interview, with someone who recently started or stopped using a product. The interviewer reconstructs the timeline of the decision: what triggered it, which alternatives were considered, what nearly stopped it and what tipped the balance. The focus is on real events and circumstances, not opinions about features."
+   "question": "What are the three types of jobs to be done?",
+   "answer": "Jobs are usually described in three dimensions. Functional jobs are the practical task, such as paying invoices on time. Social jobs are about how the person wants to be seen, such as looking competent to a manager. Emotional jobs are about how they want to feel, such as no longer dreading month-end. The functional job alone rarely explains a choice."
   },
   {
-   "question": "What are some job statement examples?",
-   "answer": "Job statements describe progress in a circumstance without naming a product. Examples include: prepare a board update quickly at the end of each quarter; make sure a new hire has everything they need in their first week; make a long commute feel less wasted. Ulwick's approach structures each one as a verb, an object and a context."
+   "question": "How do you write a job statement?",
+   "answer": "A job statement describes progress in a circumstance without naming a product. Anthony Ulwick's approach uses a verb, an object and a context, for example: collect payment for freelance work without chasing clients. Good statements are specific enough to tell you what not to build, and they should lead to a prediction about behaviour that you can test."
   },
   {
    "question": "What is the difference between jobs to be done and personas?",
-   "answer": "Personas describe types of people. Jobs describe what people are trying to get done in a given situation. The same person can have very different jobs at different times, and very different people can share the same job. Many teams use both."
+   "answer": "Personas describe types of people. Jobs describe what people are trying to get done in a given situation. The same person can have very different jobs at different times, and very different people can share the same job. Jobs tend to explain why a choice happened, while personas help teams picture who they are serving. Many teams use both."
   }
  ],
  "refs": [
@@ -87,6 +98,10 @@
   {
    "text": "Ulwick, A. W. (2016). Jobs to be Done: Theory to Practice. Idea Bite Press.",
    "url": ""
+  },
+  {
+   "text": "Kalbach, J. (2020). The Jobs To Be Done Playbook: Align Your Markets, Organization, and Strategy Around Customer Needs. Two Waves Books.",
+   "url": ""
   }
  ],
  "rel": [
@@ -97,5 +112,5 @@
    "text": "consumer-insights-vs-market-research"
   }
  ],
- "read": 6
+ "read": 8
 }

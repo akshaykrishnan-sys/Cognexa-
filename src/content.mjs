@@ -29,7 +29,7 @@ export const TUPLES = {
 export const STRINGS = {
   industry: ['hero.tags'],
   service: ['hero.tags', 'hero.path', 'steps', 'views', 'deliv'],
-  article: ['call', 'rel'],
+  article: ['call', 'rel', 'key'],
 };
 
 const get = (o, p) => p.split('.').reduce((x, k) => (x == null ? x : x[k]), o);

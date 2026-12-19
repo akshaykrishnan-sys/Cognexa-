@@ -16,6 +16,13 @@ export function relatedCards(slugs) {
 
 /* section text: blank lines split blocks; "### " starts a subheading; a block of "- " lines is a list;
    "::video src | poster | WxH | caption" and "::image src | alt | WxH | caption" place media (video loads only when played) */
+/* "::youtube ID | title | YYYY-MM-DD | caption": official video, click-to-load from youtube-nocookie, local thumbnail */
+const ytParse = x => { const [id, title, date, cap] = x.slice(10).split('|').map(s => s.trim()); return { id, title, date, cap }; };
+function youtube(x) {
+  const { id, title, cap } = ytParse(x);
+  return `<figure class="afig ayt rv"><button type="button" class="ytb" data-yt="${esc(id)}" aria-label="Play video: ${esc(title)}"><img src="/assets/img/yt-${esc(id)}.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="ytp" aria-hidden="true"></span></button>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
+}
+const YT_JS = `<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ytb');if(!b)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label').replace('Play video: ','');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.width=1280;f.height=720;b.replaceWith(f)})</script>`;
 function media(x) {
   const [kind, rest] = [x.slice(2, x.indexOf(' ')), x.slice(x.indexOf(' ') + 1)];
   const [src, b, wh, cap] = rest.split('|').map(s => s.trim()); const [w, h] = (wh || '16x9').split('x');
@@ -27,6 +34,7 @@ function media(x) {
 function blocks(text) {
   return String(text).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => {
     if (/^::(video|image) /.test(x)) return media(x);
+    if (x.startsWith('::youtube ')) return youtube(x);
     if (x.startsWith('### ')) return `<h3 class="rv">${esc(x.slice(4))}</h3>`;
     const lines = x.split('\n');
     if (lines.every(l => /^- /.test(l))) return `<ul class="plist rv">${lines.map(l => `<li>${esc(l.slice(2))}</li>`).join('')}</ul>`;
@@ -140,6 +148,7 @@ export function articlePage(a) {
 <div class="bg-paper" style="padding:0 0 96px"><div class="wrap abody">
   <nav class="toc" aria-label="In this article"><p class="mono-s" style="color:#595957">In this article</p>${a.s.map(([h], i) => `<a href="#${ids[i]}"${i ? '' : ' class="on"'}>${esc(h)}</a>`).join('')}${faq.length ? `<a href="#faq">${String(a.s.length + 1).padStart(2, '0')}&nbsp;&nbsp; Questions</a>` : ''}</nav>
   <div class="prose">
+    ${a.key?.length ? `<div class="akey rv"><p class="mono-s" style="color:#595957">Key points</p><ul>${a.key.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>` : ''}
     <p class="rv">${esc(a.intro)}</p>
     ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="bl-ph rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}`).join('\n    ')}
     ${faq.length ? `<h2 id="faq" class="bl-ph rv">Questions people ask</h2><div class="faq">${faq.map(([q, x], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(x)}</p></div></details>`).join('')}</div>` : ''}
@@ -157,7 +166,9 @@ ${relatedCards(a.rel)}
     datePublished: a.date, dateModified: a.updated || a.date, publishingPrinciples: SITE.url + '/editorial-standards/', image: imgAbs, mainEntityOfPage: url, articleSection: a.topic,
     ...(a.keywords ? { keywords: a.keywords } : {}), wordCount: words,
     ...(refs.length ? { citation: refs.map(([t, u]) => u ? { '@type': 'CreativeWork', name: t, url: u } : t) } : {}) }];
+  const vids = a.s.flatMap(([, p]) => String(p).split(/\n\s*\n/).map(x => x.trim()).filter(x => x.startsWith('::youtube ')).map(ytParse));
+  for (const v of vids) schema.push({ '@type': 'VideoObject', '@id': url + '#video-' + v.id, name: v.title, description: v.cap || v.title, thumbnailUrl: SITE.url + '/assets/img/yt-' + v.id + '.webp', uploadDate: v.date, embedUrl: 'https://www.youtube.com/embed/' + v.id, url: 'https://www.youtube.com/watch?v=' + v.id });
   if (faq.length) schema.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) });
-  return page({ title: a.seoTitle || a.title, desc: a.desc || a.lede, path: artHref(a.slug), active: 'thinking', body, crumbs: [['Thinking', '/thinking/'], [a.title, artHref(a.slug)]],
+  return page({ title: a.seoTitle || a.title, desc: a.desc || a.lede, path: artHref(a.slug), active: 'thinking', body: body + (vids.length ? YT_JS : ''), crumbs: [['Thinking', '/thinking/'], [a.title, artHref(a.slug)]],
     ogType: 'article', ogImage: a.image, published: a.date, modified: a.updated || a.date, schema });
 }

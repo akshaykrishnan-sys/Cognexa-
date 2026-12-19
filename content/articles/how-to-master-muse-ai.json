@@ -7,21 +7,32 @@
  "sample": false,
  "slug": "how-to-master-muse-ai",
  "topic": "AI and Behaviour",
- "title": "How to master Muse AI today: a behavioural guide",
- "seoTitle": "Meta Muse AI: a behavioural guide to using it well",
+ "title": "How to use Muse AI, Meta's personal agent: a behavioural guide",
+ "seoTitle": "How to use Meta Muse AI: a behavioural guide",
  "lede": "Getting value from Muse AI is a delegation problem, not a prompting problem.",
- "desc": "How to use Muse AI, Meta's personal AI agent, well: what it does, plus behavioural rules for trust, goals, approvals, access and memory.",
+ "desc": "How to use Muse AI, Meta's personal AI agent: what it does, where it is available, and five behavioural rules for trust, goals, approvals and access.",
  "keywords": "Muse AI, Meta Muse, how to use Muse AI, Muse AI agent, Muse Spark, personal AI agent",
  "image": "/assets/img/muse-cover.webp",
  "imageAlt": "Meta's launch image for Muse, its personal AI agent",
- "intro": "Muse AI is Meta's personal AI agent: you tell it what needs doing in a chat, and it plans the work and takes actions such as sending emails, filling out forms and shopping, asking for your approval before sensitive steps. It is now available in the US, the UK and the EU. The people who get the most from it will not be the best prompt writers but the best delegators.",
- "s": [
+ "intro": "Muse AI is Meta's personal AI agent: you tell it what needs doing in a chat, and it plans the work and takes actions such as sending emails, filling out forms and shopping, asking for your approval before sensitive steps. As of December 2026 it is available in the US, the UK and the EU. To use it well, think less about clever prompts and more about delegation: which tasks to hand over, on what conditions, and how closely to check the results.",
+ "key": [
   {
-   "heading": "What Muse AI is and what it does",
-   "text": "Muse is Meta's personal AI agent. Meta announced it in the US on 8 September 2026, brought it to the UK in November and launched it in the EU on 7 December. You talk to it like you would message a person, in the Muse app, on muse.ai or inside WhatsApp, and it runs on Muse Spark, a model Meta describes as built for real-world agentic work.\n\n::video /assets/video/muse-sizzle.mp4 | /assets/img/muse-sizzle-poster.webp | 1280x720 | Meta's launch film for Muse. Video: Meta.\n\nThe difference from a chatbot is that Muse acts. Meta says it can send an email, book travel, open a browser, fill out forms and negotiate on a person's behalf. Give it a bigger goal and it drafts a personalised plan, then keeps working after you close the app, coming back when something changes or when it needs your approval.\n\nMeta has put a set of controls around this:\n\n- Each Muse runs on its own virtual computer in the cloud, which Meta calls Muse Secure VM.\n- A separate Sentinel agent on that machine must approve anything Muse sends to the internet.\n- Muse asks before sensitive actions such as sending an email or making a purchase.\n- You choose which apps it connects to and how much access each one gets.\n- It keeps an audit trail of what it has done and plans to do.\n- You can tell it to forget things, and choose whether your interactions help train Meta's AI.\n\nMeta says Muse is free for most of what people need, with subscription plans. It is also a new product, and reviewers have already raised questions about how far it can be trusted and how reliably it completes tasks. That is exactly why the way you use it matters. Getting value from an agent is a delegation problem, not a prompting problem, and delegation is a behaviour."
+   "text": "Muse is Meta's personal AI agent. In the Muse app, on muse.ai or in WhatsApp, it sends emails, fills forms, books and shops, asking approval before sensitive steps."
   },
   {
-   "heading": "Start with small, reversible tasks",
+   "text": "The skill that matters is delegation: start with small, reversible tasks, write goals as if-then conditions, and treat every approval as a real decision."
+  },
+  {
+   "text": "Keep access narrow, read the audit trail weekly and set memory and training choices on purpose. Meta says Muse is free for most uses, with paid plans."
+  }
+ ],
+ "s": [
+  {
+   "heading": "What Muse AI is, what it does and where it is available",
+   "text": "Muse is Meta's personal AI agent. Meta announced it in the US on 8 September 2026, brought it to the UK in November and launched it in the EU on 7 December. You talk to it as you would message a person, in the Muse app, on muse.ai or inside WhatsApp, and it runs on Muse Spark, which Meta describes as the first model from Meta Superintelligence Labs, built for real-world agentic work.\n\nThe name causes confusion. Meta also uses Muse for Muse Image, an image generation model it announced in July 2026, and Muse Spark is the model, not the app. This guide is about Muse the agent.\n\n::video /assets/video/muse-sizzle.mp4 | /assets/img/muse-sizzle-poster.webp | 1280x720 | Meta's launch film for Muse. Video: Meta.\n\nThe difference from a chatbot is that Muse acts. Meta says it can send an email, book travel, open a browser, fill out forms and negotiate on a person's behalf. Give it a bigger goal and it drafts a personalised plan, then keeps working after you close the app, coming back when something changes or when it needs your approval.\n\nMeta has put a set of controls around this:\n\n- Each Muse runs on its own virtual computer in the cloud, which Meta calls Muse Secure VM.\n- A separate Sentinel agent on that machine must approve anything Muse sends to the internet.\n- Muse asks before sensitive actions such as sending an email or making a purchase.\n- You choose which apps it connects to and how much access each one gets.\n- It keeps an audit trail of what it has done and plans to do.\n- You can tell it to forget things, and choose whether your interactions help train Meta's AI.\n\nMeta says Muse is free for most of what people need, with subscription plans. It is also a new product. Handing an agent your accounts is a big step, and that is exactly why the way you use it matters. Getting value from an agent is a delegation problem, not a prompting problem, and delegation is a behaviour."
+  },
+  {
+   "heading": "How to use Muse AI: start with small, reversible tasks",
    "text": "The research on trust in automation gives a clear first rule. Lee and See (2004) argued that the goal is not more trust or less trust, but calibrated trust: reliance that matches what the system can actually do. Trust that runs ahead of capability leads to misuse, where people hand over tasks the system cannot handle. Trust that lags behind leads to disuse, where a useful tool sits idle.\n\nCalibration needs evidence, and evidence comes from watching the agent work on things where a mistake is cheap. In practice that means a ladder:\n\n- First, tasks that only read and report back: summarise what is in my inbox from this week, list the bills due this month.\n- Next, tasks that produce a draft you check: draft a reply, build a packing list, plan a menu.\n- Then, tasks that act but can be undone: add events to a calendar, put items in a basket.\n- Last, tasks that are hard to reverse: sending, paying, cancelling, negotiating.\n\nMove up a rung only when the agent has handled the rung below without surprises. If it errs, step back down for that type of task rather than abandoning it altogether. The point is to let trust follow performance, task by task."
   },
   {
@@ -63,12 +74,16 @@
    "answer": "Muse AI is a personal AI agent from Meta. You message it in the Muse app, on muse.ai or in WhatsApp, and it plans and carries out tasks such as sending emails, booking travel and shopping online. It runs on Meta's Muse Spark model and asks for your approval before sensitive actions like purchases."
   },
   {
-   "question": "Where is Meta Muse available?",
-   "answer": "Meta announced Muse in the US on 8 September 2026, introduced it in the UK in November 2026 and launched it in the EU on 7 December 2026, where it is open to people aged 18 and over. Meta has also announced it for Australia. It runs on iOS, Android and muse.ai."
+   "question": "Is Muse AI available in the UK and the EU?",
+   "answer": "Yes. Meta announced Muse in the US on 8 September 2026, introduced it in the UK in November 2026 and launched it in the EU on 7 December 2026, where it is open to people aged 18 and over. Meta has also announced it for Australia. It runs on iOS, Android and muse.ai."
   },
   {
-   "question": "How do I use Muse AI well?",
-   "answer": "Treat it as delegation. Start with small, reversible tasks and widen its role as it proves reliable. Write goals as if-then conditions, such as tell me before booking if the price drops below a set amount. Read each approval properly, keep access narrow and check the audit trail every week."
+   "question": "How do I use Muse AI?",
+   "answer": "Sign in to the Muse app, muse.ai or Muse in WhatsApp, connect only the apps a task needs, and tell it the goal in plain words. To use it well, start with small, reversible tasks, write goals as if-then conditions such as tell me before booking if the price drops below a set amount, read each approval properly and check the audit trail weekly."
+  },
+  {
+   "question": "Is Muse AI free?",
+   "answer": "Meta says Muse is free for most of what people need, with subscription plans for people who want to do more. Meta's launch posts do not list plan prices, so check the app for current pricing in your country. Paying via Muse uses Link, built by Stripe, which Meta says generates a one-time-use card so your real card details stay hidden."
   },
   {
    "question": "Is Muse AI safe to use?",
@@ -91,6 +106,10 @@
   {
    "text": "Meta (2026). Meet Muse: Your Personal AI Agent, Now in the EU. Meta Newsroom, 7 December 2026.",
    "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+  },
+  {
+   "text": "Meta (2026). Introducing Muse Image: Image Generation Built for Your World. Meta Newsroom, July 2026.",
+   "url": "https://about.fb.com/news/2026/07/introducing-muse-image/"
   },
   {
    "text": "Lee, J. D. and See, K. A. (2004). Trust in automation: Designing for appropriate reliance. Human Factors, 46(1), 50 to 80.",
@@ -121,5 +140,5 @@
    "text": "adoption-is-a-behaviour-problem"
   }
  ],
- "read": 9
+ "read": 10
 }

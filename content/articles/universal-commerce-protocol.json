@@ -10,11 +10,22 @@
  "title": "Universal Commerce Protocol: what Google's UCP checkout means for buyers",
  "seoTitle": "Universal Commerce Protocol: UCP checkout guide",
  "lede": "Removing friction from checkout is only progress if the friction was not doing a job.",
- "desc": "The Universal Commerce Protocol now powers checkout in YouTube Ads in the US. What changed, and what one-step buying means for impulse, returns and brand.",
+ "desc": "The Universal Commerce Protocol (UCP) now powers checkout in US YouTube Ads. What it is, who can use it, and what one-step buying means for returns.",
  "keywords": "Universal Commerce Protocol, UCP checkout, YouTube Ads checkout, agentic checkout Google, Google UCP",
  "image": "/assets/img/ig-ucp.webp",
  "imageAlt": "A diagram comparing a long path from video to product page to basket to payment with a short path from video straight to a Google Pay button, with a returns arrow looping back from the short path.",
  "intro": "The Universal Commerce Protocol (UCP) is an open standard, co-developed by Google with the industry, that lets shoppers buy a product in a few clicks wherever they find it, without going to the retailer's website. On 10 December 2026 Google announced that UCP-powered checkout is rolling out in YouTube Ads across the US, on phones and TVs, with Google Pay. For retailers, the change is behavioural as much as technical: the moment of wanting and the moment of paying are now almost the same moment.",
+ "key": [
+  {
+   "text": "The Universal Commerce Protocol is an open standard, co-developed by Google, that lets shoppers buy where they find a product while the retailer stays merchant of record."
+  },
+  {
+   "text": "Google announced on 10 December 2026 that UCP checkout is rolling out in YouTube Ads across the US, on phones and TVs, paid with Google Pay."
+  },
+  {
+   "text": "Our view: start with low-price, impulse-friendly products, and judge UCP checkout on returns and repeat purchase, not on orders alone."
+  }
+ ],
  "s": [
   {
    "heading": "What the Universal Commerce Protocol is and what changed",
@@ -22,11 +33,11 @@
   },
   {
    "heading": "Impulse and considered purchases need different checkouts",
-   "text": "Not every purchase is the same decision. A phone case seen in a creator's video is close to an impulse buy: low price, low risk, high emotion in the moment. A sofa, a laptop or a pram is a considered purchase, where people compare, read reviews and wait.\n\nInterest fades quickly after a cue, so for impulse purchases each extra step is a chance for the urge to pass. Collapsing video to payment into a few clicks catches people while the want is strong. That is the clear case for UCP checkout in YouTube Ads.\n\nGoogle's own Black Friday post, published on 30 November 2026, describes the other kind of shopper. Google reports that Gemini prompts asking is this a good deal? rose 190% year over year, prompts asking whether something was worth it rose 165%, and prompts with explicit price caps nearly doubled. Google concluded that, instead of impulse buying, shoppers used AI to compare options and weigh trade-offs. For that shopper, a faster checkout helps only after the comparing is done. It does not replace it."
+   "text": "Not every purchase is the same decision. A phone case seen in a creator's video is close to an impulse buy: low price, low risk, high emotion in the moment. A sofa, a laptop or a pram is a considered purchase, where people compare, read reviews and wait.\n\nInterest fades quickly after a cue, so for impulse purchases each extra step is a chance for the urge to pass. Collapsing video to payment into a few clicks catches people while the want is strong. That is the clear case for UCP checkout in YouTube Ads.\n\nGoogle's own Black Friday post, published on 30 November 2026, describes the other kind of shopper. Google reports that Gemini prompts asking is this a good deal? rose 190% year over year, prompts asking whether something was worth it rose 165%, and prompts with explicit price caps nearly doubled. Google concluded that, instead of impulse buying, shoppers used AI to compare options and weigh trade-offs. For that shopper, a faster checkout helps only after the comparing is done.\n\n### A rule of thumb for which products to enrol first\n\n- Good fit: low price, easy to judge from a video, cheap to be wrong about.\n- Test carefully: products that need sizing, fit or compatibility checks.\n- Poor fit, at least at first: high price, heavy comparison, costly or awkward to return."
   },
   {
    "heading": "Friction as a feature: returns, regret and the pause",
-   "text": "Most checkout advice treats friction as waste. Some friction is useful. A few seconds of entering details, checking a total or seeing a delivery date gives a person a chance to ask whether they really want the thing. Behavioural economists call the discomfort of handing over money the pain of paying, and saved cards and one-tap wallets are designed to soften it.\n\nWhen that pause disappears, some purchases that would have been abandoned go through. Some of those become regret, and regret becomes returns, complaints or a customer who trusts the brand less. Google's Black Friday post suggests shoppers already think about this: it reports that searches for return policy for online orders rose more than 5,000% year over year to an all-time high.\n\nThe practical response is not to add friction back at random, but to put reassurance where the pause used to be: a clear return policy, an honest delivery date and an accurate description shown before the person pays."
+   "text": "Most checkout advice treats friction as waste. Some friction is useful. A few seconds of entering details, checking a total or seeing a delivery date gives a person a chance to ask whether they really want the thing. Behavioural economists call the discomfort of handing over money the pain of paying, and saved cards and one-tap wallets are designed to soften it.\n\nWhen that pause disappears, some purchases that would have been abandoned go through. Some of those become regret, and regret becomes returns, complaints or a customer who trusts the brand less. Google's Black Friday post suggests shoppers already think about this: it reports that searches for return policy for online orders rose more than 5,000% year over year to an all-time high.\n\nAdding friction back at random is the wrong fix. Put reassurance where the pause used to be: a clear return policy, an honest delivery date and an accurate description, shown before the person pays."
   },
   {
    "heading": "Your product page and brand when checkout happens elsewhere",
@@ -34,11 +45,11 @@
   },
   {
    "heading": "Agentic checkout on Google and who is acting",
-   "text": "Google describes UCP as working alongside agents that browse the web on a shopper's behalf, and names Tasks in Gemini as a future direction. When an agent buys, the decision is split: the person sets the goal and limits, and software picks the product and pays.\n\nThat raises the same questions of trust calibration that apply to any delegated task. People may approve suggestions they have not checked, especially when the process feels effortless. For retailers, accurate structured data is what an agent reads, and honest terms are what keep a delegated purchase from turning into a dispute."
+   "text": "Google describes UCP as complementing agents that browse the web on a shopper's behalf, and names Tasks in Gemini as a future direction. When an agent buys, the decision is split: the person sets the goal and limits, and software picks the product and pays.\n\nThat raises the same questions of trust calibration that apply to any delegated task. People may approve suggestions they have not checked, especially when the process feels effortless. For retailers, accurate structured data is what an agent reads, and honest terms are what keep a delegated purchase from turning into a dispute."
   },
   {
    "heading": "What to test before and after you enrol",
-   "text": "Treat UCP checkout as a hypothesis, not a default. Useful tests include:\n\n- Category fit: compare conversion and return rates for lower-priced, impulse-friendly products with considered ones.\n- Return and regret signals: track returns, cancellations and complaints for UCP orders against orders from your own site, over weeks, not days.\n- Feed quality: check whether clearer titles, images and policy details shown before payment change return rates.\n- Repeat purchase: see whether customers who first bought through a YouTube ad come back to your own channels.\n\nWatch for the trap of counting only the sale. A checkout that lifts orders but also lifts returns may not have helped at all."
+   "text": "Treat UCP checkout as a hypothesis to test, with a control. Useful tests include:\n\n- Category fit: compare conversion and return rates for lower-priced, impulse-friendly products with considered ones.\n- Return and regret signals: track returns, cancellations and complaints for UCP orders against orders from your own site, over weeks, not days.\n- Feed quality: check whether clearer titles, images and policy details shown before payment change return rates.\n- Repeat purchase: see whether customers who first bought through a YouTube ad come back to your own channels.\n\nWatch for the trap of counting only the sale. A checkout that lifts orders but also lifts returns may not have helped at all."
   }
  ],
  "quote": "Make wanting easy to act on, but give regret somewhere to go before it becomes a return.",
@@ -60,11 +71,11 @@
  "faq": [
   {
    "question": "What is the Universal Commerce Protocol?",
-   "answer": "The Universal Commerce Protocol (UCP) is an open standard that Google says it co-developed with the industry. It lets shoppers buy a product in a few clicks where they discover it, such as the Gemini app, AI Mode, Search product listings and now YouTube Ads, while the retailer stays merchant of record."
+   "answer": "The Universal Commerce Protocol (UCP) is an open standard that Google says it co-developed with the industry. It lets shoppers buy a product in a few clicks where they discover it, such as the Gemini app, AI Mode, Search product listings and now YouTube Ads, while the retailer stays merchant of record and keeps the customer relationship."
   },
   {
    "question": "How does UCP checkout work on YouTube Ads?",
-   "answer": "When a shopper sees a product in an eligible YouTube ad on mobile or TV in the US, they can buy it with Google Pay without opening a new tab or entering payment details again. It runs in Demand Gen and Performance Max campaigns, with products drawn from the merchant's Google Merchant Center feed."
+   "answer": "When a shopper sees a product in an eligible YouTube ad on mobile or TV in the US, they can buy it with Google Pay without opening a new tab or entering payment details again. It runs in Demand Gen and Performance Max campaigns, through Google Ads and Display & Video 360, with products drawn from the merchant's Google Merchant Center feed."
   },
   {
    "question": "Is UCP checkout available in the UK or India?",

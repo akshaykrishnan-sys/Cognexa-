@@ -5,37 +5,48 @@
  "draft": false,
  "sample": false,
  "topic": "Buying biases",
- "read": 6,
+ "read": 8,
  "order": 25,
  "slug": "mere-exposure-effect",
  "title": "The mere exposure effect: why familiar brands feel better",
- "seoTitle": "Mere exposure effect: why familiarity sells",
+ "seoTitle": "Mere exposure effect: evidence and ad frequency",
  "lede": "People tend to like what they have seen before, even when they cannot remember seeing it.",
- "desc": "The mere exposure effect explained: the research, why familiarity breeds liking, where it shapes branding and ad frequency, and where it stops working.",
- "keywords": "mere exposure effect, familiarity principle, mere exposure effect marketing, repetition in advertising, brand familiarity",
+ "desc": "The mere exposure effect explained: what the research shows, why liking rises then falls with repetition, and how to test ad frequency and brand consistency.",
+ "keywords": "mere exposure effect, familiarity principle, mere exposure effect marketing, repetition in advertising, ad frequency, brand familiarity",
  "image": "/assets/img/ig-exposure.webp",
  "imageAlt": "Diagram: a logo is shown several times along a timeline, and a liking curve rises steeply at first and then levels off",
- "intro": "The mere exposure effect is the tendency to like something more simply because we have encountered it before, even when we do not remember the encounter. It is sometimes called the familiarity principle. It explains part of why consistent brands feel trustworthy, why redesigns often meet resistance and why repetition in advertising works up to a point. That last phrase matters, because the research is clear that familiarity has limits.",
+ "intro": "The mere exposure effect is the tendency to like something more simply because we have encountered it before, even when we do not remember the encounter. It is also called the familiarity principle. It explains part of why consistent brands feel trustworthy, why redesigns meet resistance and why repetition in advertising works up to a point. That last phrase matters most, because the research shows that familiarity has a ceiling.",
+ "key": [
+  {
+   "text": "The mere exposure effect is the tendency to like something more simply because we have seen it before, even without remembering seeing it."
+  },
+  {
+   "text": "It is one of psychology's better-replicated findings, but modest in size, and a 2017 meta-analysis found liking rises and then falls as exposures pile up."
+  },
+  {
+   "text": "Our view: use it to justify consistency, not saturation, and find your own frequency ceiling by testing exposure levels against sales and complaints."
+  }
+ ],
  "s": [
   {
    "heading": "What the mere exposure effect is",
-   "text": "Repeated exposure to a neutral stimulus, a word, a shape, a logo, tends to make people feel more positive about it. Nothing about the thing changes. No argument is made and no reward is offered. People have simply seen it before.\n\nThe most widely used explanation is processing fluency. Something we have seen before is easier for the brain to recognise and process, and that ease feels pleasant. Because we rarely notice where the feeling comes from, we tend to credit it to the thing itself: it seems likeable, familiar, safe. The same sense of ease is often thought to make repeated statements feel more believable, which is one reason familiarity carries weight in buying decisions where quality is hard to judge.\n\nThis is a quiet effect. It does not persuade anyone of anything. It tilts a mild preference towards the option that feels known."
+   "text": "Repeated exposure to a neutral thing, a word, a shape, a logo, tends to make people feel more positive about it. Nothing about the thing changes. No argument is made and no reward is offered. People have simply seen it before.\n\nThe most widely used explanation is processing fluency. Something we have seen before is easier to recognise and process, and that ease feels pleasant. Because we rarely notice where the feeling comes from, we credit it to the thing itself: it seems likeable, familiar, safe.\n\nA close cousin is the illusory truth effect. Hasher, Goldstein and Toppino (1977) found that people rated statements as more likely to be true when they had seen them before. Familiarity does not only make things feel nicer; it can make claims feel more believable. That is one reason it carries weight in categories where quality is hard to judge, such as software, insurance and financial products."
   },
   {
-   "heading": "What the research actually shows",
-   "text": "Robert Zajonc published the founding study in 1968. He showed people nonsense words and Chinese-like characters, some many times and some only a few times. Afterwards, people rated the ones they had seen more often as having more positive meanings, although the stimuli meant nothing at all.\n\nIn 1989 Robert Bornstein reviewed more than 200 experiments run in the two decades since. His meta-analysis found the effect was reliable, and it added three details that matter for marketing:\n\n- The effect was strongest for brief exposures.\n- It was stronger when people did not consciously recognise the stimulus, so awareness was not needed and may even weaken it.\n- Liking tended to level off after a limited number of exposures, with very many exposures adding little.\n\nChris Janiszewski brought the effect into consumer research in 1993. He placed brand names and logos in parts of an advert that people were not paying attention to. Later, those brand names and logos were liked more, even though people had not been attending to them. For anyone who buys media, that is the important finding: exposure can do some work even when it is not noticed."
+   "heading": "What the research shows, and how strong it is",
+   "text": "### The founding studies\n\nRobert Zajonc published the founding study in 1968. He showed people nonsense words and Chinese-like characters, some many times and some only a few. Afterwards, people rated the ones they had seen more often as having more positive meanings, although the stimuli meant nothing at all.\n\nKunst-Wilson and Zajonc (1980) went further. People were shown irregular shapes too briefly to recognise them later; when tested, they could not reliably tell old shapes from new ones. Yet they still preferred the shapes they had seen.\n\n### The meta-analyses\n\nIn 1989 Robert Bornstein reviewed more than 200 experiments. The effect was reliable, with an overall correlation of about 0.26: real, but modest. It was strongest for brief exposures and when people did not consciously recognise the stimulus, and liking tended to level off after a limited number of exposures.\n\nMontoya and colleagues (2017) pooled 268 curve estimates from 81 articles. They found the relationship between exposures and liking follows an inverted U: liking rises with the first exposures, then turns down. The authors concluded that existing theories do not fully explain the pattern.\n\n### In advertising\n\nChris Janiszewski (1993) placed brand names and logos in parts of an advert people were not attending to. Those names and logos were later liked more. For anyone who buys media, exposure can do some work even when it is not noticed.\n\n### How much weight to put on it\n\n- Strong: familiarity increases liking for neutral stimuli in controlled studies, across decades of work.\n- Contested: how far it works without awareness. Later studies have questioned that part, so do not build a strategy on subliminal exposure.\n- Uncertain: the size in a real market, where brands compete with everything else for attention, and where your ceiling sits."
   },
   {
    "heading": "Where familiarity shapes buying and brand decisions",
-   "text": "### Brand consistency and distinctive assets\n\nA logo, colour, typeface or sound that stays the same builds familiarity with every exposure. Change them often and each version starts from zero. Keeping a small set of distinctive assets stable across channels lets every impression count towards the same memory.\n\n### Advertising and retargeting frequency\n\nThe research supports some repetition and warns against a lot. Because liking levels off after a limited number of exposures, extra impressions have diminishing returns, and past a point they mostly add cost and irritation. Frequency caps on retargeting are a practical way of respecting that curve.\n\n### Redesigns and the backlash that follows\n\nWhen a product or website is redesigned, regular users lose the ease that familiarity gave them. Part of the complaint that follows may be a reaction to lost fluency rather than to a worse design. That does not mean every complaint is wrong, but it suggests judging a redesign on behaviour over several weeks, not on the first wave of feedback.\n\n### Category conventions\n\nPricing pages, checkout steps and navigation patterns that look like others in the category are easier to process. Departing from convention can make a brand memorable, but it costs buyers some ease at the moment they are trying to decide."
+   "text": "### Brand consistency and distinctive assets\n\nA logo, colour, typeface or sound that stays the same builds familiarity with every exposure. Change them often and each version starts again. Keeping a small set of distinctive assets stable across channels lets every impression count towards the same memory.\n\n### Advertising and retargeting frequency\n\nThe inverted U is the practical finding here. The first exposures help, later ones add less, and past a point extra exposures can lower liking while still adding cost. Frequency caps on retargeting are a way of respecting that curve, but only if the cap is set from evidence rather than a platform default.\n\n### Redesigns and the backlash that follows\n\nWhen a product or website is redesigned, regular users lose the ease familiarity gave them. Part of the complaint that follows may be a reaction to lost fluency rather than to a worse design. Not every complaint is wrong, but it suggests judging a redesign on behaviour over several weeks, not on the first wave of feedback.\n\n### Category conventions\n\nPricing pages, checkout steps and navigation patterns that look like others in the category are easier to process. Departing from convention can make a brand memorable, but it costs buyers some ease at the moment they are trying to decide. Our view: be distinctive in the assets people remember you by, and conventional in the steps they use to buy."
   },
   {
    "heading": "Limits: what familiarity cannot do",
-   "text": "The effect is real, but it is often stretched further than the evidence allows.\n\n- It wears out. Bornstein found liking levels off after a limited number of exposures. More is not better indefinitely, and heavy repetition can annoy people.\n- It works best with neutral or mildly positive things. The classic studies used stimuli people had no feelings about. Repetition does not reliably turn a disliked brand into a liked one, and it can make a bad impression more memorable.\n- It nudges, it does not decide. A small preference for the familiar option matters most when options are similar and the buyer has little else to go on. A clear difference in price, quality or fit will usually outweigh it.\n- Lab effects are not campaign effects. Most studies used simple stimuli in controlled settings. Real brands compete for attention with everything else, so the size of the effect in the market is hard to predict from the lab.\n\nThere is also an ethical line. Familiarity is a reason to be consistent, not a reason to saturate people with ads they have not chosen to see."
+   "text": "The effect is real, but it is often stretched further than the evidence allows.\n\n- It has a ceiling. Both Bornstein and Montoya and colleagues found that more is not better indefinitely, and heavy repetition can turn liking down.\n- It works best with neutral or mildly positive things. The classic studies used stimuli people had no feelings about. Repetition does not reliably turn a disliked brand into a liked one, and it can make a bad impression more memorable.\n- It nudges, it does not decide. A small preference for the familiar option matters most when options are similar and the buyer has little else to go on. A clear difference in price, quality or fit will usually outweigh it.\n- Familiar is not the same as true. The illusory truth effect means repeated claims feel more believable, which is a reason to repeat only claims you can stand behind.\n\nThere is also an ethical line. Familiarity is a reason to be consistent, not a reason to saturate people with ads they have not chosen to see."
   },
   {
-   "heading": "How to apply and test it",
-   "text": "Start with what people actually encounter. List the assets that appear most often across your site, product, emails and ads, and check whether they are consistent. Inconsistency is the most common way brands waste the familiarity they have already paid for.\n\nThen treat frequency as a question to test, not a setting to maximise. Split audiences by exposure level and compare outcomes that matter, such as branded search, return visits, conversion and unsubscribes, rather than clicks alone. Look for the point where extra exposures stop adding value and start adding complaints.\n\nWhen a redesign is planned, decide in advance which behaviour will show whether it worked, and allow time for the loss of familiarity to fade before you judge it. The hypothesis is simple: familiar things are easier to choose. The test is whether your customers behave that way."
+   "heading": "How to find your frequency ceiling",
+   "text": "Start with what people actually encounter. List the assets that appear most often across your site, product, emails and ads, and check that they are consistent. Inconsistency is the most common way brands waste familiarity they have already paid for.\n\nThen treat frequency as a question to test, not a setting to maximise. A simple design:\n\n- Split a comparable audience into groups with different frequency caps, plus a holdout that sees none.\n- Run long enough for buying cycles to complete, not just for clicks to arrive.\n- Measure outcomes that matter: branded search, return visits, conversion, and signs of irritation such as unsubscribes, ad hides and complaints.\n- Plot results by exposure level and look for the turn: the point where extra exposures stop adding sales and start adding irritation.\n\nIllustrative example, not a client case: a subscription brand finds conversion climbs from no exposure to a low cap, barely moves at a medium cap and slips at a high one while unsubscribes rise. The medium cap is wasted spend, and the high cap is paying to annoy people. That shape is what the Montoya meta-analysis would lead you to expect; the exact numbers are yours to find.\n\nWhen a redesign is planned, decide in advance which behaviour will show whether it worked, and allow time for lost familiarity to fade before you judge it."
   }
  ],
  "quote": "Familiarity earns a brand a small head start. Repetition beyond that mostly buys irritation.",
@@ -56,24 +67,24 @@
  ],
  "faq": [
   {
-   "question": "What is the mere exposure effect?",
-   "answer": "The mere exposure effect is the tendency to develop a preference for things simply because we have encountered them before. Robert Zajonc first demonstrated it in 1968 with nonsense words and characters. People rated the ones they had seen more often more positively, even though the stimuli had no meaning. It is also called the familiarity principle."
+   "question": "What is the mere exposure effect in simple terms?",
+   "answer": "The mere exposure effect means we tend to like things more the more often we see them, even if we do not remember seeing them. Robert Zajonc first demonstrated it in 1968 with nonsense words and characters: people rated the ones they had seen more often more positively, although they had no meaning. It is also called the familiarity principle."
   },
   {
-   "question": "What is an example of the mere exposure effect in marketing?",
+   "question": "What is an example of the mere exposure effect in advertising?",
    "answer": "A brand that keeps the same logo, colours and sound across years of advertising becomes familiar, and that familiarity makes it feel more likeable and safer to choose. Janiszewski's 1993 research found that brand names and logos placed where people were not paying attention in an advert were still liked more later."
   },
   {
    "question": "How many times does someone need to see an ad?",
-   "answer": "There is no reliable universal number. Bornstein's 1989 meta-analysis found that liking tends to level off after a limited number of exposures, and very many exposures add little. The practical answer is to test frequency levels against outcomes such as conversion, return visits and unsubscribes, and watch for the point where results flatten."
+   "answer": "There is no reliable universal number. Bornstein's 1989 meta-analysis found liking levels off after a limited number of exposures, and Montoya and colleagues found in 2017 that it follows an inverted U, rising and then falling. The practical answer is to test frequency caps against conversion and unsubscribes and find where results turn for your audience."
   },
   {
-   "question": "Does the mere exposure effect always work?",
-   "answer": "No. It works best for neutral or mildly positive things and when exposures are brief. It levels off with repetition, and too much repetition can annoy people. It also does not reliably make people like something they already dislike. It is a small nudge towards the familiar option, not a substitute for a good product."
+   "question": "Can too much repetition in advertising backfire?",
+   "answer": "Yes. Research on the mere exposure effect shows liking rises with early exposures and can fall after many, a pattern Montoya and colleagues described as an inverted U in their 2017 meta-analysis. Heavy repetition also adds cost and irritation. The effect works best with brief exposures of neutral or positive material, not constant retargeting."
   },
   {
-   "question": "Why do people dislike website redesigns?",
-   "answer": "Part of the reaction is often lost familiarity. A layout people have used many times is easy to process, and that ease feels good. A new layout removes it, even if the design is better. Judging a redesign on behaviour over several weeks gives a fairer picture than the first wave of feedback."
+   "question": "What is the difference between the mere exposure effect and the illusory truth effect?",
+   "answer": "The mere exposure effect is about liking: repeated exposure makes something feel more pleasant. The illusory truth effect is about belief: repeated statements feel more likely to be true, as Hasher, Goldstein and Toppino found in 1977. Both are thought to come from the ease of processing familiar things, which is why repetition can shape both preference and credibility."
   }
  ],
  "refs": [
@@ -82,12 +93,24 @@
    "url": "https://doi.org/10.1037/h0025848"
   },
   {
+   "text": "Kunst-Wilson, W. R. and Zajonc, R. B. (1980). Affective discrimination of stimuli that cannot be recognized. Science, 207(4430), 557 to 558.",
+   "url": "https://doi.org/10.1126/science.7352271"
+  },
+  {
+   "text": "Kunst-Wilson, W. R. and Zajonc, R. B. (1980). Affective discrimination of stimuli that cannot be recognized. Science, 207(4430), 557 to 558.",
+   "url": "https://doi.org/10.1126/science.7352271"
+  },
+  {
    "text": "Bornstein, R. F. (1989). Exposure and affect: Overview and meta-analysis of research, 1968 to 1987. Psychological Bulletin, 106(2), 265 to 289.",
    "url": "https://doi.org/10.1037/0033-2909.106.2.265"
   },
   {
-   "text": "Janiszewski, C. (1993). Preattentive mere exposure effects. Journal of Consumer Research, 20(3), 376 to 392.",
-   "url": "https://doi.org/10.1086/209356"
+   "text": "Montoya, R. M., Horton, R. S., Vevea, J. L., Citkowicz, M. and Lauber, E. A. (2017). A re-examination of the mere exposure effect: The influence of repeated exposure on recognition, familiarity, and liking. Psychological Bulletin, 143(5), 459 to 498.",
+   "url": "https://doi.org/10.1037/bul0000085"
+  },
+  {
+   "text": "Hasher, L., Goldstein, D. and Toppino, T. (1977). Frequency and the conference of referential validity. Journal of Verbal Learning and Verbal Behavior, 16(1), 107 to 112.",
+   "url": "https://doi.org/10.1016/S0022-5371(77)80012-1"
   }
  ],
  "rel": [
