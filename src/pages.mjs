@@ -372,7 +372,7 @@ export function thinking() {
     return `<div class="bl-card" data-tags="${esc(pillarOf(a.slug, a.topic))}"><article><a class="bl-a" href="/thinking/${a.slug}/"><div class="bl-im"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}"${i < 3 ? ' fetchpriority="high"' : ' loading="lazy"'}></div><div class="bl-tx"><div class="bl-m">${meta}</div><h2 class="bl-t">${esc(a.title)}</h2><p class="bl-p">${esc(a.lede)}</p></div></a></article><span class="vl" aria-hidden="true"></span></div>`; };
   const body = `
 <div class="bl-page"><div class="wrap">
-<section class="bl-hd" aria-labelledby="bl-h"><h1 id="bl-h" class="bl-h1"><span>Thinking</span> <span class="g">Behaviour, decoded</span></h1><p class="bl-intro">Ideas and research on how people decide, buy and trust, and what businesses can do about it.</p></section>
+<section class="bl-hd" aria-labelledby="bl-h"><h1 id="bl-h" class="bl-h1"><span>Blog</span> <span class="g">Behaviour, decoded</span></h1><p class="bl-intro">Ideas and research on how people decide, buy and trust, and what businesses can do about it.</p></section>
 <section aria-label="Articles">
 ${TABS.length > 1 ? `<nav aria-label="Article topics" class="bl-tabs" data-group data-filter=".bl-card" data-mode="hide" id="tfil"><button type="button" aria-pressed="true" data-value="All">All</button>${TABS.map(k => `<button type="button" aria-pressed="false" data-value="${esc(k)}">${SHORT[k]}</button>`).join('')}</nav>` : ''}
 <div class="bl-grid">${list.map(card).join('')}</div>
@@ -383,14 +383,14 @@ ${TABS.length > 1 ? `<nav aria-label="Article topics" class="bl-tabs" data-group
 (function(){var g=document.querySelector('.bl-grid');if(!g)return;function lines(){var c=getComputedStyle(g).gridTemplateColumns.split(' ').length,k=0;[].forEach.call(g.children,function(x){if(x.classList.contains('is-hide'))return;k++;x.classList.toggle('end',k%c===0)})}lines();addEventListener('resize',lines);var t=document.getElementById('tfil');if(t)t.addEventListener('click',function(){setTimeout(lines,0)});})();
 (function(){var q=new URLSearchParams(location.search).get('topic');if(!q)return;var n=function(x){return x.toLowerCase().replace(/&/g,'and').replace(/[-\s]+/g,' ').trim()};q=n(q);var b=[].slice.call(document.querySelectorAll('#tfil button')).find(function(x){return n(x.dataset.value)===q||n(x.textContent)===q});if(b)setTimeout(function(){b.click()},50);})();
 </script>`;
-  return page({ title: 'Thinking', desc: 'Ideas, research and perspectives from the intersection of business, behaviour and technology.', path: '/thinking/', active: 'thinking', body, crumbs: [['Thinking', '/thinking/']] });
+  return page({ title: 'Blog', desc: 'Ideas, research and perspectives from the intersection of business, behaviour and technology.', path: '/thinking/', active: 'thinking', body, crumbs: [['Blog', '/thinking/']] });
 }
 
 export function article() {
   const body = `
 <article>
 <header class="bg-paper" style="padding:80px 0 48px"><div class="wrap ahead">
-  <p class="mono rv" style="color:#595957">Thinking&nbsp;&nbsp;/&nbsp;&nbsp;Consumer decision-making</p>
+  <p class="mono rv" style="color:#595957">Blog&nbsp;&nbsp;/&nbsp;&nbsp;Consumer decision-making</p>
   <h1 class="rv" style="--d:1">Why shoppers hesitate at the last click</h1>
   <p class="s rv" style="--d:2">A conversion problem is often a trust problem wearing a different label.</p>
   <p class="mono rv" style="--d:3;font-size:12px;color:#595957;margin-top:26px">Cognexa team&nbsp;&nbsp;/&nbsp;&nbsp;6 min read&nbsp;&nbsp;/&nbsp;&nbsp;Sample article</p>
@@ -416,7 +416,7 @@ export function article() {
 </article>
 ${relatedCards(['what-should-ai-speed-up', 'five-second-rule-homepage'])}
 <section class="tcta"><div class="wrap"><p class="mono rv" style="color:#9ea1ad">Fit call</p><h2 class="rv" style="--d:1">Bring us the brief. We will tell you what may sit behind it.</h2><a class="btn rv" style="--d:2" href="/contact/">Book a call ${arr}</a></div></section>`;
-  return page({ title: 'Why shoppers hesitate at the last click', desc: 'A conversion problem is often a trust problem wearing a different label. Here is how to tell which one you have.', path: ART_HREF, active: 'thinking', body, ogType: 'article', ogImage: img('22:17'), crumbs: [['Thinking', '/thinking/'], ['Why shoppers hesitate at the last click', ART_HREF]] });
+  return page({ title: 'Why shoppers hesitate at the last click', desc: 'A conversion problem is often a trust problem wearing a different label. Here is how to tell which one you have.', path: ART_HREF, active: 'thinking', body, ogType: 'article', ogImage: img('22:17'), crumbs: [['Blog', '/thinking/'], ['Why shoppers hesitate at the last click', ART_HREF]] });
 }
 
 export function thanks() {

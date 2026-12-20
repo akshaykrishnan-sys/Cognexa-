@@ -33,7 +33,7 @@ Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Ba
 - [About Cognexa: Behavioural Science & Consumer Insights](https://cognexadigital.com/about/): A behaviour-led consumer insights consultancy and agency. 100+ clients, offices in London and Bangalore. Meet the founders.
 - [AI Adoption Strategy & Consulting: The AI Adoption Race | Cognexa](https://cognexadigital.com/ai-adoption-race/): AI adoption consulting and AI change management for teams that bought the tools but not the habit. An AI adoption strategy built on behavioral science.
 - [Contact Cognexa: Book a 15-Minute Fit Call | London](https://cognexadigital.com/contact/): Book a 15-minute fit call with a founder. Tell us the brief and we will start with the questions it may have missed. Offices in London, UK and Bangalore, India.
-- [Thinking: Consumer Psychology & Behavioural Insights | Cognexa](https://cognexadigital.com/thinking/): Articles on consumer psychology, marketing psychology and behavioural insights: checkout hesitation, trust signals, pricing and AI adoption.
+- [Blog: Consumer Psychology & Behavioural Insights | Cognexa](https://cognexadigital.com/thinking/): Articles on consumer psychology, marketing psychology and behavioural insights: checkout hesitation, trust signals, pricing and AI adoption.
 - [Hesitation check](https://cognexadigital.com/check/): A 2-minute hesitation check from Cognexa. Five questions show the behaviour most likely holding your results back, with three first moves.
 
 ## Services
@@ -58,7 +58,7 @@ Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Ba
 ## Case studies
 
 
-## Thinking
+## Blog
 
 - [ChatGPT for Marketing: using the new plugin well | Cognexa](https://cognexadigital.com/thinking/chatgpt-for-marketing/): ChatGPT for Marketing explained: what OpenAI's Marketing plugin does, who can get it, and how to brief and review its work so campaigns stay distinctive.
 - [GPT-6.3 Astra: video, audio and Persistent mode | Cognexa](https://cognexadigital.com/thinking/gpt-6-3-astra/): GPT-6.3 Astra explained: native video and audio understanding, Persistent mode, price and availability, and how to check what it hears before you trust it.

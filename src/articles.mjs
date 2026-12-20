@@ -9,7 +9,7 @@ export const artHref = (slug) => `/thinking/${slug}/`;
 export function relatedCards(slugs) {
   const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep') : '';
   return `<section class="bl-page bl-rel"><div class="wrap">
-  <h2 class="bl-h1 bl-relh"><span>Keep reading</span><span class="g">More from Thinking</span></h2>
+  <h2 class="bl-h1 bl-relh"><span>Keep reading</span><span class="g">More from the blog</span></h2>
   <div class="bl-grid">${slugs.map(sl => { const a = bySlug[sl]; if (!a) return ''; return `<div class="bl-card"><article><a class="bl-a" href="${artHref(sl)}"><div class="bl-im"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}" loading="lazy"></div><div class="bl-tx"><div class="bl-m"><span>${esc(a.topic)}</span>${a.date ? `<i aria-hidden="true"></i><time datetime="${a.date}">${fmt(a.date)}</time>` : ''}<i aria-hidden="true"></i><span>${a.read} min read</span></div><h3 class="bl-t">${esc(a.title)}</h3><p class="bl-p">${esc(a.lede)}</p></div></a></article><span class="vl" aria-hidden="true"></span></div>`; }).join('')}</div>
 </div></section>`;
 }
@@ -139,7 +139,7 @@ export function articlePage(a) {
   const body = `
 <article>
 <header class="bg-paper" style="padding:80px 0 48px"><div class="wrap ahead">
-  <p class="mono rv" style="color:#595957"><a href="/thinking/" style="text-decoration:none">Thinking</a>&nbsp;&nbsp;/&nbsp;&nbsp;${esc(a.topic)}</p>
+  <p class="mono rv" style="color:#595957"><a href="/thinking/" style="text-decoration:none">Blog</a>&nbsp;&nbsp;/&nbsp;&nbsp;${esc(a.topic)}</p>
   <h1 class="bl-ah rv" style="--d:1">${esc(a.title)}</h1>
   <p class="s rv" style="--d:2">${esc(a.lede)}</p>
   <p class="mono rv" style="--d:3;font-size:12px;color:#595957;margin-top:26px">${esc(a.author || 'Cognexa team')}&nbsp;&nbsp;/&nbsp;&nbsp;${a.read} min read${a.date ? `&nbsp;&nbsp;/&nbsp;&nbsp;${new Date(a.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}${a.updated && a.updated !== a.date ? `&nbsp;&nbsp;/&nbsp;&nbsp;Updated ${new Date(a.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}</p>
@@ -169,6 +169,6 @@ ${relatedCards(a.rel)}
   const vids = a.s.flatMap(([, p]) => String(p).split(/\n\s*\n/).map(x => x.trim()).filter(x => x.startsWith('::youtube ')).map(ytParse));
   for (const v of vids) schema.push({ '@type': 'VideoObject', '@id': url + '#video-' + v.id, name: v.title, description: v.cap || v.title, thumbnailUrl: SITE.url + '/assets/img/yt-' + v.id + '.webp', uploadDate: v.date, embedUrl: 'https://www.youtube.com/embed/' + v.id, url: 'https://www.youtube.com/watch?v=' + v.id });
   if (faq.length) schema.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) });
-  return page({ title: a.seoTitle || a.title, desc: a.desc || a.lede, path: artHref(a.slug), active: 'thinking', body: body + (vids.length ? YT_JS : ''), crumbs: [['Thinking', '/thinking/'], [a.title, artHref(a.slug)]],
+  return page({ title: a.seoTitle || a.title, desc: a.desc || a.lede, path: artHref(a.slug), active: 'thinking', body: body + (vids.length ? YT_JS : ''), crumbs: [['Blog', '/thinking/'], [a.title, artHref(a.slug)]],
     ogType: 'article', ogImage: a.image, published: a.date, modified: a.updated || a.date, schema });
 }
