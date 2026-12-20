@@ -47,4 +47,4 @@ Official announcement images, used with credit under each cover, for news report
 - yt-ATvEGA9jpeM.webp: thumbnail of OpenAI's "Calling your dot from Apple CarPlay" (YouTube, 17 December 2026).
 
 ## About page team portraits (added 20 December 2026)
-team-*.webp: photos supplied by Cognexa. Boopathi, Dhiren, SreeLakshmi, Sreeraj, Varun and Amrita were edited with AI (ElevenLabs, gpt-image-2.5) into formal suits on a studio backdrop, keeping each face. Ahmed, Aljen, Bhavya, Paul and Archana are their own photos (supplied by Cognexa), extended to a 4:5 studio portrait with AI, keeping face and clothing. All are converted to black and white.
+team-*.webp: photos supplied by Cognexa. Boopathi, Dhiren, SreeLakshmi, Sreeraj, Varun, Amrita and Archana were edited with AI (ElevenLabs, gpt-image-2.5) into formal suits on a studio backdrop, keeping each face. Ahmed, Aljen, Bhavya and Paul are their own photos (supplied by Cognexa), extended to a 4:5 studio portrait with AI, keeping face and clothing. All are converted to black and white.
