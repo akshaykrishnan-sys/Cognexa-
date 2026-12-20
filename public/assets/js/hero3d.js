@@ -396,8 +396,8 @@
     pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
 
-  /* the story runs over the first P_END of the hero's scroll; the warp into the next section runs over the rest */
-  var P_END = 0.84;
+  /* the story runs over the first P_END of the hero's scroll; the final frame then holds still for the rest */
+  var P_END = 0.9;
   var STAGE_AT = [0.02, 0.36, 0.65, 0.97].map(function (x) { return x * P_END; });
   railBtns.forEach(function (b, i) {
     b.addEventListener('click', function () {
@@ -448,7 +448,7 @@
     var target = clamp(-rect.top / total, 0, 1);
     prog += (target - prog) * (1 - Math.exp(-dt * 6));
     var p = Math.min(1, prog / P_END);
-    var warp = smooth(P_END + 0.01, 0.995, prog);          // 0 to 1 across the exit
+    var warp = 0;   /* no exit animation: the final frame holds, then the page scrolls on normally */
     var warpE = warp * warp * (3 - 2 * warp);
     var wm = reduceMotion ? 0 : warpE;                     // motion part of the warp (none for reduced motion)
 

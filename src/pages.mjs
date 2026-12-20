@@ -175,7 +175,7 @@ ${calmCta('Start with Find and Frame.', 'Most clients begin with a Behavioural D
 const ABOUT_FAQ = [['What is Cognexa?', 'Cognexa (Cognexa Digital) is a behaviour-led consumer insights consultancy and an agency that builds what it finds. It has worked with 100+ clients, from offices in London and Bangalore. The UK company is Cognexa Consulting Limited (company number 16837072), registered at 128 City Road, London EC1V 2NX.'], ['What does behaviour-led mean?', 'We start from psychology and behavioural science: how people notice, trust and decide. We find the moment a customer hesitates, then design the strategy, experience, content and technology that removes the doubt.'], ['Who founded Cognexa?', 'Hari Bala Krishnan P, a psychologist and behavioural strategist; Akshay Krishnan, who leads narrative, content and growth; and Hari Krishnan, who leads technology and digital systems.'], ['What services does Cognexa offer?', 'Three ways to work with us: a Behavioural Diagnosis (a fixed-scope study of why customers hesitate), experience and conversion redesign, and growth and creative execution. Consulting, web design and UX, web and software development, digital marketing, paid media, video and corporate films are how the change gets delivered.'], ['How does Cognexa work?', 'Every engagement follows The Decision Moment Method: find the moment people hesitate, frame why it happens, make the change, and move the number, measured against one behaviour and its baseline agreed before work starts.'], ['Where is Cognexa based?', 'London, United Kingdom and Bangalore, India, working with clients worldwide.'], ['How do we start working with Cognexa?', 'Book a 15-minute fit call at cognexadigital.com/contact. Bring the brief as you see it, and we will tell you what may sit behind it.']];
 export function about() {
   const body = `
-<link rel="stylesheet" href="/assets/css/hero3d.css?v=9">
+<link rel="stylesheet" href="/assets/css/hero3d.css?v=10">
 <section class="g3 ab-page" id="g3" data-under aria-label="About Cognexa">
   <div class="g3-stage">
     <canvas id="g3-canvas" aria-hidden="true"></canvas>
@@ -203,7 +203,7 @@ export function about() {
   </div>
 </section>
 <script defer src="/assets/js/vendor/three.min.js?v=r128"></script>
-<script defer src="/assets/js/hero3d.js?v=12"></script>
+<script defer src="/assets/js/hero3d.js?v=13"></script>
 
 <section class="ab2 ab2-light" id="founders" aria-labelledby="ab2-fh"><div class="wrap" id="team">
   <div class="ab2-head"><div><p class="ab2-k rv">Founders and core team</p><h2 id="ab2-fh" class="ab2-h rv" style="--d:1">The people who do the work.</h2></div><a class="ab2-pill rv" href="/contact/">Book a call<span aria-hidden="true">›</span></a></div>

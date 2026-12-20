@@ -1,5 +1,5 @@
 /* About page 3D hero. Everything is scoped to .g3 so it cannot touch the rest of the site. */
-.g3{--bg:#0b0b0c;--ink:#f3eee6;--ink-soft:rgba(243,238,230,.66);--behaviour:#f5a624;--narrative:#f3eee6;--technology:#8fa6bf;--core:#fff6e6;position:relative;height:520vh;background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.g3{--bg:#0b0b0c;--ink:#f3eee6;--ink-soft:rgba(243,238,230,.66);--behaviour:#f5a624;--narrative:#f3eee6;--technology:#8fa6bf;--core:#fff6e6;position:relative;height:492vh;background:var(--bg);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .g3 *,.g3 *::before,.g3 *::after{box-sizing:border-box}
 .g3-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#1a1a1d 0%,var(--bg) 62%)}
 #g3-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -45,6 +45,6 @@
 .g3-tag.g3-node{font-size:16px;font-weight:500;letter-spacing:.005em}
 @media (max-width:720px){.g3-tag{font-size:13px}.g3-tag.g3-node{font-size:13px}}
 /* exit warp: a little more scroll for the jump into the next section, and a layer that dims the scene into its background */
-.g3{height:320vh}
+.g3{height:305vh}
 .g3-fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
 .g3.g3-off .g3-fade{display:none}
