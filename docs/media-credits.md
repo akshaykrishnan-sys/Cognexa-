@@ -45,3 +45,6 @@ Official announcement images, used with credit under each cover, for news report
 - yt-*.webp: thumbnails of official YouTube videos embedded in the articles (OpenAI, Google for Developers, Google DeepMind, Google Search Central).
 - ucp-youtube-checkout.mp4 and poster: Google, inline video from "UCP checkout expands across Google and more platforms" on blog.google (10 December 2026), re-encoded to 1280x720.
 - yt-ATvEGA9jpeM.webp: thumbnail of OpenAI's "Calling your dot from Apple CarPlay" (YouTube, 17 December 2026).
+
+## About page team portraits (added 20 December 2026)
+team-*.webp: photos supplied by Cognexa. Boopathi, Dhiren, SreeLakshmi, Sreeraj and Varun were edited with AI (ElevenLabs, gpt-image-2.5) into formal suits on a studio backdrop, keeping each face; all are converted to black and white.
