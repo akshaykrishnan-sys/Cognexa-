@@ -436,14 +436,13 @@ export function privacy() {
   <p class="mono rv" style="--d:3;font-size:12px;color:#b2b5bf;margin-top:24px">Last updated: ${esc(PV.updated)}</p>
 </div></section>
 <section class="bg-paper" style="padding:96px 0"><div class="wrap">
-  ${PV.draftNotice ? `<p class="draft">${esc(PV.draftNotice)}</p>` : ''}
   <div class="pcols">
     <nav class="ptoc" aria-label="Contents"><p class="mono-s c-muted">Contents</p>${S.map(([h], i) => `<a href="#pp${i + 1}">${h}</a>`).join('')}</nav>
-    <div>${S.map(([h, p], i) => `<section class="psec" id="pp${i + 1}"><p class="mono-s c-muted">${pad2(i + 1)}</p><h2>${h}</h2><p>${p}</p></section>`).join('')}</div>
+    <div>${S.map(([h, p], i) => `<section class="psec" id="pp${i + 1}"><p class="mono-s c-muted">${pad2(i + 1)}</p><h2>${h}</h2>${('<p>' + p + '</p>').replace(/<p>(<ul>)/g, '$1').replace(/(<\/ul>)<\/p>/g, '$1')}</section>`).join('')}</div>
   </div>
 </div></section>
 <section class="bg-ink" style="padding:96px 0"><div class="wrap"><h2 class="h-sec-s rv">Questions about your data?</h2><p class="rv" style="font-size:18px;color:var(--grey);margin-top:24px">Contact us and we will route it to the right person.</p><a class="btn rv" style="margin-top:24px" href="/contact/">Contact us ${arr}</a></div></section>`;
-  return page({ title: 'Privacy policy', desc: 'How Cognexa handles information about the people who visit this site and the teams we work with.', path: '/privacy/', body, crumbs: [['Privacy policy', '/privacy/']] });
+  return page({ title: 'Privacy policy', desc: 'How Cognexa Consulting Limited collects, uses and protects personal information, the cookies this site uses, and your rights under UK, EU, Indian and US law.', path: '/privacy/', body, crumbs: [['Privacy policy', '/privacy/']] });
 }
 
 export { VERTS, SVCS };

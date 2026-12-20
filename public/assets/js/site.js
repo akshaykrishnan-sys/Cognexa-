@@ -292,7 +292,10 @@
 (function () {
   try {
     const k = 'cx-src';
-    if (!sessionStorage.getItem(k)) sessionStorage.setItem(k, JSON.stringify({ landing: location.pathname + location.search, ref: document.referrer || '' }));
+    /* only with analytics consent: this stores the landing page and referring site for the visit (PECR) */
+    const ok = (() => { try { return localStorage.getItem('cx-consent') === 'yes'; } catch (e) { return false; } })();
+    if (ok && !sessionStorage.getItem(k)) sessionStorage.setItem(k, JSON.stringify({ landing: location.pathname + location.search, ref: document.referrer || '' }));
+    if (!ok) sessionStorage.removeItem(k);
     const fill = () => document.querySelectorAll('input[name=referrer]').forEach(i => { const v = JSON.parse(sessionStorage.getItem(k) || '{}'); i.value = `landing: ${v.landing || ''} · referrer: ${v.ref || 'direct'} · form page: ${location.pathname}`; });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
     const orig = window.CX && window.CX.init; if (window.CX) window.CX.init = function () { orig && orig(); fill(); };

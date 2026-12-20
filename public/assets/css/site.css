@@ -1057,6 +1057,11 @@ a.ccard:hover{transform:translateY(-6px);box-shadow:0 22px 48px -28px rgba(20,22
 .psec:first-child{border-top:1px solid var(--line-2)}
 .psec h2{font-weight:500;font-size:28px;line-height:36px;margin-top:12px}
 .psec p{font-size:17px;line-height:26px;color:var(--muted-2);margin-top:12px}
+.psec ul{margin:12px 0 0;padding-left:22px;font-size:17px;line-height:26px;color:var(--muted-2)}
+.psec li{margin-top:6px}
+.psec strong{color:var(--ink);font-weight:500}
+.psec a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.psec code{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere}
 .draft{background:var(--paper-3);padding:22px 28px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;margin-bottom:40px}
 
 @media (max-width:1280px){.ddp-ind{grid-template-columns:repeat(3,1fr)}.ddp-in{grid-template-columns:260px 1fr;gap:40px}}
@@ -4294,3 +4299,10 @@ main h2.cl-h{margin:0;font:600 clamp(30px,4.6vw,56px)/1.04 Switzer,"Inter Tight"
 .ab3-g4 .ab3-bio{flex:1}
 .ab3-g4 .ab3-li{margin-top:auto}
 @media (max-width:600px){.ab3-g4 .ab3-role{min-height:0}}
+.cxc{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin:0 auto;background:#111;color:#f3eee6;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.5}
+.cxc[hidden]{display:none}
+.cxc p{margin:0;flex:1 1 280px}
+.cxc a{color:#f3eee6;text-decoration:underline}
+.cxc-b{display:flex;gap:10px}
+.cxc-btn{min-width:96px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid #f3eee6;background:#f3eee6;color:#111;font:500 14px/1 inherit;cursor:pointer}
+.cxc-btn:focus-visible{outline:2px solid #f5a624;outline-offset:2px}

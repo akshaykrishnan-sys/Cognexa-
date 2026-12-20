@@ -32,3 +32,23 @@ test('the site builds and every page exists', () => {
   assert.match(out, /Built \d+ pages/);
   for (const p of ['index.html', 'industries/fintech/index.html', 'services/ux-design/index.html', 'thinking/index.html', 'case-studies/index.html', 'case-studies/tvs-hlx/index.html', 'check/index.html', 'privacy/index.html']) assert.ok(existsSync(`${ROOT}/public/${p}`), p);
 });
+
+test('no page ships draft or placeholder legal wording', () => {
+  const bad = /draft structure|to be supplied|this section will|legal copy|lorem ipsum|\[(?:insert|tbc|tbd)[^\]]*\]|\bTBC\b|\bTBD\b/i;
+  const pv = JSON.parse(readFileSync(`${ROOT}/content/pages/privacy.json`, 'utf8'));
+  assert.equal(pv.draftNotice, undefined, 'privacy.json must not carry a draftNotice');
+  assert.match(pv.updated, /^\d{1,2} [A-Z][a-z]+ \d{4}$/, 'privacy.json needs a real "updated" date');
+  assert.ok(pv.sections.some(s => s.heading === 'Cookies and analytics'), 'privacy policy must explain cookies');
+  assert.equal(pv.sections[3].heading, 'Cookies and analytics', 'Cookie settings links point at #pp4');
+  assert.doesNotMatch(JSON.stringify(pv), bad);
+  for (const f of ['privacy', 'editorial-standards']) {
+    const p = `${ROOT}/public/${f}/index.html`;
+    if (existsSync(p)) assert.doesNotMatch(readFileSync(p, 'utf8').replace(/<script[\s\S]*?<\/script>/g, ''), bad, `${f} contains draft wording`);
+  }
+});
+
+test('analytics only loads after consent', () => {
+  const lib = readFileSync(`${ROOT}/src/lib.mjs`, 'utf8');
+  assert.match(lib, /if\(CXC==='yes'\)addEventListener\('load',cxLoadGA\)/, 'GA must be gated on stored consent');
+  assert.doesNotMatch(lib, /<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js/, 'GA must not be a static script tag');
+});

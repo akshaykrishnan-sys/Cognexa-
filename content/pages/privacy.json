@@ -1,48 +1,55 @@
 {
   "title": "Privacy policy",
-  "intro": "How Cognexa handles information about the people who visit this site and the teams we work with.",
-  "updated": "to be supplied",
-  "draftNotice": "DRAFT STRUCTURE. LEGAL COPY TO BE SUPPLIED BY COGNEXA AND REVIEWED BEFORE PUBLISHING.",
+  "intro": "How Cognexa handles information about the people who visit this site, contact us or work with us.",
+  "updated": "20 December 2026",
   "sections": [
     {
       "heading": "Who we are",
-      "body": "Cognexa is a behavioural-science and consumer-insights agency with offices in London, UK and Bangalore, India. This section will name the legal entities that control information and how to reach them."
+      "body": "This site is run by Cognexa Consulting Limited, a company registered in England and Wales (company number 16837072), with its registered office at 128 City Road, London EC1V 2NX, United Kingdom. We also work from Bangalore, India. Cognexa Consulting Limited is the controller of the personal information described in this policy. You can reach us about anything in it at <a href=\"mailto:hello@cognexadigital.com\">hello@cognexadigital.com</a>."
     },
     {
       "heading": "What we collect",
-      "body": "This section will list the information collected through this site: contact and booking details, messages sent through the form, and analytics data about how pages are used."
+      "body": "<strong>When you contact us or book a call.</strong> Your name, email address, organisation, the service or area you are interested in, your preferred day, time and office, and whatever you write in your message.</p><p><strong>Where your visit started.</strong> If you have accepted analytics cookies, the enquiry form also sends us the page you first landed on, the site that referred you and the page you sent the form from, so we know which content brought you here.</p><p><strong>When you join the newsletter.</strong> Your email address.</p><p><strong>When you email or call us.</strong> Your contact details and what you tell us.</p><p><strong>When you browse the site.</strong> Our hosting provider keeps standard server logs (IP address, browser type, the page requested and the time) to run and protect the site. If you accept analytics cookies, Google Analytics also records how the site is used, as described in section 4.</p><p><strong>Our free tools.</strong> The hesitation check and the pricing page scorer work in your browser. We do not store what you enter. If you have accepted analytics cookies, we record the summary result (for example the score band or the lever chosen) as an anonymous analytics event.</p><p>We do not ask for special category information such as health data, and we ask you not to send it through the form."
     },
     {
-      "heading": "How we use it",
-      "body": "This section will explain each purpose, such as replying to briefs, scheduling calls, improving the site, and the lawful basis that applies to each."
+      "heading": "How we use it and why we are allowed to",
+      "body": "<strong>Replying to enquiries and arranging calls.</strong> Our legitimate interest in answering people who contact us, and taking steps at your request before entering into a contract.</p><p><strong>Delivering work for clients.</strong> Performance of our contract with you or your organisation.</p><p><strong>Sending the newsletter.</strong> Your consent. Every newsletter lets you unsubscribe, or you can email us.</p><p><strong>Analytics.</strong> Your consent, given through the cookie banner. You can withdraw it at any time with Cookie settings in the footer.</p><p><strong>Keeping the site secure and working.</strong> Our legitimate interest in running a safe website.</p><p><strong>Meeting legal duties.</strong> For example keeping business and tax records, or answering a lawful request from an authority.</p><p>We do not sell personal information, we do not share it for advertising, and we do not make decisions about you by automated means that have legal or similarly significant effects."
     },
     {
       "heading": "Cookies and analytics",
-      "body": "This section will describe the cookies and measurement tools in use, what each does, and how a visitor can accept, decline or change their choice."
+      "body": "This site sets no analytics or advertising cookies unless you choose Accept on the cookie banner. Reject is just as easy, and the site works the same either way.</p><p><strong>Google Analytics 4</strong> (only after you accept). It sets the cookies <code>_ga</code> and <code>_ga_5N6B069BM1</code>, which last up to two years, to count visits, see which pages are read and measure when a form is sent. IP addresses are not stored by Google Analytics 4.</p><p><strong>Your choice</strong> is saved in your browser's local storage as <code>cx-consent</code> so we do not ask again on every page. It is not sent to us.</p><p><strong>Visit source</strong> (only after you accept). The entry <code>cx-src</code> is kept in your browser's session storage until you close the tab, so the enquiry form can tell us how you found the site.</p><p><strong>Videos.</strong> Embedded videos show a still image and only load from YouTube (in its privacy-enhanced mode) or Vimeo (with tracking turned off) when you press play. Once loaded, those services may set their own cookies under their own policies.</p><p><strong>Changing your mind.</strong> Use <a href=\"#pp4\" data-cookie-settings>Cookie settings</a> (also in the footer) at any time. If you reject after accepting, we turn analytics off and remove its cookies from this site. You can also block or delete cookies in your browser settings."
     },
     {
-      "heading": "Sharing and processors",
-      "body": "This section will name the categories of service providers that handle information on our behalf and the conditions that apply to them."
+      "heading": "Who we share it with",
+      "body": "We share personal information only with service providers who handle it for us under contract and on our instructions:</p><ul><li>Hostinger, which hosts this site, keeps its server logs and sends form submissions to our inbox.</li><li>The provider of our business email, which stores the messages we receive.</li><li>Google, for Google Analytics, only if you accept analytics cookies.</li><li>YouTube or Vimeo, only when you choose to play a video.</li></ul><p>We may also share information with our professional advisers, or where the law requires it, for example with a court, regulator or tax authority. If our business were sold or reorganised, information could pass to the new owner under this policy."
     },
     {
       "heading": "How long we keep it",
-      "body": "This section will state the retention period for each type of information and what happens when it expires."
+      "body": "<ul><li>Enquiries that do not lead to work: up to two years after our last contact.</li><li>Client contacts and project records: for the length of the engagement and six years after it ends, for legal and accounting reasons.</li><li>Newsletter: until you unsubscribe.</li><li>Google Analytics data: no longer than 14 months.</li><li>Server logs: the short period our hosting provider keeps them for security.</li></ul><p>When information is no longer needed we delete it or make it anonymous."
     },
     {
       "heading": "Your rights",
-      "body": "This section will set out the rights available to visitors in the UK, EU, India, the US and Canada, and how to exercise them."
+      "body": "<strong>UK and EU.</strong> Under the UK GDPR and the EU GDPR you can ask for a copy of your information, ask us to correct or delete it, restrict or object to how we use it, ask for it in a portable format, and withdraw consent at any time without affecting what we did before. You can complain to the Information Commissioner's Office at <a href=\"https://ico.org.uk/make-a-complaint/\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a> or on 0303 123 1113, or to your local data protection authority, though we would like the chance to put things right first.</p><p><strong>India.</strong> Under the Digital Personal Data Protection Act 2023 you can ask for a summary of your data and how it is processed, ask us to correct, complete, update or erase it, raise a grievance with us, and nominate someone to exercise your rights if you cannot. If we do not resolve a grievance, you can approach the Data Protection Board of India.</p><p><strong>United States.</strong> Where a state privacy law such as California's applies, you can ask to know, access, correct or delete your information. We do not sell or share personal information for cross-context behavioural advertising, and we will not treat you differently for using your rights.</p><p><strong>Canada and elsewhere.</strong> You can ask to access and correct your information, and we will respect the rights your local law gives you.</p><p>To use any right, email <a href=\"mailto:hello@cognexadigital.com?subject=Privacy%20request\">hello@cognexadigital.com</a> with Privacy request in the subject. It is free. We reply within one month and may ask you to confirm your identity first."
     },
     {
       "heading": "International transfers",
-      "body": "This section will explain how information moves between our offices and providers, and the safeguards that apply."
+      "body": "We work from the UK and India, and some of our providers, including Google, process data in the United States and other countries. When information leaves the UK or the European Economic Area we rely on an adequacy decision, the UK Extension to the EU-US Data Privacy Framework, or standard contractual clauses (including the UK addendum), so that it stays protected to the same standard."
     },
     {
       "heading": "Security",
-      "body": "This section will summarise the measures used to protect information. It will describe practice only as confirmed by Cognexa."
+      "body": "The whole site runs over HTTPS. Form submissions are sent straight to our inbox and are not stored in a database on the website. Access to enquiries and client information is limited to the people at Cognexa who need it to do their work. No system is perfectly secure, so if we ever have a breach that puts you at risk we will tell you and the regulator where the law requires."
+    },
+    {
+      "heading": "Children",
+      "body": "This site and our services are meant for businesses and professionals. They are not aimed at anyone under 18, and we do not knowingly collect information from children. If you think a child has sent us information, contact us and we will delete it."
+    },
+    {
+      "heading": "Changes to this policy",
+      "body": "We review this policy when our services, tools or providers change. The date at the top shows the latest version. If we make a change that matters, we will make it clear on this page and, where appropriate, tell you directly."
     },
     {
       "heading": "Contact and complaints",
-      "body": "This section will give the contact route for privacy questions and the regulators a visitor can approach."
+      "body": "Email <a href=\"mailto:hello@cognexadigital.com?subject=Privacy\">hello@cognexadigital.com</a> with Privacy in the subject, or write to Cognexa Consulting Limited, 128 City Road, London EC1V 2NX, United Kingdom. The same address handles grievances under India's data protection law."
     }
   ]
 }
