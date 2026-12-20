@@ -4288,3 +4288,9 @@ main h2.cl-h{margin:0;font:600 clamp(30px,4.6vw,56px)/1.04 Switzer,"Inter Tight"
 .ab3-g4{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}
 @media (max-width:1100px){.ab3-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ab3-g4{grid-template-columns:minmax(0,1fr)}}
+.ab3-g4 .ab3-fc{height:100%}
+.ab3-g4 .ab3-ft{flex:1}
+.ab3-g4 .ab3-role{min-height:2.6em}
+.ab3-g4 .ab3-bio{flex:1}
+.ab3-g4 .ab3-li{margin-top:auto}
+@media (max-width:600px){.ab3-g4 .ab3-role{min-height:0}}
