@@ -1,5 +1,5 @@
 import { raceLap } from './home.mjs';
-import { img, esc, arr, withArr, page, SITE , CTA, CTA_SUB, IND, SETTINGS, videoBlock, mark, fpos } from './lib.mjs';
+import { img, esc, arr, withArr, page, SITE , CTA, CTA_SUB, IND, SETTINGS, videoBlock, mark, fpos, ver } from './lib.mjs';
 import { ARTICLES, relatedCards } from './articles.mjs';
 import { homeMoved, partnerStrip } from './home.mjs';
 import { collection } from './content.mjs';
@@ -223,7 +223,7 @@ export function about() {
        ['/assets/img/team-aljen.webp', 'Aljen Magat', 'Full-Stack Developer and AI Workflow Engineer', 'Full-stack developer with DevOps experience. Builds clean APIs, AI/RAG workflows, internal tools and automations to simplify work.', 'https://www.linkedin.com/in/aljen-magat-b966223ab/'],
        ['/assets/img/team-bhavya.webp', 'Bhavya Pandya', 'User Experience Researcher', 'Helps teams take MVPs from 0 to 1. An official Framer Partner and a design engineer working across product, project and community.', 'https://www.linkedin.com/in/bhavyapandya07/'],
        ['/assets/img/team-paul.webp', 'Paul Nnamdi', 'Copywriter and Content Strategist', 'Conversion copywriter and content strategist for real estate and SaaS. Writes emails, ads and landing page copy that builds trust.', 'https://www.linkedin.com/in/paul-nnamdi/'],
-       ['/assets/img/team-archana.webp', 'Archana PS', 'System Engineer', 'System engineer. Works on the systems and infrastructure that keep the team\'s builds, tools and client platforms running smoothly.', 'https://www.linkedin.com/in/archanaps09/']].map(([im, n, r, p, li, lt], i) => `<article class="ab3-fc rv" style="--d:${i % 4}"><div class="ab3-ph"><img src="${img(im)}" alt="Portrait of ${esc(n)}" loading="lazy"></div><div class="ab3-ft"><p class="ab3-role">${esc(r)}</p><h3 class="ab3-n">${esc(n)}</h3><p class="ab3-bio">${esc(p)}</p>${li ? `<a class="ab3-li" href="${li}"${li.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${esc(n)} on ${esc(lt || 'LinkedIn')}">${esc(lt || 'LinkedIn')}<span aria-hidden="true">›</span></a>` : ''}</div></article>`).join('')}
+       ['/assets/img/team-archana.webp', 'Archana PS', 'System Engineer', 'System engineer. Works on the systems and infrastructure that keep the team\'s builds, tools and client platforms running smoothly.', 'https://www.linkedin.com/in/archanaps09/']].map(([im, n, r, p, li, lt], i) => `<article class="ab3-fc rv" style="--d:${i % 4}"><div class="ab3-ph"><img src="${img(im)}${im.startsWith('/assets/img/team-') ? '?v=' + ver(im.slice(8)) : ''}" alt="Portrait of ${esc(n)}" loading="lazy"></div><div class="ab3-ft"><p class="ab3-role">${esc(r)}</p><h3 class="ab3-n">${esc(n)}</h3><p class="ab3-bio">${esc(p)}</p>${li ? `<a class="ab3-li" href="${li}"${li.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} aria-label="${esc(n)} on ${esc(lt || 'LinkedIn')}">${esc(lt || 'LinkedIn')}<span aria-hidden="true">›</span></a>` : ''}</div></article>`).join('')}
   </div>
   ${videoBlock(SETTINGS.foundersVideo, { label: 'Meet the founders' })}
 </div></section>

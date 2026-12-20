@@ -3,7 +3,7 @@ import { readJSON, collection, ROOT } from './content.mjs';
 import { readFileSync as _rf } from 'node:fs';
 import { createHash } from 'node:crypto';
 // cache-busting version for CSS and JS, so a new deploy is picked up straight away
-const ver = (f) => createHash('sha1').update(_rf(`${ROOT}/public/assets/${f}`)).digest('hex').slice(0, 8);
+export const ver = (f) => createHash('sha1').update(_rf(`${ROOT}/public/assets/${f}`)).digest('hex').slice(0, 8);
 const V_CSS = ver('css/site.css'), V_JS = ver('js/site.js');
 /** One precise marker per photo: a ring on the subject plus one short tag. Position comes from content/settings/focus.json (image path -> [x%, y%]). */
 let _focus; const focusOf = (src) => { _focus ??= readJSON('settings/focus.json'); return _focus[src] || [50, 38]; };
