@@ -1,0 +1,171 @@
+{
+ "order": 40,
+ "date": "2026-12-23",
+ "updated": "2026-12-23",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "cro-for-low-traffic-websites",
+ "topic": "Growth and Marketing",
+ "title": "CRO for low traffic websites: what to do when you cannot A/B test",
+ "seoTitle": "CRO for low traffic websites: research before A/B tests",
+ "lede": "A small site cannot test its way to better conversion, but it can find out why people leave.",
+ "desc": "CRO for low traffic websites and startups: why A/B tests cannot reach significance on small sites, worked MDE numbers, and the research methods to use instead.",
+ "keywords": "CRO for low traffic websites, CRO for startups, A/B testing with low traffic, minimum detectable effect, not enough traffic to A/B test, conversion research methods",
+ "image": "/assets/img/ig-lowtraffic.webp",
+ "imageAlt": "Chart: the smallest lift an A/B test can detect on a page with 1,000 visitors a week converting at 2%, falling from 166% after one week to 108% after two, 72% after four and 49% after eight",
+ "intro": "CRO for a low traffic website means improving conversions through research rather than A/B tests, because a small site cannot run a test long enough to detect the size of change most ideas produce. With 1,000 visitors a week and a 2% conversion rate, a standard A/B test can only reliably detect a lift of about 72% after four weeks. Until traffic grows, the better route is customer interviews, session review, a funnel audit and five-second tests, followed by bold changes based on what they reveal.",
+ "key": [
+  {
+   "text": "At 1,000 visitors a week and 2% conversion, an A/B test can only reliably detect a lift of about 72% after four weeks, far bigger than most ideas produce."
+  },
+  {
+   "text": "Detecting a 20% lift at that traffic would take about 43 weeks, so small sites should not rely on testing small changes."
+  },
+  {
+   "text": "Interviews, session review, funnel audits and five-second tests find why people leave without needing large samples, which makes bold, targeted changes possible."
+  }
+ ],
+ "s": [
+  {
+   "heading": "Why A/B tests cannot reach significance on a small site",
+   "text": "An A/B test splits visitors between two versions of a page and checks whether the difference in conversion is bigger than chance would produce. Two settings decide how many visitors that takes. Confidence, usually 95%, limits how often you declare a winner that is not real. Power, usually 80%, is the chance of catching a real difference of a given size if it exists.\n\nThe smallest difference a test can reliably catch is its minimum detectable effect, or MDE. It shrinks only slowly as traffic grows, and it is large when conversions are rare. A site converting 2% of 1,000 weekly visitors produces about 20 conversions a week, or 10 for each version. Random noise in numbers that small swamps all but very large effects.\n\n### Worked numbers from our MDE calculator\n\nThese figures come from the formula in the Cognexa [minimum detectable effect calculator](/tools/ab-test-mde-calculator/): a two-sided two-proportion test at 95% confidence and 80% power, with traffic split evenly between two versions. For a page with 1,000 visitors a week converting at 2%, the smallest relative lift it can reliably detect is:\n\n- after 1 week (500 visitors per version): about 166%, from 2% to 5.3%\n- after 2 weeks (1,000 per version): about 108%\n- after 4 weeks (2,000 per version): about 72%, from 2% to 3.4%\n- after 8 weeks (4,000 per version): about 49%\n\nRun it the other way and the problem is plainer. To detect a 20% lift, from 2% to 2.4%, the same formula needs 21,109 visitors per version, 42,218 in total. At 1,000 a week that is 43 weeks. To detect a 10% lift it needs 80,682 per version, which at that traffic is 162 weeks, more than three years.\n\nThe numbers are not an artefact of one calculator. A widely used rule of thumb, which Zhou, Lu and Shallah credit to Kohavi and Longbotham, puts the sample per version at about 16 times the variance divided by the square of the difference. For the 20% case that gives 19,600 per version, close to the full formula."
+  },
+  {
+   "heading": "Why most ideas are too small to see at low traffic",
+   "text": "A test that can only see a 72% lift is only useful if your ideas produce lifts that big, and most do not. Kohavi and Thomke, writing in Harvard Business Review, report that at Google and Bing only about 10 to 20% of experiments generate positive results. In their book on online experiments, Kohavi, Tang and Xu report that at Microsoft roughly a third of ideas improve the metric they target, a third make no difference and a third make it worse.\n\nThose companies have the traffic to detect small lifts. A small site runs the same mix of mostly neutral ideas through a test that cannot see anything short of a dramatic change, and gets a long run of inconclusive tests, each taking a month or more."
+  },
+  {
+   "heading": "What goes wrong when small sites test anyway",
+   "text": "### Stopping early when the numbers look good\n\nWith small samples the results swing widely from day to day, and at some point one version will look like a clear winner. Evan Miller showed that checking significance repeatedly and stopping as soon as it appears raises the rate of false winners well above the 5% the test promises. Decide the sample size in advance and do not call the test before it is reached.\n\n### Adding more versions\n\nEvery extra version splits the same traffic further and adds another comparison to correct for. In our calculator, the same page with three versions instead of two can only detect a lift of about 102% after four weeks, against 72% with two. Optimizely's guidance for low-traffic sites makes the same point: avoid multivariate tests, keep to simple A/B tests and test changes big enough to have a noticeable effect.\n\n### Running for too short a time\n\nOptimizely recommends at least one business cycle, which it defines as seven days, so weekday and weekend behaviour are both included. That rules out the tempting two-day test."
+  },
+  {
+   "heading": "Research first: four methods that work at any traffic level",
+   "text": "When you cannot measure small differences, the job changes from measuring to understanding. The aim is to find out why people leave, so your changes are large and aimed at a real cause. Christian Rohrer's map of research methods for Nielsen Norman Group is a useful frame here: it separates what people say from what they do, and you need both.\n\n### Customer interviews\n\nTalk to people who bought recently and, where you can reach them, people who nearly did. Ask about what actually happened, not what they think of your idea. Rob Fitzpatrick's The Mom Test sets the rule as asking about specifics in the past rather than generic opinions about the future, because people are polite about ideas and accurate about events. Teresa Torres recommends the same story-based approach with prompts such as \"tell me about the last time\" you did the task, and argues for talking to customers at least weekly.\n\n### Session review\n\nWatch recordings of real visits to the pages that matter, especially sessions that reach a key step and then leave. Look for hesitation: scrolling up and down a price table, repeated clicks on something that is not a link, a form abandoned at one field. Microsoft Clarity offers heatmaps and session recordings and says on its pricing page that it is free, with no traffic limits.\n\n### Funnel audit\n\nMap the steps from landing to conversion and find the step where most people drop out. In Google Analytics 4, a funnel exploration shows the abandonment rate for each step: Google's own example is 200 users starting a session and 140 viewing a product, an abandonment rate of 30%. At low traffic the totals are small, so use a longer date range and focus on the one step with the biggest loss, not on small differences between steps.\n\n### Five-second tests and small usability tests\n\nShow a page to a person for five seconds, hide it, then ask what it offered and what they would do next. Christine Perfetti, who described the method for UIE in 2005, found it works best on pages with a single main purpose. Our guide to [running a five-second test](/thinking/five-second-rule-homepage/) covers the questions to ask.\n\nFor longer tasks, a handful of people is enough to find serious problems. Jakob Nielsen's model holds that five users find about 85% of usability problems, and that three rounds of five, fixing problems between rounds, beat one round of 15. Steve Krug suggests three participants one morning a month. Neither needs any traffic at all."
+  },
+  {
+   "heading": "How to make changes without an A/B test",
+   "text": "The research gives you a short list of causes. The changes that follow should be bold enough to matter: a new headline that answers the question interviews kept raising, a price shown earlier because recordings showed people hunting for it, a form cut in half because the funnel showed people leaving at step two.\n\nOur approach at Cognexa is then to measure honestly without pretending to have a controlled test.\n\n- Keep a dated log of every change, so later movements in the numbers can be matched to a cause.\n- Compare equal periods before and after, and note anything else that changed at the same time, such as a campaign, a price change or a seasonal peak.\n- Watch the step you changed as well as the final conversion, because the step moves first and has more data.\n- Re-run the qualitative check. If people now describe the offer correctly after five seconds, the change worked on its own terms.\n\nA before-and-after comparison is weaker evidence than a controlled test, because anything else that changed over the same weeks can explain the result. That is why the change should be based on a clear cause, and large. A small change measured this way tells you very little."
+  },
+  {
+   "heading": "When to start A/B testing",
+   "text": "Testing becomes worth it when your traffic can detect lifts that your ideas might plausibly produce. Put your own weekly visitors and conversion rate into the [MDE calculator](/tools/ab-test-mde-calculator/). As a worked example from the same formula: a page with 5,000 visitors a week at 3% can detect about a 24% lift after four weeks, and one with 20,000 a week at 2.5% about 13%.\n\nThe calculator labels a four-week MDE above 20% as too high for routine testing and below 10% as enough for regular testing. Those two thresholds are Cognexa defaults, not a statistical rule. In between, test only big ideas, and keep using research to decide which ideas those are."
+  },
+  {
+   "heading": "CRO for startups: a month of research instead of a test",
+   "text": "As an illustration of how a small team might spend its first month, with no test running:\n\n- Week one: install a free session recording tool, set up a funnel exploration for the main conversion path and find the step with the biggest drop.\n- Week two: interview five to eight recent customers or near-customers about the last time they looked for a product like yours.\n- Week three: run five-second tests on the page at the biggest drop, using what interviews told you about the words customers use.\n- Week four: make one bold change aimed at the cause you found, log it and set a date to compare equal periods.\n\nThe [2-minute hesitation check](/check/) is a quick way to see which kind of hesitation your page is most likely to trigger, and our free [tools](/tools/) cover pricing pages and test planning. If you want a team to do the research with you, [Behavioural Diagnosis](/services/behavioural-diagnosis/) is built for exactly this situation: finding why visitors hesitate before anyone spends months on a test."
+  }
+ ],
+ "quote": "If your test can only see a 72% lift, the test is not the tool. Research is.",
+ "callT": "Before you set up a test",
+ "call": [
+  {
+   "text": "How many conversions a week does this page get, per version?"
+  },
+  {
+   "text": "What lift could this test detect in four weeks, and is that realistic?"
+  },
+  {
+   "text": "Do we know why people leave, from interviews or recordings, or are we guessing?"
+  },
+  {
+   "text": "Is the change bold enough to show up, and aimed at one clear cause?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "Can you do CRO with low traffic?",
+   "answer": "Yes. Low traffic rules out A/B testing small changes, not conversion work. Customer interviews, session recordings, funnel analysis and five-second tests do not need large samples, and they tell you why people leave. Use them to find the cause, make a bold change and measure it carefully before and after."
+  },
+  {
+   "question": "How much traffic do you need to A/B test?",
+   "answer": "It depends on your conversion rate and the size of lift you want to detect. At 95% confidence and 80% power, detecting a 20% lift on a 2% conversion rate needs about 21,000 visitors per version. Enter your own numbers in a minimum detectable effect calculator to see what your traffic can detect after one to eight weeks."
+  },
+  {
+   "question": "Why does my A/B test never reach significance?",
+   "answer": "Usually because the sample is too small for the size of the difference. With few conversions a week, random variation is larger than most real effects, so the test cannot separate them. Either the change needs to be much bigger, the test much longer, or the question should be answered with research instead."
+  },
+  {
+   "question": "What is a minimum detectable effect?",
+   "answer": "The minimum detectable effect is the smallest change in conversion rate a test can reliably detect, given its sample size, confidence level and power. A smaller MDE needs more visitors. On a low traffic site the MDE is often so large that only dramatic changes would show up."
+  },
+  {
+   "question": "Is a before-and-after comparison good enough?",
+   "answer": "It is weaker than a controlled test, because anything else that changed in the same period can explain the result. It is still useful when the change is large, aimed at a clear cause and compared over equal periods with other changes logged."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Cognexa. Minimum detectable effect calculator (formula and method used for every worked number in this article).",
+   "url": "https://cognexadigital.com/tools/ab-test-mde-calculator/"
+  },
+  {
+   "text": "Zhou, J., Lu, J. and Shallah, A. (2023). All about sample-size calculations for A/B testing: Novel extensions and practical guide. arXiv 2305.16459.",
+   "url": "https://arxiv.org/abs/2305.16459"
+  },
+  {
+   "text": "Kohavi, R. and Thomke, S. (2017). The surprising power of online experiments. Harvard Business Review, 95(5), 74 to 82.",
+   "url": "https://hbr.org/2017/09/the-surprising-power-of-online-experiments"
+  },
+  {
+   "text": "Kohavi, R., Tang, D. and Xu, Y. (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing. Cambridge University Press.",
+   "url": "https://doi.org/10.1017/9781108653985"
+  },
+  {
+   "text": "Miller, E. How Not To Run an A/B Test.",
+   "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+  },
+  {
+   "text": "Optimizely Support. Test tips for low-traffic sites.",
+   "url": "https://support.optimizely.com/hc/en-us/articles/4410283325325"
+  },
+  {
+   "text": "Optimizely Support. How long to run an experiment.",
+   "url": "https://support.optimizely.com/hc/en-us/articles/4410283969165"
+  },
+  {
+   "text": "Rohrer, C. When to Use Which User-Experience Research Methods. Nielsen Norman Group.",
+   "url": "https://www.nngroup.com/articles/which-ux-research-methods/"
+  },
+  {
+   "text": "Fitzpatrick, R. (2013). The Mom Test: How to talk to customers and learn if your business is a good idea when everyone is lying to you.",
+   "url": "https://www.goodreads.com/book/show/52283963"
+  },
+  {
+   "text": "Torres, T. Ask Teresa: What are the best customer interview questions? Product Talk.",
+   "url": "https://www.producttalk.org/best-customer-interview-questions/"
+  },
+  {
+   "text": "Microsoft Clarity. Pricing.",
+   "url": "https://clarity.microsoft.com/pricing"
+  },
+  {
+   "text": "Google Analytics Help. [GA4] Funnel exploration.",
+   "url": "https://support.google.com/analytics/answer/9327974"
+  },
+  {
+   "text": "Perfetti, C. (2005). 5-Second Tests: Measuring Your Site's Content Pages. UIE.",
+   "url": "https://articles.centercentre.com/?p=85"
+  },
+  {
+   "text": "Nielsen, J. (2000). Why You Only Need to Test with 5 Users. Nielsen Norman Group.",
+   "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+  },
+  {
+   "text": "Krug, S. (2010). Rocket Surgery Made Easy: The Do-It-Yourself Guide to Finding and Fixing Usability Problems. New Riders.",
+   "url": "https://www.oreilly.com/library/view/rocket-surgery-made/9780321702821/"
+  }
+ ],
+ "rel": [
+  {
+   "text": "what-is-conversion-rate-optimisation"
+  },
+  {
+   "text": "five-second-rule-homepage"
+  },
+  {
+   "text": "consumer-research-methods"
+  }
+ ],
+ "read": 9
+}
