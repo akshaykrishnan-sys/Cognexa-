@@ -34,3 +34,5 @@ body.tn main .mkt-tz tbody th{font-size:inherit!important;font-weight:500}
   .mkt-tz{font-size:15px}
   .mkt-tz th,.mkt-tz td{padding:12px 12px 12px 0}
 }
+/* links inside running text stay inline on touch screens, so line spacing stays even (inline text links are exempt from target size) */
+@media (pointer:coarse){.mkt-b>p:not(.mkt-more) .link,.mkt-b .dg-list li .link{display:inline;min-height:0}}
