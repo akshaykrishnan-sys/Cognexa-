@@ -1,7 +1,7 @@
 {
  "order": 1,
  "date": "2026-07-07",
- "updated": "2026-07-07",
+ "updated": "2026-12-23",
  "author": "Cognexa team",
  "draft": false,
  "sample": false,
@@ -30,6 +30,10 @@
   {
    "heading": "When to commission which",
    "text": "Commission market research when the question is about scale or comparison:\n\n- Sizing a market or segment before entering it.\n- Tracking awareness, consideration or satisfaction over time.\n- Choosing between concepts or messages with a large enough sample.\n- Understanding the competitive landscape.\n\nCommission insight work when the question is about behaviour and the numbers are not moving:\n\n- Conversion is flat even though traffic is healthy.\n- Customers say they like the product but do not buy or renew.\n- A new tool or feature is launched and nobody uses it.\n- Teams disagree about why a problem exists.\n\nIf you cannot yet say which of these you have, start with insight. It is cheaper to measure the right thing once you know why it matters."
+  },
+  {
+   "heading": "Behavioural science, UX research or market research: which do you need?",
+   "text": "The three are easy to confuse because they can use the same tools, such as interviews, surveys and analytics. The difference is the question each one answers.\n\n- Market research answers questions of size, share and preference: how big the market is, how aware people are of the brand, which concept they prefer.\n- UX research, such as usability tests and analytics, shows where people get stuck on a page, product or flow.\n- Behavioural science explains why people hesitate at that point. Many of the reasons are predictable: unclear effort, missing trust, too many options, or a loss that feels larger than the gain.\n\nIf you need to size a market or track awareness, start with market research. If conversion is flat even though traffic is healthy, start with UX research and behavioural science together: one finds the moment, the other names the reason. Either way, the work is finished when a decision has changed."
   },
   {
    "heading": "What a good insight brief includes",
@@ -94,6 +98,9 @@
   },
   {
    "text": "what-is-behaviour-led-consumer-insights"
+  },
+  {
+   "text": "jobs-to-be-done"
   }
  ],
  "read": 4

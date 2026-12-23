@@ -1,7 +1,7 @@
 {
  "order": 3,
  "date": "2026-09-01",
- "updated": "2026-09-01",
+ "updated": "2026-12-23",
  "author": "Cognexa team",
  "draft": false,
  "sample": false,
@@ -30,6 +30,10 @@
   {
    "heading": "Combining methods into a research plan",
    "text": "Strong research plans move from open to closed questions:\n\n- Use behavioural data to find where the problem is.\n- Use interviews, observation or usability tests to understand why it happens.\n- Use a survey, if needed, to check how widespread each reason is.\n- Design a change and use an experiment to measure whether it works.\n\nThis sequence protects you from two expensive errors: measuring the wrong thing precisely, and acting on a vivid story from a handful of people without checking how common it is."
+  },
+  {
+   "heading": "Finding out why customers churn without a survey",
+   "text": "Churn is a behaviour, so start with what people do rather than what they say. A survey sent to customers who have already left tends to measure the wrong things, because people are poor at explaining the real reasons for past choices.\n\n- Use behavioural and analytics data to find where usage drops before people cancel, and which groups leave first.\n- Interview recent leavers about a specific past event: tell me about the last time you used it, and what happened next. Avoid asking what would have made them stay.\n- Run a usability test on the flows that come just before the drop, to see where people get confused.\n- For behaviour that unfolds over weeks, such as onboarding, a diary study records what people do and feel in the moment.\n\nOnly then, if you need to know how common each reason is, write a survey. Agree one behavioural metric before you change anything, so you can tell whether the change worked."
   },
   {
    "heading": "Common mistakes, and research across markets",
@@ -94,6 +98,9 @@
   },
   {
    "text": "consumer-insights-vs-market-research"
+  },
+  {
+   "text": "jobs-to-be-done"
   }
  ],
  "read": 4
