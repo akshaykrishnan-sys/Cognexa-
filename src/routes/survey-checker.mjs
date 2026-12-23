@@ -15,9 +15,9 @@ const FAQ = [
   ['What is a double-barrelled question?', 'A question that asks about two things but allows only one answer, such as "How satisfied are you with our prices and delivery?". Someone happy with the prices and unhappy with the delivery has no true answer. Split it into one question per thing.'],
   ['What is a leading question?', 'A question whose wording suggests the answer, such as "Don\'t you agree the new checkout is faster?". Ask it neutrally and name both ends instead: "How would you rate the speed of the new checkout, from very slow to very fast?"'],
   ['Are my questions sent anywhere?', 'No. The checks run in your browser. Your questions are not sent to Cognexa or anyone else, they are not stored, and no AI model reads them, so you can use the checker on a survey that is under NDA. The page address never contains your questions.'],
-  ['Why does it flag "How likely are you to recommend us?"', 'Because it names only the positive end. That is the wording of the Net Promoter Score question, so if you report NPS, keep the standard wording to stay comparable with past results and benchmarks, and treat the flag as a reminder rather than an error.'],
+  ['Why does it flag "How likely are you to recommend us?"', 'Because it names only the positive end. The Net Promoter Score question is worded the same way, so if you report NPS, keep its standard wording to stay comparable with past results, and treat the flag as a reminder rather than an error.'],
   ['Can it check answer scales?', 'Partly. If you include the answer options, it checks whether the scale has as many positive as negative options, and whether number ranges overlap, leave a gap or have no top option. It cannot tell whether your options cover every real answer, so check that in a pilot.'],
-  ['Does it work in other languages?', 'English only, in British and US spelling. Arabic and other languages are not supported yet.'],
+  ['Does it work in other languages?', 'English only, in British and US spelling. Arabic and other languages are not supported.'],
 ];
 
 const link = ([t, u]) => `<a href="${esc(u)}"${u.startsWith('/') ? '' : ' rel="noopener"'}>${esc(t)}</a>`;
@@ -54,7 +54,7 @@ function checkerPage() {
       <button type="button" class="sqc-sec" data-ex>Load examples</button>
       <button type="button" class="tl-reset" data-clear>Clear</button>
     </div>
-    <p class="tl-h sqc-lang">The examples are made up to show each check. English only, in British and US spelling; Arabic is not supported yet.</p>
+    <p class="tl-h sqc-lang">The examples are made up to show each check. English only, in British and US spelling; Arabic is not supported.</p>
     <noscript><p class="sqc-nojs">The checker needs JavaScript. The full list of checks below works without it.</p></noscript>
     <div class="sqc-out" data-out hidden tabindex="-1">
       <h2 class="sqc-oh">Results</h2>
@@ -105,7 +105,7 @@ function checkerPage() {
 </div></section>
 <script type="module" src="/assets/js/sqc.js?v=1"></script>`;
   const url = SITE.url + PATH;
-  const desc = 'Paste your survey questions and see which ones are leading, double-barrelled, loaded or hard to answer, with a reason and a fix for each. Free, runs in your browser.';
+  const desc = 'Paste survey questions and see which are leading, double-barrelled, loaded or hard to answer, with a reason and a fix for each. Free, runs in your browser.';
   const schema = [
     { '@type': 'WebApplication', '@id': url + '#app', name: 'Survey question bias checker', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: { '@id': SITE.url + '/#org' }, inLanguage: 'en-GB',
       description: 'A free checker that flags leading, double-barrelled, loaded, one-sided and hard-to-read survey questions, unbalanced answer scales and overlapping ranges, with a reason, a better pattern and a source for each flag. Runs in the browser; nothing is sent or stored.',
