@@ -1,6 +1,7 @@
 // Buying biases hub and the free pricing page bias scorer.
 import { esc, arr, page, CTA, CTA_SUB, SITE } from './lib.mjs';
 import { bySlug } from './articles.mjs';
+import { TOOL_STYLE, resultForm, faqHtml, faqSchema, citeBox } from './check.mjs';
 
 const GROUPS = [
   ['Biases that shape price', 'How buyers judge whether a price is fair.', ['anchoring-effect-pricing', 'decoy-effect-pricing', 'framing-effect-pricing', 'zero-price-effect', 'charm-pricing', 'loss-aversion-pricing-page']],
@@ -14,7 +15,7 @@ export function biasesHub() {
   const body = `
 <section class="bg-ink chk-hero"><div class="wrap">
   <p class="mono c-amber rv">Buying biases</p>
-  <h1 class="rv" style="--d:1"><span>Why people buy.</span><span class="c-amber">And why they don't.</span></h1>
+  <h1 class="rv" style="--d:1"><span>Why people buy.</span> <span class="c-amber">And why they don't.</span></h1>
   <p class="s rv" style="--d:2">A practical library of the biases that shape buying decisions. Each page covers the research, where the bias shows up on websites, pricing pages and checkouts, and how to use it honestly.</p>
   <div class="bh-ctas rv" style="--d:3"><a class="btn" href="/tools/pricing-page-scorer/">Score your pricing page ${arr}</a><a class="link" href="/thinking/cognitive-biases-in-purchasing/">Read the short glossary ${arr}</a></div>
 </div></section>
@@ -25,7 +26,7 @@ ${GROUPS.map(([h, p, sl]) => `<section class="bh-g" aria-label="${esc(h)}"><div 
   const url = SITE.url + '/buying-biases/';
   const schema = [{ '@type': 'CollectionPage', '@id': url, name: 'Buying biases', url, inLanguage: 'en-GB', publisher: { '@id': SITE.url + '/#org' },
     mainEntity: { '@type': 'ItemList', itemListElement: all.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.url + `/thinking/${s}/`, name: bySlug[s].title })) } }];
-  return page({ title: 'Buying biases: the psychology of why people buy', desc: 'A practical library of the biases that shape buying decisions: anchoring, decoys, framing, defaults, social proof, scarcity and loss aversion, with fixes.', path: '/buying-biases/', active: 'thinking', body, schema, crumbs: [['Blog', '/thinking/'], ['Buying biases', '/buying-biases/']] });
+  return page({ title: 'Buying biases: the psychology of why people buy', desc: 'A practical library of the biases that shape buying decisions: anchoring, decoys, framing, defaults, social proof, scarcity and loss aversion, with fixes.', path: '/buying-biases/', active: 'thinking', body, schema, ogImage: '/assets/img/og-buying-biases.jpg', crumbs: [['Blog', '/thinking/'], ['Buying biases', '/buying-biases/']] });
 }
 
 /* 12 questions, each tied to one bias page */
@@ -45,13 +46,20 @@ const Q = [
 ];
 const BANDS = [[85, 'Strong', 'Your pricing page already works with the way buyers decide. The gains now are in testing the details.'], [60, 'Promising', 'The basics are in place, but a few gaps are likely costing you buyers at the moment of choice.'], [35, 'Leaking', 'Several biases are working against you. Buyers are probably leaving to think it over, and not coming back.'], [0, 'Working against you', 'The page makes the decision harder than it needs to be. The fixes below are a good place to start.']];
 
+const FAQ = [
+  ['Is the pricing page checker free?', 'Yes. There is no sign-up and it runs in your browser. You see your score without giving an email address, and nothing is sent unless you ask us to email the result.'],
+  ['How long does it take?', 'Twelve questions, each answered yes, partly or no. With your pricing page open in another tab, it takes a few minutes.'],
+  ['Can I check a competitor\'s pricing page?', 'Yes. The questions work for any pricing page you can see. Checking a competitor\'s page next to yours shows where theirs answers a question that yours does not.'],
+  ['Does a high score mean my pricing page converts well?', 'No. The score reflects your answers, not what buyers do. It shows how many of the twelve biases your page works with, which tells you where to look, not how many people buy.'],
+];
+
 export function scorer() {
   const opts = [['2', 'Yes'], ['1', 'Partly'], ['0', 'No']];
   const body = `
 <section class="bg-ink chk-hero"><div class="wrap">
   <p class="mono c-amber rv">Free tool</p>
-  <h1 class="rv" style="--d:1"><span>Pricing page bias scorer.</span><span class="c-amber">Twelve questions. One score.</span></h1>
-  <p class="s rv" style="--d:2">Open your pricing page in another tab and answer honestly. You get a score out of 100, the three biases most likely costing you buyers, and what to change first. It runs in your browser. Nothing is sent or stored.</p>
+  <h1 class="rv" style="--d:1"><span>Pricing page checker.</span> <span class="c-amber">Twelve questions. One score.</span></h1>
+  <p class="s rv" style="--d:2">Open your pricing page in another tab and answer honestly. You get a score out of 100, the three biases most likely costing you buyers, and what to change first. Runs in your browser. Nothing is sent unless you ask us to email it.</p>
 </div></section>
 <section class="bg-paper chk-sec"><div class="wrap">
   <form class="chk psc" data-psc novalidate>
@@ -65,9 +73,24 @@ export function scorer() {
       <div class="ctas"><a class="btn" href="/contact/">${CTA} ${arr}</a><button type="button" class="link" data-again>Start again</button><a class="link" data-share target="_blank" rel="noopener" href="#">Share the tool on LinkedIn</a></div>
       <p class="fn">${CTA_SUB}</p>
     </div>
-  </form>
+  </form>${resultForm('scorer-result', '/tools/pricing-page-scorer/', true)}
 </div></section>
-<section class="bg-paper psc-how"><div class="wrap prose"><h2 class="bl-ph">How the score works</h2><p>Each question checks one well-studied buying bias. Yes scores 2, partly scores 1 and no scores 0, and the total is scaled to 100. The questions come from published research on anchoring, decoys, framing, defaults, choice overload, loss aversion, social proof, scarcity, the zero price effect, endowment and reciprocity. Each one links to a page with the research and the sources.</p><p>It is a self-assessment, not an audit. It tells you where to look, not what your buyers actually do. For that you need their behaviour.</p></div></section>
+<section class="bg-paper psc-how tl-copy"><div class="wrap prose">
+  <h2 class="bl-ph">How the score works</h2>
+  <p>Each of the twelve questions checks your pricing page for one buying bias: ${Q.map(x => x[1].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}. Each one links to a page with the research behind it and the sources.</p>
+  <p>A yes scores 2 points, partly scores 1 and no scores 0. The checker adds up your points, divides the total by the maximum of 24 and rounds to a whole number out of 100. Every question counts the same. There is no weighting, so a gap on anchoring costs exactly as much as a gap on reciprocity. One point is worth just over 4 on the final score, so a single answer can move you across a band.</p>
+  <p>Your score then falls into one of four bands: ${BANDS.map(([n, b], i) => i === BANDS.length - 1 ? `below ${BANDS[i - 1][0]} is <b>${b}</b>` : i ? `${n} to ${BANDS[i - 1][0] - 1} is <b>${b}</b>` : `${n} or more is <b>${b}</b>`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
+  <p>The list of fixes shows up to three questions you did not answer yes to. Answers of no come before answers of partly, and where two answers are the same, the one earlier on the page comes first. If you answer yes to all twelve, the list is empty and the next step is testing the details with real buyers.</p>
+  <h2 class="bl-ph">What it does not measure</h2>
+  <p>This is a self-assessment. It records what you believe about your own page, not what your buyers actually do on it. Two people on the same team can answer differently and get different scores. A high score does not prove the page sells well, and a low one does not prove it sells badly.</p>
+  <p>It also cannot see your traffic, your prices, your competitors or how ready your buyers are when they arrive. Use it to decide where to look first. To find out what is really happening, you need evidence from real buyers: what they click, what they ask before they buy, and what changes when you test one thing at a time.</p>
+  <h2 class="bl-ph">Want a person to review it?</h2>
+  <p>We review pricing pages against the same twelve biases, using evidence from your buyers rather than a checklist alone, and rank the changes by likely impact. Read how our <a href="/services/behavioural-diagnosis/">behavioural diagnosis</a> works, or <a href="/contact/?service=Pricing%20page%20review">ask for a pricing page review</a>.</p>
+  <h2 class="bl-ph" id="faq">Questions people ask</h2>
+  ${faqHtml(FAQ)}
+  ${citeBox('psc', SITE.url + '/tools/pricing-page-scorer/', 'Pricing page checker by Cognexa Digital')}
+</div></section>
+${TOOL_STYLE}
 <script>window.CX_PSC=${JSON.stringify({ Q: Q.map(([sl, n, , f]) => [sl, n, f]), B: BANDS }).replace(/</g, '\\u003c')};
 (function(){var f=document.querySelector('[data-psc]');if(!f)return;var D=window.CX_PSC,res=f.querySelector('[data-res]'),left=f.querySelector('[data-left]'),N=D.Q.length;
 function ans(){var a=[];for(var i=0;i<N;i++){var c=f.querySelector('input[name=q'+i+']:checked');a.push(c?+c.value:null)}return a}
@@ -78,11 +101,12 @@ res.querySelector('[data-r=n]').textContent=s;res.querySelector('[data-r=b]').te
 var w=a.map(function(v,i){return[v,i]}).filter(function(x){return x[0]<2}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1]}).slice(0,3);
 res.querySelector('[data-r=fix]').innerHTML=w.length?w.map(function(x){var q=D.Q[x[1]];return'<li><b>'+q[1]+'.</b> '+q[2]+' <a href="/thinking/'+q[0]+'/">Why it works</a></li>'}).join(''):'<li>No gaps on these 12 checks. Test the details with real buyers next.</li>';
 res.querySelector('[data-share]').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(location.origin+'/tools/pricing-page-scorer/');
+var lab=['No','Partly','Yes'],sum='Pricing page checker result: '+s+'/100 ('+b[1]+').\\n'+b[2]+'\\n\\nFix these first:\\n'+(w.length?w.map(function(x,k){var q=D.Q[x[1]];return(k+1)+'. '+q[1]+'. '+q[2]}).join('\\n'):'No gaps on these 12 checks.')+'\\n\\nAnswers:\\n'+a.map(function(v,i){return'- '+D.Q[i][1]+': '+lab[v]}).join('\\n');window.cxResult&&cxResult('scorer-result',sum);
 res.hidden=false;res.scrollIntoView({behavior:'smooth',block:'start'});try{window.gtag&&gtag('event','psc_score',{value:s})}catch(_){}});
-f.querySelector('[data-again]').addEventListener('click',function(){f.reset();res.hidden=true;left.textContent='Answer all 12 to see your score';f.scrollIntoView({behavior:'smooth'})});})();
+f.querySelector('[data-again]').addEventListener('click',function(){f.reset();window.cxResult&&cxResult('scorer-result','');res.hidden=true;left.textContent='Answer all 12 to see your score';f.scrollIntoView({behavior:'smooth'})});})();
 </script>`;
   const url = SITE.url + '/tools/pricing-page-scorer/';
-  const schema = [{ '@type': 'WebApplication', '@id': url, name: 'Pricing page bias scorer', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: { '@id': SITE.url + '/#org' },
-    description: 'A free 12-question tool that scores a pricing page against the cognitive biases that shape buying decisions, and shows what to fix first.' }];
-  return page({ title: 'Pricing page bias scorer: free tool', desc: 'Score your pricing page out of 100 against 12 buying biases, including anchoring, decoys, defaults, framing and social proof. Free, two minutes, nothing stored.', path: '/tools/pricing-page-scorer/', active: '', body, schema, crumbs: [['Buying biases', '/buying-biases/'], ['Pricing page bias scorer', '/tools/pricing-page-scorer/']] });
+  const schema = [{ '@type': 'WebApplication', '@id': url, name: 'Pricing page checker', alternateName: 'Pricing page bias scorer', url, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: { '@id': SITE.url + '/#org' },
+    description: 'A free 12-question tool that scores a pricing page against the cognitive biases that shape buying decisions, and shows what to fix first.' }, faqSchema(url, FAQ)];
+  return page({ title: 'Pricing page checker: free pricing psychology audit', desc: 'Check your pricing page against 12 buying biases, including anchoring, decoys, defaults, framing and social proof. A free score out of 100 that runs in your browser.', path: '/tools/pricing-page-scorer/', active: '', body, schema, ogImage: '/assets/img/og-pricing-checker.jpg', crumbs: [['Buying biases', '/buying-biases/'], ['Pricing page checker', '/tools/pricing-page-scorer/']] });
 }

@@ -202,9 +202,9 @@
       btn && (btn.disabled = true);
       (() => { const o = { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() }; return fetch('/api/form', o).then(r => r.status === 404 ? fetch('/', o) : r); })()   // AWS endpoint; Netlify Forms while still on Netlify
         .then(r => { if (!r.ok) throw 0; f.style.display = 'none'; ok && ok.classList.add('on');
-          /* GA4: a sent brief is a lead, a newsletter form is a sign-up (mark generate_lead as a key event in GA4) */
-          try { const n = f.getAttribute('name') || ''; w.gtag && w.gtag('event', n === 'newsletter' ? 'sign_up' : 'generate_lead', { form_name: n, page_path: location.pathname }); } catch (x) { /* analytics only */ } })
-        .catch(() => { btn && (btn.disabled = false); let m = f.querySelector('.form-err'); if (!m) { m = d.createElement('p'); m.className = 'form-err'; m.setAttribute('role', 'alert'); f.appendChild(m); } m.textContent = 'That did not send. Check your connection and try again, or call us on the number below.'; });
+          /* GA4: a sent brief is a lead; the newsletter and the emailed tool results are sign-ups (mark generate_lead as a key event in GA4) */
+          try { const n = f.getAttribute('name') || ''; w.gtag && w.gtag('event', ['newsletter', 'check-result', 'scorer-result'].includes(n) ? 'sign_up' : 'generate_lead', { form_name: n, page_path: location.pathname }); } catch (x) { /* analytics only */ } })
+        .catch(() => { btn && (btn.disabled = false); let m = f.querySelector('.form-err'); if (!m) { m = d.createElement('p'); m.className = 'form-err'; m.setAttribute('role', 'alert'); f.appendChild(m); } m.textContent = f.closest('[data-er]') ? 'That did not send. Check your connection and try again, or email hello@cognexadigital.com.' : 'That did not send. Check your connection and try again, or call us on the number below.'; });
     });
   });
 
@@ -264,7 +264,7 @@
     const show = i => { cur = i; qs.forEach((q, j) => q.classList.toggle('on', j === i)); res.hidden = i < qs.length; bar.style.width = `${(Math.min(i, qs.length) / qs.length) * 100}%`; const q = qs[i]; if (q) (q.querySelector('input:checked') || q.querySelector('input')).focus({ preventScroll: true }); };
     f.addEventListener('change', e => { if (e.target.type === 'radio') setTimeout(() => cur < qs.length - 1 ? show(cur + 1) : finish(), 220); });
     f.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(cur - 1)));
-    f.querySelector('[data-restart]').addEventListener('click', () => { f.reset(); show(0); });
+    f.querySelector('[data-restart]').addEventListener('click', () => { f.reset(); show(0); w.cxResult && w.cxResult('check-result', ''); });
     function finish() {
       const sc = { trust: 0, choice: 0, effort: 0, loss: 0, habit: 0 }, ans = [];
       let ind = '', pace = 'audit';
@@ -278,6 +278,9 @@
       $('links').innerHTML = (ind ? `<a href="/industries/${ind}/">The ${C.I[ind]} playbook →</a>` : '') + `<a href="/services/${L[3][0]}/">${L[3][1]} →</a><a href="/services/${L[4][0]}/">${L[4][1]} →</a>`;
       const brief = `Hesitation check result: ${L[0]}.\n` + ans.map(a => '- ' + a).join('\n');
       $('cta').href = '/contact/?brief=' + encodeURIComponent(brief);
+      /* plain-text copy of what is on screen, for the "Email me my result" form */
+      const sum = `Hesitation check result: most likely ${L[0].toLowerCase()}.\n${L[1]}\n\nThree first moves:\n${L[2].map((m, i) => `${i + 1}. ${m}`).join('\n')}\n\nWhere we would start: ${C.P[pace]}${ind ? `\nIndustry: ${C.I[ind]}` : ''}\n\nAnswers:\n${ans.map(a => '- ' + a).join('\n')}`;
+      w.cxResult && w.cxResult('check-result', sum);
       try { if (typeof window.gtag === 'function') window.gtag('event', 'hesitation_check', { lever: top, industry: ind, pace: pace }); } catch (e) { /* analytics only */ }
       show(qs.length);
       res.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -286,6 +289,41 @@
   const orig = w.CX && w.CX.init;
   if (w.CX) w.CX.init = function () { orig && orig(); bind(); };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', bind); else bind();
+})();
+
+/* ---------- free tools: "Email me my result", copy buttons, fit call clicks ---------- */
+(function () {
+  const w = window, d = document;
+  /* show (text) or hide ('') the email form under a tool result; the form posts through the data-netlify handler above */
+  w.cxResult = function (name, text) {
+    const f = d.querySelector(`form[name="${name}"]`), box = f && f.closest('[data-er]');
+    if (!box) return;
+    f.elements.result.value = text || '';
+    f.elements.page.value = location.pathname;
+    if (text) {
+      f.style.display = '';
+      const b = f.querySelector('[type="submit"]'); b && (b.disabled = false);
+      const m = f.querySelector('.form-err'); m && m.remove();
+      const ok = box.querySelector('.form-ok'); ok && ok.classList.remove('on');
+    }
+    box.hidden = !text;
+  };
+  d.addEventListener('click', e => {
+    const t = e.target.closest ? e.target : e.target.parentElement;
+    /* copy buttons: <button data-copy="#id"> copies the value or text of #id */
+    const c = t && t.closest('[data-copy]');
+    if (c) {
+      const src = d.querySelector(c.dataset.copy); if (!src) return;
+      const v = 'value' in src ? src.value : src.textContent, label = c.dataset.label || (c.dataset.label = c.textContent);
+      const done = () => { c.textContent = 'Copied'; setTimeout(() => { c.textContent = label; }, 1800); };
+      const old = () => { src.select && src.select(); try { d.execCommand('copy'); done(); } catch (x) { /* text stays selected for a manual copy */ } };
+      if (navigator.clipboard && w.isSecureContext) navigator.clipboard.writeText(v).then(done, old); else old();
+      return;
+    }
+    /* GA4: clicks on any link to the fit call form (gtag does nothing without analytics consent) */
+    const a = t && t.closest('a[href^="/contact/"]');
+    if (a) { try { w.gtag && w.gtag('event', 'cta_click', { page_path: location.pathname, link_text: a.textContent.replace(/\s+/g, ' ').trim().slice(0, 100) }); } catch (x) { /* analytics only */ } }
+  });
 })();
 
 /* ---------- remember where a visitor came from, for the lead record ---------- */
