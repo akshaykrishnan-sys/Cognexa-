@@ -91,6 +91,13 @@ const HELP_LINKS = {
   ecom: ['/industries/e-commerce/', 'E-commerce conversion and cart abandonment', 'checkout research and the changes that make the last step feel safe'],
 };
 export const HELP = {
+  'cro-for-low-traffic-websites': ['consulting', 'ux', 'ecom'],
+  'cro-audit-cost': ['consulting', 'ux', 'ecom'],
+  'behavioural-science-consultancies-compared': ['consulting', 'ux'],
+  'uae-checkout-abandonment': ['ecom', 'ux', 'consulting'],
+  'ramadan-2027-ecommerce': ['ecom', 'ux', 'consulting'],
+  'traffic-but-no-sales': ['ecom', 'ux', 'consulting'],
+  'hire-a-behavioural-scientist': ['consulting', 'ux', 'marketing'],
   'behavioural-science-in-marketing': ['consulting', 'marketing', 'ux'],
   'choice-overload-product-pages': ['ux', 'ecom', 'consulting'],
   'consumer-research-methods': ['consulting', 'ux'],

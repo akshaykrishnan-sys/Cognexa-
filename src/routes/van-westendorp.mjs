@@ -92,7 +92,7 @@ function vwPage() {
         <button type="button" class="tl-btn vw-ghost" data-dl-svg>Download chart (SVG)</button>
         <button type="button" class="tl-btn vw-ghost" data-copy-sum>Copy summary</button>
       </div>
-      <div class="tl-tw vw-tw">
+      <div class="tl-tw vw-tw" tabindex="0" role="region" aria-label="Price table, scrolls sideways on small screens">
         <table class="tl-t">
           <caption>Shares at 20 prices across your answers</caption>
           <thead data-thead></thead>

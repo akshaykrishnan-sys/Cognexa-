@@ -13,6 +13,7 @@ const TOOLS = [
   ['/tools/pricing-page-scorer/', 'Pricing page checker', 'Pricing page checker: score a pricing page against 12 buying biases', 'Answer twelve questions about your pricing page and get a score out of 100, with what to fix first.'],
   ['/buying-biases/', 'Buying biases library', 'Buying biases library', 'The biases that shape buying decisions, with the research behind each one and how to use it honestly.'],
   [MDE, 'Minimum detectable effect calculator', 'Minimum detectable effect calculator', 'See the smallest lift your traffic can detect in an A/B test, and how many weeks a test would take.'],
+  ['/tools/van-westendorp-calculator/', 'Van Westendorp calculator', 'Van Westendorp calculator: find an acceptable price range', 'Paste four price answers per respondent and get the acceptable range, the optimal price point and the four curves.'],
   ['/tools/survey-question-checker/', 'Survey question bias checker', 'Survey question bias checker', 'Paste survey questions and see which are leading, double-barrelled, loaded or hard to answer, with a better way to ask.'],
 ];
 
@@ -103,7 +104,7 @@ function mdePage() {
     <textarea id="mde-cite" readonly rows="3">${esc(cite)}</textarea>
     <button type="button" class="tl-btn" data-copy="#mde-cite">Copy HTML</button>
   </div>
-  <p class="tl-more">More free tools: <a href="${HUB}">see them all</a>.</p>
+  <p class="tl-more">Not enough traffic to test? Read <a href="/thinking/cro-for-low-traffic-websites/">CRO for low traffic websites</a>. More free tools: <a href="${HUB}">see them all</a>.</p>
 </div></section>
 <script type="module" src="/assets/js/mde.js?v=1"></script>`;
   const url = SITE.url + MDE;

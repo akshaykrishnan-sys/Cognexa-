@@ -39,6 +39,7 @@
 - [AI Adoption Consulting and Strategy](https://cognexadigital.com/ai-adoption-race/): AI adoption consulting and AI change management for teams that bought the tools but not the habit.
 - [CRO and Behavioural Insight for UAE Brands](https://cognexadigital.com/services/for-uae-brands/): Behavioural science and conversion work for UAE and Saudi brands. Registered in London, team in Bangalore. No Dubai office.
 - [Behavioral Science and CRO for US Brands](https://cognexadigital.com/services/for-us-brands/): A UK behavioural science consultancy that works with US brands, with calls in US morning hours.
+- [Checkout Abandonment Audit for Ecommerce](https://cognexadigital.com/services/checkout-audit/): A Behavioural Diagnosis scoped to one checkout, from basket to order confirmation on mobile and desktop.
 
 ## Industries
 
@@ -55,6 +56,8 @@
 - [Free Conversion Quiz: Why Visitors Don't Buy](https://cognexadigital.com/check/): five questions, two minutes. Shows the behaviour most likely holding your results back, with three first moves.
 - [Pricing page checker: free pricing psychology audit](https://cognexadigital.com/tools/pricing-page-scorer/): score a pricing page out of 100 against 12 buying biases. Free, runs in the browser, nothing stored.
 - [Minimum Detectable Effect Calculator](https://cognexadigital.com/tools/ab-test-mde-calculator/): enter weekly visitors and your conversion rate to see the smallest lift an A/B test can detect after 1 to 8 weeks.
+- [Van Westendorp price sensitivity calculator](https://cognexadigital.com/tools/van-westendorp-calculator/): free tool. Paste four price answers per respondent and get the acceptable price range and optimal price point.
+- [Survey question bias checker](https://cognexadigital.com/tools/survey-question-checker/): free tool. Flags leading, double-barrelled, loaded and hard-to-read survey questions, with a fix for each.
 - [Houston, we have a conversion problem](https://cognexadigital.com/films/houston/): a 59-second film on why customers stall one tap from checkout, with transcript.
 
 ## Case studies
@@ -127,3 +130,10 @@ Case studies describe the work. They do not claim measured results unless the pa
 - [AI in Consumer Research: What to Automate](https://cognexadigital.com/thinking/ai-in-consumer-research/): what to automate, what to keep human, what synthetic respondents can and cannot do, and a trustworthy workflow.
 - [AI Scales Content. Behaviour Builds Trust.](https://cognexadigital.com/thinking/ai-scales-content-behaviour-creates-trust/): why producing more AI content is no longer an advantage, and why trust and AI adoption are behaviours.
 - [What to Automate with AI: A Decision Guide](https://cognexadigital.com/thinking/what-should-ai-speed-up/): which decisions AI can safely speed up, which need a human check and which should stay with a person.
+- [How much does a CRO audit cost? Published prices compared](https://cognexadigital.com/thinking/cro-audit-cost/): published CRO and UX audit prices by type of provider and what each price level should include.
+- [Traffic but no sales: a store diagnosis](https://cognexadigital.com/thinking/traffic-but-no-sales/): the order to check tracking, traffic quality, product page, cart, checkout and payment when visits do not turn into orders.
+- [CRO for low traffic websites](https://cognexadigital.com/thinking/cro-for-low-traffic-websites/): why A/B tests cannot reach significance on small sites, and the research methods to use instead.
+- [UAE checkout abandonment: why shoppers leave](https://cognexadigital.com/thinking/uae-checkout-abandonment/): failed payments, security doubts, cash on delivery, instalments and Arabic RTL checkout, with sourced data.
+- [Ramadan 2027 ecommerce: how UAE and Saudi shoppers buy](https://cognexadigital.com/thinking/ramadan-2027-ecommerce/): expected dates (subject to moon sighting), how shopping shifts, and a January checklist.
+- [How to hire a behavioural scientist for marketing](https://cognexadigital.com/thinking/hire-a-behavioural-scientist/): in-house, freelance and consultancy compared, with public pay reference points and interview questions.
+- [Behavioural science consultancies compared (UK)](https://cognexadigital.com/thinking/behavioural-science-consultancies-compared/): ten firms serving UK buyers, what each does and who it suits. Written by Cognexa, which is one of the firms listed.

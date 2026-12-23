@@ -258,7 +258,7 @@
     {
       "path": "/tools/",
       "title": "Free CRO and Pricing Tools | Cognexa Digital",
-      "description": "Free tools from Cognexa Digital: a 2-minute conversion quiz, a pricing page checker, a buying biases library and an A/B test traffic calculator."
+      "description": "Free tools from Cognexa: a hesitation check, pricing page checker, buying biases library, A/B test and Van Westendorp calculators and a survey checker."
     },
     {
       "path": "/tools/ab-test-mde-calculator/",
@@ -274,6 +274,56 @@
       "path": "/services/for-us-brands/",
       "title": "Behavioral Science and CRO for US Brands | Cognexa Digital",
       "description": "A UK behavioural science consultancy that works with US brands, with calls in US morning hours. Find why customers hesitate, then fix it."
+    },
+    {
+      "path": "/services/checkout-audit/",
+      "title": "Checkout Abandonment Audit for Ecommerce | Cognexa Digital",
+      "description": "A behavioural audit of one checkout, from basket to order confirmation, on mobile and desktop. Find where shoppers abandon and why. Shopify and custom stores."
+    },
+    {
+      "path": "/thinking/cro-for-low-traffic-websites/",
+      "title": "CRO for Low Traffic Websites | Cognexa Digital",
+      "description": "Why A/B tests cannot reach significance on small sites, with worked numbers, and what to do instead: interviews, session review and funnel audits."
+    },
+    {
+      "path": "/thinking/cro-audit-cost/",
+      "title": "How Much Does a CRO Audit Cost? | Cognexa Digital",
+      "description": "Published CRO and UX audit prices from Fiverr, Upwork, UK agencies, a UX studio, a Dubai agency and Baymard, and what each price level should include."
+    },
+    {
+      "path": "/thinking/behavioural-science-consultancies-compared/",
+      "title": "Behavioural Science Consultancies Compared | Cognexa",
+      "description": "Behavioural science consultancies compared: ten firms serving UK buyers, what each does, who it suits, where it is based, and how to choose. Sourced."
+    },
+    {
+      "path": "/thinking/uae-checkout-abandonment/",
+      "title": "UAE Checkout Abandonment: Why Shoppers Leave | Cognexa",
+      "description": "Why UAE shoppers abandon checkout: failed payments, security doubts, cash on delivery, Tabby and Tamara instalments and Arabic RTL checkout, with data."
+    },
+    {
+      "path": "/thinking/ramadan-2027-ecommerce/",
+      "title": "Ramadan 2027 Ecommerce: UAE and Saudi Guide | Cognexa",
+      "description": "Ramadan 2027 is expected to start on 8 February. How UAE and Saudi shopping shifts, what it means for conversion, and a January checklist."
+    },
+    {
+      "path": "/thinking/traffic-but-no-sales/",
+      "title": "Traffic but No Sales: A Store Diagnosis | Cognexa Digital",
+      "description": "Traffic but no sales, or add to carts but no orders? Diagnose your store in order: tracking, traffic quality, product page, cart, checkout, then payment."
+    },
+    {
+      "path": "/thinking/hire-a-behavioural-scientist/",
+      "title": "How to Hire a Behavioural Scientist | Cognexa Digital",
+      "description": "How to hire a behavioural scientist for marketing: in-house, freelance and consultancy compared, with public pay data, interview questions and red flags."
+    },
+    {
+      "path": "/tools/van-westendorp-calculator/",
+      "title": "Van Westendorp Calculator: Free Tool | Cognexa Digital",
+      "description": "Paste four price answers per respondent. Get the optimal price, indifference price and acceptable range, with a chart. Free, runs in your browser."
+    },
+    {
+      "path": "/tools/survey-question-checker/",
+      "title": "Survey Question Bias Checker: Free Tool | Cognexa Digital",
+      "description": "Paste survey questions and see which are leading, double-barrelled, loaded or hard to answer, with a reason and a fix for each. Free, in your browser."
     }
   ]
 }

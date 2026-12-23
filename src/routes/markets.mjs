@@ -23,6 +23,10 @@ const READ = {
   biases: ['/thinking/cognitive-biases-in-purchasing/', 'Cognitive biases in purchasing decisions: a practical glossary'],
   audit: ['/thinking/behavioural-ux-audit-checklist/', 'A behavioural UX audit checklist for conversion'],
   cro: ['/thinking/what-is-conversion-rate-optimisation/', 'What is conversion rate optimisation? A plain guide to CRO'],
+  uae: ['/thinking/uae-checkout-abandonment/', 'Why UAE shoppers abandon checkout'],
+  ramadan: ['/thinking/ramadan-2027-ecommerce/', 'Ramadan 2027 ecommerce: how UAE and Saudi shoppers buy'],
+  cost: ['/thinking/cro-audit-cost/', 'How much does a CRO audit cost? Published prices compared'],
+  checkout: ['/services/checkout-audit/', 'Checkout abandonment audit'],
 };
 
 const contactHref = (service) => `/contact/?service=${encodeURIComponent(service)}`;
@@ -108,7 +112,7 @@ ${sec('mkt-where', 'Where Gulf buyers hesitate', `
     <li>What happens when a journey switches between Arabic and English, for example from an advert to a product page, or from a page to a form?</li>
   </ul>
   <p>Each answer comes from your analytics, your existing research and the journey itself, not from a general rule about the region. For the thinking behind these questions:</p>
-  ${readList(['why', 'biases', 'audit'])}`, 'bg-paper2')}
+  ${readList(['uae', 'ramadan', 'why', 'checkout'])}`, 'bg-paper2')}
 ${diagnosisSec('mkt-dg')}
 ${sec('mkt-work', 'Work in the region', `
   <p>Work shown on our <a class="link" href="/">homepage</a> includes two film permit services in the region:</p>
@@ -153,7 +157,7 @@ ${sec('mkt-atl', 'Working across the Atlantic', `
 ${sec('mkt-look', 'What we look at', `
   <p>Conversion work often starts with tests. We start one step earlier, with where people stall on one purchase path, product or process, and the doubt, effort, risk or habit behind each pause. Then we fix it, and measure the one behaviour that matters.</p>
   <p>If you want to see how we think before you book a call:</p>
-  ${readList(['biases', 'audit', 'cro'])}`, 'bg-paper2')}
+  ${readList(['cost', 'checkout', 'biases', 'cro'])}`, 'bg-paper2')}
 ${diagnosisSec('mkt-dg')}
 ${sec('mkt-data', 'Contracts and data', `
   <p>${esc(NDA)}</p>`, 'bg-paper2')}
