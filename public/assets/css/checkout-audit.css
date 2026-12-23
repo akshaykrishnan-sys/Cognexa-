@@ -1,0 +1,4 @@
+/* Checkout abandonment audit page (/services/checkout-audit/); layout comes from markets.css */
+/* links inside running text stay inline at every width, so line spacing stays even (inline text links are exempt from target size) */
+.ca-sec .mkt-b>p .link,.ca-sec .mkt-b .dg-list li .link{display:inline;min-height:0}
+.ccta .ca-mc{font-size:14px}
