@@ -79,7 +79,7 @@ function uaePage() {
   const lede = 'Cognexa Digital is a behavioural science and consumer insights consultancy that also builds what it finds. We take on work for brands in the UAE and Saudi Arabia. The company is registered in London, and part of our team works from Bangalore, which is 90 minutes ahead of Dubai and two and a half hours ahead of Riyadh, so your morning is our working day too. We do not have an office in Dubai or Riyadh. What we offer instead: a founder on your first call, a reply within one working day, and a Behavioural Diagnosis that shows where customers stall on your site, product or process, and why.';
   const faqs = [
     ['Do you have an office in Dubai?', 'No. The company is registered in London and part of the team works from Bangalore. We work with Gulf clients remotely.'],
-    ['How do calls work across time zones?', 'Bangalore is 90 minutes ahead of Dubai and two and a half hours ahead of Riyadh, so our team is already at work when your day starts. We book Gulf calls Monday to Thursday. Pick a time on our contact page and we confirm the slot by email within one working day.'],
+    ['How do calls work across time zones?', 'Bangalore is 90 minutes ahead of Dubai and two and a half hours ahead of Riyadh, so our team is already at work when your day starts. Calls can be booked on any weekday. Pick a time on our contact page and we confirm the slot by email within one working day.'],
     ['Who will I speak to?', 'One of the three founders. A founder reads every message, and we reply within one working day.'],
     ['Is our data safe with you?', NDA],
   ];
@@ -98,7 +98,7 @@ ${sec('mkt-how', 'How we work with Gulf brands without an office there', `
     <thead><tr><th scope="col">City</th><th scope="col">Hours ahead of UTC</th><th scope="col">When it is 10:00 in Dubai</th></tr></thead>
     <tbody>${tz.map(([c, o, t]) => `<tr><th scope="row">${esc(c)}</th><td>${esc(o)}</td><td>${esc(t)}</td></tr>`).join('')}</tbody>
   </table></div>
-  <p>We book Gulf calls Monday to Thursday. The first call is with one of the three founders, and ${REPLY.charAt(0).toLowerCase() + REPLY.slice(1)}</p>
+  <p>Calls can be booked on any weekday. Monday to Thursday suits both the UAE and the Saudi working week. The first call is with one of the three founders, and ${REPLY.charAt(0).toLowerCase() + REPLY.slice(1)}</p>
   <p>${esc(NDA)}</p>`)}
 ${sec('mkt-where', 'Where Gulf buyers hesitate', `
   <p>We do not arrive with a theory about Gulf shoppers. A diagnosis starts with questions and lets your data answer them. Three we would raise early with a brand selling in the UAE or Saudi Arabia:</p>
@@ -116,7 +116,7 @@ ${sec('mkt-work', 'Work in the region', `
     <li><b>Saudi Film Permit</b>: film permit service, Saudi Arabia. One clear Apply now path, repeated as the page builds confidence.</li>
     <li><b>UAE Film Permit</b>: film permit service, UAE. Locations sell the destination first, so the permit feels like the easy next step.</li>
   </ul>`, 'bg-paper2')}
-${startSec('mkt-start', service, 'on a call booked Monday to Thursday')}
+${startSec('mkt-start', service, 'on a weekday call')}
 ${sec('mkt-lang', 'Language', `
   <p>We work in English. If your customer journey runs in Arabic, tell us on the call and we will say plainly what we can and cannot cover.</p>`)}
 ${faqSec(faqs)}

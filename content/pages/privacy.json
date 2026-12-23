@@ -1,7 +1,7 @@
 {
   "title": "Privacy policy",
   "intro": "How Cognexa handles information about the people who visit this site, contact us or work with us.",
-  "updated": "20 December 2026",
+  "updated": "23 December 2026",
   "sections": [
     {
       "heading": "Who we are",
@@ -9,7 +9,7 @@
     },
     {
       "heading": "What we collect",
-      "body": "<strong>When you contact us or book a call.</strong> Your name, email address, organisation, the service or area you are interested in, your preferred day, time and office, and whatever you write in your message.</p><p><strong>Where your visit started.</strong> If you have accepted analytics cookies, the enquiry form also sends us the page you first landed on, the site that referred you and the page you sent the form from, so we know which content brought you here.</p><p><strong>When you join the newsletter.</strong> Your email address.</p><p><strong>When you email or call us.</strong> Your contact details and what you tell us.</p><p><strong>When you browse the site.</strong> Our hosting provider keeps standard server logs (IP address, browser type, the page requested and the time) to run and protect the site. If you accept analytics cookies, Google Analytics also records how the site is used, as described in section 4.</p><p><strong>Our free tools.</strong> The hesitation check and the pricing page scorer work in your browser. We do not store what you enter. If you have accepted analytics cookies, we record the summary result (for example the score band or the lever chosen) as an anonymous analytics event.</p><p>We do not ask for special category information such as health data, and we ask you not to send it through the form."
+      "body": "<strong>When you contact us or book a call.</strong> Your name, email address and organisation, and if you choose to give them, a phone or WhatsApp number, your team size and how you heard about us. Also the service or area you are interested in, your preferred day and time with your time zone (so we can show call times in your local time), and whatever you write in your message.</p><p><strong>Where your visit started.</strong> If you have accepted analytics cookies, the enquiry form also sends us the page you first landed on, the site that referred you and the page you sent the form from, so we know which content brought you here.</p><p><strong>When you join the newsletter.</strong> Your email address.</p><p><strong>When you email or call us.</strong> Your contact details and what you tell us.</p><p><strong>When you browse the site.</strong> Our hosting provider keeps standard server logs (IP address, browser type, the page requested and the time) to run and protect the site. If you accept analytics cookies, Google Analytics also records how the site is used, as described in section 4.</p><p><strong>Our free tools.</strong> The hesitation check and the pricing page scorer work in your browser. We do not store what you enter. If you have accepted analytics cookies, we record the summary result (for example the score band or the lever chosen) as an anonymous analytics event.</p><p>We do not ask for special category information such as health data, and we ask you not to send it through the form."
     },
     {
       "heading": "How we use it and why we are allowed to",
