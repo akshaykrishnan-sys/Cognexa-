@@ -22,6 +22,7 @@ RewriteRule ^industries/ecommerce/?(.*)$ /industries/e-commerce/$1 [R=301,L]
 RewriteRule ^library/?$ /case-studies/ [R=301,L]
 RewriteRule ^(principles|approach)(/.*)?$ /about/ [R=301,L]
 RewriteRule ^case-studies/checkout-trust-gap-closed/?$ /case-studies/ [R=301,L]
+RewriteRule ^sitemap-www\.xml$ /sitemap.xml [R=301,L]
 
 <IfModule mod_expires.c>
   ExpiresActive On

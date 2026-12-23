@@ -138,6 +138,6 @@ export function methodPage() {
   return page({
     title: 'The Decision Moment Method', desc: 'How Cognexa works: find the moment people hesitate, frame why it happens, make the change and move the number. Four moves, one agreed behaviour and baseline, on every engagement.',
     path: '/method/', active: 'services', body, crumbs: [['The Decision Moment Method', '/method/']], ogImage: '/assets/img/mt-poster-v2.webp',
-    schema: [{ '@type': 'HowTo', name: METHOD_NAME, description: METHOD_LINE, step: METHOD.map((m, i) => ({ '@type': 'HowToStep', position: i + 1, name: m.k, text: `${m.h} ${m.p}` })) }],
+    schema: [{ '@type': 'ItemList', name: METHOD_NAME, description: METHOD_LINE, numberOfItems: METHOD.length, itemListElement: METHOD.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.k, description: `${m.h} ${m.p}` })) }],
   });
 }

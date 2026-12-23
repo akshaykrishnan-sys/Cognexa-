@@ -1,4 +1,4 @@
-import { img, esc, arr, withArr, page, SITE, SERVICES, CTA, CTA_SUB, IND, videoBlock, mark, fpos } from './lib.mjs';
+import { img, esc, arr, withArr, page, SITE, SERVICES, CTA, CTA_SUB, IND, videoBlock, mark, fpos, AREAS } from './lib.mjs';
 import { VERTS } from './data-verticals.mjs';
 import { SVCS } from './data-services.mjs';
 import { collection, readJSON } from './content.mjs';
@@ -14,12 +14,12 @@ export const subSlug = (n) => n.toLowerCase().replace(/&/g, 'and').replace(/[()]
 const faqLd = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const tagCls = ['tag-blue', 'tag-amber', 'tag-rust'];
 
-function oHero({ crumb, h, pathNodes, legend = true, foot = 'SAME DECISION. DIFFERENT CONTEXT.', pw, ink, ctaHref = '/contact/', secondary = null }) {
+function oHero({ crumb, h, pathNodes, legend = true, foot = 'SAME DECISION. DIFFERENT CONTEXT.', pw, ink, ctaHref = '/contact/', secondary = null, name = null }) {
   return `<section class="ohero${ink ? ' ink' : ''}" aria-labelledby="hh">
   <div class="wrap">
     <p class="crumb mono">${crumb}</p>
     <div class="copy">
-      <h1 id="hh"><span class="k rv" style="display:block">${esc(h.k)}</span><span class="t rv" style="--d:1"><span>${esc(h.t1)}</span><span class="c-amber">${esc(h.t2)}</span></span></h1>
+      <h1 id="hh"><span class="k rv" style="display:block">${esc(name ? `${name}: ${h.k}` : h.k)}</span> <span class="t rv" style="--d:1"><span>${esc(h.t1)}</span> <span class="c-amber">${esc(h.t2)}</span></span></h1>
       <p class="s rv" style="--d:2">${esc(h.s)}</p>
       <div class="ctas rv" style="--d:3"><a class="btn" href="${ctaHref}">${withArr(CTA)}</a>${secondary ? `<a class="link" href="${secondary[1]}">${esc(secondary[0])}</a>` : ''}</div>
     </div>
@@ -96,7 +96,7 @@ const IND_CASES = { healthcare: ['optiorx', 'us-dermatology-brand', 'longeny'] }
 export function vertical(v) {
   const nodes = v.hero.path.map(([b, s], i) => ({ b, s, cls: i === 3 ? 'warn' : i === 4 ? 'end' : '' }));
   const body = `
-${oHero({ crumb: `INDUSTRIES&nbsp;&nbsp;/&nbsp;&nbsp;${v.crumb}`, h: v.hero, pathNodes: nodes, secondary: ['Check your symptoms', '#symptoms'] })}
+${oHero({ crumb: `INDUSTRIES&nbsp;&nbsp;/&nbsp;&nbsp;${v.crumb}`, h: v.hero, pathNodes: nodes, secondary: ['Check your symptoms', '#symptoms'], name: v.name })}
 <section class="sec-m bg-ink" id="symptoms" style="scroll-margin-top:80px"><div class="wrap">
   ${secHead(`02&nbsp;&nbsp;/&nbsp;&nbsp;${v.mapL}`, v.mapH, true)}
   <p class="sym-intro rv">Tick what you are seeing. We turn it into a brief for your fit call, so the first 15 minutes start on your real problem.</p>
@@ -136,7 +136,7 @@ export function service(s) {
   const stepK = ['SIGNAL', 'SYSTEM', 'FRICTION', 'INTERVENE', 'OUTCOME'];
   const ctaTxt = CTA;
   const body = `
-${oHero({ crumb: `SERVICES&nbsp;&nbsp;/&nbsp;&nbsp;${esc(s.crumb)}`, h: { ...s.hero, cta: ctaTxt }, ctaHref: `/contact/?service=${encodeURIComponent(s.name)}`, pathNodes: nodes, legend: false, foot: '8 SERVICES. ONE BEHAVIOURAL BACKBONE.', pw: '1204px', ink: true, secondary: ['See how we work', '#approach'] })}
+${oHero({ crumb: `SERVICES&nbsp;&nbsp;/&nbsp;&nbsp;${esc(s.crumb)}`, h: { ...s.hero, cta: ctaTxt }, ctaHref: `/contact/?service=${encodeURIComponent(s.name)}`, pathNodes: nodes, legend: false, foot: '8 SERVICES. ONE BEHAVIOURAL BACKBONE.', pw: '1204px', ink: true, secondary: ['See how we work', '#approach'], name: s.name })}
 ${s.video?.url ? `<section class="sec-m bg-ink vreel"><div class="wrap"><p class="mono c-grey2 rv">${esc(s.video.title || 'Showreel')}</p>${videoBlock(s.video, { label: 'Play the reel' })}</div></section>` : ''}
 <section class="sec-m bg-paper"><div class="wrap">
   ${secHead('02&nbsp;&nbsp;/&nbsp;&nbsp;THE PROBLEM', s.problemH)}
@@ -174,7 +174,7 @@ ${(() => { const real = ALL_CASES().filter(c => (c.services || []).includes(s.sl
 ${readingFor(`/services/${s.slug}/`).length ? relatedCards(readingFor(`/services/${s.slug}/`)) : ''}
 ${closingCta(s.cta, ctaTxt, `/contact/?service=${encodeURIComponent(s.name)}`)}
 `;
-  return page({ title: s.name, desc: s.hero.s, path: `/services/${s.slug}/`, active: 'services', body, crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`]], schema: [faqLd(s.faq), { '@type': 'Service', name: s.name, description: s.hero.s, provider: { '@id': SITE.url + '/#org' }, areaServed: ['United Kingdom', 'United States', 'India'], hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.svcs.map(([h, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h, description: d } })) } }] });
+  return page({ title: s.name, desc: s.hero.s, path: `/services/${s.slug}/`, active: 'services', body, crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`]], schema: [faqLd(s.faq), { '@type': 'Service', '@id': `${SITE.url}/services/${s.slug}/#service`, name: s.name, description: s.hero.s, url: `${SITE.url}/services/${s.slug}/`, provider: { '@id': SITE.url + '/#org' }, areaServed: AREAS, hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.svcs.map(([h, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: h, description: d } })) } }] });
 }
 
 
@@ -244,7 +244,7 @@ ${closingCta(s.cta, `Get a proposal for ${name}`, `/contact/?service=${encodeURI
 `;
   return page({ title: `${name} - ${s.name}`, desc: `${desc}. ${why} ${outcome} Part of Cognexa's ${s.name} discipline.`, path: url, active: 'services', body,
     crumbs: [['Services', '/services/'], [s.name, `/services/${s.slug}/`], [name, url]],
-    schema: [{ '@type': 'Service', name, description: desc, serviceType: s.name, provider: { '@id': SITE.url + '/#org' }, areaServed: ['United Kingdom', 'United States', 'India'] }, faqLd(s.faq)] });
+    schema: [{ '@type': 'Service', name, description: desc, serviceType: s.name, provider: { '@id': SITE.url + '/#org' }, areaServed: AREAS }, faqLd(s.faq)] });
 }
 
 
