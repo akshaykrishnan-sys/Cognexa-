@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-23",
+ "updated": "2026-12-23",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Customer Experience",
+ "read": 9,
+ "order": 40,
+ "slug": "traffic-but-no-sales",
+ "title": "Traffic but no sales? How to find where your store is losing buyers",
+ "seoTitle": "Traffic but no sales: a step-by-step store diagnosis",
+ "lede": "Check the numbers in the order money moves: tracking first, then visitors, then product page, cart, checkout and payment.",
+ "desc": "Traffic but no sales, or add to carts but no orders? Diagnose your store in order: tracking, traffic quality, product page, cart, checkout, then payment.",
+ "keywords": "traffic but no sales, add to cart but no sales, checkout sessions but no conversion, Shopify no sales, why no sales on my store, reached checkout but no purchase",
+ "image": "/assets/img/ig-nosales.webp",
+ "imageAlt": "Illustrative bar chart: sessions, product views, cart and checkout shrink step by step to zero paid orders, with a marker reading tracking first on the left",
+ "intro": "When a store has traffic but no sales, check the causes in the order the money moves: first confirm the tracking is recording orders and real visitors, then check whether the traffic is the right audience, then look at the product page, the cart, the checkout and the payment step, in that order. Each stage leaves a different signal in your reports, so the stage where the numbers fall away tells you where to look. This guide walks through each check, what the usual symptom means, and which reports in Shopify and Google Analytics 4 show it.",
+ "key": [
+  {
+   "text": "Rule out tracking and bot traffic before changing the store: a missing purchase event or a wave of automated sessions can look exactly like a sales problem."
+  },
+  {
+   "text": "Then follow the funnel from sessions to cart additions, reached checkout and completed checkout, and fix the first stage where the numbers fall sharply."
+  },
+  {
+   "text": "Payment failures do not create orders in Shopify; they sit in Abandoned checkouts, so look there before redesigning anything."
+  }
+ ],
+ "s": [
+  {
+   "heading": "Traffic but no sales: the order to check things in",
+   "text": "Do not redesign the homepage until you know where buyers drop out. A store can lose sales at six points, each with a different fix:\n\n- Tracking: orders or visitors are being counted wrongly, so the problem may not exist.\n- Traffic quality: the visitors are real but are bots, or people who were never going to buy.\n- Product page: people look but do not add to cart.\n- Cart: people add to cart but do not start checkout.\n- Checkout: people start checkout but do not finish.\n- Payment: people try to pay and the payment fails.\n\nWork down the list. Shopify's own guide to this problem assumes \"you're driving the right traffic\" and suggests breaking your conversion rate into milestones such as \"added to cart\" and \"reached checkout\" to find the drop-off.\n\nThis article is about diagnosing your own numbers. For the shopper psychology behind hesitation at the last step, read [why shoppers abandon carts at the last step](/thinking/why-shoppers-hesitate/)."
+  },
+  {
+   "heading": "Check the tracking before anything else",
+   "text": "Some \"no sales\" problems are measurement problems. Make sure the numbers are true before you change a page.\n\n### Does your analytics record a purchase?\n\nPlace a test order and confirm it appears in Shopify and in Google Analytics 4 (Shopify's help centre explains how to put a payment gateway in test mode). In GA4, a sale is measured by a purchase event, and Google's developer guide marks the transaction ID as required for purchases. Google also recommends enabling debug mode so you can see events arrive in real time.\n\n### Are orders being counted once, and only once?\n\nGoogle Analytics removes duplicate purchases that share a transaction ID. Google warns that if your tag sends the same ID for different transactions you could significantly undercount, and that every purchase sent with an empty transaction ID is deduplicated together. Symptom: Shopify shows orders, GA4 shows one or none.\n\n### Is the payment provider stealing the credit?\n\nIf customers leave your site to pay, for example through a third-party payment processor, and return afterwards, GA4 can record that return as a referral. Google lists third-party payment processors as a case for its unwanted referrals setting. Symptom: sales appear to come from a payment provider rather than from the ad or search that brought the buyer.\n\n### Are visitors being counted at all?\n\nShopify notes that cookie consent affects analytics: if your store is not collecting tracking consent, many visitors decline, or your consent tool does not use Shopify's Customer Privacy API, session and conversion numbers move. Recent tracking changes and third-party customisations can do the same."
+  },
+  {
+   "heading": "Then check who the traffic actually is",
+   "text": "### Bots inflate sessions and lower your conversion rate\n\nShopify explains that ecommerce bots simulate shopping behaviour to collect prices and stock, which inflates engagement without adding conversions. Since its session measurement update (rolled out from 21 to 23 September 2026), identified bot sessions are filtered out of session reports by default, and you can set the Human or bot session filter to Bot to see them on their own. Two limits matter: the filter only covers data from 7 October 2025 onwards, and Shopify describes its classification as conservative, so some bots are still counted as human. Google Analytics excludes known bots automatically, using Google research and the IAB International Spiders and Bots List, and you cannot see how much it removed.\n\nSigns Shopify lists for bot activity include a sudden spike in sessions, many sessions from data centre locations such as Ashburn, Virginia, a sudden jump or drop in conversion rate, and many checkout attempts with repeated or odd customer details.\n\n### Real people, wrong audience\n\nIf the sessions are human, look at source and medium. In a July 2024 Shopify Community thread, an owner with \"a good amount of traffic and a few add to carts but no conversions\" was advised to check where visitors come from and whether ad targeting matched the store. A channel that sends many sessions and no cart additions has a targeting problem, not a page problem.\n\nShopify also advises reviewing analytics over 30 to 90 days, because short periods are highly variable."
+  },
+  {
+   "heading": "Product page: views but no add to cart",
+   "text": "Use Shopify's product reports to see which products get views without cart additions. Shopify's help centre defines product rates against product page views, so you can compare one product with another.\n\nWhat this symptom usually means: the page has not answered the shopper's questions. Shopify's guide suggests several photos, an Add to Cart button that is easy to find on mobile as well as desktop, and copy that is short and easy to scan. Add the questions that stop people before they commit: what it costs to deliver, when it will arrive, and what happens if it is wrong. If the delivery cost or date only appears at checkout, people meet it at the worst moment.\n\nIf one product converts and others do not, the problem is the product or its price, not the store."
+  },
+  {
+   "heading": "Cart: add to cart but no sales",
+   "text": "Adding to cart is cheap, so expect a large gap here. Baymard Institute puts the average documented cart abandonment rate at 70.22%, the unweighted average of 50 studies published from 2006 to 2025, with individual studies ranging from 55% to 84%. In its survey of US online shoppers, 42% had abandoned a cart because they were just browsing or not ready to buy.\n\nSo the question is not whether people abandon, but why the ones who meant to buy did not. Setting aside the browsers, the most common reasons in Baymard's survey were extra costs being too high (40%), delivery that was too slow (20%) and not trusting the site with card details (19%). A further 12% could not see or calculate the total order cost up front.\n\nWhat this symptom usually means: the cart is where the real price first appears. Check whether shipping, taxes or fees are shown in the cart, and whether the delivery date is clear. For shoppers lost near the end, Shopify's guide suggests revisiting shipping costs, a free shipping threshold and a wider choice of shipping rates.\n\nIn a November 2023 Shopify Community thread, an owner advertising on Reddit had \"a lot of add to carts\" and no sales. The replies focused on clutter and social proof. Before acting on advice like that, check whether those visitors were the right audience and whether purchases were tracked."
+  },
+  {
+   "heading": "Checkout: sessions reach checkout but do not convert",
+   "text": "In Shopify, \"Sessions that reached checkout\" counts sessions where there was user input, such as a key press or mouse click, during checkout. Someone reaching that step has started to type. Losing them is expensive.\n\nShopify records a checkout as abandoned when it stays incomplete for more than ten minutes after the customer has given an email address. Open Orders, then Abandoned checkouts, and read the individual records for patterns: the same country, the same shipping method, the same device.\n\nWhat this symptom usually means, according to Baymard's survey: the site wanted an account (18% of abandoners), the checkout was too long or complicated (17%), or the website had errors or crashed (17%). Baymard reports that the average US checkout shows 23.48 form elements, against an ideal of 12 to 14. Go through your own checkout on a phone, as a new customer, and count the fields.\n\nWatch for one reporting quirk. Shopify's funnel can count sessions that reached checkout without a cart addition, because buy-now buttons and accelerated checkouts skip the cart. Use the closed funnel view if you want only sessions that went through every step in order."
+  },
+  {
+   "heading": "Payment: the last step fails",
+   "text": "Owners often miss this stage, because a failed payment leaves no order. Shopify's help centre says a payment that fails at checkout usually does not create an order. It is recorded as an abandoned checkout, and each attempt appears in that checkout's Timeline.\n\n### Where to look\n\n- Abandoned checkouts, then the Timeline of each one: expand the payment events and read the Message field for decline reasons.\n- The Blocked view of Abandoned checkouts, if you use Shopify Payments: legitimate buyers can be stopped by fraud filters, shown as \"Blocked due to high risk of fraud\".\n- Settings, then Payments, if every payment fails for every customer: Shopify says the cause is usually a store-level setting or an outage.\n\n### What the symptoms usually mean\n\nA checkout that returns to the payment page with no error is what Shopify calls a payment loop. Common causes are ad blockers or VPN plugins blocking payment scripts, an expired session, or a slow connection. With redirect-based providers such as PayPal, the payment can fail if the customer leaves the provider's page or presses back.\n\nPayment choice matters too. In Baymard's survey, 10% of abandoners had a card declined and 9% said there were not enough payment methods. In an October 2022 Shopify Community thread, a new store shipping to the UK reported many add to carts and checkout sessions but one conversion in three weeks; the owner added that only Shopify Payments was installed and PayPal and Stripe were not available in their country. The thread does not prove payment was the cause, but we would check it first."
+  },
+  {
+   "heading": "What each symptom usually means",
+   "text": "A short reference, from the sources above:\n\n- Orders in Shopify, none in GA4: purchase event or transaction ID problem.\n- Sales credited to a payment provider: add it to GA4's unwanted referrals.\n- Sudden spike in sessions, conversion rate falls: check the Human or bot session filter.\n- Lots of sessions from one channel, no cart additions: wrong audience or ad targeting.\n- Product views, few cart additions: the product page is not answering cost, delivery or fit questions.\n- Cart additions, little checkout: the real total or delivery date is a surprise.\n- Reached checkout, no completion: account requirement, too many fields, or errors.\n- Abandoned checkouts with failed payment events: declines, blocks, payment loops or missing methods.\n\nTo illustrate how to read it (made-up figures): a store with 2,000 sessions, 140 with cart additions, 60 that reached checkout and none completed has a reasonable top of funnel and a hard stop at the end. That pattern points at checkout and payment, so a homepage redesign would fix the wrong thing."
+  },
+  {
+   "heading": "When the numbers do not explain it",
+   "text": "Data tells you where people stop, rarely why. Once you have found the stage, watch people use it: session recordings, customers talking through a purchase, or the questions people ask before buying. Our [behavioural diagnosis](/services/behavioural-diagnosis/) starts from exactly this point, and our [e-commerce work](/industries/e-commerce/) covers the checkout changes that usually follow.\n\nOur [free tools](/tools/) include a pricing page checker and a minimum detectable effect calculator, which shows whether you have enough visitors to A/B test a fix. If you want a quick read on where your own buyers are most likely to hesitate, take the [2-minute hesitation check](/check/)."
+  }
+ ],
+ "quote": "Fix the first stage where the numbers fall away. Everything after it is downstream of that leak.",
+ "callT": "Before you redesign",
+ "call": [
+  {
+   "text": "Did a test order show up in Shopify and in GA4, once?"
+  },
+  {
+   "text": "How many sessions are human once bot sessions are filtered out?"
+  },
+  {
+   "text": "Which stage loses the most people: product page, cart, checkout or payment?"
+  },
+  {
+   "text": "What do the payment events in Abandoned checkouts say?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "Why do I have traffic but no sales?",
+   "answer": "Usually because of one of six things, which you can check in order: tracking that does not record orders, bot or poorly targeted traffic, product pages that do not answer cost and delivery questions, a cart that reveals unexpected costs, a long or broken checkout, or payments that fail. Find the stage where your numbers fall sharply and start there."
+  },
+  {
+   "question": "Why are people adding to cart but not buying?",
+   "answer": "Many are not ready to buy: Baymard Institute found 42% of US online shoppers had abandoned a cart because they were just browsing. Among the rest, the most common reasons were extra costs being too high (40%), slow delivery (20%) and not trusting the site with card details (19%). Show the full cost and delivery date in the cart."
+  },
+  {
+   "question": "Why do I get checkout sessions but no orders on Shopify?",
+   "answer": "Look in Orders, then Abandoned checkouts. Shopify records a failed payment as an abandoned checkout rather than an order, with each attempt in the Timeline. Check for card declines, checkouts blocked as high risk, payment loops and missing payment methods, then test your own checkout on a phone."
+  },
+  {
+   "question": "Can bots cause traffic with no sales?",
+   "answer": "Yes. Shopify says ecommerce bots simulate shopping and inflate engagement without converting, which makes your real conversion rate look lower. Shopify now filters identified bot sessions out of session reports by default, but its classification is conservative, so some bots are still counted. Look for spikes and sessions from data centre locations."
+  },
+  {
+   "question": "How long should I wait before deciding a new store has a problem?",
+   "answer": "Shopify advises reviewing store analytics over periods of 30 to 90 days, because short periods are highly variable. Check tracking and payments straight away, since those can stop every sale, but judge page and pricing changes over weeks, not days."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Shopify Help Center. Bot filtering in Shopify Analytics and reports.",
+   "url": "https://help.shopify.com/en/manual/intro-to-shopify/bots/bot-filtering"
+  },
+  {
+   "text": "Shopify Help Center. Identifying bot activity on your online store.",
+   "url": "https://help.shopify.com/en/manual/intro-to-shopify/bots/identifying-bot-activity"
+  },
+  {
+   "text": "Shopify Help Center. Behaviour reports (conversion rate breakdown and product reports).",
+   "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/behaviour-reports"
+  },
+  {
+   "text": "Shopify Help Center. Recovering abandoned checkouts.",
+   "url": "https://help.shopify.com/en/manual/promoting-marketing/create-marketing/abandoned-checkouts"
+  },
+  {
+   "text": "Shopify Help Center. Troubleshooting checkout payment issues.",
+   "url": "https://help.shopify.com/en/manual/checkout-settings/troubleshooting-checkout-payments"
+  },
+  {
+   "text": "Sutton, M. (2019). Traffic but no sales? Diagnose and improve your store. Shopify blog, 21 November 2019.",
+   "url": "https://www.shopify.com/blog/traffic-no-sales"
+  },
+  {
+   "text": "Baymard Institute. Cart abandonment rate: 50 statistics and why people abandon (2026).",
+   "url": "https://baymard.com/lists/cart-abandonment-rate"
+  },
+  {
+   "text": "Google Analytics Help. Minimize duplicate key events with transaction IDs.",
+   "url": "https://support.google.com/analytics/answer/12313109"
+  },
+  {
+   "text": "Google Analytics Help. Identify unwanted referrals.",
+   "url": "https://support.google.com/analytics/answer/10327750"
+  },
+  {
+   "text": "Google Analytics Help. Known bot-traffic exclusion.",
+   "url": "https://support.google.com/analytics/answer/9888366"
+  },
+  {
+   "text": "Google for Developers. Measure ecommerce (Google Analytics 4).",
+   "url": "https://developers.google.com/analytics/devguides/collection/ga4/ecommerce"
+  },
+  {
+   "text": "Shopify Community. Why am I getting lots of add to carts but no sales? (thread started 5 November 2023).",
+   "url": "https://community.shopify.com/t/why-am-i-getting-lots-of-add-to-carts-but-no-sales/265557"
+  },
+  {
+   "text": "Shopify Community. Getting checkout session but no conversion (thread started 28 October 2022).",
+   "url": "https://community.shopify.com/t/getting-checkout-session-but-no-conversion/163396"
+  },
+  {
+   "text": "Shopify Community. Lots of traffic but no sales (thread started 27 July 2024).",
+   "url": "https://community.shopify.com/t/lots-of-traffic-but-no-sales/343190"
+  }
+ ],
+ "rel": [
+  {
+   "text": "why-shoppers-hesitate"
+  },
+  {
+   "text": "what-is-conversion-rate-optimisation"
+  },
+  {
+   "text": "behavioural-ux-audit-checklist"
+  }
+ ]
+}
