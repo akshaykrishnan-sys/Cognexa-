@@ -1,0 +1,151 @@
+{
+ "date": "2026-12-23",
+ "updated": "2026-12-23",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Growth and Marketing",
+ "read": 8,
+ "order": 40,
+ "slug": "cro-audit-cost",
+ "title": "How much does a CRO audit cost? Published prices compared",
+ "seoTitle": "How much does a CRO audit cost? Real prices compared",
+ "lede": "Public prices for a CRO or UX audit run from under $100 to several thousand pounds. The gap is mostly about who looks, at what data, and for how long.",
+ "desc": "How much does a CRO audit cost? Published CRO and UX audit prices from Fiverr, Upwork, UK agencies, UX studios, a Dubai agency and Baymard, what drives the cost, and what each level should include.",
+ "keywords": "how much does a CRO audit cost, CRO audit cost, UX audit cost, conversion audit price, CRO audit pricing UK, website conversion audit cost",
+ "image": "/assets/img/ig-cro-cost.webp",
+ "imageAlt": "Diagram: three bars of rising length labelled quick expert look, data-backed audit, and deep or research-led audit, along an arrow reading more time, more of your data, stronger evidence",
+ "intro": "A CRO audit can cost anything from about $75 to several thousand pounds, depending on who does it and how deep they go. On the public pages we checked on 23 December 2026, freelance gigs on Fiverr started at $75, UK agencies listed fixed-fee audits from £995 to £5,000, one UX design studio charged $2,000 to $3,800, a Dubai agency quoted AED 7,000 to AED 35,000, and Baymard listed its checkout audit at $7,000. What the extra money buys is mostly time, access to your data, and the strength of the evidence behind each recommendation.",
+ "key": [
+  {
+   "text": "Published CRO and UX audit prices we checked ranged from gigs listed from $75 on Fiverr to £5,000 fixed fees at UK agencies and a $7,000 checkout audit at Baymard."
+  },
+  {
+   "text": "Cost rises with scope, data access, the kind of evidence used and whether someone helps you act on the findings."
+  },
+  {
+   "text": "Judge an audit by the evidence behind each finding and how clearly fixes are ranked, not by the length of the report."
+  }
+ ],
+ "s": [
+  {
+   "heading": "Published CRO and UX audit prices, by type of provider",
+   "text": "Most agencies do not publish prices, so this is a survey of the ones that do. Each figure is as listed on the provider's own public page on the date shown. Prices are in the currency each provider uses and we have not converted them. Prices change, so check the page before you budget. Every source is listed at the end of this article.\n\n### Freelance marketplaces\n\n- Fiverr, CRO audit category: gigs listed from $75 (checked 23 Dec 2026).\n- Fiverr, one seller's in-depth CRO audit: $170, delivered within two days (checked 23 Dec 2026).\n- Upwork, conversion rate optimisers in the United Kingdom: typical rates of $28 to $59 an hour, by Upwork's own estimate (checked 23 Dec 2026).\n- Upwork, conversion rate optimisers in California: typical rates of $65 to $108 an hour, by Upwork's own estimate (checked 23 Dec 2026).\n\n### Productised specialists\n\n- The User Flow, SaaS onboarding diagnostic: $500 as a founding price, delivered within 48 hours of data access, with the regular diagnostic for growing teams listed from $3,500 (checked 23 Dec 2026).\n\n### UK agencies with published fees\n\n- EC Web, Shopify CRO audit: £995 fixed price, covering a tracking check, a review of the funnel and session recordings, and 15 to 25 changes ranked by impact, with a call (checked 23 Dec 2026).\n- Indexify, conversion audit: from £1,500 plus VAT, one-off (checked 23 Dec 2026).\n- Fourmeta, e-commerce CRO audit: £1,490 plus VAT for Pro or £2,490 plus VAT for Plus, both fixed fees (checked 23 Dec 2026).\n- Box UK, UX and conversion audit: £5,000 fixed fee (checked 23 Dec 2026).\n\n### UX design studios\n\n- Cieden, UX audit: Starter $2,000 in 5 days, Standard $2,800 in 7 days, Advanced from $3,800 in 8 days (checked 23 Dec 2026).\n\n### Gulf agencies\n\n- Tenet, CRO audit in Dubai: typically AED 7,000 to AED 35,000 depending on scope (checked 23 Dec 2026).\n\n### Specialist research firms\n\n- Baymard Institute, checkout UX audit for desktop and mobile: $7,000, including a 40 to 50 page report with 15 to 20 suggested checkout improvements, two usability scorecards and a one-hour video call (checked 23 Dec 2026)."
+  },
+  {
+   "heading": "What drives the cost of a CRO audit",
+   "text": "The price differences above are large, but they are not random. Five things explain most of them.\n\n### Time and who spends it\n\nAn audit is mainly paid time. Upwork's own estimates put typical rates for conversion rate optimisers at $28 to $59 an hour in the UK and $65 to $108 an hour in California. At those rates, a $75 gig can cover only a few hours of someone's time at most. A fixed fee in the thousands buys days of work.\n\n### Scope\n\nOne landing page, one funnel and a whole site are different jobs. Desktop and mobile are often reviewed separately, which is why Baymard prices its checkout audit for both. Cieden's delivery times grow from 5 to 8 days as its packages widen.\n\n### Data access\n\nA review that only looks at your pages can say what might be wrong. A review that also reads your analytics, funnels and session recordings can say where people actually drop out. EC Web lists a tracking check and a recordings review in its audit, and The User Flow only starts its 48-hour clock once it has read-only access to your data. Checking that tracking works is unglamorous but important: if the numbers are wrong, every finding built on them is too.\n\n### The kind of evidence\n\nThere are three broad kinds. An expert review compares your pages with known usability and persuasion principles. Analytics shows what people do and where they leave. Research with real customers, such as interviews or usability tests, shows why they hesitate. Each step up adds time for recruiting, running sessions and analysis, so research-led audits cost more. They are also the only kind that can tell you the reason behind a drop-off rather than a guess at it.\n\n### Help after the report\n\nSome fees include follow-through. Fourmeta's Plus tier adds implementation support and a follow-up audit. The User Flow credits its diagnostic fee against a later build if you book within 60 days. A cheaper audit with no follow-up can cost more in the end if nobody on your team can act on it.\n\n### Market and currency\n\nPrices are set for local markets. Comparing a dollar gig with a sterling agency fee or a dirham quote only works once you convert them on the day and check what tax is included."
+  },
+  {
+   "heading": "What you should get at each level",
+   "text": "### A quick expert look\n\nThis is the marketplace end, from tens of dollars to a few hundred. Expect a short video or written notes on one page, based on what the reviewer can see from outside. It can catch obvious problems, such as a broken mobile layout, a confusing call to action or missing delivery costs. It cannot tell you how many people each problem affects, because it does not use your data.\n\n### A data-backed audit\n\nThis is where most UK agencies with published fees sit, from about £1,000 to £2,500. You should get a check that your tracking is working, a walk through your funnel showing where people leave, a review of session recordings, a list of changes ranked by likely impact and effort, and a call to talk it through. If a proposal at this level does not mention your analytics, ask why.\n\n### A deep or research-led audit\n\nAt £5,000 and above, or the dollar and dirham equivalent, you are paying for depth: several journeys, desktop and mobile, benchmarking against published research, or sessions with real customers. You should get evidence for each finding that a sceptical colleague could check, severity or priority for every issue, and clear examples of what good looks like. Baymard's listing, for example, names the length of the report, the number of suggested improvements and the scorecards included.\n\nAt every level, the most useful output is a short, ranked list your team can act on next week. Page count is not a measure of value."
+  },
+  {
+   "heading": "How to tell if a CRO audit is worth the price",
+   "text": "An audit pays for itself only if the fixes it finds are worth more than its fee. A rough sum helps before you buy.\n\nIllustration (made-up figures, not from any client): a shop with 20,000 visits a month, a 2% conversion rate and a £60 average order takes 400 orders and £24,000 a month. If an audit leads to changes that lift conversion to 2.1%, that is 20 more orders and about £1,200 more revenue a month. On those figures, a £2,000 audit would pay back in under two months, before costs and margin. A £75 review would only need to find one useful fix. A £7,000 audit would need to find more, or bigger ones. Use your own numbers, and remember that many changes do not work as hoped, so test before you count the gain.\n\nThen ask each provider the same questions:\n\n- What data will you look at, and do you check that our tracking is right first?\n- For each finding, what is the evidence: a principle, our data, or something customers said or did?\n- How are fixes ranked, and does each one have an estimated effort?\n- What is not included, such as mobile, a second journey, or research with customers?\n- What happens after the report: a call, a follow-up review, help building the changes?\n- Can we see an example report with the client's details removed?\n\nIf the answers are vague, the price is not the problem."
+  },
+  {
+   "heading": "What to do before you pay for an audit",
+   "text": "You can find some problems yourself first, which makes any paid audit sharper and cheaper.\n\n- Take our [2-minute hesitation check](/check/) to see where your site is most likely losing people.\n- Use the [free tools](/tools/), including the pricing page checker and the minimum detectable effect calculator, to check a page or plan a test.\n- Work through the [behavioural UX audit checklist](/thinking/behavioural-ux-audit-checklist/) on your main journey.\n- Read [what conversion rate optimisation is](/thinking/what-is-conversion-rate-optimisation/) to see where an audit fits in a wider programme.\n\nIf you want a review that looks at why customers hesitate, not just where, our [Behavioural Diagnosis](/services/behavioural-diagnosis/) is a fixed-scope study of one purchase path, such as a checkout or a pricing page. It uses your analytics, session evidence and customer interviews, and the price is agreed in writing before work starts."
+  }
+ ],
+ "quote": "An audit is worth what it can prove. Ask for the evidence behind each finding before you compare prices.",
+ "callT": "CRO audit buying checks",
+ "call": [
+  {
+   "text": "Does the provider check our tracking before trusting the numbers?"
+  },
+  {
+   "text": "Is every finding backed by evidence we could check?"
+  },
+  {
+   "text": "Are fixes ranked by impact and effort?"
+  },
+  {
+   "text": "What is excluded, and what happens after the report?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "How much does a CRO audit cost?",
+   "answer": "Published prices we checked on 23 December 2026 ranged from Fiverr gigs listed from $75 to fixed fees of £995 to £5,000 at UK agencies, AED 7,000 to AED 35,000 at a Dubai agency and $7,000 for Baymard's checkout audit. Most data-backed agency audits with public prices sat between about £1,000 and £2,500."
+  },
+  {
+   "question": "How much does a UX audit cost?",
+   "answer": "A UX audit is priced much like a CRO audit. Cieden lists $2,000 to $3,800 depending on scope, Box UK lists a UX and conversion audit at £5,000, and Baymard lists its checkout UX audit at $7,000. Prices rise with the number of journeys, devices and the use of research with real users."
+  },
+  {
+   "question": "Is a cheap CRO audit on Fiverr worth it?",
+   "answer": "It can be, for a quick outside view of one page. It usually does not include your analytics, so it cannot tell you how many people a problem affects or why they leave. Treat it as a second opinion, not a diagnosis."
+  },
+  {
+   "question": "How long does a CRO audit take?",
+   "answer": "Published turnaround times we found ranged from two days for a marketplace gig and 48 hours from data access for a productised diagnostic, to 5 to 8 days for packaged UX audits. Larger research-led audits take longer because they include time with real users."
+  },
+  {
+   "question": "Does a CRO audit include A/B testing?",
+   "answer": "Usually not. An audit finds and ranks problems. Testing the fixes is a separate stage, often sold as a monthly retainer. Ask whether the audit gives you test hypotheses you can run yourself."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Fiverr, CRO audit services category page (gigs listed from $75), checked 23 December 2026.",
+   "url": "https://www.fiverr.com/gigs/cro-audit"
+  },
+  {
+   "text": "Fiverr, seller gig: in-depth CRO audit ($170), checked 23 December 2026.",
+   "url": "https://www.fiverr.com/tompeyton/increase-your-conversion-rate-with-an-in-depth-cro-audit"
+  },
+  {
+   "text": "Upwork, conversion rate optimizers in the United Kingdom (typical hourly rates), checked 23 December 2026.",
+   "url": "https://www.upwork.com/hire/conversion-rate-optimizers/gb/"
+  },
+  {
+   "text": "Upwork, conversion rate optimizers in California (typical hourly rates), checked 23 December 2026.",
+   "url": "https://www.upwork.com/hire/conversion-rate-optimizers/california-us/"
+  },
+  {
+   "text": "The User Flow, SaaS onboarding diagnostic, checked 23 December 2026.",
+   "url": "https://www.theuserflow.co/services/diagnostic"
+  },
+  {
+   "text": "EC Web, Shopify CRO agency page (CRO audit price and contents), checked 23 December 2026.",
+   "url": "https://ec-web.co.uk/shopify-cro"
+  },
+  {
+   "text": "Indexify, conversion rate optimisation UK (conversion audit price), checked 23 December 2026.",
+   "url": "https://indexify.co.uk/services/conversion-optimisation-uk"
+  },
+  {
+   "text": "Fourmeta, e-commerce CRO agency (audit tiers and fees), checked 23 December 2026.",
+   "url": "https://www.fourmeta.co.uk/ecommerce-cro-agency"
+  },
+  {
+   "text": "Box UK, UX and conversion audit, checked 23 December 2026.",
+   "url": "https://www.boxuk.com/service/box-essentials/ux-and-conversion-audit/"
+  },
+  {
+   "text": "Cieden, UX audit services (packages and turnaround), checked 23 December 2026.",
+   "url": "https://cieden.com/ux-audit-services"
+  },
+  {
+   "text": "Tenet, CRO audit services in Dubai (typical cost range), checked 23 December 2026.",
+   "url": "https://www.wearetenet.com/ae/research/cro-audit-services"
+  },
+  {
+   "text": "Baymard Institute, checkout UX audit (price and contents), checked 23 December 2026.",
+   "url": "https://baymard.com/checkout-usability/expert-audit"
+  }
+ ],
+ "rel": [
+  {
+   "text": "what-is-conversion-rate-optimisation"
+  },
+  {
+   "text": "behavioural-ux-audit-checklist"
+  },
+  {
+   "text": "why-shoppers-hesitate"
+  }
+ ]
+}
