@@ -65,7 +65,7 @@ ${sec('ca-scope', 'What the audit covers', `
     '<b>Delivery and returns</b>: what if it is late, or wrong?',
     '<b>Payment</b>: can I pay the way I expect?',
   ])}
-  <p>Each doubt and the fix it needs is explained in our guide <a class="link" href="/thinking/why-shoppers-hesitate/">Why shoppers hesitate at the last click</a>. The audit tests which of them, if any, is costing your store orders.</p>`, 'bg-paper2')}
+  <p>Each doubt and the fix it needs is explained in our guide <a class="link" href="/thinking/why-shoppers-hesitate/">Why shoppers abandon carts at the last step</a>. The audit tests which of them, if any, is costing your store orders.</p>`, 'bg-paper2')}
 ${sec('ca-recv', 'What you receive', `
   <p>The same five deliverables as every <a class="link" href="${DIAG}">Behavioural Diagnosis</a>, written for your checkout:</p>
   <ul class="dg-recv">${RECV.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`)}
@@ -116,7 +116,7 @@ ${sec('ca-start', 'Price and how work starts', `
       areaServed: ['United Kingdom', 'United States', 'United Arab Emirates', 'Saudi Arabia', 'India'].map(name => ({ '@type': 'Country', name })) },
     { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
-  return page({ title, desc, path: P, active: 'services', body, crumbs: [['Services', '/services/'], ['Checkout abandonment audit', P]], schema });
+  return page({ title, desc, path: P, active: 'services', body, crumbs: [['Services', '/services/'], ['Checkout abandonment audit', P]], schema, ogImage: '/assets/img/og-checkout-audit.jpg' });
 }
 
 export function routes() {
