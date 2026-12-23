@@ -1,0 +1,38 @@
+/* Market service pages: /services/for-uae-brands/ and /services/for-us-brands/ */
+.mkt-hero h1{max-width:18ch}
+.mkt-lede{max-width:820px;margin-top:36px}
+.mkt-hero .ctas{margin-top:36px}
+.mkt-sec{padding:88px 0}
+.mkt-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
+.mkt-h{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1.1;padding-top:16px;border-top:1px solid var(--ink);margin:0}
+.mkt-b{max-width:760px;padding-top:16px}
+.mkt-b>p{font-size:19px;line-height:1.6;color:#33363d}
+.mkt-b>*{margin-bottom:0}
+.mkt-b>*+*{margin-top:24px}
+.mkt-b .dg-list,.mkt-b .dg-recv{max-width:none}
+.mkt-b .dg-list li,.mkt-b .dg-recv li{font-size:18px}
+.mkt-b .dg-list li:first-child,.mkt-b .dg-recv li:first-child{border-top:1px solid var(--line-2);padding-top:18px}
+.mkt-more{font-size:18px}
+.mkt-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mkt-tz{width:100%;border-collapse:collapse;font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}
+.mkt-tz caption{text-align:left;font-size:15px;color:var(--muted);padding-bottom:12px}
+.mkt-tz th,.mkt-tz td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.mkt-tz thead th{font-weight:500;font-size:15px;color:var(--muted);border-bottom:1px solid var(--ink)}
+body.tn main .mkt-tz th{font-size:15px!important}
+body.tn main .mkt-tz tbody th{font-size:inherit!important;font-weight:500}
+.mkt-read{list-style:none;padding:0;margin:0}
+.mkt-read li{padding:12px 0;border-bottom:1px solid var(--line-2);font-size:18px;line-height:1.4}
+.mkt-read li:first-child{border-top:1px solid var(--line-2)}
+.mkt-read .link{min-height:0}
+.mkt-faq .faq{max-width:1000px}
+@media (max-width:900px){
+  .mkt-sec{padding:64px 0}
+  .mkt-g{grid-template-columns:1fr;gap:20px}
+  .mkt-b{padding-top:0}
+  .mkt-b>p{font-size:17px}
+  .mkt-b .dg-list li,.mkt-b .dg-recv li,.mkt-read li{font-size:17px}
+  .mkt-tz{font-size:15px}
+  .mkt-tz th,.mkt-tz td{padding:12px 12px 12px 0}
+}
+/* links inside running text stay inline on touch screens, so line spacing stays even (inline text links are exempt from target size) */
+@media (pointer:coarse){.mkt-b>p:not(.mkt-more) .link,.mkt-b .dg-list li .link{display:inline;min-height:0}}
