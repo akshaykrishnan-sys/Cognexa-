@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-23",
+ "updated": "2026-12-23",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "topic": "Behavioural Science",
+ "read": 9,
+ "order": 7,
+ "slug": "hire-a-behavioural-scientist",
+ "title": "How to hire a behavioural scientist for marketing: in-house, freelance or consultancy",
+ "seoTitle": "How to hire a behavioural scientist for marketing",
+ "lede": "Most marketing teams need a behavioural question answered, not a behavioural scientist on the payroll. How to choose between a hire, a freelancer and a consultancy, and when to choose none of them.",
+ "desc": "How to hire a behavioural scientist for marketing: in-house, freelance and consultancy compared, with public pay data, interview questions and red flags.",
+ "keywords": "hire a behavioural scientist, hire a behavioral scientist, fractional behavioural scientist, behavioural scientist salary UK, behavioural science consultancy vs in-house, behavioural scientist interview questions, behavioural science for marketing",
+ "image": "/assets/img/ig-hire.webp",
+ "imageAlt": "Diagram comparing three routes to behavioural science help: an in-house hire for a programme of tests, a freelancer for one defined question and a consultancy for a team and a method, with a fourth note that sometimes none of them is needed",
+ "intro": "To hire a behavioural scientist for marketing, decide first whether you have a programme or a question. A continuing stream of tests across many customer journeys justifies an in-house hire; one defined question, such as why a checkout or pricing page underperforms, suits a freelancer or a consultancy on a fixed scope. Whichever route you choose, test candidates on the same thing: can they show experiments they designed, analysed and explained, including ones that failed? Public pay data is thin: a UK Health Security Agency advert for a Behavioural Scientist, posted in September 2026, paid £41,983 to £52,113 a year. And sometimes the right answer is none of the three. If the product, price or usability is the real problem, a UX researcher or a business decision will do more.",
+ "key": [
+  {
+   "text": "Hire in-house for a continuing programme of tests; use a freelancer or a consultancy for one defined question."
+  },
+  {
+   "text": "Test every candidate or firm on experiments they ran, including ones that failed, not on how many biases they can name."
+  },
+  {
+   "text": "If price, product, usability or measurement is the real problem, none of the three is the right first step."
+  }
+ ],
+ "s": [
+  {
+   "heading": "Decide what you are hiring for before you choose a route",
+   "text": "Behavioural science in marketing means finding out why people do or do not take an action, such as buying, signing up or renewing, and then changing and testing the experience around that action. Before you compare hiring routes, write down three things: the behaviour you want to change, the number that measures it, and who in your business can approve a test.\n\nThe Decision Lab, itself a behavioural science consultancy, sets out a similar test in its buyer's guide. It says the approach is most useful when people already have the information and the incentive to act and still fall short, when you can name the behaviour and count how often it happens, and when you can run a pilot, ideally against a comparison group.\n\nYour answers point to the route:\n\n- A continuing stream of questions across many journeys, with enough traffic to test, points to an in-house hire.\n- One defined question, such as why a pricing page or a checkout step underperforms, points to a freelancer or a consultancy on a fixed scope.\n- No way to measure the behaviour yet points to fixing measurement first, before you hire anyone.\n\nTo illustrate: a shop whose checkout completion fell after a redesign has one question with a clear measure. A subscription business that wants every onboarding email, price change and cancellation flow tested has a programme."
+  },
+  {
+   "heading": "In-house, freelance or consultancy: how they compare",
+   "text": "### An in-house behavioural scientist\n\nAn employee learns your customers, your data and your product cycle, and builds a testing habit that lasts after any single project. The cost is not only the salary. In his guide for Behavioral Scientist magazine, Erik Johnson of Morningstar's Behavioral Insights Team writes that data availability and analysis are often the biggest barriers to rigorous testing in organisations. A hire without data access, a testing tool and a team willing to ship changes cannot run many tests.\n\nPublic pay data for private-sector marketing roles is thin, because few employers publish salaries. Public-sector adverts do, so they are the most reliable reference points we could open:\n\n- UK: a UK Health Security Agency advert for a Behavioural Scientist, posted on 14 September 2026, paid £41,983 to £52,113 a year at Senior Executive Officer grade, with the figure set by office location.\n- US: a Social Scientist role at the US Environmental Protection Agency's Office of Inspector General, which accepts a degree in behavioural or social science, was advertised in October 2026 at $70,623 to $111,087 a year (GS 9 to 11).\n- US, senior: a Supervisory Social and Behavioral Scientist Administrator post at the National Institutes of Health, advertised in April 2026, paid $169,279 to $197,200 a year (GS 15).\n\nThese are government roles, not marketing jobs, so treat them as public reference points rather than a market survey.\n\n### A freelance or fractional behavioural scientist\n\nA freelancer works on a defined project. A fractional behavioural scientist is a senior specialist who works a set number of days a month on a continuing basis, which suits a business that needs judgement regularly but not full time. Either route avoids a permanent salary and can start with a single project.\n\nWe could not find a published, reliable rate survey for freelance or fractional behavioural scientists in the UK or the US. Profiles on freelance marketplaces show individual asking prices, not a market rate. Ask for a fixed price per deliverable, so you can compare quotes on what you will receive.\n\nThe main risk is range. One person rarely covers research, experiment design, analysis and the design or code changes that follow. Jason Hreha, who co-founded Walmart's behavioural science unit, suggests working with a behavioural scientist who is also a skilled UX or UI designer, developer or data scientist, because people without practical skills tend to suggest ideas that are impractical or ineffective.\n\n### A behavioural science consultancy\n\nA consultancy brings a team and a method: research, experiment design, analysis and, at some firms, the design and build work that puts the findings live. You pay for that breadth, so it makes most sense for a question worth a lot of money.\n\nHow much a project is worth depends far more on how many people make the decision than on the size of the effect. The Decision Lab's guide gives a hypothetical example: if 200,000 customers reach a renewal decision each year, each renewal is worth $300, and a tested change raises renewals by 1.5 percentage points, the business keeps 3,000 more customers, worth about $900,000, against a hypothetical project and rollout cost of $250,000. The same change at a business with 20,000 customers would bring in about $90,000 and would not cover that cost."
+  },
+  {
+   "heading": "The critical view: you may not need a behavioural scientist at all",
+   "text": "The strongest case against hiring comes from inside the field. Jason Hreha, an applied behavioural scientist and former Global Head of Behavioral Science at Walmart, argues in his essay \"Behavioral Science Consultancy: Why you probably shouldn't hire one\" that most buyers should spend the money on UX and product development instead. In his words, \"Most behavioral science consultancies just end up doing usability and UX work, but charging a much higher rate.\"\n\nHis argument rests on the evidence. He cites analyses finding that only between 36% and 62% of research in the field can be replicated. He also points to the gap between published and real-world results. The Decision Lab's guide gives the detail: Stefano DellaVigna and Elizabeth Linos compared nudge trials published in academic journals with 126 trials run at scale by two US government nudge units. The published trials raised take-up by 8.7 percentage points on average; the trials at scale raised it by 1.4 points, about a sixth as much.\n\nHreha's advice is specific. If you have already built a product that is not as engaging as you hoped, he says you should probably not hire a behavioural scientist, but a UX designer or researcher, or a behavioural strategist for a product and strategy review. He sells behavioural strategy advice himself, and The Decision Lab and Cognexa are both consultancies, so read all three with that in mind.\n\nOur view: the critique is right about one failure in particular, which is taking a tactic from a popular book, adding it to a page and expecting the published effect. Johnson makes a similar point, warning that applying findings directly from popular books may leave you disappointed. The useful part of behavioural work is the diagnosis: finding out, from your own customers, what makes them hesitate, and then testing a change against a control. If a candidate or a firm cannot do both, Hreha's advice to hire a good UX researcher instead is sound."
+  },
+  {
+   "heading": "What to ask a behavioural scientist in an interview",
+   "text": "Johnson's guide breaks the job into five skills: experimental design, psychology knowledge, data analysis, digital experimentation and product management. His suggested tests translate into interview questions:\n\n- Walk me through an experiment you ran: how you defined the behavioural problem, the theory behind the change, how you chose the sample size, how you randomised, what you found and how you explained it to the team.\n- Here is a problem we have. How would you define the behaviour, what might cause it, and what would you test first?\n- How do you avoid being fooled by weak research or studies that failed to replicate?\n- Show me an analysis you wrote, including the code, and explain the result as you would to a non-specialist.\n- How would you set up a simple test in our tools, such as two email subject lines or two versions of the homepage?\n- How would you answer this question with qualitative research instead, and what are the trade-offs?\n\nJohnson also recommends that members of the product team interview candidates, to check they can work in the same language.\n\nFor a consultancy, The Decision Lab's guide suggests four questions that separate firms quickly: can it show experiments it ran with control groups, including ones that did not work; will it test ideas with your own customers or rely on published findings; can it design and build the change or only recommend it; and what will your team own when the engagement ends?"
+  },
+  {
+   "heading": "Red flags when hiring behavioural science help",
+   "text": "- They talk in lists of biases and nudges, but cannot say which behaviour they would measure or how.\n- They only show successes. The Decision Lab's guide notes that a consultancy that only shows its successes is probably showing a small part of its record.\n- They quote effect sizes from books or famous studies as if they will repeat on your site. The gap between 8.7 and 1.4 percentage points above is the reason to be cautious.\n- They cannot explain how they chose a sample size, or why a test needs a control group.\n- Their recommendations end in a slide deck, with no plan for who builds the change or how it will be measured.\n- They suggest pressure tactics such as fake countdown timers or pre-ticked boxes. Shoppers read these as tricks, and trust is hard to win back; see our guide to [dark patterns](/thinking/dark-patterns/)."
+  },
+  {
+   "heading": "When none of them is the answer",
+   "text": "The Decision Lab's guide names four situations where behavioural science is usually the wrong first step: the barrier is price or access; the product or service does not work well; the open question is strategic, such as which market to enter; and nobody can measure the behaviour. Hreha adds a fifth: if the problem is usability, he argues that a great UX researcher or designer will do that work better than a behavioural science consultant, who often charges more for it.\n\nThere is also a traffic question. A test needs enough visitors to detect a realistic change. If your site is small, an experiment programme may not be able to tell you anything for months, and a hire built around testing will have little to test. Our free [minimum detectable effect calculator](/tools/ab-test-mde-calculator/) shows the smallest lift you could detect with your traffic; the rest of our [free tools](/tools/) cover pricing pages and research questions.\n\nIn these cases, start smaller. Fix the measurement, talk to ten customers who did not buy, or run a short diagnosis of one journey before you commit to a salary or a retainer. Our two-minute [hesitation check](/check/) is one free way to see which behaviour is most likely holding your results back."
+  },
+  {
+   "heading": "Where Cognexa fits",
+   "text": "Cognexa is a behavioural science and consumer insights consultancy, so read this section as a supplier's description. Our [behavioural science consulting](/services/consulting/) work finds why customers hesitate and ranks the changes that would address it, and our team also designs and builds those changes. For one defined question, the [Behavioural Diagnosis](/services/behavioural-diagnosis/) is a fixed-scope study of one purchase path, product or process, usually two to three weeks, with the price agreed in writing before work starts.\n\nIf the honest answer to your question is a UX researcher, an analytics fix or a decision about price, we would rather say so on the first call."
+  }
+ ],
+ "quote": "Hire for the question you have. If you cannot name the behaviour and count it, you are not ready to hire anyone yet.",
+ "callT": "Before you hire",
+ "call": [
+  {
+   "text": "Which behaviour do we want to change, and which number measures it?"
+  },
+  {
+   "text": "Is this one question or a continuing programme of tests?"
+  },
+  {
+   "text": "Do we have the data access and traffic to run a test?"
+  },
+  {
+   "text": "Could the real problem be price, product or usability instead?"
+  }
+ ],
+ "faq": [
+  {
+   "question": "Should I hire a behavioural scientist or a consultancy?",
+   "answer": "Hire in-house if you have a continuing programme of questions, enough traffic to test and a product team that will ship changes. Use a consultancy or a freelancer for one defined question, such as why a pricing page underperforms. The Decision Lab's buyer's guide describes a common path: start with an outside firm on one project, then use what it proves to justify a hire."
+  },
+  {
+   "question": "How much does a behavioural scientist earn in the UK?",
+   "answer": "Few private employers publish pay. One public reference point is a UK Health Security Agency advert for a Behavioural Scientist, posted on 14 September 2026, which paid £41,983 to £52,113 a year depending on office location. That is a government role, so treat it as a reference point rather than a market rate for marketing jobs."
+  },
+  {
+   "question": "What is a fractional behavioural scientist?",
+   "answer": "A fractional behavioural scientist is a senior specialist who works for your business a set number of days a month on a continuing basis, rather than full time or on a single project. It suits a business that needs regular judgement on research and tests but cannot justify a full-time salary."
+  },
+  {
+   "question": "What should I ask a behavioural scientist in an interview?",
+   "answer": "Ask them to walk through an experiment they ran: how they defined the problem, chose the sample size, randomised, analysed and explained the result. Give them one of your own problems and ask what they would test first. Ask how they avoid relying on studies that failed to replicate. These questions follow Erik Johnson's hiring guide for Behavioral Scientist magazine."
+  },
+  {
+   "question": "When is behavioural science the wrong choice?",
+   "answer": "When the barrier is price or access, when the product does not work well, when the question is strategic, or when nobody can measure the behaviour. Critics such as Jason Hreha also argue that usability problems are better handled by a strong UX researcher or designer, often at a lower rate."
+  }
+ ],
+ "refs": [
+  {
+   "text": "Johnson, E. (2017). How to Hire a Behavioral Scientist. Behavioral Scientist, 20 November 2017.",
+   "url": "https://behavioralscientist.org/hire-behavioral-scientist/"
+  },
+  {
+   "text": "Hreha, J. (2022, updated 14 October 2026). Behavioral Science Consultancy: Why you probably shouldn't hire one. The Behavioral Scientist.",
+   "url": "https://www.thebehavioralscientist.com/articles/behavioral-science-consultancy"
+  },
+  {
+   "text": "Hreha, J. Behavioral Science Consulting: Behavior Change That Lasts. The Behavioral Scientist (consulting page).",
+   "url": "https://www.thebehavioralscientist.com/behavioral-science-consulting"
+  },
+  {
+   "text": "The Decision Lab (2026). Behavioral Science Consulting: The Complete Buyer's Guide, 2 October 2026. Summarises DellaVigna and Linos on nudge trials at scale.",
+   "url": "https://thedecisionlab.com/guides/behavioral-science-consulting-buyers-guide"
+  },
+  {
+   "text": "UK Health Security Agency (2026). Behavioural Scientist, job advert K9919-26-0281, posted 14 September 2026. NHS Jobs.",
+   "url": "https://www.jobs.nhs.uk/candidate/jobadvert/K9919-26-0281"
+  },
+  {
+   "text": "US Environmental Protection Agency, Office of Inspector General (2026). Social Scientist, GS 9 to 11, announcement EPA-OIG-DE-26-13071055. USAJOBS.",
+   "url": "https://www.usajobs.gov/job/888060300"
+  },
+  {
+   "text": "National Institutes of Health (2026). Supervisory Social and Behavioral Scientist Administrator (Program Officer), GS 15, announcement NIH-GR-MP-26-12929204. USAJOBS.",
+   "url": "https://www.usajobs.gov/job/865389400"
+  }
+ ],
+ "rel": [
+  {
+   "text": "behavioural-science-in-marketing"
+  },
+  {
+   "text": "consumer-insights-vs-market-research"
+  }
+ ]
+}
