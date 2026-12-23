@@ -28,9 +28,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-tight-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=adc28571">
+<link rel="stylesheet" href="/assets/css/split/about.css?v=1728d691">
 <link rel="expect" href="#under-done" blocking="render">
-<link rel="preload" as="style" href="/assets/css/hero3d.css?v=10">
+<link rel="preload" as="style" href="/assets/css/hero3d.css?v=11">
 <script defer src="/assets/js/site.js?v=c547c67a"></script>
 <script>/* Google Analytics runs only after the visitor accepts analytics cookies (UK and EU GDPR, PECR). The choice is kept in localStorage under cx-consent; gtag() is a no-op until then. */window.dataLayer=window.dataLayer||[];var CXC=(function(){try{return localStorage.getItem('cx-consent')}catch(e){return null}})();function gtag(){if(CXC==='yes')dataLayer.push(arguments)}function cxLoadGA(){if(window.__cxga)return;window.__cxga=1;window['ga-disable-G-5N6B069BM1']=false;gtag('js',new Date());gtag('config','G-5N6B069BM1',{anonymize_ip:true});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-5N6B069BM1';document.head.appendChild(g)}if(CXC==='yes')addEventListener('load',cxLoadGA);</script>
 </head>
@@ -61,7 +61,8 @@
 </div>
 <main id="main">
 
-<link rel="stylesheet" href="/assets/css/hero3d.css?v=10">
+<link rel="stylesheet" href="/assets/css/hero3d.css?v=11">
+<link rel="preload" as="image" href="/assets/img/about-hero-poster-m.webp" media="(max-width: 760px)">
 <section class="g3 ab-page" id="g3" data-under aria-label="About Cognexa">
   <div class="g3-stage">
     <canvas id="g3-canvas" aria-hidden="true"></canvas>
@@ -88,8 +89,11 @@
     </div>
   </div>
 </section>
-<script defer src="/assets/js/vendor/three.min.js?v=r128"></script>
-<script defer src="/assets/js/hero3d.js?v=13"></script>
+<script>/* About hero: three.js (600 KB) and the scene start on the first scroll, tap or key press, or once the browser is idle after load on larger screens, so they never hold up the first paint or the first tap. Phones show a still of the opening frame (hero3d.css) and only fetch the scripts in the background until then. */
+(function(){var w=window,d=document;if(!d.getElementById('g3'))return;var on=false,ev=['scroll','wheel','pointerdown','touchstart','keydown'],js=['/assets/js/vendor/three.min.js?v=r128','/assets/js/hero3d.js?v=13'];
+function start(){if(on)return;on=true;ev.forEach(function(t){w.removeEventListener(t,start)});js.forEach(function(s){var e=d.createElement('script');e.src=s;e.async=false;d.body.appendChild(e)})}
+ev.forEach(function(t){w.addEventListener(t,start,{passive:true})});
+w.addEventListener('load',function(){if(on)return;if(w.matchMedia('(max-width: 760px)').matches){var c=navigator.connection;if(c&&c.saveData)return;js.forEach(function(s){var l=d.createElement('link');l.rel='prefetch';l.as='script';l.href=s;d.head.appendChild(l)})}else(w.requestIdleCallback||function(f){setTimeout(f,200)})(start,{timeout:1500})})})();</script>
 
 <section class="ab2 ab2-light" id="founders" aria-labelledby="ab2-fh"><div class="wrap" id="team">
   <p class="ab2-intro rv">Cognexa Digital (Cognexa Consulting Limited, company number 16837072, incorporated in England and Wales on 6 November 2025) is a behavioural science and consumer insights consultancy that also builds what it finds. It was founded by Hari Bala Krishnan P, a psychologist and behavioural strategist, with Akshay Krishnan and Hari Krishnan.</p>

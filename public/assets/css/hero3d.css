@@ -48,3 +48,5 @@
 .g3{height:305vh}
 .g3-fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
 .g3.g3-off .g3-fade{display:none}
+/* phones: a still of the opening frame sits behind the canvas until the scene starts on the first scroll or tap */
+@media (max-width:760px){.g3-stage{background:#0b0b0c url(/assets/img/about-hero-poster-m.webp) center/cover no-repeat}}

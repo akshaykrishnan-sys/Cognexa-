@@ -201,7 +201,8 @@ const heardSelect = (id, first = '') => `<select id="${id}" name="heard"><option
 const ABOUT_FAQ = [['What is Cognexa?', 'Cognexa Digital is a behavioural science and consumer insights consultancy that also builds what it finds. The company is Cognexa Consulting Limited, registered in England and Wales (company number 16837072, incorporated 6 November 2025), with its registered office at 128 City Road, London EC1V 2NX.'], ['What does behaviour-led mean?', 'We start from psychology and behavioural science: how people notice, trust and decide. We find the moment a customer hesitates, then design the strategy, experience, content and technology that removes the doubt.'], ['Who founded Cognexa?', 'Hari Bala Krishnan P, a psychologist and behavioural strategist; Akshay Krishnan, who leads narrative, content and growth; and Hari Krishnan, who leads technology and digital systems.'], ['What services does Cognexa offer?', 'Three ways to work with us: a Behavioural Diagnosis (a fixed-scope study of why customers hesitate), experience and conversion redesign, and growth and creative execution. Consulting, web design and UX, web and software development, digital marketing, paid media, video and corporate films are how the change gets delivered.'], ['How does Cognexa work?', 'Every engagement follows The Decision Moment Method: find the moment people hesitate, frame why it happens, make the change, and move the number, measured against one behaviour and its baseline agreed before work starts.'], ['Where is Cognexa based?', 'Cognexa Consulting Limited is registered in London. Part of the team works from Bangalore, India. We work remotely with brands in the UK, the US, the UAE and the wider Gulf, and India.'], ['How do we start working with Cognexa?', 'Book a 15-minute fit call at cognexadigital.com/contact. Bring the brief as you see it, and we will tell you what may sit behind it.']];
 export function about() {
   const body = `
-<link rel="stylesheet" href="/assets/css/hero3d.css?v=10">
+<link rel="stylesheet" href="/assets/css/hero3d.css?v=11">
+<link rel="preload" as="image" href="/assets/img/about-hero-poster-m.webp" media="(max-width: 760px)">
 <section class="g3 ab-page" id="g3" data-under aria-label="About Cognexa">
   <div class="g3-stage">
     <canvas id="g3-canvas" aria-hidden="true"></canvas>
@@ -228,8 +229,11 @@ export function about() {
     </div>
   </div>
 </section>
-<script defer src="/assets/js/vendor/three.min.js?v=r128"></script>
-<script defer src="/assets/js/hero3d.js?v=13"></script>
+<script>/* About hero: three.js (600 KB) and the scene start on the first scroll, tap or key press, or once the browser is idle after load on larger screens, so they never hold up the first paint or the first tap. Phones show a still of the opening frame (hero3d.css) and only fetch the scripts in the background until then. */
+(function(){var w=window,d=document;if(!d.getElementById('g3'))return;var on=false,ev=['scroll','wheel','pointerdown','touchstart','keydown'],js=['/assets/js/vendor/three.min.js?v=r128','/assets/js/hero3d.js?v=13'];
+function start(){if(on)return;on=true;ev.forEach(function(t){w.removeEventListener(t,start)});js.forEach(function(s){var e=d.createElement('script');e.src=s;e.async=false;d.body.appendChild(e)})}
+ev.forEach(function(t){w.addEventListener(t,start,{passive:true})});
+w.addEventListener('load',function(){if(on)return;if(w.matchMedia('(max-width: 760px)').matches){var c=navigator.connection;if(c&&c.saveData)return;js.forEach(function(s){var l=d.createElement('link');l.rel='prefetch';l.as='script';l.href=s;d.head.appendChild(l)})}else(w.requestIdleCallback||function(f){setTimeout(f,200)})(start,{timeout:1500})})})();</script>
 
 <section class="ab2 ab2-light" id="founders" aria-labelledby="ab2-fh"><div class="wrap" id="team">
   <p class="ab2-intro rv">Cognexa Digital (Cognexa Consulting Limited, company number 16837072, incorporated in England and Wales on 6 November 2025) is a behavioural science and consumer insights consultancy that also builds what it finds. It was founded by Hari Bala Krishnan P, a psychologist and behavioural strategist, with Akshay Krishnan and Hari Krishnan.</p>

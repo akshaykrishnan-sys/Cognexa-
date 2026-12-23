@@ -12,6 +12,7 @@ import { check } from './check.mjs';
 import { biasesHub, scorer } from './biases.mjs';
 import { markItalics, unmatched } from './italics.mjs';
 import { sizeImages } from './imgsize.mjs';
+import { splitCss, groupOf } from './cssplit.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public');
@@ -83,20 +84,27 @@ function gitDate(files) {
 }
 const NOINDEX = new Set();
 
+const BUILT = {};
 for (const [r, html] of Object.entries(routes)) {
-  const f = join(OUT, r, 'index.html');
-  mkdirSync(dirname(f), { recursive: true });
   const out = sizeImages(markItalics(markBehave(withHead(html))));
   if (out.includes('<meta name="robots" content="noindex')) NOINDEX.add(r);
+  BUILT[r] = out;
+}
+BUILT['404'] = sizeImages(markItalics(notFound()));
+/* each template gets only the site.css rules it can use (src/cssplit.mjs) */
+const SPLIT = splitCss(BUILT, { publicDir: OUT, groupOf });
+const FINAL = SPLIT ? SPLIT.pages : BUILT;
+for (const [r, out] of Object.entries(FINAL)) {
+  const f = r === '404' ? join(OUT, '404.html') : join(OUT, r, 'index.html');
+  mkdirSync(dirname(f), { recursive: true });
   writeFileSync(f, out);
 }
-writeFileSync(join(OUT, '404.html'), sizeImages(markItalics(notFound())));
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 const lastmodOf = (r) => LASTMOD[r] || gitDate(SRC[r] || []);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(routes).filter(r => r !== '/thanks/' && !NOINDEX.has(r)).map(r => { const d = lastmodOf(r); return `  <url><loc>${SITE.url}${r}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'favicon.svg'), readFileSync(new URL('./favicon.svg', import.meta.url), 'utf8'));
 if (process.env.ITDEBUG) console.log('unmatched italics:', unmatched());
-console.log(`Built ${Object.keys(routes).length + 1} pages`);
+console.log(`Built ${Object.keys(routes).length + 1} pages${SPLIT ? `, ${Object.keys(SPLIT.files).length} split stylesheets` : ''}`);
 
 
 // Signal highlight: wrap behave / behaviour words inside h1 and h2 text (never attributes)
