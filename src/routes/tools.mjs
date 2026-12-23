@@ -13,6 +13,7 @@ const TOOLS = [
   ['/tools/pricing-page-scorer/', 'Pricing page checker', 'Pricing page checker: score a pricing page against 12 buying biases', 'Answer twelve questions about your pricing page and get a score out of 100, with what to fix first.'],
   ['/buying-biases/', 'Buying biases library', 'Buying biases library', 'The biases that shape buying decisions, with the research behind each one and how to use it honestly.'],
   [MDE, 'Minimum detectable effect calculator', 'Minimum detectable effect calculator', 'See the smallest lift your traffic can detect in an A/B test, and how many weeks a test would take.'],
+  ['/tools/survey-question-checker/', 'Survey question bias checker', 'Survey question bias checker', 'Paste survey questions and see which are leading, double-barrelled, loaded or hard to answer, with a better way to ask.'],
 ];
 
 const sel = (id, label, opts, def, hint = '') => `<div class="tl-f"><label for="${id}">${esc(label)}</label><select id="${id}" name="${id.slice(4)}"${hint ? ` aria-describedby="${id}-h"` : ''}>${opts.map(([v, t]) => `<option value="${v}"${v === def ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>${hint ? `<p class="tl-h" id="${id}-h">${esc(hint)}</p>` : ''}</div>`;
