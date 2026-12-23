@@ -1,26 +1,61 @@
 {
  "order": 3,
  "date": "2026-10-17",
+ "updated": "2026-12-23",
  "author": "Cognexa team",
  "draft": false,
+ "sample": false,
  "slug": "five-second-rule-homepage",
  "topic": "Digital Experience",
- "title": "The five-second rule, applied to a homepage",
- "lede": "What a first-time visitor can understand before they decide to stay.",
- "read": 4,
- "intro": "A first-time visitor gives a homepage a few seconds before deciding whether to stay. In that time they are trying to answer three things: what is this, why should I trust it, and what happens next.",
+ "title": "The five-second test: how to run one on your homepage",
+ "lede": "A free, practical way to find out whether a first-time visitor understands your homepage before they decide to stay.",
+ "desc": "How to run a five-second test on your homepage: preparing the screenshot, the questions to ask, how many people to test, scoring answers and its limits.",
+ "keywords": "five second test, 5 second test, homepage test, first impression test, homepage clarity, UX testing",
+ "image": "/assets/img/ig-five.webp",
+ "imageAlt": "Diagram: a falling attention curve over the first seconds on a homepage, marked with three questions, what is this, why trust it and what next",
+ "intro": "A first-time visitor gives a homepage only a few seconds before deciding whether to stay. In that time they are trying to answer three things: what is this, is it for me, and what happens next. A five-second test shows you whether your homepage answers them. Here is how to run one properly, how to score it and what it cannot tell you.",
+ "key": [
+  {
+   "text": "Show a page for five seconds, hide it, then ask open questions about what people remember and understood."
+  },
+  {
+   "text": "Test the screen visitors actually see first, usually a phone screenshot, with people who match your audience."
+  },
+  {
+   "text": "Score answers against the message you intended, and borrow the words visitors use."
+  },
+  {
+   "text": "It tests clarity at a glance, not usability or willingness to buy."
+  }
+ ],
  "s": [
   {
-   "heading": "Say what it is, plainly",
-   "text": "The first screen should name the offer in words a visitor would use. Clever phrasing asks people to work. Plain phrasing lets them move straight on to the next question."
+   "heading": "What a five-second test is",
+   "text": "In a five-second test, you show someone a page for five seconds, take it away, and ask what they remember and understood. That is the whole method. It needs no lab, no software and no budget, although online testing tools can run it for you.\n\nIt works because first-time visitors give a homepage very little attention before deciding whether to stay. Five seconds is not a scientific limit; it is a practical way to force a first impression and stop people from reading every word. What survives those few seconds is roughly what a hurried visitor takes away.\n\nThe test measures clarity and first impression. It does not measure usability, because nobody clicks anything, and it does not measure whether people would buy. Use it to answer one narrow question well: can a newcomer tell what this page is about, who it is for and what to do next?"
   },
   {
-   "heading": "Give a reason to trust it",
-   "text": "Proof near the top, such as who the business has worked with or what it has measured, shortens the distance to trust. Placement matters more than volume. One clear signal beats a wall of logos."
+   "heading": "Prepare the page and the people",
+   "text": "Test the screen visitors actually see first. For many sites that means a phone-sized screenshot of the top of the homepage; check your analytics to see which device most first visits use. If desktop matters to you too, test it separately rather than mixing the two in one round.\n\nUse a still image rather than the live page, so that nobody scrolls, clicks or waits for something to load. Remove anything that would not be there for a real first visit, such as a cookie banner you have already dismissed, or keep it if real visitors see it, because it competes for the same five seconds.\n\nChoose people who resemble the visitors you want: a finance director for a B2B service, a parent for a family product. Colleagues, friends and anyone who has seen the site before are poor participants, because they already know the answers. Give each person a one-line scenario before the image appears, such as \"imagine you followed a link to this site from a search\", and nothing more."
   },
   {
-   "heading": "Make the next step obvious",
-   "text": "Once the visitor understands, the page should offer one clear action. Several equal choices slow people down. We test the first five seconds with a few real visitors and ask them to explain the page back."
+   "heading": "The questions to ask",
+   "text": "Ask your questions straight after the image disappears, in this order, and write down answers word for word. Open questions come first so that later ones do not prompt the earlier answers.\n\n- What do you remember about the page?\n- What does this company or product do?\n- Who do you think it is for?\n- What would you do next if you stayed?\n- Is there anything that made you more or less likely to trust it?\n\nKeep the list short. Recall from a five-second glance is thin, and every extra question adds guesswork. Avoid leading questions such as \"did you notice that we offer free delivery?\", which tell people what you hoped they saw. If you want to know whether something specific registered, ask the open question and see whether it comes up by itself."
+  },
+  {
+   "heading": "How many people to show it to",
+   "text": "There is no magic number, and we have not found a source we would stand behind for one. Our own rule of thumb at Cognexa is to show a page to around five people from the right audience per round. That is usually enough to reveal a serious problem, because if several of five people misread the page, the problem is unlikely to be a fluke.\n\nIf you are comparing two versions, show each to a separate group of a similar size, so nobody sees both and guesses which one you prefer. If the first round reveals a clear problem, fix it and run a second round with new people rather than adding more people to the first.\n\nTreat the results as a diagnosis, not a statistic. Five answers can show you that a headline is confusing. They cannot tell you how many of your real visitors are confused."
+  },
+  {
+   "heading": "How to score the answers",
+   "text": "Before testing, write down the answer you hope for to each question in one sentence: what the page offers, who it is for and what the next step is. Then mark every participant's answer against it as correct, partly correct, wrong or blank.\n\nA useful summary is simply a count for each question, such as how many people could name the offer. As a rule of thumb, a homepage passes when nearly everyone can say what is offered and most can name a sensible next step. A page where several people describe a different business has a headline problem, whatever its design looks like.\n\nAlso look at the words people use. If visitors say \"accounting software\" and your headline says \"financial clarity platform\", their phrase may belong on the page. Note what people remembered that you did not intend, such as a photograph or a slogan, because that is what is taking their five seconds."
+  },
+  {
+   "heading": "A short worked example",
+   "text": "Illustration: a small bookkeeping firm for restaurants has a homepage headline that reads \"Numbers that work as hard as you do\", with a photograph of a chef and a button labelled \"Get started\".\n\nThey show a phone screenshot to five restaurant owners. Asked what the company does, two say bookkeeping, one says \"something about staff rotas\", one says a recipe app and one cannot say. Nobody mentions restaurants as the audience, although four remember the chef. Asked what they would do next, three say they would scroll to find out what it is.\n\nThe firm rewrites the headline as \"Bookkeeping for independent restaurants\", adds a line saying what is included, and changes the button to \"Book a free call\". With five new restaurant owners, all five name bookkeeping and four say it is for restaurants. The chef photograph stays; it was doing its job of signalling the audience, the words simply were not."
+  },
+  {
+   "heading": "What the test cannot tell you",
+   "text": "A five-second test shows whether a page is understood at a glance. It does not show whether people find what they need once they start exploring, whether they trust you enough to buy, or whether the offer is right. For those questions you need task-based usability testing, interviews or live experiments.\n\nIt also tests a screenshot, not a visit. Real visitors arrive with context, from an advert, a search or a recommendation, and that context shapes what they expect. Where you know the main route people take, mention it in the scenario, and check that the page matches the promise of the link they clicked.\n\nFinally, a good result is not the end of the job. Once people understand the page, the rest of it still has to answer their next questions and give them a reason to act."
   }
  ],
  "quote": "A visitor who understands quickly has attention left to decide.",
@@ -36,14 +71,34 @@
    "text": "What to do next."
   }
  ],
+ "faq": [
+  {
+   "question": "What is a five-second test?",
+   "answer": "A five-second test is a quick research method in which you show someone a page or design for five seconds, hide it, and ask what they remember and understood. It checks whether a page communicates its main message at a glance, such as what is offered, who it is for and what to do next."
+  },
+  {
+   "question": "How many people do I need for a five-second test?",
+   "answer": "There is no fixed number. Our rule of thumb at Cognexa is around five people from the right audience per round, which is usually enough to reveal a serious misunderstanding. Use a fresh group for each round and for each version you compare."
+  },
+  {
+   "question": "Can I run a five-second test for free?",
+   "answer": "Yes. You need a screenshot, a way to show it for five seconds and a few people who match your audience. You can do it in person or on a video call by sharing your screen. Online testing tools can recruit and time participants for you, but they are not required."
+  },
+  {
+   "question": "What should a homepage communicate in five seconds?",
+   "answer": "At minimum, what you offer, who it is for and what to do next. If most participants can say all three in their own words after five seconds, the top of your homepage is doing its main job. Trust and detail come next, further down the page."
+  }
+ ],
  "rel": [
   {
-   "text": "behavioural-ux-audit-checklist"
+   "text": "cognitive-load-ux"
   },
   {
    "text": "trust-signals-that-cost-nothing"
+  },
+  {
+   "text": "behavioural-ux-audit-checklist"
   }
  ],
- "image": "/assets/img/ig-five.webp",
- "sample": false
+ "read": 6
 }

@@ -1,49 +1,96 @@
 {
   "order": 1,
   "date": "2026-10-19",
+  "updated": "2026-12-23",
   "author": "Cognexa team",
   "draft": false,
+  "sample": false,
   "slug": "trust-signals-that-cost-nothing",
   "topic": "Consumer Decision-Making",
-  "title": "Trust signals that cost nothing",
-  "lede": "Small reassurances at the right moment often do more than a discount.",
-  "read": 4,
-  "intro": "A shopper rarely needs a bigger reason to buy. More often they need a smaller reason to stop worrying. Trust signals are the cheap, honest answers to the questions people ask silently before they commit.",
+  "title": "Website trust signals that cost nothing: 15 examples",
+  "lede": "Fifteen honest reassurances any business can add today, and how to check whether your site already has them.",
+  "desc": "Fifteen free website trust signals, from a real company number to upfront prices and honest delivery dates, with how to check each one on your own site.",
+  "keywords": "website trust signals, trust signals examples, how to build trust on a website, ecommerce trust signals, checkout trust",
+  "image": "/assets/img/ig-trust.webp",
+  "imageAlt": "Diagram: a Pay now button surrounded by four trust signals, delivery date shown, total cost upfront, easy returns and secure payment",
+  "intro": "A shopper rarely needs a bigger reason to buy. More often they need a smaller reason to stop worrying. Website trust signals are the honest, usually free answers to the questions people ask silently before they commit: is this business real, is this the full price, and what happens if something goes wrong?",
+  "key": [
+    {
+      "text": "Most trust signals are facts a business already has, published clearly and placed where the doubt appears."
+    },
+    {
+      "text": "Hidden fees, unreliable delivery promises and unverifiable claims undo the credit of every honest signal around them."
+    },
+    {
+      "text": "Audit from the payment step backwards, because doubt is usually highest just before people commit."
+    }
+  ],
   "s": [
     {
-      "heading": "Name the worry before the shopper does",
-      "text": "Every purchase carries a quiet question: what if this goes wrong? Delivery dates, total costs and return terms answer it in advance. When they appear early, the shopper spends less effort checking and more attention on the choice itself."
+      "heading": "Why free signals carry so much weight",
+      "text": "A first-time buyer cannot inspect your business, so they look for small cues that the business is real, that the price is the price, and that they can get help if something goes wrong. When those cues are missing, people rarely complain. They leave.\n\nMost of the cues that answer those questions cost nothing to provide. They are facts the business already has: its legal name, its address, its returns terms, its delivery times. The work is in publishing them clearly and putting them where the doubt appears. The fifteen signals below are grouped by the question they answer. For each one we cover what it is, why it lowers doubt, and how to check your own site in a few minutes."
     },
     {
-      "heading": "Place proof beside the decision",
-      "text": "A review is most useful next to the button it supports. The same sentence placed three screens earlier is easy to forget. We look at where people hesitate, then move the evidence to that exact point."
+      "heading": "Signals that show who you are",
+      "text": "### A real company name and number\n\nYour full legal name, and your company registration number if you have one, in the footer and on the contact page. A registered name lets a cautious buyer look you up on the official register, and inviting the check is itself reassuring. To check: open your footer on a phone and see whether both are there and match the register exactly.\n\n### A real address, described honestly\n\nMany small firms use a registered office service or work remotely. That is fine. What erodes trust is an address that implies a shop or office that does not exist. Say what the address is: a registered office, a studio, a warehouse that does not take visitors. To check: ask whether a customer who turned up at that address would find what your site implies.\n\n### Named people\n\nA founder's name and face, or the name of the person who answers enquiries, turns an anonymous website into a group of accountable people. To check: count how many clicks it takes from the homepage to a real name. If the answer is more than two, or never, move a name closer.\n\n### Consistent details everywhere\n\nBuyers who are unsure will compare your site with your profiles on social networks, map listings and directories. A different phone number, an old address or a second spelling of the company name makes them wonder which version is true. To check: search for your business name and compare the first page of results with your own contact page. Fix every mismatch at the source you control."
     },
     {
-      "heading": "Keep the signals honest",
-      "text": "A signal that overpromises costs more than it earns. Show only what the business can deliver every time, in words a customer would use themselves. Trust grows when the page and the parcel agree."
+      "heading": "Signals about price, delivery and what happens next",
+      "text": "### The total price, shown upfront\n\nFees that only appear at the last step feel like a trick, even when they are small. Hidden fees are also a legal risk in several countries; our guide to dark patterns covers the UK, EU and US rules. Show the full price, including any compulsory charges, from the first time a price appears. To check: compare the price on a product page with the total at the final payment step.\n\n### Honest delivery dates\n\nA date (\"arrives by Thursday\") is easier to plan around than a range of working days, but only if you meet it. An optimistic promise that slips costs more trust than a modest one you keep. To check: compare the date your site shows with when the last few orders actually arrived.\n\n### A plain returns or cancellation policy\n\nPeople commit more easily when they know how to undo the decision. State the period, who pays for return postage, how refunds arrive and how to cancel a subscription, in short sentences, near the button. To check: read your policy aloud. If any sentence needs a second reading, rewrite it.\n\n### A stated reply time\n\n\"We reply within one working day\" is a small promise that answers a big worry: will anyone answer me? Only state a time you can keep on a busy week. To check: send a test enquiry through your own form and time the reply.\n\n### A contact route that works\n\nAn email address that bounces, a form that fails without an error message or a phone line that never answers is worse than no contact route at all. To check: use every contact route on the site once a month, on a phone as well as a laptop."
+    },
+    {
+      "heading": "Signals of proof and safety",
+      "text": "### Reviews, only if they are real\n\nReviews from real customers, with names or initials and dates, help because they come from people with no reason to flatter you. Invented, edited or cherry-picked reviews do lasting damage once someone notices, and they make every other signal on the page look suspect. A young business with no reviews yet is better served by the other signals on this list than by thin or borrowed praise. To check: can you trace every review on your site back to a real customer and a real order?\n\n### Security cues at payment\n\nAt the payment step, people look for things they recognise: familiar payment providers, a padlock in the browser bar, a page that looks like the rest of your site. A sudden change of design at the card form makes people wonder whether they have been sent somewhere unsafe. To check: pay for something on your own site and note any moment that feels unfamiliar.\n\n### A plain-English privacy note\n\nNext to the email field, one sentence saying what you will and will not do with the address answers the question before it is asked. To check: look at every form and ask what a cautious person would fear about it.\n\n### Signs that someone looks after the site\n\nBroken links, last year's offers and a blog that stopped long ago suggest the business may have stopped too. Dates on articles and a current offer show that someone is paying attention. To check: run a free link checker and open the oldest page that is still linked from your menu.\n\n### Saying what happens after the click\n\n\"You will get a confirmation email now, and a call from us within two days\" removes the fear of pressing a button into the unknown. To check: read the words next to each main button and ask whether they say what happens next.\n\n### Claims you can back up\n\nEvery \"trusted by\", \"award-winning\" and \"only 2 left\" is a claim a buyer may test. One that proves false undoes the credit of every true signal around it. To check: list every claim on your key pages and write down the evidence for each one. Remove the ones without evidence."
+    },
+    {
+      "heading": "How to audit your own site in an hour",
+      "text": "Start at the final step and work backwards: payment, basket, product or pricing page, homepage. Doubt is usually highest just before people commit, so that is where a missing signal costs the most.\n\nAt each step, write down the question a cautious first-time buyer would be asking at that moment. Then look for the signal that answers it, on that screen, without scrolling or clicking away. If the answer exists elsewhere, move it or repeat it closer to the decision.\n\nFinally, ask two or three people who have never seen the site to buy or enquire while talking aloud. Where they pause or open a new tab is where your next signal belongs."
     }
   ],
   "quote": "Reassurance works best when it arrives before the doubt does.",
-  "callT": "Signals worth checking",
+  "callT": "Five-minute trust check",
   "call": [
     {
-      "text": "Is the delivery date visible before payment?"
+      "text": "Is the company name and number in the footer?"
     },
     {
-      "text": "Are returns described in plain words?"
+      "text": "Is the full price visible before the last step?"
     },
     {
-      "text": "Does the payment step look familiar?"
+      "text": "Are returns or cancellation explained in plain words?"
+    },
+    {
+      "text": "Does every contact route actually work?"
+    }
+  ],
+  "faq": [
+    {
+      "question": "What are trust signals on a website?",
+      "answer": "Trust signals are the cues that tell a visitor a business is real, that its prices and promises are honest, and that they can get help if something goes wrong. Examples include a registered company name and number, named people, an upfront total price, a clear returns policy, a stated reply time and genuine reviews."
+    },
+    {
+      "question": "Do trust badges and seals help?",
+      "answer": "Specific facts usually do more than generic badges. A buyer can check a company number or a returns period, while a badge they do not recognise tells them little. Use the payment and security marks people already know at the payment step, and avoid badges that are decorative or that you cannot back up."
+    },
+    {
+      "question": "Should a small business show an address if it uses a registered office?",
+      "answer": "Yes, if you describe it honestly. Label it as a registered office and say how customers can reach you instead, such as by email or phone. What damages trust is an address that implies a shop or office visitors cannot actually find."
+    },
+    {
+      "question": "Which trust signal should I fix first?",
+      "answer": "Start with the one missing closest to the moment people commit, which is usually the payment or enquiry step. The total price, the returns or cancellation terms and a working contact route tend to matter most there. Watch a few real people use the site to see where they hesitate before deciding."
     }
   ],
   "rel": [
     {
-      "text": "five-second-rule-homepage"
+      "text": "social-proof-website"
     },
     {
-      "text": "loss-aversion-pricing-page"
+      "text": "dark-patterns"
+    },
+    {
+      "text": "behavioural-ux-audit-checklist"
     }
   ],
-  "image": "/assets/img/ig-trust.webp",
-  "sample": false
+  "read": 6
 }
