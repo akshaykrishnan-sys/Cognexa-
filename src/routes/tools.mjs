@@ -119,7 +119,7 @@ function hubPage() {
 <link rel="stylesheet" href="/assets/css/tools.css?v=1">
 <section class="bg-ink chk-hero tl-hero"><div class="wrap">
   <h1>Free tools</h1>
-  <p class="s">Small tools for finding where people hesitate and what is worth changing. They run in your browser, and nothing you enter is sent or stored.</p>
+  <p class="s">Small tools for finding where people hesitate and what is worth changing. They run in your browser, and nothing you enter is sent unless you choose to send it.</p>
 </div></section>
 <section class="tl-sec"><div class="wrap">
   <ul class="tl-hub">${TOOLS.map(([href, name, line, more]) => `<li><a href="${href}"><span class="tl-hn">${esc(line)}</span><span class="tl-hp">${esc(more)}</span><span class="tl-ha">Open ${esc(name.toLowerCase().startsWith('buying') ? 'the library' : 'the tool')} ${arr}</span></a></li>`).join('')}</ul>
