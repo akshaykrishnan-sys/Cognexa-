@@ -152,7 +152,9 @@ export function tonality(html) {
 
 export function page({ title, desc, path, active = '', body, fitFooter = false, schema = [], crumbs = null, noindex = false, ogImage = null, ogType = 'website', published = null, modified = null }) {
   const seo = SEO[path];
-  const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : `${title} | Cognexa Digital`);
+  /* fallback title: '<title> | Cognexa Digital', else a shorter brand, else the title alone, so it stays within 60 characters (search results cut longer titles) */
+  const fb = (t) => [`${t} | Cognexa Digital`, `${t} | Cognexa`].find(x => x.replace(/&amp;/g, '&').length <= 60) || t;
+  const full = seo ? seo[0] : (title === 'Cognexa' ? 'Cognexa: Behavioural Consumer Insights Agency' : fb(title));
   if (seo) desc = seo[1];
   const ld = [...schema];
   const WEBSITE = { '@type': 'WebSite', '@id': SITE.url + '/#website', name: 'Cognexa Digital', alternateName: 'Cognexa', url: SITE.url, inLanguage: 'en-GB', publisher: { '@id': SITE.url + '/#org' } };
