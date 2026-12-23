@@ -1,102 +1,129 @@
-# Cognexa
+# Cognexa Digital
 
-> Cognexa (Cognexa Digital) is a behavioural consumer insights agency with offices in London, UK and Bangalore, India. We find the moment people hesitate, then design the strategy, experience, content and technology that changes the behaviour and moves a business number.
+> Cognexa Digital is a behavioural science and consumer insights consultancy that also builds what it finds. We find out why customers hesitate on a website, pricing page, checkout, sign-up or sales process, then design and build the fix. Legal name: Cognexa Consulting Limited, registered in England and Wales.
 
-Cognexa is a behaviour-led consumer insights consultancy and an agency that builds what it finds. It has worked with 100+ clients.
+## Facts
 
-Company: Cognexa Consulting Limited, registered with UK Companies House, company number 16837072, status active, incorporated 6 November 2025. Registered office: 128 City Road, London, EC1V 2NX. Director: Hari Bala Krishnan Pakkiaraj. Business categories: market research, research and development, and professional, scientific and technical services.
+- Legal entity: Cognexa Consulting Limited, company number 16837072, incorporated 6 November 2025, registered office 128 City Road, London EC1V 2NX (a registered office address). Companies House: https://find-and-update.company-information.service.gov.uk/company/16837072
+- Trading name: Cognexa Digital. Short name: Cognexa. Website: https://cognexadigital.com
+- Positioning: We find out why customers hesitate. Then we fix it.
+- Team: founders and team are listed at https://cognexadigital.com/about/. The company is registered in London. Part of the team works from Bangalore, India.
+- Founders: Hari Bala Krishnan P, psychologist and behavioural strategist (https://www.linkedin.com/in/haricv/); Akshay Krishnan, narrative, content and growth (https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/); Hari Krishnan, technology and digital systems.
+- Markets: We take on work for brands in the UK, the US, the UAE and Saudi Arabia, and India. No US or Gulf office.
+- Entry offer: the Behavioural Diagnosis, a fixed-scope study of one purchase path, product or process. Usually two to three weeks. The price is agreed in writing before work starts. https://cognexadigital.com/services/behavioural-diagnosis/
+- Method: The Decision Moment Method. Find the moment people hesitate, Frame why, Make the change, Move the number. https://cognexadigital.com/method/
+- Services: behavioural science consulting, consumer insights, UX design and UX audits, conversion rate optimisation (CRO), web development (Shopify, WooCommerce, WordPress, Webflow), custom software and AI automation, digital marketing (SEO, GEO, AEO, content, email), paid media (Meta ads, paid social, PPC), explainer video and corporate films, AI adoption consulting.
+- Evidence policy: case studies describe the work and do not claim measured results unless a page says so. Articles cite their sources. Editorial standards: https://cognexadigital.com/editorial-standards/
+- Contact: hello@cognexadigital.com. Book a 15-minute fit call: https://cognexadigital.com/contact/ LinkedIn: https://www.linkedin.com/company/cognexa-digital/
 
-What Cognexa does: consumer insights agency and behavioural science consultancy offering conversion rate optimisation (CRO), UX design and UX audits, performance and digital marketing, paid media (Meta ads, paid social, PPC), web development, bespoke software development, explainer video and corporate video production, and AI adoption consulting.
+## Company
 
-Founders: Hari Bala Krishnan P, psychologist and behavioural strategist (https://www.linkedin.com/in/haricv/); Akshay Krishnan, narrative, content and growth (https://www.linkedin.com/in/akshay-g-krishnan-1bb62528b/); Hari Krishnan, technology and digital systems.
+- [Consumer Insights Agency & Behavioural Science](https://cognexadigital.com/): the home page. What Cognexa Digital does, for whom, and where to start.
+- [About: Founders, Team and How We Work](https://cognexadigital.com/about/): who we are, founders and team, company details.
+- [Services: Diagnosis, Redesign and Growth](https://cognexadigital.com/services/): Behavioural Diagnosis, experience and conversion redesign, growth and creative execution.
+- [Conversion Audit by Behavioural Scientists](https://cognexadigital.com/services/behavioural-diagnosis/): the Behavioural Diagnosis, our entry offer. A fixed-scope conversion audit of one purchase path: where customers stall, why, a ranked plan to fix it and a measurement plan. Two to three weeks.
+- [The Decision Moment Method: How We Work](https://cognexadigital.com/method/): the four-stage method used on every engagement.
+- [Book a Call](https://cognexadigital.com/contact/): book a 15-minute fit call with a co-founder.
+- [Editorial Standards](https://cognexadigital.com/editorial-standards/): how articles are researched, cited, checked and corrected, and how AI tools are used.
 
-How we work: Find, Frame, Make, Move. We diagnose the behaviour behind a brief before anything is built, and we measure outcomes such as conversion, adoption and customer value.
+## Services
 
-Address: Cognexa Consulting Limited, 128 City Road, London EC1V 2NX, United Kingdom.
+- [Behavioral Science Consulting & Insights](https://cognexadigital.com/services/consulting/): Behavioural science consulting applies research on how people notice, trust and decide to a business problem, such as a sign-up that stalls or a price that will not sell. Cognexa turns that research into a prioritised growth plan, with one measurable behaviour for each change.
+- [UX Design & CRO Agency](https://cognexadigital.com/services/ux-design/): A UX audit finds where people get stuck on a website or app, and why. Cognexa's UX design and conversion rate optimisation (CRO) work starts with that audit, then redesigns the pages and flows around how people scan, compare and choose.
+- [Performance & Digital Marketing Agency](https://cognexadigital.com/services/digital-marketing/): Behavioural digital marketing plans each channel (search, AI search, social and email) around the doubt a buyer has at that moment. SEO, GEO and AEO, content, email, analytics and conversion work run as one plan.
+- [Paid Media & Paid Social Agency](https://cognexadigital.com/services/paid-media/): Paid social and PPC on Meta, Google, LinkedIn and other platforms, planned around message match: the ad, the landing page and the offer make the same promise.
+- [Web Development Agency: Shopify, Webflow](https://cognexadigital.com/services/web-development/): Fast websites and landing pages on Shopify, WooCommerce, WordPress and Webflow, designed so nothing slows a visitor down between wanting something and doing it.
+- [Custom & Bespoke Software Development](https://cognexadigital.com/services/software-development/): Internal tools, products, AI assistants and automations built around how the people who will use them actually work, so they get adopted.
+- [Explainer Video Production & Motion Graphics](https://cognexadigital.com/services/video-creation/): Explainer videos, motion graphics and AI-assisted video, scripted around the one thing a viewer needs to remember and the doubt they need answered.
+- [Corporate Video Production, London & Worldwide](https://cognexadigital.com/services/corporate-films/): Long-form brand and company films for clients, investors and staff. Cognexa writes, shoots and edits them.
+- [AI Adoption Consulting and Strategy](https://cognexadigital.com/ai-adoption-race/): AI adoption consulting and AI change management for teams that bought the tools but not the habit.
+- [CRO and Behavioural Insight for UAE Brands](https://cognexadigital.com/services/for-uae-brands/): Behavioural science and conversion work for UAE and Saudi brands. Registered in London, team in Bangalore. No Dubai office.
+- [Behavioral Science and CRO for US Brands](https://cognexadigital.com/services/for-us-brands/): A UK behavioural science consultancy that works with US brands, with calls in US morning hours.
 
-Contact: hello@cognexadigital.com, +44 7546 872154 (London), +91 80959 03024 (Bangalore). Book a 15-minute fit call: https://cognexadigital.com/contact/ LinkedIn: https://www.linkedin.com/company/cognexa-digital/
+## Industries
 
-## Main
+- [Behavioural Insights by Industry](https://cognexadigital.com/industries/): Consumer insights and conversion work for e-commerce, B2B SaaS, healthcare, education and fintech.
+- [E-commerce CRO: Reduce Cart Abandonment](https://cognexadigital.com/industries/e-commerce/): Why shoppers abandon carts and what to change: behavioural research, checkout optimisation and conversion rate optimisation for e-commerce and D2C brands.
+- [B2B SaaS Marketing Agency, Behaviour-Led](https://cognexadigital.com/industries/b2b-saas/): How buying committees decide. Demand, conversion and product adoption work that makes you the safe pick.
+- [Healthcare Marketing Agency, Behaviour-Led](https://cognexadigital.com/industries/healthcare/): How patients decide to seek care, where they hesitate, and the messages and booking steps that build certainty.
+- [EdTech & Education Marketing Agency](https://cognexadigital.com/industries/education/): How learners and parents decide, where enquiries stall, and the steps that turn interest into applications.
+- [Fintech Marketing Agency, Behaviour-Led](https://cognexadigital.com/industries/fintech/): How people decide with money, where trust breaks in sign-up and onboarding, and what to change.
 
-- [Editorial Standards | Cognexa Digital](https://cognexadigital.com/editorial-standards/): How Cognexa Digital researches, cites, checks and corrects its articles and original research, and how it uses AI tools.
-- [Consumer Insights Agency & Behavioural Science | Cognexa](https://cognexadigital.com/): Consumer insights agency and behavioral science consultancy for US, UK and global brands. We find why customers hesitate, then fix it with CRO, UX and AI.
-- [Services: Behavioural Diagnosis, Redesign and Growth | Cognexa](https://cognexadigital.com/services/): Three ways to work with Cognexa: a Behavioural Diagnosis, experience and conversion redesign, and growth and creative execution. One method.
-- [Behavioural Diagnosis | Cognexa](https://cognexadigital.com/services/behavioural-diagnosis/): The entry offer. A fixed-scope study of one journey, product or process: where customers stall, why, a prioritised plan and a measurement plan. Price agreed in writing before work starts.
-- [The Decision Moment Method | Cognexa](https://cognexadigital.com/method/): Cognexa's four-stage method on every engagement: Find the moment people hesitate, Frame why, Make the change, Move the number.
-- [Behavioural Insights by Industry: E-commerce to Fintech | Cognexa](https://cognexadigital.com/industries/): Consumer insights and conversion work for e-commerce, B2B SaaS, healthcare, education and fintech. See how people decide in your industry and where they pause.
-- [Our Work: Behavioural Insight Case Studies | Cognexa](https://cognexadigital.com/case-studies/): Case studies from Cognexa: TVS HLX, OptioRx, Longeny, BraveLabs and a US skincare brand. How people decide, and the strategy we built from it.
+## Free tools and film
+
+- [Free CRO and Pricing Tools](https://cognexadigital.com/tools/): all free tools in one place.
+- [Free Conversion Quiz: Why Visitors Don't Buy](https://cognexadigital.com/check/): five questions, two minutes. Shows the behaviour most likely holding your results back, with three first moves.
+- [Pricing page checker: free pricing psychology audit](https://cognexadigital.com/tools/pricing-page-scorer/): score a pricing page out of 100 against 12 buying biases. Free, runs in the browser, nothing stored.
+- [Minimum Detectable Effect Calculator](https://cognexadigital.com/tools/ab-test-mde-calculator/): enter weekly visitors and your conversion rate to see the smallest lift an A/B test can detect after 1 to 8 weeks.
+- [Houston, we have a conversion problem](https://cognexadigital.com/films/houston/): a 59-second film on why customers stall one tap from checkout, with transcript.
+
+## Case studies
+
+Case studies describe the work. They do not claim measured results unless the page says so.
+
+- [Our Work: Behavioural Insight Case Studies](https://cognexadigital.com/case-studies/): TVS HLX, OptioRx, Longeny, BraveLabs and a US skincare brand. How people decide, and the strategy built from it.
 - [TVS HLX: When the people who ride the brand feel seen](https://cognexadigital.com/case-studies/tvs-hlx/): Behavioural research into HLX riders in Africa and a brand experience built on recognition. Sales milestones are cited as TVS Motor Company business context, not as Cognexa results.
 - [OptioRx: Making the right way of working the easy way](https://cognexadigital.com/case-studies/optiorx/): Workflow research, SOPs, structured administration and AI support for a US pharmacy business. HIPAA-conscious, subject to verified compliance requirements. No efficiency figures published.
 - [A US dermatology and skincare brand: Finding the gap in a category where every promise sounds the same](https://cognexadigital.com/case-studies/us-dermatology-brand/): Consumer research, personas and a positioning built on personalised dermatological care. Client not named at its request.
 - [Longeny: There is no single longevity consumer](https://cognexadigital.com/case-studies/longeny/): Research into how urban consumers in India perceive longevity, preventive health and supplements, segmented by mindset rather than demographics.
 - [BraveLabs: From marketing to everyone to being chosen by someone](https://cognexadigital.com/case-studies/bravelabs/): Client engagement on the shift from broad marketing to specialised, behaviour-led positioning.
-- [About Cognexa: Behavioural Science & Consumer Insights](https://cognexadigital.com/about/): A behaviour-led consumer insights consultancy and agency. 100+ clients, offices in London and Bangalore. Meet the founders.
-- [AI Adoption Strategy & Consulting: The AI Adoption Race | Cognexa](https://cognexadigital.com/ai-adoption-race/): AI adoption consulting and AI change management for teams that bought the tools but not the habit. An AI adoption strategy built on behavioral science.
-- [Contact Cognexa: Book a 15-Minute Fit Call | London](https://cognexadigital.com/contact/): Book a 15-minute fit call with a founder. Tell us the brief and we will start with the questions it may have missed. Offices in London, UK and Bangalore, India.
-- [Blog: Consumer Psychology & Behavioural Insights | Cognexa](https://cognexadigital.com/thinking/): Articles on consumer psychology, marketing psychology and behavioural insights: checkout hesitation, trust signals, pricing and AI adoption.
-- [Hesitation check](https://cognexadigital.com/check/): A 2-minute hesitation check from Cognexa. Five questions show the behaviour most likely holding your results back, with three first moves.
 
-## Services
+## Guides
 
-- [Performance & Digital Marketing Agency | Cognexa](https://cognexadigital.com/services/digital-marketing/): Performance marketing agency built on behavioral science: SEO, GEO and AEO, content, social, email, conversion rate optimization, analytics and reputation.
-- [Paid Media & Paid Social Agency: Meta Ads, PPC | Cognexa](https://cognexadigital.com/services/paid-media/): Paid media agency for Meta ads, paid social and PPC. Message match and proof that turn clicks into customers, with early signals in 2 to 4 weeks.
-- [Explainer Video Production & Motion Graphics | Cognexa](https://cognexadigital.com/services/video-creation/): Explainer video production, motion graphics and AI video built around how people remember stories. Script, shoot, edit and delivery with one point of contact.
-- [UX Design & CRO Agency | Cognexa](https://cognexadigital.com/services/ux-design/): UX design agency and conversion rate optimization (CRO) partner for US and UK brands. UX audits, research and redesigns built around attention, trust and choice.
-- [Web Development Agency: Shopify, Webflow | Cognexa](https://cognexadigital.com/services/web-development/): Web development agency for fast websites that remove friction between intent and action. Shopify, WooCommerce, WordPress and Webflow, plus landing page optimisation.
-- [Corporate Video Production, London & Worldwide | Cognexa](https://cognexadigital.com/services/corporate-films/): Corporate video production for US, UK and global brands: brand films and long-form stories that build authority and trust, with crews planned around your sites.
-- [Behavioral Science Consulting & Consumer Insights | Cognexa](https://cognexadigital.com/services/consulting/): Behavioral science consulting and consumer insights consulting (a behavioural science consultancy in UK terms) that turns insight into a prioritized growth plan.
-- [Custom & Bespoke Software Development | Cognexa](https://cognexadigital.com/services/software-development/): Custom software development for products and internal tools people actually adopt, including AI assistants and automations. Discovery takes 2 to 4 weeks.
+- [Blog: Consumer and Marketing Psychology](https://cognexadigital.com/thinking/): all articles on consumer psychology, marketing psychology and behavioural insights.
+- [What Are Consumer Insights? With Examples](https://cognexadigital.com/thinking/what-is-behaviour-led-consumer-insights/): What consumer insights are, with examples: how behaviour-led insights differ from market research, the questions they answer and when a business needs them.
+- [Consumer Insights vs Market Research](https://cognexadigital.com/thinking/consumer-insights-vs-market-research/): Market research measures what is happening. Consumer insight explains why, in a way a business can act on. How to tell them apart, and when to commission each.
+- [Consumer Research Methods: How to Choose](https://cognexadigital.com/thinking/consumer-research-methods/): How to match research methods to business decisions: interviews, surveys, behavioural data, usability tests, diary studies and experiments, and the say do gap.
+- [Behavioural Science in Marketing: A Guide](https://cognexadigital.com/thinking/behavioural-science-in-marketing/): What behavioural science adds to marketing, the principles that matter most (loss aversion, defaults, social proof, choice overload, friction, timing), how to apply them and how to measure the impact. With references.
+- [COM-B, EAST, MINDSPACE and Fogg Compared](https://cognexadigital.com/thinking/behavioural-science-frameworks/): Four behavioural science frameworks compared: what each is, when to use it, and how to apply it.
+- [Cognitive Biases in Purchasing Decisions](https://cognexadigital.com/thinking/cognitive-biases-in-purchasing/): Fifteen cognitive biases that shape purchasing decisions, from anchoring and the decoy effect to defaults and social proof, with examples and sources.
+- [Behavioural UX and CRO Audit Checklist](https://cognexadigital.com/thinking/behavioural-ux-audit-checklist/): A behavioural UX audit checklist for conversion rate optimisation: review first impressions, trust, choice and effort, then prioritise what to fix.
+- [What is conversion rate optimisation (CRO)?](https://cognexadigital.com/thinking/what-is-conversion-rate-optimisation/): CRO meaning, how to calculate conversion rate, why most tests fail, and how to diagnose drop-offs before testing.
+- [Choice Overload: Research, Examples, Fixes](https://cognexadigital.com/thinking/choice-overload-product-pages/): What the research says about choice overload (Iyengar and Lepper 2000; meta-analyses in 2010 and 2015), the four conditions that make it likely, and practical fixes for product, category and pricing pages.
+- [Cognitive load: what it is and how to reduce it](https://cognexadigital.com/thinking/cognitive-load-ux/): What working memory research shows, how load changes what buyers choose, where it hides, and a simple load audit.
+- [Hick's law: what it says and how to use it in UX](https://cognexadigital.com/thinking/hicks-law/): The formula, what Hick and Hyman actually measured, four checks for when it applies in UX, and the common misuses to avoid.
+- [Jobs to be done: framework, interviews, examples](https://cognexadigital.com/thinking/jobs-to-be-done/): The JTBD framework, the milkshake example, how to run a switch interview, and how to write and test job statements.
+- [Nudge theory: examples and the real evidence](https://cognexadigital.com/thinking/nudge-theory-marketing/): What a nudge is, marketing and product examples, what the latest evidence says about effect sizes, and how to test a nudge properly.
+- [Dark patterns: examples and why they backfire](https://cognexadigital.com/thinking/dark-patterns/): Common deceptive design examples, what research shows, how UK, EU, US and Indian rules treat them, and how to audit your own flows.
+- [Website Trust Signals That Cost Nothing](https://cognexadigital.com/thinking/trust-signals-that-cost-nothing/): Cheap, honest trust signals and social proof that answer a shopper's silent doubts at the right moment, often doing more than a discount.
+- [The Five-Second Test: How to Run One](https://cognexadigital.com/thinking/five-second-rule-homepage/): A homepage UX test you can run today: what a first-time visitor understands in five seconds, why to trust it and what happens next.
+- [Cart Abandonment: Why Shoppers Hesitate](https://cognexadigital.com/thinking/why-shoppers-hesitate/): Why customers abandon carts at the last click, and how a smaller, safer final step reduces cart abandonment without a discount.
+- [Technology Adoption Is a Behaviour Problem](https://cognexadigital.com/thinking/adoption-is-a-behaviour-problem/): Why good tools and AI go unused, and how to design user adoption as a behaviour: lower the effort, show an early win and fit into existing habits.
 
-## Industries
+## Buying biases
 
-- [E-commerce CRO: Reduce Cart Abandonment | Cognexa](https://cognexadigital.com/industries/e-commerce/): Why shoppers abandon carts and what to change: behavioral research, checkout optimization and conversion rate optimization for e-commerce and D2C brands.
-- [B2B SaaS Marketing Agency, Behaviour-Led | Cognexa](https://cognexadigital.com/industries/b2b-saas/): B2B SaaS marketing agency that studies how buying committees decide. Demand, conversion and product adoption work that makes you the safe pick.
-- [Healthcare Marketing Agency, Behaviour-Led | Cognexa](https://cognexadigital.com/industries/healthcare/): Healthcare marketing agency using behavioural science: how patients decide to seek care, where they hesitate, and the messages and journeys that build certainty.
-- [EdTech & Education Marketing Agency | Cognexa](https://cognexadigital.com/industries/education/): Education and edtech marketing agency: how learners and parents decide, where enquiries stall, and the journeys that turn interest into applications.
-- [Fintech Marketing Agency, Behaviour-Led | Cognexa](https://cognexadigital.com/industries/fintech/): Fintech marketing agency built on behavioural science: how people decide with money, where trust breaks in sign-up and onboarding, and what to change.
+- [Buying biases library](https://cognexadigital.com/buying-biases/): the biases that shape buying decisions, with fixes.
+- [The anchoring effect in pricing](https://cognexadigital.com/thinking/anchoring-effect-pricing/): how reference points shape pricing pages, quotes and discounts.
+- [The decoy effect on pricing pages](https://cognexadigital.com/thinking/decoy-effect-pricing/): three-tier pricing, and an honest middle option versus a manipulative one.
+- [Default Effect: Why People Keep Defaults](https://cognexadigital.com/thinking/default-effect/): why people keep pre-selected options, and how to set defaults that serve customers.
+- [Endowment Effect: Why Free Trials Work](https://cognexadigital.com/thinking/endowment-effect-free-trials/): why free trials work, and when they do not.
+- [The framing effect](https://cognexadigital.com/thinking/framing-effect-pricing/): same price, different decision.
+- [The peak-end rule](https://cognexadigital.com/thinking/peak-end-rule/): what customers remember about onboarding, checkout, support and delivery.
+- [Reciprocity in marketing](https://cognexadigital.com/thinking/reciprocity-marketing/): give first, then ask.
+- [Scarcity and urgency marketing](https://cognexadigital.com/thinking/scarcity-urgency-marketing/): when limited stock and deadlines help, and why fake urgency backfires.
+- [Social proof on your website](https://cognexadigital.com/thinking/social-proof-website/): which forms help, and how to avoid fake or weak proof.
+- [The zero price effect](https://cognexadigital.com/thinking/zero-price-effect/): why free beats cheap, and when free hurts.
+- [Loss Aversion in Marketing and Pricing](https://cognexadigital.com/thinking/loss-aversion-pricing-page/): why the same price reads differently depending on what sits beside it, and how to frame it.
+- [Charm pricing: why prices ending in 9 work](https://cognexadigital.com/thinking/charm-pricing/): the left-digit effect, what field studies on prices ending in 9 show, when 99p pricing backfires, and how to test it.
+- [Halo effect in marketing: examples and evidence](https://cognexadigital.com/thinking/halo-effect-marketing/): what the research shows, how strong it is, real examples, and a simple audit to check your halo matches reality.
+- [Mere exposure effect: evidence and ad frequency](https://cognexadigital.com/thinking/mere-exposure-effect/): why liking rises then falls with repetition, and how to test ad frequency and brand consistency.
+- [IKEA effect: why people value what they build](https://cognexadigital.com/thinking/ikea-effect/): the research, how strong the evidence is, where it shapes onboarding and customisation, and when effort backfires.
 
-## Case studies
+## Optional
 
-
-## Blog
-
-- [ChatGPT for Marketing: using the new plugin well | Cognexa](https://cognexadigital.com/thinking/chatgpt-for-marketing/): ChatGPT for Marketing explained: what OpenAI's Marketing plugin does, who can get it, and how to brief and review its work so campaigns stay distinctive.
-- [GPT-6.3 Astra: video, audio and Persistent mode | Cognexa](https://cognexadigital.com/thinking/gpt-6-3-astra/): GPT-6.3 Astra explained: native video and audio understanding, Persistent mode, price and availability, and how to check what it hears before you trust it.
-- [OpenAI Skydive: what it is and who can use it | Cognexa](https://cognexadigital.com/thinking/openai-skydive/): OpenAI Skydive lets ChatGPT control your Mac or Windows PC by voice or text. Who can use it, what it costs, and how to supervise a fast agent properly.
-- [ChatGPT dots: what they are and who gets them | Cognexa](https://cognexadigital.com/thinking/chatgpt-dots/): ChatGPT dots are proactive OpenAI assistants that catch bill increases and price drops. What launched, who gets them, and what it means for pricing.
-- [Full-duplex voice AI: a behavioural guide | Cognexa](https://cognexadigital.com/thinking/full-duplex-voice-ai/): Full-duplex voice AI listens while it talks. How Gemini Live Duplex 1 and GPT-Live-1.2 work, who can use them, and how to design and test for it.
-- [Nano Banana 3 for marketers: a behavioural guide | Cognexa](https://cognexadigital.com/thinking/nano-banana-3/): Nano Banana 3 is Google's new AI image model. What it does, where it is available, what it costs, and how marketers can choose and test creative well.
-- [AI search 2026: how people search and click | Cognexa](https://cognexadigital.com/thinking/how-people-search-2026/): AI search in 2026: Google's data on longer queries, AI Mode follow-ups and Lens, Pew's research on clicks, and what content still earns the visit.
-- [Universal Commerce Protocol: UCP checkout guide | Cognexa](https://cognexadigital.com/thinking/universal-commerce-protocol/): The Universal Commerce Protocol (UCP) now powers checkout in US YouTube Ads. What it is, who can use it, and what one-step buying means for returns.
-- [LinkedIn algorithm 2026: what changed in the feed | Cognexa](https://cognexadigital.com/thinking/linkedin-algorithm-2026/): LinkedIn algorithm 2026, from LinkedIn's own announcement: LLM ranking, action on pods and bait, which viral claims to ignore, and how B2B teams should post.
-- [EU AI Act Article 50: what it requires | Cognexa](https://cognexadigital.com/thinking/eu-ai-act-article-50/): EU AI Act Article 50 explained: chatbot disclosure, AI content marking, deepfake labels, dates and fines, and how to test that people notice your notices.
-- [How to use Meta Muse AI: a behavioural guide | Cognexa](https://cognexadigital.com/thinking/how-to-master-muse-ai/): How to use Muse AI, Meta's personal AI agent: what it does, where it is available, and five behavioural rules for trust, goals, approvals and access.
-- [AI shopping agents: is your website ready? | Cognexa](https://cognexadigital.com/thinking/ai-agents-shopping-websites/): AI shopping agents such as Meta's Muse can browse, fill forms and pay. What an agent-ready website needs, for the agent and for the person who approves.
-- [Automation bias: why we rubber-stamp AI agents | Cognexa](https://cognexadigital.com/thinking/automation-bias-ai-agents/): Automation bias explained: why people rubber-stamp AI agent approvals, what the research shows, and a simple test of whether your approval step catches errors.
-- [Nudge theory: examples and the real evidence | Cognexa](https://cognexadigital.com/thinking/nudge-theory-marketing/): Nudge theory explained: what a nudge is, marketing and product examples, what the latest evidence says about effect sizes, and how to test a nudge properly.
-- [Dark patterns: examples and why they backfire | Cognexa](https://cognexadigital.com/thinking/dark-patterns/): Dark patterns explained: common deceptive design examples, what research shows, how UK, EU, US and Indian rules treat them, and how to audit your own flows.
-- [Jobs to be done: framework, interviews, examples | Cognexa](https://cognexadigital.com/thinking/jobs-to-be-done/): Jobs to be done explained: the JTBD framework, the milkshake example, how to run a switch interview, and how to write and test job statements.
-- [What is conversion rate optimisation (CRO)? | Cognexa](https://cognexadigital.com/thinking/what-is-conversion-rate-optimisation/): What is conversion rate optimisation? CRO meaning, how to calculate conversion rate, why most tests fail, and how to diagnose drop-offs before testing.
-- [Cognitive load: what it is and how to reduce it | Cognexa](https://cognexadigital.com/thinking/cognitive-load-ux/): Cognitive load in UX explained: what working memory research shows, how load changes what buyers choose, where it hides, and a simple load audit.
-- [Hick's law: what it says and how to use it in UX | Cognexa](https://cognexadigital.com/thinking/hicks-law/): Hick's law explained: the formula, what Hick and Hyman actually measured, four checks for when it applies in UX, and the common misuses to avoid.
-- [Charm pricing: why prices ending in 9 work | Cognexa](https://cognexadigital.com/thinking/charm-pricing/): Charm pricing explained: the left-digit effect, what field studies on prices ending in 9 show, when 99p pricing backfires, and how to test it.
-- [Halo effect in marketing: examples and evidence | Cognexa](https://cognexadigital.com/thinking/halo-effect-marketing/): The halo effect in marketing explained: what the research shows, how strong it is, real examples, and a simple audit to check your halo matches reality.
-- [Mere exposure effect: evidence and ad frequency | Cognexa](https://cognexadigital.com/thinking/mere-exposure-effect/): The mere exposure effect explained: what the research shows, why liking rises then falls with repetition, and how to test ad frequency and brand consistency.
-- [IKEA effect: why people value what they build | Cognexa](https://cognexadigital.com/thinking/ikea-effect/): The IKEA effect explained: the research, how strong the evidence is, where it shapes onboarding and customisation, and when effort backfires.
-- [Consumer Insights vs Market Research: The Difference | Cognexa](https://cognexadigital.com/thinking/consumer-insights-vs-market-research/): Consumer insights vs market research: what each delivers, how they work together, when to commission which, and what a good consumer insight looks like.
-- [COM-B, EAST, MINDSPACE and Fogg Compared | Cognexa](https://cognexadigital.com/thinking/behavioural-science-frameworks/): Four behavioural science frameworks compared: what COM-B, EAST, MINDSPACE and the Fogg Behavior Model are, when to use each, and how to apply them.
-- [Cognitive Biases in Purchasing Decisions: Glossary | Cognexa](https://cognexadigital.com/thinking/cognitive-biases-in-purchasing/): Fifteen cognitive biases that shape purchasing decisions, from anchoring and the decoy effect to defaults and social proof, with examples and sources.
-- [Behavioural UX Audit Checklist for Conversion | Cognexa](https://cognexadigital.com/thinking/behavioural-ux-audit-checklist/): A behavioural UX audit checklist for conversion rate optimisation: review first impressions, trust, choice and effort, then prioritise what to fix.
-- [AI in Consumer Research: What to Automate | Cognexa](https://cognexadigital.com/thinking/ai-in-consumer-research/): How to use AI in consumer research: what to automate, what to keep human, what synthetic respondents can and cannot do, and a trustworthy workflow.
-- [Behavioural Science in Marketing: A Practical Guide | Cognexa](https://cognexadigital.com/thinking/behavioural-science-in-marketing/): What behavioural science means for marketers, the principles that matter most (loss aversion, defaults, social proof, choice overload, friction, timing), how to apply them and how to measure the impact. With references.
-- [Choice Overload: Research, Examples and Fixes | Cognexa](https://cognexadigital.com/thinking/choice-overload-product-pages/): What the research says about choice overload (Iyengar and Lepper 2000; meta-analyses in 2010 and 2015), the four conditions that make it likely, and practical fixes for product, category and pricing pages.
-- [Consumer Research Methods: How to Choose | Cognexa](https://cognexadigital.com/thinking/consumer-research-methods/): How to match research methods to business decisions: interviews, surveys, behavioural data, usability tests, diary studies and experiments, the say do gap, and research across UK, US and Indian markets.
-- [What Are Consumer Insights? A Behaviour-Led Guide | Cognexa](https://cognexadigital.com/thinking/what-is-behaviour-led-consumer-insights/): What consumer insights are, with examples: how behaviour-led consumer insights differ from market research, the questions they answer and when a business needs them.
-- [AI Can Scale Content. Only Behaviour Creates Trust. | Cognexa](https://cognexadigital.com/thinking/ai-scales-content-behaviour-creates-trust/): Why producing more AI content is no longer an advantage, where AI should speed things up, and why trust and AI adoption are behaviours.
-- [Trust Signals and Social Proof That Cost Nothing | Cognexa](https://cognexadigital.com/thinking/trust-signals-that-cost-nothing/): Cheap, honest trust signals and social proof that answer a shopper’s silent doubts at the right moment, often doing more than a discount.
-- [What Should AI Speed Up? Deciding What to Automate | Cognexa](https://cognexadigital.com/thinking/what-should-ai-speed-up/): Which decisions AI can safely speed up, which need a human check and which should stay with a person.
-- [The Five-Second Rule: A Homepage UX Test | Cognexa](https://cognexadigital.com/thinking/five-second-rule-homepage/): A homepage UX test you can run today: what a first-time visitor understands in five seconds, why to trust it and what happens next.
-- [Loss Aversion in Marketing: Your Pricing Page | Cognexa](https://cognexadigital.com/thinking/loss-aversion-pricing-page/): Loss aversion in marketing, applied to a pricing page: why the same price reads differently depending on what sits beside it, and how to frame it.
-- [Technology Adoption Is a Behaviour Problem | Cognexa](https://cognexadigital.com/thinking/adoption-is-a-behaviour-problem/): Why good tools and AI go unused, and how to design user adoption as a behaviour: lower the effort, show an early win and fit into existing habits.
-- [When channels tell different stories](https://cognexadigital.com/thinking/when-channels-tell-different-stories/): Search, social and email each make a promise. People notice when they disagree.
-- [Cart Abandonment: Why Shoppers Hesitate at Checkout | Cognexa](https://cognexadigital.com/thinking/why-shoppers-hesitate/): Why customers abandon carts at the last click, and how a smaller, safer final step reduces cart abandonment without a discount.
+- [ChatGPT for Marketing: using the new plugin well](https://cognexadigital.com/thinking/chatgpt-for-marketing/): what OpenAI's Marketing plugin does, who can get it, and how to brief and review its work so campaigns stay distinctive.
+- [GPT-6.3 Astra: video, audio and Persistent mode](https://cognexadigital.com/thinking/gpt-6-3-astra/): native video and audio understanding, Persistent mode, price and availability, and how to check what it hears before you trust it.
+- [OpenAI Skydive: what it is and who can use it](https://cognexadigital.com/thinking/openai-skydive/): ChatGPT control of a Mac or Windows PC by voice or text. Who can use it, what it costs, and how to supervise a fast agent.
+- [ChatGPT dots: what they are and who gets them](https://cognexadigital.com/thinking/chatgpt-dots/): proactive OpenAI assistants that catch bill increases and price drops. What launched, who gets them, and what it means for pricing.
+- [Full-duplex voice AI: a behavioural guide](https://cognexadigital.com/thinking/full-duplex-voice-ai/): voice AI that listens while it talks. How it works, who can use it, and how to design and test for it.
+- [Nano Banana 3 for marketers: a behavioural guide](https://cognexadigital.com/thinking/nano-banana-3/): Google's AI image model. What it does, where it is available, what it costs, and how marketers can choose and test creative well.
+- [AI search 2026: how people search and click](https://cognexadigital.com/thinking/how-people-search-2026/): longer queries, AI Mode follow-ups and Lens, research on clicks, and what content still earns the visit.
+- [Universal Commerce Protocol: UCP checkout guide](https://cognexadigital.com/thinking/universal-commerce-protocol/): what UCP is, who can use it, and what one-step buying means for returns.
+- [LinkedIn algorithm 2026: what changed in the feed](https://cognexadigital.com/thinking/linkedin-algorithm-2026/): LLM ranking, action on pods and bait, which viral claims to ignore, and how B2B teams should post.
+- [EU AI Act Article 50: what it requires](https://cognexadigital.com/thinking/eu-ai-act-article-50/): chatbot disclosure, AI content marking, deepfake labels, dates and fines, and how to test that people notice your notices.
+- [How to use Meta Muse AI: a behavioural guide](https://cognexadigital.com/thinking/how-to-master-muse-ai/): what Meta's personal AI agent does, where it is available, and five behavioural rules for trust, goals, approvals and access.
+- [AI shopping agents: is your website ready?](https://cognexadigital.com/thinking/ai-agents-shopping-websites/): what an agent-ready website needs, for the agent and for the person who approves.
+- [Automation bias: why we rubber-stamp AI agents](https://cognexadigital.com/thinking/automation-bias-ai-agents/): why people rubber-stamp AI agent approvals, what the research shows, and a simple test of whether your approval step catches errors.
+- [AI in Consumer Research: What to Automate](https://cognexadigital.com/thinking/ai-in-consumer-research/): what to automate, what to keep human, what synthetic respondents can and cannot do, and a trustworthy workflow.
+- [AI Scales Content. Behaviour Builds Trust.](https://cognexadigital.com/thinking/ai-scales-content-behaviour-creates-trust/): why producing more AI content is no longer an advantage, and why trust and AI adoption are behaviours.
+- [What to Automate with AI: A Decision Guide](https://cognexadigital.com/thinking/what-should-ai-speed-up/): which decisions AI can safely speed up, which need a human check and which should stay with a person.

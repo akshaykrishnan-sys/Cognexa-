@@ -198,7 +198,7 @@
     },
     {
       "question": "How long does a behavioural insight engagement take for e-commerce?",
-      "answer": "An insight sprint runs 4 to 6 weeks. We study how shoppers decide, then redesign and media work follow in phases, each tied to one agreed behaviour."
+      "answer": "Most work starts with a Behavioural Diagnosis, which usually takes two to three weeks for one purchase path, product or process. We study how shoppers decide, then redesign and media work follow in phases, each tied to one agreed behaviour."
     },
     {
       "question": "Do you work with our existing e-commerce platform?",
@@ -211,6 +211,10 @@
     {
       "question": "Is shopper data kept safe?",
       "answer": "We sign an NDA before any data is shared and work within your security and privacy policies."
+    },
+    {
+      "question": "Can you audit our Shopify checkout?",
+      "answer": "Yes. A Behavioural Diagnosis can focus on one path, such as product page to order confirmation, and shows where shoppers stall and why."
     }
   ],
   "cta": {
