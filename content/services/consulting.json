@@ -9,7 +9,7 @@
     "k": "Strategy should end in a choice.",
     "t1": "Make the",
     "t2": "decision.",
-    "s": "Behavioural consulting that turns insight into a prioritised growth plan.",
+    "s": "Behavioural science consulting applies research on how people notice, trust and decide to a business problem, such as a sign-up that stalls or a price that will not sell. Cognexa's consulting turns that research into a prioritised growth plan, with one measurable behaviour for each change.",
     "tags": [
       {
         "text": "Anchor? first number seen"
@@ -191,6 +191,10 @@
     {
       "question": "What does a consulting scope look like?",
       "answer": "One clear decision per phase, with outcomes agreed before we start. Each phase ends with a choice."
+    },
+    {
+      "question": "Do you work with smaller teams?",
+      "answer": "Yes. Most work starts with a Behavioural Diagnosis of one purchase path, which suits a smaller team with one clear problem."
     }
   ],
   "cta": {

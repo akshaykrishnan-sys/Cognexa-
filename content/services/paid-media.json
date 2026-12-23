@@ -10,7 +10,7 @@
     "k": "Every ad makes a promise.",
     "t1": "Message",
     "t2": "match.",
-    "s": "Paid advertising across every channel, backed by message-match and proof.",
+    "s": "Paid media is advertising you pay for on Meta, Google, LinkedIn and other platforms. Cognexa plans paid social and PPC around message match: the ad, the landing page and the offer make the same promise, with proof at the point where the buyer hesitates.",
     "tags": [
       {
         "text": "Trust? social proof"
@@ -192,6 +192,10 @@
     {
       "question": "What does a paid media scope look like?",
       "answer": "One clear audience per phase, with outcomes agreed before we start."
+    },
+    {
+      "question": "Should we audit the landing page before we scale spend?",
+      "answer": "Usually, yes. If the ad, the landing page and the offer do not make the same promise, more spend buys more drop-off. A Behavioural Diagnosis of the landing page shows where paid visitors hesitate before you scale."
     }
   ],
   "cta": {

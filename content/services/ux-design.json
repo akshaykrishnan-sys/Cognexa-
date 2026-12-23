@@ -9,7 +9,7 @@
     "k": "Users scan before they read.",
     "t1": "Design for",
     "t2": "scanning.",
-    "s": "UX research and design built around attention, memory and choice architecture.",
+    "s": "A UX audit finds where people get stuck on a website or app, and why. Cognexa's UX design and conversion rate optimisation (CRO) work starts with that audit, then redesigns the pages and flows around how people scan, compare and choose.",
     "tags": [
       {
         "text": "Attention? first glance"
@@ -191,6 +191,10 @@
     {
       "question": "What does a UX design scope look like?",
       "answer": "One clear decision per screen set, with outcomes agreed up front."
+    },
+    {
+      "question": "Do you do behavioural CRO?",
+      "answer": "Yes. Behavioural CRO starts with why people hesitate, using behavioural science, then designs and tests the change. Our UX audits and redesigns work this way."
     }
   ],
   "cta": {

@@ -198,7 +198,7 @@
     },
     {
       "question": "How long does a behavioural insight engagement take for B2B?",
-      "answer": "An insight sprint runs 4 to 6 weeks. Design and demand work follow in phases, each aimed at one behaviour in the buying process."
+      "answer": "Most work starts with a Behavioural Diagnosis, which usually takes two to three weeks for one purchase path, product or process. Design and demand work follow in phases, each aimed at one behaviour in the buying process."
     },
     {
       "question": "Do you work with long B2B sales cycles?",
@@ -211,6 +211,10 @@
     {
       "question": "Is buyer data kept safe?",
       "answer": "We sign an NDA before any data is shared and work within your security and privacy policies."
+    },
+    {
+      "question": "Can you audit onboarding and activation?",
+      "answer": "Yes. A Behavioural Diagnosis can follow new users from sign-up to first value and show where they stall and why."
     }
   ],
   "cta": {

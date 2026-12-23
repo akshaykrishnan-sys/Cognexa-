@@ -56,7 +56,7 @@ Intent: **T** transactional (ready to hire or book), **C** commercial investigat
 | /industries/education/ | C | edtech marketing agency | education marketing | see above |
 | /industries/fintech/ | C | fintech marketing agency | onboarding trust | see above |
 | /case-studies/ | C | behavioural science case studies | | not checked |
-| /check/ | T, I | conversion hesitation check | free CRO quiz | not checked |
+| /check/ | T, I | free conversion quiz (from 23 Dec 2026, see below) | free conversion audit quiz, free CRO quiz, conversion hesitation check | not checked |
 | /thinking/ | I | consumer psychology, marketing psychology | articles hub | see above |
 | /thinking/behavioural-science-in-marketing/ | I | behavioural science in marketing | behavioral science marketing, marketing psychology principles | not checked |
 | /thinking/choice-overload-product-pages/ | I | choice overload | choice overload examples, paradox of choice, pricing tiers | not checked |
@@ -65,7 +65,7 @@ Intent: **T** transactional (ready to hire or book), **C** commercial investigat
 | /thinking/loss-aversion-pricing-page/ | I | loss aversion pricing | loss aversion in marketing | not checked |
 | /thinking/trust-signals-that-cost-nothing/ | I | trust signals ecommerce | social proof examples | not checked |
 | /thinking/five-second-rule-homepage/ | I | five second test | homepage UX test | not checked |
-| /thinking/why-shoppers-hesitate/ | I | why customers abandon carts | checkout hesitation | not checked |
+| /thinking/why-shoppers-hesitate/ | I | cart abandonment (from 23 Dec 2026, see below) | why customers abandon carts, why customers hesitate to buy online, checkout hesitation | not checked |
 | /thinking/when-channels-tell-different-stories/ | I | marketing attribution channels | channel data disagreement | not checked |
 | /thinking/adoption-is-a-behaviour-problem/ | I | technology adoption | user adoption, tool adoption | not checked |
 | /thinking/what-should-ai-speed-up/ | I | what to automate with AI | AI decision automation | not checked |
@@ -131,3 +131,25 @@ Each owns its primary keyword; none overlaps a service page or an earlier articl
 | /thinking/universal-commerce-protocol/ | I | Universal Commerce Protocol | UCP checkout, YouTube Ads checkout, agentic checkout Google, Google UCP |
 | /thinking/linkedin-algorithm-2026/ | I | LinkedIn algorithm 2026 | LinkedIn feed changes, LinkedIn engagement pods, LinkedIn engagement bait, LinkedIn Generative Recommenders |
 | /thinking/eu-ai-act-article-50/ | I | EU AI Act Article 50 | AI-generated content labelling, deepfake disclosure, AI transparency obligations, chatbot disclosure |
+
+### Retitles and new pages (23 Dec 2026)
+
+Titles in `content/settings/seo.json` now end in "| Cognexa Digital". These rows take priority over the older rows above where they differ. Volumes not checked.
+
+| URL | Intent | Primary keyword | Owns (do not target elsewhere) | Title |
+|---|---|---|---|---|
+| /services/behavioural-diagnosis/ | C, T | website conversion audit | CRO audit service, behavioural audit, landing page audit | Conversion Audit by Behavioural Scientists |
+| /check/ | T, I | free conversion quiz | free conversion audit quiz | Free Conversion Quiz: Why Visitors Don't Buy (no "audit" in the title, so it does not compete with the Behavioural Diagnosis page) |
+| /tools/pricing-page-scorer/ | T, I | pricing page checker | pricing psychology checker | Pricing Page Checker: Free Psychology Audit |
+| /services/for-uae-brands/ | C, T | CRO agency UAE | behavioural science agency Dubai, UX audit Dubai | CRO and Behavioural Insight for UAE Brands |
+| /services/for-us-brands/ | C, T | behavioral science agency for US brands | behavioral design agency | Behavioral Science and CRO for US Brands |
+| /tools/ab-test-mde-calculator/ | T, I | minimum detectable effect calculator | do I have enough traffic to A/B test | Minimum Detectable Effect Calculator |
+| /tools/ | T, I | free CRO tools | | Free CRO and Pricing Tools |
+| /thinking/why-shoppers-hesitate/ | I | cart abandonment | why customers hesitate to buy online | Cart Abandonment: Why Shoppers Hesitate |
+
+Notes:
+
+- US spelling is deliberate in two titles: the US page ("Behavioral Science and CRO for US Brands") and the consulting page ("Behavioral Science Consulting & Insights"). Both target US searches. Site copy otherwise uses British spelling.
+- Cart abandonment: /industries/e-commerce/ keeps the commercial "reduce cart abandonment"; the article owns the informational "cart abandonment". Keep the two titles distinct and linked to each other.
+- UX audits: /services/ux-design/ keeps "UX audit". The UAE page owns only the Dubai variant. The Behavioural Diagnosis page owns "website conversion audit" and "CRO audit service"; the checklist article keeps "CRO audit checklist".
+- The UAE and US pages are service pages for brands in those markets. Cognexa has no office in Dubai, Riyadh or the US, and no title or description may suggest one.

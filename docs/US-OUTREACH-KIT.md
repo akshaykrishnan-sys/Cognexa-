@@ -11,7 +11,7 @@ These profiles rank in US search on their own and send trust to cognexadigital.c
 | Directory | Where to start | Status |
 |---|---|---|
 | Clutch (US-led, strongest) | clutch.co/get-listed | Not started |
-| DesignRush | designrush.com/account/login | Profile submitted. Add the London address, services and industries |
+| DesignRush | designrush.com/account/login | Profile live but wrong: its founding year, client count and "first" claim are unverified and contradict Companies House. Replace them with the copy below today. Use the registered office address only where it asks for a head office address |
 | GoodFirms | goodfirms.co, "Get Listed" | Not started |
 | Sortlist | sortlist.com, "Join as an agency" | Not started |
 | UpCity (US small and mid business) | upcity.com, "List your business" | Not started |
@@ -19,18 +19,20 @@ These profiles rank in US search on their own and send trust to cognexadigital.c
 
 **Paste-ready profile copy**
 
+Only verified facts. Never add a client count, a founding year before 2025, a "first in the world" style claim or an office we do not have: Companies House shows the company was incorporated on 6 November 2025, and a profile that contradicts it costs trust with editors and AI assistants. For a person bio, use the approved short bio in docs/growth/r08-pr.md, section "Who speaks for Cognexa". For every other field, follow docs/LISTINGS-KIT.md.
+
 - **Name:** Cognexa Digital
 - **Website:** https://cognexadigital.com
-- **Tagline (under 80 characters):** Consumer insights agency and behavioral science consultancy
-- **Short description:** Behavior-led consumer insights consultancy and agency. Since 2020, 600+ clients. London and Bangalore.
-- **Long description:** Cognexa (Cognexa Digital) is one of the world's first behavior-led consumer insights consultancies, and an agency that builds what it finds. Founded in 2020 by a psychologist and behavioral strategist with partners in narrative and technology, we have worked with 600+ clients. We find the moment a customer hesitates, then design the strategy, experience, content and technology that removes the doubt: conversion rate optimization (CRO), UX design, performance marketing, paid media, web and custom software development, video production and AI adoption consulting.
+- **Tagline (under 80 characters):** We find out why customers hesitate. Then we fix it.
+- **Short description:** Behavioral science and consumer insights consultancy. Registered in London, team in Bangalore. We find out why customers hesitate, then fix it.
+- **Long description:** Cognexa Digital is a behavioral science and consumer insights consultancy that also builds what it finds. It was set up by a psychologist and behavioral strategist with partners in narrative and technology. We find the moment a customer hesitates, then design the strategy, experience, content and technology that removes the doubt: conversion rate optimization (CRO), UX design, performance marketing, paid media, web and custom software development, video production and AI adoption consulting. Most work starts with a Behavioural Diagnosis of one purchase path, usually two to three weeks. Cognexa Digital is the trading name of Cognexa Consulting Limited, registered in England and Wales (company number 16837072, incorporated 6 November 2025). Part of the team works from Bangalore, India. We take on work for US brands remotely; there is no US office.
 - **Services to tick:** Conversion Rate Optimization, UX/UI Design, Market Research / Consumer Insights, Digital Strategy, Performance Marketing, PPC / Paid Social, Web Development, Custom Software Development, Video Production, AI Consulting
 - **Industries:** E-commerce, B2B SaaS / Technology, Healthcare, Education, Financial Services
-- **Founded:** 2020. **Team size:** 10 to 49.
-- **Address:** 128 City Road, London EC1V 2NX, United Kingdom
+- **Founded:** 2025 (Companies House: incorporated 6 November 2025). **Team size:** 10 to 49 (16 people on /about/).
+- **Address:** 128 City Road, London EC1V 2NX, United Kingdom. This is a registered office address. Use it only where a directory asks for a company or head office address, never as "our London office" and never as a place customers visit.
 - **Phone:** +44 7546 872154
 - **LinkedIn:** https://www.linkedin.com/company/cognexa-digital/
-- **Minimum project:** $5,000 (matches the site's lowest sprint range of $6k). Change it if you prefer a different floor.
+- **Minimum project and hourly rate:** owner decision. Neither is published on the site, so do not guess a figure.
 
 ---
 
@@ -51,11 +53,13 @@ Use the pitch below in each outlet's own email or form. Put it in your own words
 
 **Pitch template**
 
+For the author bio at the end of an article, use the approved short bio in docs/growth/r08-pr.md, section "Who speaks for Cognexa".
+
 > Subject: Pitch: [title]
 >
 > Hi [editor's first name],
 >
-> I'm Akshay Krishnan, co-founder of Cognexa, a behavior-led consumer insights consultancy (600+ clients since 2020). I'd like to write an original piece for [outlet]:
+> I'm Akshay Krishnan, co-founder of Cognexa Digital, a behavioral science and consumer insights consultancy registered in London, with part of the team in Bangalore. We find out why customers hesitate, then fix it. I'd like to write an original piece for [outlet]:
 >
 > **[Title]**
 > [Two-sentence summary from below]
@@ -66,7 +70,7 @@ Use the pitch below in each outlet's own email or form. Put it in your own words
 >
 > Thanks for considering it,
 > Akshay Krishnan
-> Co-founder, Cognexa | cognexadigital.com
+> Co-founder, Cognexa Digital | cognexadigital.com
 
 **Pitch ideas**
 
@@ -78,11 +82,13 @@ Use the pitch below in each outlet's own email or form. Put it in your own words
 
 ---
 
-## 3. A US phone number (optional, but it unlocks more)
+## 3. A US phone number (optional)
 
-A US number on the site and profiles signals US presence, and helps with a future US Google Business Profile. Options:
+A US number on the site and profiles makes it easier for US buyers to call. It must not be presented as a US office. Options:
 
 - **A virtual US business number** from a business phone app, which forwards to your UK or Indian mobile. These usually cost a small monthly fee.
 - **Google Voice** is free, but needs a US address and US number to set up, so it is not an option yet.
+
+A US number does not create a US presence. Do not create a US Google Business Profile: a profile needs a real address where someone works, and Cognexa has no US office.
 
 Once you have a number, tell me and I'll add it to the site, the company data and the llms.txt file.
