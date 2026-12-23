@@ -1,0 +1,110 @@
+{
+ "order": 5,
+ "date": "2026-11-30",
+ "updated": "2026-12-23",
+ "author": "Cognexa team",
+ "draft": false,
+ "sample": false,
+ "slug": "why-shoppers-hesitate",
+ "topic": "Consumer psychology and purchasing",
+ "title": "Why shoppers abandon carts at the last step, and what each doubt needs",
+ "lede": "A shopper who reaches checkout has already decided to buy. What stops them is usually a doubt about price, trust, effort, delivery or payment. Here is how to tell which one you have, and what each one needs.",
+ "desc": "Why shoppers abandon carts at checkout: the five doubts behind last-step hesitation, how to find the one costing you sales, and the fix each doubt needs.",
+ "keywords": "cart abandonment, why shoppers abandon carts, checkout abandonment, why customers hesitate to buy online, reduce cart abandonment, checkout UX, checkout optimisation",
+ "image": "/assets/img/ig-checkout.webp",
+ "imageAlt": "Where shoppers pause in a checkout",
+ "intro": "A shopper who reaches checkout has already decided something. They found the product, compared it, and chose it. What happens next is rarely about the product. It is about whether the last step feels safe, fair and small. When it does not, people pause, go back to check something, or leave and tell themselves they will come back later. This guide sets out the five doubts that most often sit behind that pause, how to find out which one is costing you orders, and what each doubt needs before a shopper will pay.",
+ "key": [
+  {
+   "text": "Most hesitation at checkout is a doubt about the decision, not about the product."
+  },
+  {
+   "text": "Five doubts recur: the total price, trust, effort, delivery and returns, and payment."
+  },
+  {
+   "text": "Each doubt leaves a different trace in your data, so find the doubt before you change the page."
+  }
+ ],
+ "s": [
+  {
+   "heading": "Why customers hesitate to buy online",
+   "text": "When a store asks why checkout completion is low, the usual answer is a shorter form or a faster page. Sometimes that is right. Often the hesitation sits somewhere else: an unexpected cost, a return policy that is hard to find, a payment step that looks unfamiliar.\n\nBuying online asks people to commit before they can touch the product or meet the seller. At the last step the shopper is weighing three things at once:\n\n- Risk: what could go wrong, and could I undo it?\n- Effort: how much more do I have to do, and will it work first time?\n- Uncertainty: do I know the real price, the delivery date and what happens next?\n\nA shopper who feels any of these strongly enough will put the decision off. Putting it off feels safer than committing, and the basket will still be there tomorrow. That is why a conversion problem is often a trust problem wearing a different label. The page may work perfectly. The decision does not yet feel safe.\n\nThe rest of this guide takes the five doubts that come up most often at the last step, one at a time."
+  },
+  {
+   "heading": "The total price, and fees that appear late",
+   "text": "The first doubt is simple: is this the real price? A shopper chose the product at one price. If shipping, taxes, service charges or a minimum-order fee appear only on the final screen, the decision they made no longer matches the decision in front of them.\n\nA late fee does two kinds of damage. It raises the price, and it signals that other surprises may follow. A shopper may respond by reopening the comparison they thought they had finished, in another tab, on another site.\n\nThe same happens when a discount code box sits prominently above the payment button. A shopper who has no code starts to wonder whether everyone else is paying less, and leaves to search for one.\n\n### What this doubt needs\n\nShow the total, or a reliable estimate of it, as early as you can: on the product page, in the basket and before any personal details are asked for. Add no new line items at the payment step. If delivery costs vary, let people check them with a postcode before they start checkout."
+  },
+  {
+   "heading": "Trust: is this shop real, and is my money safe?",
+   "text": "A first-time visitor to a shop they have not used before is asking a question they rarely say out loud: will I get what I paid for, and is it safe to type my card details here?\n\nTrust is built from small, specific signals. A real company name and address. Contact details that a person would answer. Policies written in plain words. A checkout that looks like the rest of the site, rather than a sudden jump to an unfamiliar page. Reviews that are recent and specific, near the point of decision.\n\nTrust is also easy to lose. Countdown timers, pre-ticked boxes and add-ons slipped into the basket all read as tricks. A shopper who spots one starts to look for others.\n\n### What this doubt needs\n\nPut specific, checkable reassurance close to the payment fields, not only in the footer: who you are, how to reach you, and what happens if something goes wrong. Remove anything that could read as pressure. For a fuller review, work through our [behavioural UX audit checklist](/thinking/behavioural-ux-audit-checklist/)."
+  },
+  {
+   "heading": "Effort: forms, accounts and errors",
+   "text": "Effort is the doubt most teams look at first, and it is real. Being made to create an account before paying, long forms, fields whose purpose is unclear, and error messages that clear what the shopper has already typed all add work at the moment patience is lowest.\n\nOn a phone, effort is easier to feel. Small fields, the wrong keyboard for a number, and a postcode lookup that fails can turn a two-minute task into a frustrating one.\n\nEffort is also partly a feeling. A checkout with no sense of how many steps remain feels longer than one that says so clearly.\n\n### What this doubt needs\n\nOffer guest checkout and invite people to save their details after they have paid. Ask only for what you need to deliver this order. Explain errors in plain language next to the field, and keep what was typed. Show how many steps are left."
+  },
+  {
+   "heading": "Delivery and returns: what if it is late, or wrong?",
+   "text": "When shoppers leave checkout to read something, look at what they open. If it is the delivery or returns page, they want to know when the order will arrive, what it will cost to send back, and how long a refund takes.\n\nThis is the doubt behind the question \"can I undo this?\". A purchase that can be reversed easily feels smaller. A purchase with vague or hidden terms feels larger, and people delay large decisions.\n\n### What this doubt needs\n\nState the delivery date or window, the delivery cost and the returns terms in plain words beside the order summary, at the point of payment. Link to the full policy, but do not make people leave the page to find the basics."
+  },
+  {
+   "heading": "Payment options: can I pay the way I expect?",
+   "text": "The last doubt arrives at the final screen: can I pay the way I normally do? A shopper who expects a digital wallet, a familiar local method or a bank transfer, and finds only a card form, has to stop and decide whether to fetch a card or abandon the order.\n\nExpectations differ between markets and between customer groups. Methods that are normal in one country can be unfamiliar in another. A redirect to an unfamiliar payment page can also revive the trust doubt at exactly the wrong moment.\n\n### What this doubt needs\n\nOffer the payment methods your customers in each market expect, and show them before checkout, so nobody discovers at the last step that their method is missing. Keep the payment step looking and behaving like the rest of your site."
+  },
+  {
+   "heading": "How to find which doubt is costing you",
+   "text": "Each doubt leaves a different trace, which is why it pays to find the doubt before changing the page. Start by watching where people slow down, go back or leave, and then ask what they were weighing at that moment.\n\n- People who leave on the screen where delivery costs first appear are usually reacting to the total price.\n- People who open the returns or delivery page from checkout and do not come back are weighing risk.\n- People who stall on one form step, or repeat a field, are meeting effort.\n- People who reach the payment screen and leave without trying are often missing a method or a reason to trust it.\n\nUse your funnel data by device and traffic source, a sample of session recordings, a handful of short usability tests with people who match your customers, and the questions customers already send to support. Those patterns are illustrations of what to look for, not rules: your own evidence decides.\n\nTo see how your own site does, take the free [2-minute hesitation check](/check/). If you want the full picture, our [Behavioural Diagnosis](/services/behavioural-diagnosis/) finds the moments where customers pause and names the doubt behind each one."
+  },
+  {
+   "heading": "A short checklist for the last step",
+   "text": "Use this on a phone and on a desktop, as a first-time visitor would:\n\n- Can a shopper see the full price, including delivery, before giving any personal details?\n- Can they buy without creating an account?\n- Does every form field earn its place?\n- Are errors explained next to the field, without clearing what was typed?\n- Are the delivery date and returns terms visible at the point of payment?\n- Is there a real company name, address and contact route near the payment fields?\n- Are the payment methods your customers expect shown before checkout?\n- Is there anything that could read as pressure, such as a countdown or a pre-ticked box?\n\n::image /assets/img/ig-doubts.webp | Three doubts at the last click and three small fixes: show the total early, make returns visible, keep the payment step familiar | 1600x558 | Three doubts shoppers carry to the last click, and the small fixes that answer them (illustrative).\n\nOnce the doubt is named, the fix is usually modest: say the total early, make returns visible, and keep the payment step familiar. The aim is a decision that feels safe. For more on how we approach online stores, see [e-commerce conversion and cart abandonment](/industries/e-commerce/)."
+  }
+ ],
+ "quote": "A conversion problem is often a trust problem wearing a different label.",
+ "callT": "What we look for",
+ "call": [
+  {
+   "text": "Where people pause."
+  },
+  {
+   "text": "What they check before paying."
+  },
+  {
+   "text": "What they go back to read."
+  }
+ ],
+ "faq": [
+  {
+   "question": "Why do shoppers abandon their carts at checkout?",
+   "answer": "Usually because a doubt appears at the last step. The most common doubts are about the total price, whether the shop can be trusted, how much effort is left, delivery and returns, and whether they can pay the way they expect. Each one makes putting the decision off feel safer than committing."
+  },
+  {
+   "question": "Is every abandoned cart a lost sale?",
+   "answer": "No. Some people use the basket to save items, compare prices or check delivery costs, with no intention of buying yet. The carts worth studying are those of shoppers who intended to buy and stopped at a particular step, because that step is where a doubt appeared."
+  },
+  {
+   "question": "How can I reduce cart abandonment without offering discounts?",
+   "answer": "Answer the doubt instead of paying people to ignore it. Show the full price early, offer guest checkout, put delivery and returns terms beside the payment button, add specific reassurance about who you are, and offer the payment methods your customers expect."
+  },
+  {
+   "question": "Should I make customers create an account before they pay?",
+   "answer": "It is better not to. A required account adds effort at the moment patience is lowest. Offer guest checkout and invite people to save their details after the order is complete, when the decision is already made."
+  },
+  {
+   "question": "How do I find out which step makes shoppers hesitate?",
+   "answer": "Look at your checkout funnel by device and traffic source to see where people leave, watch session recordings of those steps, and run a few short usability tests with people who match your customers. Then ask what they were weighing at that moment: price, trust, effort, delivery or payment."
+  }
+ ],
+ "refs": [],
+ "rel": [
+  {
+   "text": "what-is-conversion-rate-optimisation"
+  },
+  {
+   "text": "behavioural-ux-audit-checklist"
+  },
+  {
+   "text": "trust-signals-that-cost-nothing"
+  }
+ ],
+ "read": 7
+}

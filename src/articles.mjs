@@ -4,18 +4,34 @@ import { collection } from './content.mjs';
 // Thinking articles: /content/articles/*.json (edited in the CMS)
 export const ARTICLES = collection('articles', 'article').sort((a, b) => String(b.date).localeCompare(String(a.date)) || (a.order ?? 99) - (b.order ?? 99));
 export const bySlug = Object.fromEntries(ARTICLES.map(a => [a.slug, a]));
+/* an article marked noindex stays live at its URL but is never suggested as further reading */
+const listed = (sl) => bySlug[sl] && !bySlug[sl].noindex;
 export const artHref = (slug) => `/thinking/${slug}/`;
 
 export function relatedCards(slugs) {
   const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace('Sept', 'Sep') : '';
   return `<section class="bl-page bl-rel"><div class="wrap">
   <h2 class="bl-h1 bl-relh"><span>Keep reading</span><span class="g">More from the blog</span></h2>
-  <div class="bl-grid">${slugs.map(sl => { const a = bySlug[sl]; if (!a) return ''; return `<div class="bl-card"><article><a class="bl-a" href="${artHref(sl)}"><div class="bl-im"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}" loading="lazy"></div><div class="bl-tx"><div class="bl-m"><span>${esc(a.topic)}</span>${a.date ? `<i aria-hidden="true"></i><time datetime="${a.date}">${fmt(a.date)}</time>` : ''}<i aria-hidden="true"></i><span>${a.read} min read</span></div><h3 class="bl-t">${esc(a.title)}</h3><p class="bl-p">${esc(a.lede)}</p></div></a></article><span class="vl" aria-hidden="true"></span></div>`; }).join('')}</div>
+  <div class="bl-grid">${slugs.filter(listed).map(sl => { const a = bySlug[sl]; return `<div class="bl-card"><article><a class="bl-a" href="${artHref(sl)}"><div class="bl-im"><img src="${a.image}" alt="${esc(a.imageAlt || a.title)}" loading="lazy"></div><div class="bl-tx"><div class="bl-m"><span>${esc(a.topic)}</span>${a.date ? `<i aria-hidden="true"></i><time datetime="${a.date}">${fmt(a.date)}</time>` : ''}<i aria-hidden="true"></i><span>${a.read} min read</span></div><h3 class="bl-t">${esc(a.title)}</h3><p class="bl-p">${esc(a.lede)}</p></div></a></article><span class="vl" aria-hidden="true"></span></div>`; }).join('')}</div>
 </div></section>`;
 }
 
 /* section text: blank lines split blocks; "### " starts a subheading; a block of "- " lines is a list;
    "::video src | poster | WxH | caption" and "::image src | alt | WxH | caption" place media (video loads only when played) */
+/* internal links: "[anchor](/path/)" becomes a link only for a site-relative path; anything else stays escaped text,
+   so external sources live in refs, never inline */
+const LINK = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
+const SAFE_PATH = /^\/(?!\/)[a-z0-9/#?=&-]*$/; /* never "//host", which would leave the site */
+function inline(t) {
+  let out = '', last = 0;
+  for (const m of String(t).matchAll(LINK)) {
+    out += esc(t.slice(last, m.index));
+    out += SAFE_PATH.test(m[2]) ? `<a href="${esc(m[2])}">${esc(m[1])}</a>` : esc(m[0]);
+    last = m.index + m[0].length;
+  }
+  return out + esc(String(t).slice(last));
+}
+const plain = (t) => String(t).replace(LINK, (m, x, u) => (SAFE_PATH.test(u) ? x : m));
 /* "::youtube ID | title | YYYY-MM-DD | caption": official video, click-to-load from youtube-nocookie, local thumbnail */
 const ytParse = x => { const [id, title, date, cap] = x.slice(10).split('|').map(s => s.trim()); return { id, title, date, cap }; };
 function youtube(x) {
@@ -37,28 +53,29 @@ function blocks(text) {
     if (x.startsWith('::youtube ')) return youtube(x);
     if (x.startsWith('### ')) return `<h3 class="rv">${esc(x.slice(4))}</h3>`;
     const lines = x.split('\n');
-    if (lines.every(l => /^- /.test(l))) return `<ul class="plist rv">${lines.map(l => `<li>${esc(l.slice(2))}</li>`).join('')}</ul>`;
-    return `<p class="rv">${esc(x)}</p>`;
+    if (lines.every(l => /^- /.test(l))) return `<ul class="plist rv">${lines.map(l => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+    return `<p class="rv">${inline(x)}</p>`;
   }).join('');
 }
 
 /* related reading on service and industry pages, so every article is reachable from the pages that sell the work */
 export const READING = {
-  '/services/consulting/': ['consumer-insights-vs-market-research', 'behavioural-science-frameworks', 'consumer-research-methods'],
-  '/services/ux-design/': ['behavioural-ux-audit-checklist', 'choice-overload-product-pages', 'cognitive-biases-in-purchasing'],
-  '/services/digital-marketing/': ['behavioural-science-in-marketing', 'cognitive-biases-in-purchasing', 'when-channels-tell-different-stories'],
-  '/services/paid-media/': ['cognitive-biases-in-purchasing', 'when-channels-tell-different-stories', 'trust-signals-that-cost-nothing'],
-  '/services/web-development/': ['behavioural-ux-audit-checklist', 'five-second-rule-homepage', 'trust-signals-that-cost-nothing'],
+  '/services/behavioural-diagnosis/': ['what-is-conversion-rate-optimisation', 'behavioural-ux-audit-checklist', 'why-shoppers-hesitate'],
+  '/services/consulting/': ['consumer-insights-vs-market-research', 'jobs-to-be-done', 'consumer-research-methods'],
+  '/services/ux-design/': ['what-is-conversion-rate-optimisation', 'behavioural-ux-audit-checklist', 'cognitive-load-ux'],
+  '/services/digital-marketing/': ['behavioural-science-in-marketing', 'nudge-theory-marketing', 'cognitive-biases-in-purchasing'],
+  '/services/paid-media/': ['cognitive-biases-in-purchasing', 'mere-exposure-effect', 'trust-signals-that-cost-nothing'],
+  '/services/web-development/': ['hicks-law', 'behavioural-ux-audit-checklist', 'five-second-rule-homepage'],
   '/services/software-development/': ['ai-in-consumer-research', 'adoption-is-a-behaviour-problem', 'what-should-ai-speed-up'],
   '/services/video-creation/': ['ai-scales-content-behaviour-creates-trust', 'behavioural-science-in-marketing', 'what-is-behaviour-led-consumer-insights'],
-  '/services/corporate-films/': ['ai-scales-content-behaviour-creates-trust', 'what-is-behaviour-led-consumer-insights'],
-  '/industries/e-commerce/': ['behavioural-ux-audit-checklist', 'choice-overload-product-pages', 'cognitive-biases-in-purchasing'],
+  '/services/corporate-films/': ['ai-scales-content-behaviour-creates-trust', 'halo-effect-marketing', 'what-is-behaviour-led-consumer-insights'],
+  '/industries/e-commerce/': ['what-is-conversion-rate-optimisation', 'why-shoppers-hesitate', 'choice-overload-product-pages'],
   '/industries/b2b-saas/': ['loss-aversion-pricing-page', 'behavioural-science-frameworks', 'adoption-is-a-behaviour-problem'],
   '/industries/fintech/': ['trust-signals-that-cost-nothing', 'cognitive-biases-in-purchasing', 'adoption-is-a-behaviour-problem'],
   '/industries/healthcare/': ['behavioural-science-frameworks', 'consumer-research-methods', 'five-second-rule-homepage'],
   '/industries/education/': ['consumer-research-methods', 'behavioural-science-frameworks', 'five-second-rule-homepage'],
 };
-export const readingFor = (path) => (READING[path] || []).filter(sl => bySlug[sl]);
+export const readingFor = (path) => (READING[path] || []).filter(listed);
 
 /* every article links to the services that put it into practice, with descriptive anchors */
 const HELP_LINKS = {
@@ -81,7 +98,6 @@ export const HELP = {
   'loss-aversion-pricing-page': ['ux', 'consulting'],
   'trust-signals-that-cost-nothing': ['ux', 'ecom', 'web'],
   'five-second-rule-homepage': ['ux', 'web'],
-  'when-channels-tell-different-stories': ['marketing', 'paid'],
   'adoption-is-a-behaviour-problem': ['ai', 'software'],
   'what-should-ai-speed-up': ['ai', 'software', 'consulting'],
   'ai-scales-content-behaviour-creates-trust': ['marketing', 'video', 'ai'],
@@ -123,11 +139,16 @@ export const HELP = {
   'universal-commerce-protocol': ['ecom', 'paid', 'web'],
   'linkedin-algorithm-2026': ['marketing', 'paid', 'video'],
   'eu-ai-act-article-50': ['ai', 'ux', 'consulting'],
+  'why-shoppers-hesitate': ['ecom', 'ux', 'consulting'],
 };
 function helpBlock(slug) {
-  const ks = HELP[slug] || []; if (!ks.length) return '';
+  const ks = listed(slug) ? HELP[slug] || [] : []; if (!ks.length) return '';
   return `<div class="ahelp rv"><p class="mono-s" style="color:#595957">Where Cognexa can help</p><ul>${ks.map(k => { const [u, a, d] = HELP_LINKS[k]; return `<li><a href="${u}">${esc(a)}</a>: ${esc(d)}.</li>`; }).join('')}</ul></div>`;
 }
+
+/* pricing articles carry a short pointer to the free scorer after their second section */
+const PRICING_TOOL = new Set(['charm-pricing', 'anchoring-effect-pricing', 'decoy-effect-pricing', 'framing-effect-pricing', 'zero-price-effect', 'loss-aversion-pricing-page']);
+const toolCard = `<div class="callout rv"><p>Score your own pricing page against 12 buying biases. Two minutes, free.</p><p><a href="/tools/pricing-page-scorer/">Try the pricing page checker</a></p></div>`;
 
 export function articlePage(a) {
   const ids = a.s.map((_, i) => `s${i + 1}`);
@@ -135,7 +156,7 @@ export function articlePage(a) {
   const imgAbs = a.image ? (a.image.startsWith('http') ? a.image : SITE.url + a.image) : undefined;
   const faq = a.faq || [];
   const refs = a.refs || [];
-  const words = [a.intro, ...a.s.map(([h, p]) => h + ' ' + p), ...faq.map(([q, x]) => q + ' ' + x)].join(' ').split(/\s+/).length;
+  const words = [a.intro, ...a.s.map(([h, p]) => h + ' ' + plain(p)), ...faq.map(([q, x]) => q + ' ' + x)].join(' ').split(/\s+/).length;
   const body = `
 <article>
 <header class="bg-paper" style="padding:80px 0 48px"><div class="wrap ahead">
@@ -150,7 +171,7 @@ export function articlePage(a) {
   <div class="prose">
     ${a.key?.length ? `<div class="akey rv"><p class="mono-s" style="color:#595957">Key points</p><ul>${a.key.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>` : ''}
     <p class="rv">${esc(a.intro)}</p>
-    ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="bl-ph rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}`).join('\n    ')}
+    ${a.s.map(([h, p], i) => `<h2 id="s${i + 1}" class="bl-ph rv">${esc(h)}</h2>${blocks(p)}${i === 0 && a.quote ? `<blockquote class="rv">${esc(a.quote)}</blockquote>` : ''}${i === 1 && a.call?.length ? `<div class="callout rv"><p class="mono-s" style="color:#595957">${esc(a.callT || '')}</p><ul>${a.call.map(c => `<li>•&nbsp; ${esc(c)}</li>`).join('')}</ul></div>` : ''}${i === 1 && PRICING_TOOL.has(a.slug) ? toolCard : ''}`).join('\n    ')}
     ${faq.length ? `<h2 id="faq" class="bl-ph rv">Questions people ask</h2><div class="faq">${faq.map(([q, x], i) => `<details class="rv" style="--d:${i}"><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans"><p>${esc(x)}</p></div></details>`).join('')}</div>` : ''}
     ${a.topic === 'Buying biases' ? `<p class="rv bh-more">Part of our <a href="/buying-biases/">buying biases library</a>. See how your own page does with the free <a href="/tools/pricing-page-scorer/">pricing page bias scorer</a>.</p>` : ''}
     ${helpBlock(a.slug)}
@@ -170,5 +191,5 @@ ${relatedCards(a.rel)}
   for (const v of vids) schema.push({ '@type': 'VideoObject', '@id': url + '#video-' + v.id, name: v.title, description: v.cap || v.title, thumbnailUrl: SITE.url + '/assets/img/yt-' + v.id + '.webp', uploadDate: v.date, embedUrl: 'https://www.youtube.com/embed/' + v.id, url: 'https://www.youtube.com/watch?v=' + v.id });
   if (faq.length) schema.push({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) });
   return page({ title: a.seoTitle || a.title, desc: a.desc || a.lede, path: artHref(a.slug), active: 'thinking', body: body + (vids.length ? YT_JS : ''), crumbs: [['Blog', '/thinking/'], [a.title, artHref(a.slug)]],
-    ogType: 'article', ogImage: a.image, published: a.date, modified: a.updated || a.date, schema });
+    ogType: 'article', ogImage: a.image, published: a.date, modified: a.updated || a.date, schema, noindex: !!a.noindex });
 }
