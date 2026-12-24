@@ -58,7 +58,7 @@ export function hub() {
   <div class="ab2-head"><div><h2 id="sv-st-h" class="ab2-h rv">Three ways to start</h2></div></div>
   <ul class="sv-st">
     <li class="rv"><a href="/check/"><span><b>Free:</b> the 2-minute hesitation check. Know where to look.</span><i aria-hidden="true">›</i></a></li>
-    <li class="rv" style="--d:1"><a href="/services/behavioural-diagnosis/"><span><b>Behavioural Diagnosis:</b> two to three weeks for one purchase path. Know what to change and why.${OFFER.diagnosisFrom ? ` From ${esc(OFFER.diagnosisFrom)}.` : ''}</span><i aria-hidden="true">›</i></a></li>
+    <li class="rv" style="--d:1"><a href="/services/behavioural-diagnosis/"><span><b>Behavioural Diagnosis:</b> two to three weeks for one purchase path. Know what to change and why.</span><i aria-hidden="true">›</i></a></li>
     <li class="rv" style="--d:2"><p><span><b>Make and measure:</b> we build the change and measure one agreed behaviour. Quoted after the diagnosis.</span></p></li>
   </ul>
 </div></section>`;
@@ -121,12 +121,12 @@ export function hub() {
 export function diagnosis() {
   const recv = ['A hesitation map: every point where people stall, with the evidence for each.', 'A behavioural diagnosis: the doubt, effort, risk or habit behind each pause, tested against your data.', 'A prioritised plan: the changes worth making, ranked by likely impact and effort.', 'A measurement plan: the one behaviour to move, its baseline and how to read the result.', 'A readout with your team, and the full report to keep.'];
   const forWho = ['Traffic and spend look fine, but conversion is flat.', 'A new product, feature or tool is not being adopted.', 'A launch or campaign underperformed and nobody agrees why.', 'A redesign is planned and you want evidence before you commit.'];
-  const faqs = [['How long does it take?', 'Usually two to three weeks for one purchase path, product or process, depending on the data available.'], ['What do you need from us?', 'Access to your analytics and any research you already have, and time with the people closest to the customer. We arrange customer interviews with you.'], ['What does it cost?', `A Behavioural Diagnosis has a fixed price, agreed in writing before work starts. We give you the figure after the fit call.${OFFER.diagnosisFrom ? ` It starts at ${OFFER.diagnosisFrom}.` : ''}`], ['What happens afterwards?', 'You keep the diagnosis and the plan. Act on it with your own team, or ask us to make the change and measure it.']];
+  const faqs = [['How long does it take?', 'Usually two to three weeks for one purchase path, product or process, depending on the data available.'], ['What do you need from us?', 'Access to your analytics and any research you already have, and time with the people closest to the customer. We arrange customer interviews with you.'], ['What does it cost?', 'The price depends on the scope and nature of the work, and is agreed in writing before work starts. We propose it after the fit call.'], ['What happens afterwards?', 'You keep the diagnosis and the plan. Act on it with your own team, or ask us to make the change and measure it.']];
   const body = `
 <section class="sv-hero bg-paper"><div class="wrap">
   <p class="mono c-muted rv"><a href="/services/">Services</a> / Behavioural Diagnosis</p>
   <h1 class="t-display rv" style="--d:1">Find out why customers hesitate, before you change anything.</h1>
-  <div class="sv-sub"><div class="rv" style="--d:2"><p class="cw-lede">A Behavioural Diagnosis is a fixed-scope study of one purchase path, product or process, such as a checkout, a pricing page or a sign-up flow. It finds where people drop off and why, and ends with a prioritised plan and a measurement plan. It usually takes two to three weeks, and the price is agreed in writing before work starts.</p>${OFFER.diagnosisFrom ? `<p class="dg-from">From ${esc(OFFER.diagnosisFrom)}</p>` : ''}</div>
+  <div class="sv-sub"><div class="rv" style="--d:2"><p class="cw-lede">A Behavioural Diagnosis is a fixed-scope study of one purchase path, product or process, such as a checkout, a pricing page or a sign-up flow. It finds where people drop off and why, and ends with a prioritised plan and a measurement plan. It usually takes two to three weeks. The price depends on the scope and nature of the work, and is agreed in writing before work starts.</p></div>
   <div class="ctas rv" style="--d:3"><a class="btn" href="/contact/?service=${encodeURIComponent('Behavioural Diagnosis')}">Book a call about a diagnosis ${arr}</a><a class="link" href="/check/">Try the 2-minute hesitation check first</a></div></div>
 </div></section>
 <section class="cw-sec"><div class="wrap cw-g"><h2 class="wk-l rv">Who it is for</h2><ul class="dg-list rv" style="--d:1">${forWho.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
@@ -313,7 +313,7 @@ ${homeMoved(['CLIENTS']).replace(/<h2 id="cl-h"[^>]*>[\s\S]*?<\/h2>/, '<h2 id="c
 /* ======================= CONTACT ======================= */
 const CONTACT_FAQ = [
   ['What happens on the fit call?', 'Fifteen minutes with a founder. We ask what you want to change, what you have tried and what data you have. You leave with a clear next step, whether or not it is us.'],
-  ['How much does a project cost?', 'It depends on scope. A Behavioural Diagnosis has a fixed price, agreed in writing before work starts. We give you the figure after the fit call.'],
+  ['How much does a project cost?', 'It depends on the scope and nature of the work. We propose a price after the fit call, and it is agreed in writing before work starts.'],
   ['How quickly will you reply?', 'We read every brief before we reply. Expect a note within one working day.'],
   ['What should I bring?', 'The brief, the number you want to move, and access to your analytics if you can share it.']];
 export function contact() {

@@ -28,10 +28,10 @@ const list = (items) => `<ul class="dg-list">${items.map(x => `<li>${x}</li>`).j
 function checkoutAudit() {
   const title = 'Checkout Abandonment Audit for Ecommerce';
   const desc = 'A behavioural audit of one checkout, from basket to order confirmation, on mobile and desktop. Find where shoppers abandon and why. Shopify and custom stores.';
-  const lede = 'A checkout abandonment audit is a Behavioural Diagnosis scoped to one checkout: from the basket to the order confirmation page, on mobile and on desktop. It shows where shoppers stall, the doubt behind each pause, and which changes to make first. It usually takes two to three weeks. The price is fixed and agreed in writing after a 15-minute fit call.';
+  const lede = 'A checkout abandonment audit is a Behavioural Diagnosis scoped to one checkout: from the basket to the order confirmation page, on mobile and on desktop. It shows where shoppers stall, the doubt behind each pause, and which changes to make first. It usually takes two to three weeks. The price depends on the scope and nature of the work, and is agreed in writing after a 15-minute fit call.';
 
   const faqs = [
-    ['How much does a checkout audit cost?', 'We do not publish a price. The audit has a fixed price, agreed in writing before work starts. We give you the figure after a 15-minute fit call, once we know your checkout and the data you have.'],
+    ['How much does a checkout audit cost?', 'We do not publish prices. The price depends on the scope and nature of the work, so we propose it after a 15-minute fit call, once we know your checkout and the data you have, and agree it in writing before work starts.'],
     ['How long does it take?', 'Usually two to three weeks for one checkout, depending on the data available.'],
     ['Can you audit a Shopify checkout?', 'Yes. We work inside Shopify, Magento and custom stacks, so findings become changes on the platform you already run, without a rebuild.'],
     ['Do we need a lot of traffic?', 'No. A/B tests need a lot of traffic to show a real difference. The audit does not wait for a test to finish: it uses your analytics, session evidence and customer interviews to find what to change first.'],
@@ -93,7 +93,7 @@ ${sec('ca-start', 'Price and how work starts', `
   ${list([
     `Book a call from our <a class="link" href="${CONTACT}">contact page</a>, or email <a class="link" href="mailto:hello@cognexadigital.com">hello@cognexadigital.com</a>. ${esc(REPLY)}`,
     'In a 15-minute fit call with one of the three founders, we agree the checkout, the question and the scope, or tell you plainly that an audit is not the right next step.',
-    'The audit has a fixed price. We give you the figure after the fit call, and it is agreed in writing before work starts.',
+    'The price depends on the scope and nature of the work. We propose it after the fit call, and it is agreed in writing before work starts.',
   ])}
   <p>Not ready for a call? The free <a class="link" href="/check/">2-minute hesitation check</a> names the behaviour most likely holding your results back.</p>`, 'bg-paper2')}
 <section class="sv-price bg-paper mkt-faq" aria-labelledby="ca-fq"><div class="wrap">
